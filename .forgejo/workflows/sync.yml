@@ -105,7 +105,12 @@ jobs:
             git commit -q -m "✨ feat: sync with API spec ${SPEC_HASH}"
           fi
           git tag -a "v${VERSION}" -m "v${VERSION} (API spec ${SPEC_HASH})"
-          git push --atomic origin HEAD:refs/heads/main "refs/tags/v${VERSION}"
+          if [ "$MODE" = "sync" ]; then
+            # Rejected when main moved during the run: nothing is pushed and the next run starts over.
+            git push --atomic origin HEAD:refs/heads/main "refs/tags/v${VERSION}"
+          else
+            git push origin "refs/tags/v${VERSION}"
+          fi
 
       - name: Publish
         if: steps.decide.outputs.mode != 'none'
