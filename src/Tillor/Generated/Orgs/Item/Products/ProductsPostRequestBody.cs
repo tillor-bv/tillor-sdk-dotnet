@@ -27,10 +27,10 @@ namespace Tillor.Generated.Orgs.Item.Products
         /// <summary>The customFields property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.Products.ProductsPostRequestBody_customFields? CustomFields { get; set; }
+        public global::System.Text.Json.JsonElement? CustomFields { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.Products.ProductsPostRequestBody_customFields CustomFields { get; set; }
+        public global::System.Text.Json.JsonElement? CustomFields { get; set; }
 #endif
         /// <summary>The description property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -108,7 +108,7 @@ namespace Tillor.Generated.Orgs.Item.Products
             {
                 { "amountPerUnit", n => { AmountPerUnit = n.GetDoubleValue(); } },
                 { "configuredActions", n => { ConfiguredActions = n.GetCollectionOfObjectValues<global::Tillor.Generated.Orgs.Item.Products.ProductsPostRequestBody_configuredActions>(global::Tillor.Generated.Orgs.Item.Products.ProductsPostRequestBody_configuredActions.CreateFromDiscriminatorValue)?.AsList(); } },
-                { "customFields", n => { CustomFields = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Products.ProductsPostRequestBody_customFields>(global::Tillor.Generated.Orgs.Item.Products.ProductsPostRequestBody_customFields.CreateFromDiscriminatorValue); } },
+                { "customFields", n => { CustomFields = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "description", n => { Description = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Products.ProductsPostRequestBody.ProductsPostRequestBody_description>(global::Tillor.Generated.Orgs.Item.Products.ProductsPostRequestBody.ProductsPostRequestBody_description.CreateFromDiscriminatorValue); } },
                 { "disabled", n => { Disabled = n.GetBoolValue(); } },
                 { "guardAdditionalLedgers", n => { GuardAdditionalLedgers = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
@@ -129,7 +129,7 @@ namespace Tillor.Generated.Orgs.Item.Products
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteDoubleValue("amountPerUnit", AmountPerUnit);
             writer.WriteCollectionOfObjectValues<global::Tillor.Generated.Orgs.Item.Products.ProductsPostRequestBody_configuredActions>("configuredActions", ConfiguredActions);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Products.ProductsPostRequestBody_customFields>("customFields", CustomFields);
+            writer.WriteObjectValue<UntypedNode>("customFields", global::Tillor.TillorJson.ToNode(CustomFields));
             writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Products.ProductsPostRequestBody.ProductsPostRequestBody_description>("description", Description);
             writer.WriteBoolValue("disabled", Disabled);
             writer.WriteCollectionOfPrimitiveValues<int?>("guardAdditionalLedgers", GuardAdditionalLedgers);

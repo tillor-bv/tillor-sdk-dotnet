@@ -1,6 +1,6 @@
 // PHP facade: one class per resource over the Kiota request builders.
 import { existsSync, readFileSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { dirname, join, relative } from "node:path";
 import { HEADER, attachBuilders, checkNames, docLines, methodNames, parseUriTemplate, pascal, resourceTree, walkFiles } from "./shared.mjs";
 
 const PRIMITIVES = new Set(["string", "int", "float", "bool", "void", "mixed", "array"]);
@@ -66,23 +66,56 @@ function itemType(generatedDir, namespace, responseType) {
   return `\\${context(text).resolve(m[1])}`;
 }
 
-/** `array{limit?: int, include?: list<string>}` for a Kiota query-parameter class. */
-function queryShape(file) {
-  const text = readFileSync(file, "utf8");
-  const fields = [];
-  const re = /\/\*\*((?:(?!\*\/)[\s\S])*?)\*\/\s*public \??[\w\\]+ \$(\w+)/g;
-  for (const m of text.matchAll(re)) {
-    const key = m[1].match(/@QueryParameter\("([^"]+)"\)/)?.[1] ?? m[2];
-    const declared = m[1].match(/@var (\S+) \$/)?.[1] ?? "mixed";
-    const base = declared.replace(/\|null$/, "");
-    let type;
-    if (base.startsWith("array<")) type = "list<string>|string";
-    else if (base === "float") type = "int|float";
-    else if (base === "DateTime") type = "\\DateTimeInterface|string";
-    else if (PRIMITIVES.has(base)) type = base;
-    else type = "string";
-    fields.push(`${/^[A-Za-z_]\w*$/.test(key) ? key : `'${key}'`}?: ${type}`);
+const SHAPE_KEY = (k) => (/^[A-Za-z_]\w*$/.test(k) ? k : `'${String(k).replace(/\\/g, "\\\\").replace(/'/g, "\\'")}'`);
+const literal = (v) => (typeof v === "string" ? `'${v.replace(/\\/g, "\\\\").replace(/'/g, "\\'")}'` : v === null ? "null" : typeof v === "boolean" ? String(v) : String(v));
+
+/** A phpstan type for a query-parameter schema, as a caller passes it. */
+function phpstanType(schema, depth = 0) {
+  if (!schema || typeof schema !== "object" || depth > 6) return "mixed";
+  const union = (members) => {
+    const parts = [...new Set(members.flatMap((m) => phpstanType(m, depth + 1).split("|")))];
+    return parts.includes("mixed") ? "mixed" : parts.join("|");
+  };
+  if (schema.anyOf || schema.oneOf) return union(schema.anyOf ?? schema.oneOf);
+  if (Array.isArray(schema.type)) return union(schema.type.map((t) => ({ ...schema, type: t })));
+  if (schema.const !== undefined) return literal(schema.const);
+  if (schema.enum) return schema.enum.map(literal).join("|");
+  switch (schema.type) {
+    case "null":
+      return "null";
+    case "boolean":
+      return "bool";
+    case "integer":
+      return "int";
+    case "number":
+      return "int|float";
+    case "string":
+      return schema.format === "date-time" || schema.format === "date" ? "string|\\DateTimeInterface" : "string";
+    case "array":
+      return `list<${phpstanType(schema.items, depth + 1)}>`;
   }
+  if (schema.type === "object" || schema.properties || schema.additionalProperties !== undefined) {
+    const props = Object.entries(schema.properties ?? {});
+    if (!props.length) {
+      const extra = schema.additionalProperties;
+      return `array<string, ${extra && typeof extra === "object" && Object.keys(extra).length ? phpstanType(extra, depth + 1) : "mixed"}>`;
+    }
+    const required = new Set(schema.required ?? []);
+    return `array{${props.map(([k, v]) => `${SHAPE_KEY(k)}${required.has(k) ? "" : "?"}: ${phpstanType(v, depth + 1)}`).join(", ")}}`;
+  }
+  return "mixed";
+}
+
+/** True when the schema only allows an object, so an empty PHP array means "no filter". */
+function objectOnly(schema) {
+  const members = schema.anyOf ?? schema.oneOf ?? [schema];
+  const kinds = members.filter((m) => m.type !== "null");
+  return kinds.length > 0 && kinds.every((m) => m.type === "object" || (!m.type && (m.properties || m.additionalProperties !== undefined)));
+}
+
+/** `array{limit?: int, status?: …}` for an operation's query parameters. */
+function queryShape(op) {
+  const fields = op.queryParams.map((q) => `${SHAPE_KEY(q.name)}${q.required ? "" : "?"}: ${phpstanType(q.schema)}`);
   return fields.length ? `array{${fields.join(", ")}}` : "array<string, mixed>";
 }
 
@@ -91,7 +124,79 @@ const docblock = (lines, indent = "    ") =>
 
 const phpString = (s) => `'${String(s).replace(/\\/g, "\\\\").replace(/'/g, "\\'")}'`;
 
-export function emit({ ops, root, target }) {
+/** The schema a Kiota model class stands for: `PaymentGroupWithRelations_invoice` is the invoice property of that schema. */
+function classSchema(spec, cls) {
+  const schemas = spec.components?.schemas ?? {};
+  const parts = cls.split("_");
+  for (let i = parts.length; i > 0; i--) {
+    let schema = schemas[parts.slice(0, i).join("_")];
+    if (!schema) continue;
+    for (const prop of parts.slice(i)) {
+      schema = objectSchema(spec, schema)?.properties?.[prop];
+      if (!schema) return null;
+    }
+    return objectSchema(spec, schema);
+  }
+  return null;
+}
+
+function objectSchema(spec, schema, depth = 0) {
+  if (!schema || depth > 8) return null;
+  if (schema.$ref) return objectSchema(spec, schema.$ref.replace(/^#\//, "").split("/").reduce((a, k) => a?.[k], spec), depth + 1);
+  if (schema.properties) return schema;
+  for (const m of schema.anyOf ?? schema.oneOf ?? schema.allOf ?? []) {
+    const found = objectSchema(spec, m, depth + 1);
+    if (found) return found;
+  }
+  if (schema.type === "array" || schema.items) return objectSchema(spec, schema.items, depth + 1);
+  return null;
+}
+
+/**
+ * Kiota PHP leaves out properties it cannot type (free JSON such as `metadata`, `{}` schemas): their
+ * values arrive in additionalData. Give each one a getter and setter on the model that read and
+ * write that entry as plain PHP values, so `$group->getMetadata()` is an array.
+ */
+function freeJsonAccessors(root, generatedDir, spec) {
+  const files = {};
+  for (const file of walkFiles(join(generatedDir, "Models"), ".php")) {
+    const cls = file.text.match(/^class (\w+) implements [^\n]*AdditionalDataHolder/m)?.[1];
+    if (!cls) continue;
+    const schema = classSchema(spec, cls);
+    if (!schema) continue;
+    const added = [];
+    for (const name of Object.keys(schema.properties)) {
+      if (file.text.includes(`'${name}' => fn(ParseNode $n)`)) continue;
+      const method = pascal(name).replace(/[^A-Za-z0-9_]/g, "");
+      if (!method || file.text.includes(`function get${method}(`) || file.text.includes(`function set${method}(`)) continue;
+      added.push(
+        ``,
+        `    /**`,
+        `     * Gets the ${name} property value: free-form JSON as plain PHP values (arrays, strings, numbers, booleans, null).`,
+        `     * @return mixed`,
+        `    */`,
+        `    public function get${method}(): mixed {`,
+        `        return $this->additionalData[${phpString(name)}] ?? null;`,
+        `    }`,
+        ``,
+        `    /**`,
+        `     * Sets the ${name} property value: any JSON-encodable PHP value.`,
+        `     * @param mixed $value Value to set for the ${name} property.`,
+        `    */`,
+        `    public function set${method}(mixed $value): void {`,
+        `        $this->additionalData ??= [];`,
+        `        $this->additionalData[${phpString(name)}] = $value;`,
+        `    }`,
+      );
+    }
+    if (!added.length) continue;
+    const end = file.text.lastIndexOf("}");
+    files[relative(root, file.path)] = `${file.text.slice(0, end).replace(/\s+$/, "")}\n${added.join("\n")}\n\n}\n`;
+  }
+  return files;
+}
+
+export function emit({ ops, spec, root, target }) {
   const generatedDir = join(root, target.generatedDir);
   attachBuilders(ops, scan(generatedDir));
   const tree = resourceTree(ops);
@@ -121,8 +226,10 @@ export function emit({ ops, root, target }) {
       const binaryBody = k.body && /StreamInterface$/.test(k.body);
       const pathArgs = op.pathParams.map((p) => `string $${safeVar(p)}`);
       const bodyType = !k.body ? null : multipart ? "array" : binaryBody ? "mixed" : `\\${k.body}|array`;
-      const args = [...pathArgs, ...(bodyType ? [`${bodyType} $body`] : []), ...(k.query ? ["array $query = []"] : []), "RequestOptions|array|null $request = null"];
-      const operation = `new Operation(${phpString(op.key)}, '${op.httpMethod.toUpperCase()}', ${op.orgScoped}, ${op.idempotent}, [${op.pathParams.map((p) => phpString(op.placeholder[p])).join(", ")}], ${op.orgScoped ? phpString(op.placeholder.organizationId) : "null"})`;
+      const args = [...pathArgs, ...(bodyType ? [`${bodyType} $body`] : []), ...(op.queryParams.length ? ["array $query = []"] : []), "RequestOptions|array|null $request = null"];
+      const queryNames = `[${op.queryParams.map((q) => `${phpString(q.name)} => ${objectOnly(q.schema)}`).join(", ")}]`;
+      const operation = `new Operation(${phpString(op.key)}, '${op.httpMethod.toUpperCase()}', ${op.orgScoped}, ${op.idempotent}, [${op.pathParams.map((p) => phpString(op.placeholder[p])).join(", ")}], ${op.orgScoped ? phpString(op.placeholder.organizationId) : "null"}, ${queryNames})`;
+      const hasQuery = op.queryParams.length > 0;
       const values = `[${op.pathParams.map((p) => `$${safeVar(p)}`).join(", ")}]`;
       const build = `static fn ($a, array $p) => new \\${op.builder.fqn}($p, $a)`;
       const payload = !k.body ? "" : multipart ? "$this->ctx->multipart($body)" : binaryBody ? "$this->ctx->stream($body)" : `$this->ctx->body($body, \\${k.body}::class)`;
@@ -132,12 +239,12 @@ export function emit({ ops, root, target }) {
         : k.body
         ? `static fn ($b, $c) => $b->${op.httpMethod}($payload, $c)`
         : `static fn ($b, $c) => $b->${op.httpMethod}($c)`;
-      const tail = `${phpString(k.config)}, ${k.query ? phpString(k.query) : "null"}, ${k.query ? "$query" : "[]"}, $request`;
+      const tail = `${phpString(k.config)}, ${hasQuery ? "$query" : "[]"}, $request`;
       const doc = docLines(op).map((l) => l.replace(/\*\//g, "*\\/"));
       const params = [
         ...op.pathParams.map((p) => `@param string $${safeVar(p)}${p === "id" || /Id$/.test(p) ? " Id" : ""}`),
         ...(bodyType ? [`@param ${multipart ? "array<string, mixed>" : binaryBody ? "string|resource|\\Psr\\Http\\Message\\StreamInterface" : `\\${k.body}|array<string, mixed>`} $body${multipart ? " Fields; files as \\Tillor\\FileInput" : ""}`] : []),
-        ...(k.query ? [`@param ${queryShape(k.queryFile)} $query`] : []),
+        ...(hasQuery ? [`@param ${queryShape(op)} $query`, ...op.queryParams.filter((q) => q.description).map((q) => `       ${q.name}: ${q.description.replace(/\s+/g, " ").replace(/\*\//g, "*\\/")}`)] : []),
         `@param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request`,
       ];
       const pre = payload ? [`        $payload = ${payload};`] : [];
@@ -163,6 +270,8 @@ export function emit({ ops, root, target }) {
     for (const child of node.children.values()) emitNode(child);
   };
   for (const child of tree.children.values()) emitNode(child);
+
+  Object.assign(files, freeJsonAccessors(root, generatedDir, spec));
 
   files[`${dir}/TillorResources.php`] = [
     `<?php`,

@@ -1,5 +1,5 @@
 // C# facade: one class per resource over the Kiota request builders.
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { HEADER, attachBuilders, checkNames, docLines, methodNames, parseUriTemplate, pascal, resourceTree, walkFiles } from "./shared.mjs";
 
@@ -44,9 +44,138 @@ const xml = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, 
 const KEYWORDS = new Set(["abstract", "as", "base", "bool", "break", "byte", "case", "catch", "char", "checked", "class", "const", "continue", "decimal", "default", "delegate", "do", "double", "else", "enum", "event", "explicit", "extern", "false", "finally", "fixed", "float", "for", "foreach", "goto", "if", "implicit", "in", "int", "interface", "internal", "is", "lock", "long", "namespace", "new", "null", "object", "operator", "out", "override", "params", "private", "protected", "public", "readonly", "ref", "return", "sbyte", "sealed", "short", "sizeof", "stackalloc", "static", "string", "struct", "switch", "this", "throw", "true", "try", "typeof", "uint", "ulong", "unchecked", "unsafe", "ushort", "using", "virtual", "void", "volatile", "while", "body", "options", "request", "cancellationToken"]);
 const param = (n) => (KEYWORDS.has(n) ? `@${n}` : n.replace(/[^A-Za-z0-9_]/g, "_"));
 
+
+/** C# type of a query parameter; unions and nullable values go through the runtime's Filter. */
+function queryType(s) {
+  const branches = s.anyOf ?? s.oneOf;
+  if (branches) {
+    const real = branches.filter((b) => b.type !== "null");
+    return real.length === 1 && real.length === branches.length ? queryType(real[0]) : "Filter?";
+  }
+  let t = s.type;
+  if (Array.isArray(t)) {
+    if (t.includes("null")) return "Filter?";
+    t = t[0];
+  }
+  if (s.enum || s.const !== undefined) return s.enum?.every((v) => typeof v === "number") ? "double?" : "string?";
+  switch (t) {
+    case "boolean": return "bool?";
+    case "integer": return s.format === "int64" ? "long?" : "int?";
+    case "number": return "double?";
+    case "string": return s.format === "date-time" ? "DateTimeOffset?" : "string?";
+    case "array": {
+      const item = queryType(s.items ?? {}).replace(/\?$/, "");
+      return `IEnumerable<${item === "object" ? "object?" : item}>?`;
+    }
+    case "object": return "IDictionary<string, object?>?";
+    default: return s.properties || s.additionalProperties ? "IDictionary<string, object?>?" : "object?";
+  }
+}
+
+/** The accepted shape of a schema in TypeScript-like notation, for the docs. */
+function shape(s, depth = 0) {
+  const branches = s.anyOf ?? s.oneOf;
+  if (branches) return [...new Set(branches.map((b) => shape(b, depth)))].join(" | ");
+  if (s.enum) return s.enum.map((v) => JSON.stringify(v)).join(" | ");
+  if (s.const !== undefined) return JSON.stringify(s.const);
+  const t = Array.isArray(s.type) ? s.type : [s.type];
+  const one = (type) => {
+    switch (type) {
+      case "array": return `${/\|/.test(shape(s.items ?? {}, depth)) ? `(${shape(s.items ?? {}, depth)})` : shape(s.items ?? {}, depth)}[]`;
+      case "object": {
+        if (depth > 1) return "object";
+        const props = Object.entries(s.properties ?? {}).map(([k, v]) => `${k}?: ${shape(v, depth + 1)}`);
+        if (s.additionalProperties !== undefined && s.additionalProperties !== false) props.push(`[key: string]: ${s.additionalProperties === true ? "any" : shape(s.additionalProperties, depth + 1) || "any"}`);
+        return `{${props.join(", ")}}`;
+      }
+      case "string": return s.format === "date-time" ? "date-time" : "string";
+      case undefined: return s.properties || s.additionalProperties ? one("object") : "any";
+      default: return type;
+    }
+  };
+  return t.map(one).join(" | ");
+}
+
+const propName = (name) => {
+  const p = pascal(name.replace(/[^A-Za-z0-9]+/g, " ").trim().replace(/ (\w)/g, (_, c) => c.toUpperCase()));
+  return /^[0-9]/.test(p) ? `_${p}` : p;
+};
+
+/**
+ * Free-form JSON in the Kiota models (UntypedNode, or a model that is only a map) becomes a JsonElement,
+ * read and written through TillorJson. Idempotent: a rewritten file has nothing left to match.
+ */
+function nativeJson(generatedDir, namespace) {
+  const files = [...walkFiles(generatedDir, ".cs")];
+  const pureMaps = new Set();
+  for (const f of files) {
+    if (!f.text.includes("IAdditionalDataHolder, IParsable")) continue;
+    if (!/GetFieldDeserializers\(\)\s*\{\s*return new Dictionary<string, Action<IParseNode>>\s*\{\s*\};/.test(f.text)) continue;
+    const name = f.text.match(/public partial class (\w+) : IAdditionalDataHolder, IParsable/)?.[1];
+    const ns = f.text.match(/^namespace ([\w.]+)/m)?.[1];
+    if (name && ns) pureMaps.add(`global::${ns}.${name}`);
+  }
+  let count = 0;
+  const element = "global::System.Text.Json.JsonElement";
+  for (const f of files) {
+    let text = f.text;
+    const props = new Map();
+    text = text.replace(/\{ "([^"]+)", n => \{ (\w+) = n\.GetObjectValue<([\w.:]+)>\(\3\.CreateFromDiscriminatorValue\); \} \},/g, (all, key, prop, type) => {
+      if (type !== "UntypedNode" && !pureMaps.has(type)) return all;
+      props.set(prop, type);
+      return `{ "${key}", n => { ${prop} = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },`;
+    });
+    if (!props.size) continue;
+    for (const [prop, type] of props) {
+      const t = type.replace(/[.]/g, "\\.");
+      text = text.replace(new RegExp(`writer\\.WriteObjectValue<${t}>\\("([^"]+)", ${prop}\\);`, "g"), `writer.WriteObjectValue<UntypedNode>("$1", global::Tillor.TillorJson.ToNode(${prop}));`);
+      text = text.replace(new RegExp(`public ${t}\\?? ${prop} \\{ get; set; \\}`, "g"), `public ${element}? ${prop} { get; set; }`);
+      count++;
+    }
+    writeFileSync(f.path, text);
+  }
+  return count;
+}
+
+/** Kiota's typed query enums (`GetIncludeQueryParameterType`), by parameter name, read from the builder file. */
+const enumCache = new Map();
+function kiotaQueryEnums(generatedDir, namespace, builderFile) {
+  const text = readFileSync(builderFile, "utf8");
+  const out = new Map();
+  for (const m of text.matchAll(/\[QueryParameter\("([^"]+)"\)\]\s*public (global::[\w.]+)(\[\])?\? \w+ \{ get; set; \}/g)) {
+    const [, name, type, array] = m;
+    if (out.has(name)) continue;
+    if (!enumCache.has(type)) {
+      const file = join(generatedDir, ...type.replace("global::", "").replace(`${namespace}.`, "").split(".")) + ".cs";
+      enumCache.set(type, existsSync(file) && /public enum \w+/.test(readFileSync(file, "utf8")));
+    }
+    if (enumCache.get(type)) out.set(name, `${type}${array ?? ""}?`);
+  }
+  return out;
+}
+
+function queryClassSource(name, op, enums = new Map()) {
+  const L = [`/// <summary>Query parameters of <c>${op.key}</c>.</summary>`, `public sealed class ${name} : ITillorQuery`, `{`];
+  const used = new Set();
+  const entries = [];
+  for (const p of op.queryParams) {
+    let prop = propName(p.name);
+    while (used.has(prop) || prop === name) prop += "_";
+    used.add(prop);
+    const type = enums.get(p.name) ?? queryType(p.schema);
+    const doc = [...(p.description ? p.description.split("\n") : []), `Accepts: ${shape(p.schema)}.`];
+    L.push(`    /// <summary>`, ...doc.map((l) => `    /// ${xml(l)}`.trimEnd()), `    /// </summary>`, `    public ${type} ${prop} { get; set; }`, ``);
+    entries.push(`        yield return new(${JSON.stringify(p.name)}, ${prop});`);
+  }
+  L.push(`    IEnumerable<KeyValuePair<string, object?>> ITillorQuery.Parameters()`, `    {`, ...entries, `    }`, `}`);
+  return L.join("\n");
+}
+
 export function emit({ ops, root, target }) {
   const generatedDir = join(root, target.generatedDir);
   attachBuilders(ops, scan(generatedDir));
+  nativeJson(generatedDir, target.namespace);
+  const queries = [];
   const tree = resourceTree(ops);
   checkNames(tree);
 
@@ -75,7 +204,11 @@ export function emit({ ops, root, target }) {
       const multipart = op.bodyMediaType === "multipart/form-data";
       if (k.hasBody) args.push(`${multipart ? "MultipartInput" : k.body} body`);
       const query = k.query ?? "Microsoft.Kiota.Abstractions.DefaultQueryParameters";
-      if (k.query) args.push(`${k.query}? options = null`);
+      const queryClass = op.queryParams.length ? `${className(node).replace(/Resource$/, "")}${pascal(op.name)}Query` : null;
+      if (queryClass) {
+        queries.push(queryClassSource(queryClass, op, kiotaQueryEnums(generatedDir, target.namespace, op.builder.file)));
+        args.push(`global::Tillor.Queries.${queryClass}? options = null`);
+      }
       args.push(`RequestOptions? request = null`, `CancellationToken cancellationToken = default`);
       const values = op.pathParams.length ? `new[] { ${op.pathParams.map(param).join(", ")} }` : "Array.Empty<string>()";
       const build = `(a, p) => new ${op.builder.fqn}(p, a)`;
@@ -84,18 +217,18 @@ export function emit({ ops, root, target }) {
       const run = op.fileRedirect
         ? `(b, c, ct) => _ctx.FileAsync(b.To${pascal(op.httpMethod)}RequestInformation(${bodyArg}c), ${errorMap}, ct)`
         : `(b, c, ct) => b.${pascal(op.httpMethod)}Async(${bodyArg}c, ct)`;
-      const q = k.query ? "options" : `(${query}?)null`;
+      const q = `(${query}?)null, ${queryClass ? "options" : "null"}`;
       const names = methodNames(op);
       const doc = docLines(op);
       const summary = [`    /// <summary>`, ...(doc.length ? doc : [op.key]).map((l) => `    /// ${xml(l)}`.trimEnd()), `    /// </summary>`];
       if (op.deprecated) summary.push(`    [Obsolete("Deprecated in the Tillor API.")]`);
       if (op.paginated) {
         const item = itemType(generatedDir, target.namespace, k.returns);
-        const generic = `<${op.builder.fqn}, ${query}, ${k.returns}, ${item}>`;
+        const generic = `<${op.builder.fqn}, ${query}, global::Tillor.Queries.${queryClass}, ${k.returns}, ${item}>`;
         L.push(``, ...summary, `    public Task<Page<${item}>> ${pascal(names.page)}Async(${args.join(", ")})`);
-        L.push(`        => _ctx.PageAsync${generic}(Ops.${id}, ${values}, ${build}, ${run}, r => r.Items, r => r.Meta, ${q}, request, cancellationToken);`);
+        L.push(`        => _ctx.PageAsync${generic}(Ops.${id}, ${values}, ${build}, ${run}, r => r.Items, r => r.Meta, ${queryClass ? "options" : "null"}, request, cancellationToken);`);
         L.push(``, ...summary, `    public IAsyncEnumerable<${item}> ${pascal(names.iterate)}Async(${args.join(", ")})`);
-        L.push(`        => _ctx.IterateAsync${generic}(Ops.${id}, ${values}, ${build}, ${run}, r => r.Items, r => r.Meta, ${q}, request, cancellationToken);`);
+        L.push(`        => _ctx.IterateAsync${generic}(Ops.${id}, ${values}, ${build}, ${run}, r => r.Items, r => r.Meta, ${queryClass ? "options" : "null"}, request, cancellationToken);`);
       } else if (op.fileRedirect) {
         const fileSummary = [...summary.slice(0, summary.indexOf(`    /// </summary>`) + 1), `    /// <returns>The file the API redirects to. Credentials are not sent to its host.</returns>`, ...summary.slice(summary.indexOf(`    /// </summary>`) + 1)];
         L.push(``, ...fileSummary, `    public async Task<Stream> ${pascal(names.call)}Async(${args.join(", ")})`);
@@ -152,5 +285,16 @@ export function emit({ ops, root, target }) {
     `}`,
     ``,
   ].join("\n");
-  return { "src/Tillor/Resources.g.cs": out };
+  const queriesOut = [
+    `// <auto-generated>${HEADER}</auto-generated>`,
+    `#nullable enable`,
+    `using System;`,
+    `using System.Collections.Generic;`,
+    ``,
+    `namespace Tillor.Queries;`,
+    ``,
+    queries.join("\n\n"),
+    ``,
+  ].join("\n");
+  return { "src/Tillor/Resources.g.cs": out, "src/Tillor/Queries.g.cs": queriesOut };
 }

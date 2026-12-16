@@ -25,10 +25,10 @@ namespace Tillor.Generated.Orgs.Item.Automations.TestContext
         /// <summary>The records property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.Automations.TestContext.TestContextPostRequestBody_records? Records { get; set; }
+        public global::System.Text.Json.JsonElement? Records { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.Automations.TestContext.TestContextPostRequestBody_records Records { get; set; }
+        public global::System.Text.Json.JsonElement? Records { get; set; }
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Tillor.Generated.Orgs.Item.Automations.TestContext.TestContextPostRequestBody"/> and sets the default values.
@@ -56,7 +56,7 @@ namespace Tillor.Generated.Orgs.Item.Automations.TestContext
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "eventKey", n => { EventKey = n.GetStringValue(); } },
-                { "records", n => { Records = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Automations.TestContext.TestContextPostRequestBody_records>(global::Tillor.Generated.Orgs.Item.Automations.TestContext.TestContextPostRequestBody_records.CreateFromDiscriminatorValue); } },
+                { "records", n => { Records = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
             };
         }
         /// <summary>
@@ -67,7 +67,7 @@ namespace Tillor.Generated.Orgs.Item.Automations.TestContext
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("eventKey", EventKey);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Automations.TestContext.TestContextPostRequestBody_records>("records", Records);
+            writer.WriteObjectValue<UntypedNode>("records", global::Tillor.TillorJson.ToNode(Records));
             writer.WriteAdditionalData(AdditionalData);
         }
     }

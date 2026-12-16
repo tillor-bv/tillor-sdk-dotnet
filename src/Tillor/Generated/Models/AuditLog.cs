@@ -99,10 +99,10 @@ namespace Tillor.Generated.Models
         /// <summary>The after property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? After { get; set; }
+        public global::System.Text.Json.JsonElement? After { get; set; }
 #nullable restore
 #else
-        public UntypedNode After { get; set; }
+        public global::System.Text.Json.JsonElement? After { get; set; }
 #endif
         /// <summary>The apiKeyId property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -123,10 +123,10 @@ namespace Tillor.Generated.Models
         /// <summary>The before property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? Before { get; set; }
+        public global::System.Text.Json.JsonElement? Before { get; set; }
 #nullable restore
 #else
-        public UntypedNode Before { get; set; }
+        public global::System.Text.Json.JsonElement? Before { get; set; }
 #endif
         /// <summary>The bookingClosureId property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -359,10 +359,10 @@ namespace Tillor.Generated.Models
         /// <summary>The metadata property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? Metadata { get; set; }
+        public global::System.Text.Json.JsonElement? Metadata { get; set; }
 #nullable restore
 #else
-        public UntypedNode Metadata { get; set; }
+        public global::System.Text.Json.JsonElement? Metadata { get; set; }
 #endif
         /// <summary>The meterCabinetId property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -642,10 +642,10 @@ namespace Tillor.Generated.Models
                 { "actorKind", n => { ActorKind = n.GetEnumValue<global::Tillor.Generated.Models.AuditLog_actorKind>(); } },
                 { "actorOauthClientId", n => { ActorOauthClientId = n.GetStringValue(); } },
                 { "actorUserId", n => { ActorUserId = n.GetStringValue(); } },
-                { "after", n => { After = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "after", n => { After = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "apiKeyId", n => { ApiKeyId = n.GetStringValue(); } },
                 { "automationId", n => { AutomationId = n.GetStringValue(); } },
-                { "before", n => { Before = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "before", n => { Before = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "bookingClosureId", n => { BookingClosureId = n.GetStringValue(); } },
                 { "bookingExtraId", n => { BookingExtraId = n.GetStringValue(); } },
                 { "bookingPromoCodeId", n => { BookingPromoCodeId = n.GetStringValue(); } },
@@ -676,7 +676,7 @@ namespace Tillor.Generated.Models
                 { "integrationInstallationId", n => { IntegrationInstallationId = n.GetStringValue(); } },
                 { "invoiceId", n => { InvoiceId = n.GetStringValue(); } },
                 { "mandateId", n => { MandateId = n.GetStringValue(); } },
-                { "metadata", n => { Metadata = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "metadata", n => { Metadata = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "meterCabinetId", n => { MeterCabinetId = n.GetStringValue(); } },
                 { "meterId", n => { MeterId = n.GetStringValue(); } },
                 { "meterReadingId", n => { MeterReadingId = n.GetStringValue(); } },
@@ -728,10 +728,10 @@ namespace Tillor.Generated.Models
             writer.WriteEnumValue<global::Tillor.Generated.Models.AuditLog_actorKind>("actorKind", ActorKind);
             writer.WriteStringValue("actorOauthClientId", ActorOauthClientId);
             writer.WriteStringValue("actorUserId", ActorUserId);
-            writer.WriteObjectValue<UntypedNode>("after", After);
+            writer.WriteObjectValue<UntypedNode>("after", global::Tillor.TillorJson.ToNode(After));
             writer.WriteStringValue("apiKeyId", ApiKeyId);
             writer.WriteStringValue("automationId", AutomationId);
-            writer.WriteObjectValue<UntypedNode>("before", Before);
+            writer.WriteObjectValue<UntypedNode>("before", global::Tillor.TillorJson.ToNode(Before));
             writer.WriteStringValue("bookingClosureId", BookingClosureId);
             writer.WriteStringValue("bookingExtraId", BookingExtraId);
             writer.WriteStringValue("bookingPromoCodeId", BookingPromoCodeId);
@@ -762,7 +762,7 @@ namespace Tillor.Generated.Models
             writer.WriteStringValue("integrationInstallationId", IntegrationInstallationId);
             writer.WriteStringValue("invoiceId", InvoiceId);
             writer.WriteStringValue("mandateId", MandateId);
-            writer.WriteObjectValue<UntypedNode>("metadata", Metadata);
+            writer.WriteObjectValue<UntypedNode>("metadata", global::Tillor.TillorJson.ToNode(Metadata));
             writer.WriteStringValue("meterCabinetId", MeterCabinetId);
             writer.WriteStringValue("meterId", MeterId);
             writer.WriteStringValue("meterReadingId", MeterReadingId);

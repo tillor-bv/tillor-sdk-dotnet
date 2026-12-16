@@ -17,10 +17,10 @@ namespace Tillor.Generated.Orgs.Item.AccessMethods.ImportFromAccessExport
         /// <summary>The data property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.AccessMethods.ImportFromAccessExport.ImportFromAccessExportPostResponse_errors_data? Data { get; set; }
+        public global::System.Text.Json.JsonElement? Data { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.AccessMethods.ImportFromAccessExport.ImportFromAccessExportPostResponse_errors_data Data { get; set; }
+        public global::System.Text.Json.JsonElement? Data { get; set; }
 #endif
         /// <summary>The error property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -57,7 +57,7 @@ namespace Tillor.Generated.Orgs.Item.AccessMethods.ImportFromAccessExport
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "data", n => { Data = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.AccessMethods.ImportFromAccessExport.ImportFromAccessExportPostResponse_errors_data>(global::Tillor.Generated.Orgs.Item.AccessMethods.ImportFromAccessExport.ImportFromAccessExportPostResponse_errors_data.CreateFromDiscriminatorValue); } },
+                { "data", n => { Data = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "error", n => { Error = n.GetStringValue(); } },
                 { "row", n => { Row = n.GetDoubleValue(); } },
             };
@@ -69,7 +69,7 @@ namespace Tillor.Generated.Orgs.Item.AccessMethods.ImportFromAccessExport
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.AccessMethods.ImportFromAccessExport.ImportFromAccessExportPostResponse_errors_data>("data", Data);
+            writer.WriteObjectValue<UntypedNode>("data", global::Tillor.TillorJson.ToNode(Data));
             writer.WriteStringValue("error", Error);
             writer.WriteDoubleValue("row", Row);
             writer.WriteAdditionalData(AdditionalData);

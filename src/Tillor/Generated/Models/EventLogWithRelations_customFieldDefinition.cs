@@ -22,10 +22,10 @@ namespace Tillor.Generated.Models
         /// <summary>The config property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? Config { get; set; }
+        public global::System.Text.Json.JsonElement? Config { get; set; }
 #nullable restore
 #else
-        public UntypedNode Config { get; set; }
+        public global::System.Text.Json.JsonElement? Config { get; set; }
 #endif
         /// <summary>The createdAt property</summary>
         public DateTimeOffset? CreatedAt { get; set; }
@@ -68,38 +68,38 @@ namespace Tillor.Generated.Models
         /// <summary>The layout property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? Layout { get; set; }
+        public global::System.Text.Json.JsonElement? Layout { get; set; }
 #nullable restore
 #else
-        public UntypedNode Layout { get; set; }
+        public global::System.Text.Json.JsonElement? Layout { get; set; }
 #endif
         /// <summary>The position property</summary>
         public double? Position { get; set; }
         /// <summary>The readAccess property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? ReadAccess { get; set; }
+        public global::System.Text.Json.JsonElement? ReadAccess { get; set; }
 #nullable restore
 #else
-        public UntypedNode ReadAccess { get; set; }
+        public global::System.Text.Json.JsonElement? ReadAccess { get; set; }
 #endif
         /// <summary>The required property</summary>
         public bool? Required { get; set; }
         /// <summary>The requiredWhen property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? RequiredWhen { get; set; }
+        public global::System.Text.Json.JsonElement? RequiredWhen { get; set; }
 #nullable restore
 #else
-        public UntypedNode RequiredWhen { get; set; }
+        public global::System.Text.Json.JsonElement? RequiredWhen { get; set; }
 #endif
         /// <summary>The rules property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? Rules { get; set; }
+        public global::System.Text.Json.JsonElement? Rules { get; set; }
 #nullable restore
 #else
-        public UntypedNode Rules { get; set; }
+        public global::System.Text.Json.JsonElement? Rules { get; set; }
 #endif
         /// <summary>The type property</summary>
         public global::Tillor.Generated.Models.EventLogWithRelations_customFieldDefinition_type? Type { get; set; }
@@ -108,18 +108,18 @@ namespace Tillor.Generated.Models
         /// <summary>The visibleWhen property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? VisibleWhen { get; set; }
+        public global::System.Text.Json.JsonElement? VisibleWhen { get; set; }
 #nullable restore
 #else
-        public UntypedNode VisibleWhen { get; set; }
+        public global::System.Text.Json.JsonElement? VisibleWhen { get; set; }
 #endif
         /// <summary>The writeAccess property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? WriteAccess { get; set; }
+        public global::System.Text.Json.JsonElement? WriteAccess { get; set; }
 #nullable restore
 #else
-        public UntypedNode WriteAccess { get; set; }
+        public global::System.Text.Json.JsonElement? WriteAccess { get; set; }
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Tillor.Generated.Models.EventLogWithRelations_customFieldDefinition"/> and sets the default values.
@@ -148,7 +148,7 @@ namespace Tillor.Generated.Models
             {
                 { "apiOnly", n => { ApiOnly = n.GetBoolValue(); } },
                 { "apiOnlyReadOnly", n => { ApiOnlyReadOnly = n.GetBoolValue(); } },
-                { "config", n => { Config = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "config", n => { Config = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "createdAt", n => { CreatedAt = n.GetDateTimeOffsetValue(); } },
                 { "description", n => { Description = n.GetStringValue(); } },
                 { "encrypted", n => { Encrypted = n.GetBoolValue(); } },
@@ -156,16 +156,16 @@ namespace Tillor.Generated.Models
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "key", n => { Key = n.GetStringValue(); } },
                 { "label", n => { Label = n.GetStringValue(); } },
-                { "layout", n => { Layout = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "layout", n => { Layout = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "position", n => { Position = n.GetDoubleValue(); } },
-                { "readAccess", n => { ReadAccess = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "readAccess", n => { ReadAccess = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "required", n => { Required = n.GetBoolValue(); } },
-                { "requiredWhen", n => { RequiredWhen = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
-                { "rules", n => { Rules = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "requiredWhen", n => { RequiredWhen = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
+                { "rules", n => { Rules = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "type", n => { Type = n.GetEnumValue<global::Tillor.Generated.Models.EventLogWithRelations_customFieldDefinition_type>(); } },
                 { "updatedAt", n => { UpdatedAt = n.GetDateTimeOffsetValue(); } },
-                { "visibleWhen", n => { VisibleWhen = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
-                { "writeAccess", n => { WriteAccess = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "visibleWhen", n => { VisibleWhen = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
+                { "writeAccess", n => { WriteAccess = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
             };
         }
         /// <summary>
@@ -177,7 +177,7 @@ namespace Tillor.Generated.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteBoolValue("apiOnly", ApiOnly);
             writer.WriteBoolValue("apiOnlyReadOnly", ApiOnlyReadOnly);
-            writer.WriteObjectValue<UntypedNode>("config", Config);
+            writer.WriteObjectValue<UntypedNode>("config", global::Tillor.TillorJson.ToNode(Config));
             writer.WriteDateTimeOffsetValue("createdAt", CreatedAt);
             writer.WriteStringValue("description", Description);
             writer.WriteBoolValue("encrypted", Encrypted);
@@ -185,16 +185,16 @@ namespace Tillor.Generated.Models
             writer.WriteStringValue("id", Id);
             writer.WriteStringValue("key", Key);
             writer.WriteStringValue("label", Label);
-            writer.WriteObjectValue<UntypedNode>("layout", Layout);
+            writer.WriteObjectValue<UntypedNode>("layout", global::Tillor.TillorJson.ToNode(Layout));
             writer.WriteDoubleValue("position", Position);
-            writer.WriteObjectValue<UntypedNode>("readAccess", ReadAccess);
+            writer.WriteObjectValue<UntypedNode>("readAccess", global::Tillor.TillorJson.ToNode(ReadAccess));
             writer.WriteBoolValue("required", Required);
-            writer.WriteObjectValue<UntypedNode>("requiredWhen", RequiredWhen);
-            writer.WriteObjectValue<UntypedNode>("rules", Rules);
+            writer.WriteObjectValue<UntypedNode>("requiredWhen", global::Tillor.TillorJson.ToNode(RequiredWhen));
+            writer.WriteObjectValue<UntypedNode>("rules", global::Tillor.TillorJson.ToNode(Rules));
             writer.WriteEnumValue<global::Tillor.Generated.Models.EventLogWithRelations_customFieldDefinition_type>("type", Type);
             writer.WriteDateTimeOffsetValue("updatedAt", UpdatedAt);
-            writer.WriteObjectValue<UntypedNode>("visibleWhen", VisibleWhen);
-            writer.WriteObjectValue<UntypedNode>("writeAccess", WriteAccess);
+            writer.WriteObjectValue<UntypedNode>("visibleWhen", global::Tillor.TillorJson.ToNode(VisibleWhen));
+            writer.WriteObjectValue<UntypedNode>("writeAccess", global::Tillor.TillorJson.ToNode(WriteAccess));
             writer.WriteAdditionalData(AdditionalData);
         }
     }

@@ -18,10 +18,10 @@ namespace Tillor.Generated.Models
         /// <summary>The commandManifest property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? CommandManifest { get; set; }
+        public global::System.Text.Json.JsonElement? CommandManifest { get; set; }
 #nullable restore
 #else
-        public UntypedNode CommandManifest { get; set; }
+        public global::System.Text.Json.JsonElement? CommandManifest { get; set; }
 #endif
         /// <summary>The controllerGroupId property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -64,10 +64,10 @@ namespace Tillor.Generated.Models
         /// <summary>The metadata property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? Metadata { get; set; }
+        public global::System.Text.Json.JsonElement? Metadata { get; set; }
 #nullable restore
 #else
-        public UntypedNode Metadata { get; set; }
+        public global::System.Text.Json.JsonElement? Metadata { get; set; }
 #endif
         /// <summary>The model property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -154,7 +154,7 @@ namespace Tillor.Generated.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "commandManifest", n => { CommandManifest = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "commandManifest", n => { CommandManifest = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "controllerGroupId", n => { ControllerGroupId = n.GetStringValue(); } },
                 { "controllerSettingsId", n => { ControllerSettingsId = n.GetStringValue(); } },
                 { "createdAt", n => { CreatedAt = n.GetDateTimeOffsetValue(); } },
@@ -162,7 +162,7 @@ namespace Tillor.Generated.Models
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "lastSeenAt", n => { LastSeenAt = n.GetDateTimeOffsetValue(); } },
                 { "lastSyncAt", n => { LastSyncAt = n.GetDateTimeOffsetValue(); } },
-                { "metadata", n => { Metadata = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "metadata", n => { Metadata = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "model", n => { Model = n.GetStringValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "paymentPointId", n => { PaymentPointId = n.GetStringValue(); } },
@@ -181,7 +181,7 @@ namespace Tillor.Generated.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteObjectValue<UntypedNode>("commandManifest", CommandManifest);
+            writer.WriteObjectValue<UntypedNode>("commandManifest", global::Tillor.TillorJson.ToNode(CommandManifest));
             writer.WriteStringValue("controllerGroupId", ControllerGroupId);
             writer.WriteStringValue("controllerSettingsId", ControllerSettingsId);
             writer.WriteDateTimeOffsetValue("createdAt", CreatedAt);
@@ -189,7 +189,7 @@ namespace Tillor.Generated.Models
             writer.WriteStringValue("id", Id);
             writer.WriteDateTimeOffsetValue("lastSeenAt", LastSeenAt);
             writer.WriteDateTimeOffsetValue("lastSyncAt", LastSyncAt);
-            writer.WriteObjectValue<UntypedNode>("metadata", Metadata);
+            writer.WriteObjectValue<UntypedNode>("metadata", global::Tillor.TillorJson.ToNode(Metadata));
             writer.WriteStringValue("model", Model);
             writer.WriteStringValue("name", Name);
             writer.WriteStringValue("paymentPointId", PaymentPointId);

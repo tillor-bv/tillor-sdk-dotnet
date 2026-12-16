@@ -27,10 +27,10 @@ namespace Tillor.Generated.Models
         /// <summary>The data property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? Data { get; set; }
+        public global::System.Text.Json.JsonElement? Data { get; set; }
 #nullable restore
 #else
-        public UntypedNode Data { get; set; }
+        public global::System.Text.Json.JsonElement? Data { get; set; }
 #endif
         /// <summary>The errorMessage property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -121,7 +121,7 @@ namespace Tillor.Generated.Models
             {
                 { "body", n => { Body = n.GetStringValue(); } },
                 { "createdAt", n => { CreatedAt = n.GetDateTimeOffsetValue(); } },
-                { "data", n => { Data = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "data", n => { Data = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "errorMessage", n => { ErrorMessage = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "notificationDelivery", n => { NotificationDelivery = n.GetObjectValue<global::Tillor.Generated.Models.PushNotificationDeliveryWithNotificationDelivery_notificationDelivery>(global::Tillor.Generated.Models.PushNotificationDeliveryWithNotificationDelivery_notificationDelivery.CreateFromDiscriminatorValue); } },
@@ -143,7 +143,7 @@ namespace Tillor.Generated.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("body", Body);
             writer.WriteDateTimeOffsetValue("createdAt", CreatedAt);
-            writer.WriteObjectValue<UntypedNode>("data", Data);
+            writer.WriteObjectValue<UntypedNode>("data", global::Tillor.TillorJson.ToNode(Data));
             writer.WriteStringValue("errorMessage", ErrorMessage);
             writer.WriteStringValue("id", Id);
             writer.WriteObjectValue<global::Tillor.Generated.Models.PushNotificationDeliveryWithNotificationDelivery_notificationDelivery>("notificationDelivery", NotificationDelivery);

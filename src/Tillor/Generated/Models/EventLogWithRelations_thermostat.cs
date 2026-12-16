@@ -94,10 +94,10 @@ namespace Tillor.Generated.Models
         /// <summary>The relays property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? Relays { get; set; }
+        public global::System.Text.Json.JsonElement? Relays { get; set; }
 #nullable restore
 #else
-        public UntypedNode Relays { get; set; }
+        public global::System.Text.Json.JsonElement? Relays { get; set; }
 #endif
         /// <summary>The rssi property</summary>
         public double? Rssi { get; set; }
@@ -118,10 +118,10 @@ namespace Tillor.Generated.Models
         /// <summary>The supported property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? Supported { get; set; }
+        public global::System.Text.Json.JsonElement? Supported { get; set; }
 #nullable restore
 #else
-        public UntypedNode Supported { get; set; }
+        public global::System.Text.Json.JsonElement? Supported { get; set; }
 #endif
         /// <summary>The systemOn property</summary>
         public bool? SystemOn { get; set; }
@@ -148,10 +148,10 @@ namespace Tillor.Generated.Models
         /// <summary>The wiring property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? Wiring { get; set; }
+        public global::System.Text.Json.JsonElement? Wiring { get; set; }
 #nullable restore
 #else
-        public UntypedNode Wiring { get; set; }
+        public global::System.Text.Json.JsonElement? Wiring { get; set; }
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Tillor.Generated.Models.EventLogWithRelations_thermostat"/> and sets the default values.
@@ -198,13 +198,13 @@ namespace Tillor.Generated.Models
                 { "mode", n => { Mode = n.GetEnumValue<global::Tillor.Generated.Models.EventLogWithRelations_thermostat_mode>(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "planEvent", n => { PlanEvent = n.GetEnumValue<global::Tillor.Generated.Models.EventLogWithRelations_thermostat_planEvent>(); } },
-                { "relays", n => { Relays = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "relays", n => { Relays = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "rssi", n => { Rssi = n.GetDoubleValue(); } },
                 { "serialNumber", n => { SerialNumber = n.GetStringValue(); } },
                 { "sf", n => { Sf = n.GetDoubleValue(); } },
                 { "signalQuality", n => { SignalQuality = n.GetDoubleValue(); } },
                 { "snr", n => { Snr = n.GetDoubleValue(); } },
-                { "supported", n => { Supported = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "supported", n => { Supported = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "systemOn", n => { SystemOn = n.GetBoolValue(); } },
                 { "targetTemperature", n => { TargetTemperature = n.GetDoubleValue(); } },
                 { "temperature", n => { Temperature = n.GetDoubleValue(); } },
@@ -213,7 +213,7 @@ namespace Tillor.Generated.Models
                 { "temperatureSensorError", n => { TemperatureSensorError = n.GetEnumValue<global::Tillor.Generated.Models.EventLogWithRelations_thermostat_temperatureSensorError>(); } },
                 { "terrainId", n => { TerrainId = n.GetStringValue(); } },
                 { "updatedAt", n => { UpdatedAt = n.GetDateTimeOffsetValue(); } },
-                { "wiring", n => { Wiring = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "wiring", n => { Wiring = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
             };
         }
         /// <summary>
@@ -243,13 +243,13 @@ namespace Tillor.Generated.Models
             writer.WriteEnumValue<global::Tillor.Generated.Models.EventLogWithRelations_thermostat_mode>("mode", Mode);
             writer.WriteStringValue("name", Name);
             writer.WriteEnumValue<global::Tillor.Generated.Models.EventLogWithRelations_thermostat_planEvent>("planEvent", PlanEvent);
-            writer.WriteObjectValue<UntypedNode>("relays", Relays);
+            writer.WriteObjectValue<UntypedNode>("relays", global::Tillor.TillorJson.ToNode(Relays));
             writer.WriteDoubleValue("rssi", Rssi);
             writer.WriteStringValue("serialNumber", SerialNumber);
             writer.WriteDoubleValue("sf", Sf);
             writer.WriteDoubleValue("signalQuality", SignalQuality);
             writer.WriteDoubleValue("snr", Snr);
-            writer.WriteObjectValue<UntypedNode>("supported", Supported);
+            writer.WriteObjectValue<UntypedNode>("supported", global::Tillor.TillorJson.ToNode(Supported));
             writer.WriteBoolValue("systemOn", SystemOn);
             writer.WriteDoubleValue("targetTemperature", TargetTemperature);
             writer.WriteDoubleValue("temperature", Temperature);
@@ -258,7 +258,7 @@ namespace Tillor.Generated.Models
             writer.WriteEnumValue<global::Tillor.Generated.Models.EventLogWithRelations_thermostat_temperatureSensorError>("temperatureSensorError", TemperatureSensorError);
             writer.WriteStringValue("terrainId", TerrainId);
             writer.WriteDateTimeOffsetValue("updatedAt", UpdatedAt);
-            writer.WriteObjectValue<UntypedNode>("wiring", Wiring);
+            writer.WriteObjectValue<UntypedNode>("wiring", global::Tillor.TillorJson.ToNode(Wiring));
             writer.WriteAdditionalData(AdditionalData);
         }
     }

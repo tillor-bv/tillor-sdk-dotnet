@@ -80,10 +80,10 @@ namespace Tillor.Generated.Models
         /// <summary>The wifiNetworks property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? WifiNetworks { get; set; }
+        public global::System.Text.Json.JsonElement? WifiNetworks { get; set; }
 #nullable restore
 #else
-        public UntypedNode WifiNetworks { get; set; }
+        public global::System.Text.Json.JsonElement? WifiNetworks { get; set; }
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Tillor.Generated.Models.ControllerWithRelations_settings"/> and sets the default values.
@@ -126,7 +126,7 @@ namespace Tillor.Generated.Models
                 { "updateFrequency", n => { UpdateFrequency = n.GetEnumValue<global::Tillor.Generated.Models.ControllerWithRelations_settings_updateFrequency>(); } },
                 { "updatePeriodFrom", n => { UpdatePeriodFrom = n.GetDateTimeOffsetValue(); } },
                 { "updatePeriodTo", n => { UpdatePeriodTo = n.GetDateTimeOffsetValue(); } },
-                { "wifiNetworks", n => { WifiNetworks = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "wifiNetworks", n => { WifiNetworks = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
             };
         }
         /// <summary>
@@ -152,7 +152,7 @@ namespace Tillor.Generated.Models
             writer.WriteEnumValue<global::Tillor.Generated.Models.ControllerWithRelations_settings_updateFrequency>("updateFrequency", UpdateFrequency);
             writer.WriteDateTimeOffsetValue("updatePeriodFrom", UpdatePeriodFrom);
             writer.WriteDateTimeOffsetValue("updatePeriodTo", UpdatePeriodTo);
-            writer.WriteObjectValue<UntypedNode>("wifiNetworks", WifiNetworks);
+            writer.WriteObjectValue<UntypedNode>("wifiNetworks", global::Tillor.TillorJson.ToNode(WifiNetworks));
             writer.WriteAdditionalData(AdditionalData);
         }
     }

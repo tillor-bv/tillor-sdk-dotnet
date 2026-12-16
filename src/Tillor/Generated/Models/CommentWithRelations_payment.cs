@@ -16,10 +16,10 @@ namespace Tillor.Generated.Models
         /// <summary>The accountingSoftwareMetadata property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? AccountingSoftwareMetadata { get; set; }
+        public global::System.Text.Json.JsonElement? AccountingSoftwareMetadata { get; set; }
 #nullable restore
 #else
-        public UntypedNode AccountingSoftwareMetadata { get; set; }
+        public global::System.Text.Json.JsonElement? AccountingSoftwareMetadata { get; set; }
 #endif
         /// <summary>The accountingSoftwareProvider property</summary>
         public global::Tillor.Generated.Models.CommentWithRelations_payment_accountingSoftwareProvider? AccountingSoftwareProvider { get; set; }
@@ -36,10 +36,10 @@ namespace Tillor.Generated.Models
         /// <summary>The channelInfo property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? ChannelInfo { get; set; }
+        public global::System.Text.Json.JsonElement? ChannelInfo { get; set; }
 #nullable restore
 #else
-        public UntypedNode ChannelInfo { get; set; }
+        public global::System.Text.Json.JsonElement? ChannelInfo { get; set; }
 #endif
         /// <summary>The createdAt property</summary>
         public DateTimeOffset? CreatedAt { get; set; }
@@ -178,13 +178,13 @@ namespace Tillor.Generated.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "accountingSoftwareMetadata", n => { AccountingSoftwareMetadata = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "accountingSoftwareMetadata", n => { AccountingSoftwareMetadata = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "accountingSoftwareProvider", n => { AccountingSoftwareProvider = n.GetEnumValue<global::Tillor.Generated.Models.CommentWithRelations_payment_accountingSoftwareProvider>(); } },
                 { "amount", n => { Amount = n.GetDoubleValue(); } },
                 { "amountRefunded", n => { AmountRefunded = n.GetDoubleValue(); } },
                 { "amountRemaining", n => { AmountRemaining = n.GetDoubleValue(); } },
                 { "channel", n => { Channel = n.GetEnumValue<global::Tillor.Generated.Models.CommentWithRelations_payment_channel>(); } },
-                { "channelInfo", n => { ChannelInfo = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "channelInfo", n => { ChannelInfo = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "createdAt", n => { CreatedAt = n.GetDateTimeOffsetValue(); } },
                 { "createdById", n => { CreatedById = n.GetStringValue(); } },
                 { "currency", n => { Currency = n.GetStringValue(); } },
@@ -214,13 +214,13 @@ namespace Tillor.Generated.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteObjectValue<UntypedNode>("accountingSoftwareMetadata", AccountingSoftwareMetadata);
+            writer.WriteObjectValue<UntypedNode>("accountingSoftwareMetadata", global::Tillor.TillorJson.ToNode(AccountingSoftwareMetadata));
             writer.WriteEnumValue<global::Tillor.Generated.Models.CommentWithRelations_payment_accountingSoftwareProvider>("accountingSoftwareProvider", AccountingSoftwareProvider);
             writer.WriteDoubleValue("amount", Amount);
             writer.WriteDoubleValue("amountRefunded", AmountRefunded);
             writer.WriteDoubleValue("amountRemaining", AmountRemaining);
             writer.WriteEnumValue<global::Tillor.Generated.Models.CommentWithRelations_payment_channel>("channel", Channel);
-            writer.WriteObjectValue<UntypedNode>("channelInfo", ChannelInfo);
+            writer.WriteObjectValue<UntypedNode>("channelInfo", global::Tillor.TillorJson.ToNode(ChannelInfo));
             writer.WriteDateTimeOffsetValue("createdAt", CreatedAt);
             writer.WriteStringValue("createdById", CreatedById);
             writer.WriteStringValue("currency", Currency);

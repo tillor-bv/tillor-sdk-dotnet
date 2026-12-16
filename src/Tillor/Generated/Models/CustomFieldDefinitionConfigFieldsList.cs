@@ -21,10 +21,10 @@ namespace Tillor.Generated.Models
         /// <summary>The config property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? Config { get; set; }
+        public global::System.Text.Json.JsonElement? Config { get; set; }
 #nullable restore
 #else
-        public UntypedNode Config { get; set; }
+        public global::System.Text.Json.JsonElement? Config { get; set; }
 #endif
         /// <summary>The description property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -121,7 +121,7 @@ namespace Tillor.Generated.Models
             {
                 { "apiOnly", n => { ApiOnly = n.GetBoolValue(); } },
                 { "apiOnlyReadOnly", n => { ApiOnlyReadOnly = n.GetBoolValue(); } },
-                { "config", n => { Config = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "config", n => { Config = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "description", n => { Description = n.GetStringValue(); } },
                 { "encrypted", n => { Encrypted = n.GetBoolValue(); } },
                 { "key", n => { Key = n.GetStringValue(); } },
@@ -143,7 +143,7 @@ namespace Tillor.Generated.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteBoolValue("apiOnly", ApiOnly);
             writer.WriteBoolValue("apiOnlyReadOnly", ApiOnlyReadOnly);
-            writer.WriteObjectValue<UntypedNode>("config", Config);
+            writer.WriteObjectValue<UntypedNode>("config", global::Tillor.TillorJson.ToNode(Config));
             writer.WriteStringValue("description", Description);
             writer.WriteBoolValue("encrypted", Encrypted);
             writer.WriteStringValue("key", Key);

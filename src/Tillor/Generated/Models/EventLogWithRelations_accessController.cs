@@ -26,10 +26,10 @@ namespace Tillor.Generated.Models
         /// <summary>The commandConfig property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? CommandConfig { get; set; }
+        public global::System.Text.Json.JsonElement? CommandConfig { get; set; }
 #nullable restore
 #else
-        public UntypedNode CommandConfig { get; set; }
+        public global::System.Text.Json.JsonElement? CommandConfig { get; set; }
 #endif
         /// <summary>The controllerType property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -87,7 +87,7 @@ namespace Tillor.Generated.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "accessMethodTypes", n => { AccessMethodTypes = n.GetCollectionOfEnumValues<global::Tillor.Generated.Models.EventLogWithRelations_accessController_accessMethodTypes>()?.AsList(); } },
-                { "commandConfig", n => { CommandConfig = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "commandConfig", n => { CommandConfig = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "controllerType", n => { ControllerType = n.GetStringValue(); } },
                 { "createdAt", n => { CreatedAt = n.GetDateTimeOffsetValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
@@ -104,7 +104,7 @@ namespace Tillor.Generated.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfEnumValues<global::Tillor.Generated.Models.EventLogWithRelations_accessController_accessMethodTypes>("accessMethodTypes", AccessMethodTypes);
-            writer.WriteObjectValue<UntypedNode>("commandConfig", CommandConfig);
+            writer.WriteObjectValue<UntypedNode>("commandConfig", global::Tillor.TillorJson.ToNode(CommandConfig));
             writer.WriteStringValue("controllerType", ControllerType);
             writer.WriteDateTimeOffsetValue("createdAt", CreatedAt);
             writer.WriteStringValue("id", Id);

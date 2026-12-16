@@ -45,10 +45,10 @@ namespace Tillor.Generated.Models
         /// <summary>The speech property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? Speech { get; set; }
+        public global::System.Text.Json.JsonElement? Speech { get; set; }
 #nullable restore
 #else
-        public UntypedNode Speech { get; set; }
+        public global::System.Text.Json.JsonElement? Speech { get; set; }
 #endif
         /// <summary>The status property</summary>
         public global::Tillor.Generated.Models.TaskVoipCalls_currentTranscription_status? Status { get; set; }
@@ -90,7 +90,7 @@ namespace Tillor.Generated.Models
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "model", n => { Model = n.GetStringValue(); } },
                 { "provider", n => { Provider = n.GetEnumValue<global::Tillor.Generated.Models.TaskVoipCalls_currentTranscription_provider>(); } },
-                { "speech", n => { Speech = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "speech", n => { Speech = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "status", n => { Status = n.GetEnumValue<global::Tillor.Generated.Models.TaskVoipCalls_currentTranscription_status>(); } },
                 { "text", n => { Text = n.GetStringValue(); } },
             };
@@ -107,7 +107,7 @@ namespace Tillor.Generated.Models
             writer.WriteStringValue("id", Id);
             writer.WriteStringValue("model", Model);
             writer.WriteEnumValue<global::Tillor.Generated.Models.TaskVoipCalls_currentTranscription_provider>("provider", Provider);
-            writer.WriteObjectValue<UntypedNode>("speech", Speech);
+            writer.WriteObjectValue<UntypedNode>("speech", global::Tillor.TillorJson.ToNode(Speech));
             writer.WriteEnumValue<global::Tillor.Generated.Models.TaskVoipCalls_currentTranscription_status>("status", Status);
             writer.WriteStringValue("text", Text);
             writer.WriteAdditionalData(AdditionalData);

@@ -43,10 +43,10 @@ namespace Tillor.Generated.Models
         /// <summary>The closeConfig property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? CloseConfig { get; set; }
+        public global::System.Text.Json.JsonElement? CloseConfig { get; set; }
 #nullable restore
 #else
-        public UntypedNode CloseConfig { get; set; }
+        public global::System.Text.Json.JsonElement? CloseConfig { get; set; }
 #endif
         /// <summary>The createdAt property</summary>
         public DateTimeOffset? CreatedAt { get; set; }
@@ -61,10 +61,10 @@ namespace Tillor.Generated.Models
         /// <summary>The dialPinCodes property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? DialPinCodes { get; set; }
+        public global::System.Text.Json.JsonElement? DialPinCodes { get; set; }
 #nullable restore
 #else
-        public UntypedNode DialPinCodes { get; set; }
+        public global::System.Text.Json.JsonElement? DialPinCodes { get; set; }
 #endif
         /// <summary>Only in the response when the request has `include=eventLogs`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -97,10 +97,10 @@ namespace Tillor.Generated.Models
         /// <summary>The openConfig property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? OpenConfig { get; set; }
+        public global::System.Text.Json.JsonElement? OpenConfig { get; set; }
 #nullable restore
 #else
-        public UntypedNode OpenConfig { get; set; }
+        public global::System.Text.Json.JsonElement? OpenConfig { get; set; }
 #endif
         /// <summary>The physicalState property</summary>
         public global::Tillor.Generated.Models.AccessPointWithRelations_physicalState? PhysicalState { get; set; }
@@ -155,16 +155,16 @@ namespace Tillor.Generated.Models
                 { "accessLogEntries", n => { AccessLogEntries = n.GetCollectionOfObjectValues<global::Tillor.Generated.Models.AccessLogEntry>(global::Tillor.Generated.Models.AccessLogEntry.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "actuatorType", n => { ActuatorType = n.GetEnumValue<global::Tillor.Generated.Models.AccessPointWithRelations_actuatorType>(); } },
                 { "auditLogs", n => { AuditLogs = n.GetCollectionOfObjectValues<global::Tillor.Generated.Models.AuditLog>(global::Tillor.Generated.Models.AuditLog.CreateFromDiscriminatorValue)?.AsList(); } },
-                { "closeConfig", n => { CloseConfig = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "closeConfig", n => { CloseConfig = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "createdAt", n => { CreatedAt = n.GetDateTimeOffsetValue(); } },
                 { "description", n => { Description = n.GetStringValue(); } },
-                { "dialPinCodes", n => { DialPinCodes = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "dialPinCodes", n => { DialPinCodes = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "eventLogs", n => { EventLogs = n.GetCollectionOfObjectValues<global::Tillor.Generated.Models.EventLog>(global::Tillor.Generated.Models.EventLog.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "isActive", n => { IsActive = n.GetBoolValue(); } },
                 { "lastLprHeartbeatAt", n => { LastLprHeartbeatAt = n.GetDateTimeOffsetValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
-                { "openConfig", n => { OpenConfig = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "openConfig", n => { OpenConfig = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "physicalState", n => { PhysicalState = n.GetEnumValue<global::Tillor.Generated.Models.AccessPointWithRelations_physicalState>(); } },
                 { "physicalStateChangedAt", n => { PhysicalStateChangedAt = n.GetDateTimeOffsetValue(); } },
                 { "stateEvents", n => { StateEvents = n.GetCollectionOfObjectValues<global::Tillor.Generated.Models.AccessPointWithRelations_stateEvents>(global::Tillor.Generated.Models.AccessPointWithRelations_stateEvents.CreateFromDiscriminatorValue)?.AsList(); } },
@@ -184,16 +184,16 @@ namespace Tillor.Generated.Models
             writer.WriteCollectionOfObjectValues<global::Tillor.Generated.Models.AccessLogEntry>("accessLogEntries", AccessLogEntries);
             writer.WriteEnumValue<global::Tillor.Generated.Models.AccessPointWithRelations_actuatorType>("actuatorType", ActuatorType);
             writer.WriteCollectionOfObjectValues<global::Tillor.Generated.Models.AuditLog>("auditLogs", AuditLogs);
-            writer.WriteObjectValue<UntypedNode>("closeConfig", CloseConfig);
+            writer.WriteObjectValue<UntypedNode>("closeConfig", global::Tillor.TillorJson.ToNode(CloseConfig));
             writer.WriteDateTimeOffsetValue("createdAt", CreatedAt);
             writer.WriteStringValue("description", Description);
-            writer.WriteObjectValue<UntypedNode>("dialPinCodes", DialPinCodes);
+            writer.WriteObjectValue<UntypedNode>("dialPinCodes", global::Tillor.TillorJson.ToNode(DialPinCodes));
             writer.WriteCollectionOfObjectValues<global::Tillor.Generated.Models.EventLog>("eventLogs", EventLogs);
             writer.WriteStringValue("id", Id);
             writer.WriteBoolValue("isActive", IsActive);
             writer.WriteDateTimeOffsetValue("lastLprHeartbeatAt", LastLprHeartbeatAt);
             writer.WriteStringValue("name", Name);
-            writer.WriteObjectValue<UntypedNode>("openConfig", OpenConfig);
+            writer.WriteObjectValue<UntypedNode>("openConfig", global::Tillor.TillorJson.ToNode(OpenConfig));
             writer.WriteEnumValue<global::Tillor.Generated.Models.AccessPointWithRelations_physicalState>("physicalState", PhysicalState);
             writer.WriteDateTimeOffsetValue("physicalStateChangedAt", PhysicalStateChangedAt);
             writer.WriteCollectionOfObjectValues<global::Tillor.Generated.Models.AccessPointWithRelations_stateEvents>("stateEvents", StateEvents);

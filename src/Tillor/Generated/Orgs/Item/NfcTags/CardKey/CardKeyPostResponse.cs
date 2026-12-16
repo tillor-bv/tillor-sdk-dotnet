@@ -17,18 +17,18 @@ namespace Tillor.Generated.Orgs.Item.NfcTags.CardKey
         /// <summary>The cardKeyHex property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? CardKeyHex { get; set; }
+        public global::System.Text.Json.JsonElement? CardKeyHex { get; set; }
 #nullable restore
 #else
-        public UntypedNode CardKeyHex { get; set; }
+        public global::System.Text.Json.JsonElement? CardKeyHex { get; set; }
 #endif
         /// <summary>The factoryKeyHex property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? FactoryKeyHex { get; set; }
+        public global::System.Text.Json.JsonElement? FactoryKeyHex { get; set; }
 #nullable restore
 #else
-        public UntypedNode FactoryKeyHex { get; set; }
+        public global::System.Text.Json.JsonElement? FactoryKeyHex { get; set; }
 #endif
         /// <summary>The keyScheme property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -43,10 +43,10 @@ namespace Tillor.Generated.Orgs.Item.NfcTags.CardKey
         /// <summary>The previousCardKeyHexes property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? PreviousCardKeyHexes { get; set; }
+        public global::System.Text.Json.JsonElement? PreviousCardKeyHexes { get; set; }
 #nullable restore
 #else
-        public UntypedNode PreviousCardKeyHexes { get; set; }
+        public global::System.Text.Json.JsonElement? PreviousCardKeyHexes { get; set; }
 #endif
         /// <summary>The uid property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -81,11 +81,11 @@ namespace Tillor.Generated.Orgs.Item.NfcTags.CardKey
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "cardKeyHex", n => { CardKeyHex = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
-                { "factoryKeyHex", n => { FactoryKeyHex = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "cardKeyHex", n => { CardKeyHex = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
+                { "factoryKeyHex", n => { FactoryKeyHex = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "keyScheme", n => { KeyScheme = n.GetStringValue(); } },
                 { "keyVersion", n => { KeyVersion = n.GetIntValue(); } },
-                { "previousCardKeyHexes", n => { PreviousCardKeyHexes = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "previousCardKeyHexes", n => { PreviousCardKeyHexes = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "uid", n => { Uid = n.GetStringValue(); } },
             };
         }
@@ -96,11 +96,11 @@ namespace Tillor.Generated.Orgs.Item.NfcTags.CardKey
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteObjectValue<UntypedNode>("cardKeyHex", CardKeyHex);
-            writer.WriteObjectValue<UntypedNode>("factoryKeyHex", FactoryKeyHex);
+            writer.WriteObjectValue<UntypedNode>("cardKeyHex", global::Tillor.TillorJson.ToNode(CardKeyHex));
+            writer.WriteObjectValue<UntypedNode>("factoryKeyHex", global::Tillor.TillorJson.ToNode(FactoryKeyHex));
             writer.WriteStringValue("keyScheme", KeyScheme);
             writer.WriteIntValue("keyVersion", KeyVersion);
-            writer.WriteObjectValue<UntypedNode>("previousCardKeyHexes", PreviousCardKeyHexes);
+            writer.WriteObjectValue<UntypedNode>("previousCardKeyHexes", global::Tillor.TillorJson.ToNode(PreviousCardKeyHexes));
             writer.WriteStringValue("uid", Uid);
             writer.WriteAdditionalData(AdditionalData);
         }

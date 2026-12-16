@@ -19,10 +19,10 @@ namespace Tillor.Generated.Orgs.Item.Terrains.Item
         /// <summary>The customFields property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.Terrains.Item.TerrainsPutRequestBody_customFields? CustomFields { get; set; }
+        public global::System.Text.Json.JsonElement? CustomFields { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.Terrains.Item.TerrainsPutRequestBody_customFields CustomFields { get; set; }
+        public global::System.Text.Json.JsonElement? CustomFields { get; set; }
 #endif
         /// <summary>The description property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -82,7 +82,7 @@ namespace Tillor.Generated.Orgs.Item.Terrains.Item
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "bookable", n => { Bookable = n.GetBoolValue(); } },
-                { "customFields", n => { CustomFields = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Terrains.Item.TerrainsPutRequestBody_customFields>(global::Tillor.Generated.Orgs.Item.Terrains.Item.TerrainsPutRequestBody_customFields.CreateFromDiscriminatorValue); } },
+                { "customFields", n => { CustomFields = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "description", n => { Description = n.GetStringValue(); } },
                 { "geoJson", n => { GeoJson = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Terrains.Item.TerrainsPutRequestBody.TerrainsPutRequestBody_geoJson>(global::Tillor.Generated.Orgs.Item.Terrains.Item.TerrainsPutRequestBody.TerrainsPutRequestBody_geoJson.CreateFromDiscriminatorValue); } },
                 { "name", n => { Name = n.GetStringValue(); } },
@@ -97,7 +97,7 @@ namespace Tillor.Generated.Orgs.Item.Terrains.Item
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteBoolValue("bookable", Bookable);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Terrains.Item.TerrainsPutRequestBody_customFields>("customFields", CustomFields);
+            writer.WriteObjectValue<UntypedNode>("customFields", global::Tillor.TillorJson.ToNode(CustomFields));
             writer.WriteStringValue("description", Description);
             writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Terrains.Item.TerrainsPutRequestBody.TerrainsPutRequestBody_geoJson>("geoJson", GeoJson);
             writer.WriteStringValue("name", Name);

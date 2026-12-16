@@ -158,10 +158,10 @@ namespace Tillor.Generated.Orgs.Item.Comments.Tree
         /// <summary>The replies property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? Replies { get; set; }
+        public global::System.Text.Json.JsonElement? Replies { get; set; }
 #nullable restore
 #else
-        public UntypedNode Replies { get; set; }
+        public global::System.Text.Json.JsonElement? Replies { get; set; }
 #endif
         /// <summary>Only in the response when the request has `include=reservation`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -293,7 +293,7 @@ namespace Tillor.Generated.Orgs.Item.Comments.Tree
                 { "paymentReport", n => { PaymentReport = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Comments.Tree.Tree_paymentReport>(global::Tillor.Generated.Orgs.Item.Comments.Tree.Tree_paymentReport.CreateFromDiscriminatorValue); } },
                 { "paymentReportId", n => { PaymentReportId = n.GetStringValue(); } },
                 { "pinned", n => { Pinned = n.GetBoolValue(); } },
-                { "replies", n => { Replies = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "replies", n => { Replies = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "reservation", n => { Reservation = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Comments.Tree.Tree_reservation>(global::Tillor.Generated.Orgs.Item.Comments.Tree.Tree_reservation.CreateFromDiscriminatorValue); } },
                 { "reservationId", n => { ReservationId = n.GetStringValue(); } },
                 { "resolvedAt", n => { ResolvedAt = n.GetDateTimeOffsetValue(); } },
@@ -335,7 +335,7 @@ namespace Tillor.Generated.Orgs.Item.Comments.Tree
             writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Comments.Tree.Tree_paymentReport>("paymentReport", PaymentReport);
             writer.WriteStringValue("paymentReportId", PaymentReportId);
             writer.WriteBoolValue("pinned", Pinned);
-            writer.WriteObjectValue<UntypedNode>("replies", Replies);
+            writer.WriteObjectValue<UntypedNode>("replies", global::Tillor.TillorJson.ToNode(Replies));
             writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Comments.Tree.Tree_reservation>("reservation", Reservation);
             writer.WriteStringValue("reservationId", ReservationId);
             writer.WriteDateTimeOffsetValue("resolvedAt", ResolvedAt);

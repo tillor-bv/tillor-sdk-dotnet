@@ -15,10 +15,10 @@ namespace Tillor.Generated.Models
         /// <summary>The actionDetails property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? ActionDetails { get; set; }
+        public global::System.Text.Json.JsonElement? ActionDetails { get; set; }
 #nullable restore
 #else
-        public UntypedNode ActionDetails { get; set; }
+        public global::System.Text.Json.JsonElement? ActionDetails { get; set; }
 #endif
         /// <summary>The actionProcessed property</summary>
         public bool? ActionProcessed { get; set; }
@@ -73,7 +73,7 @@ namespace Tillor.Generated.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "actionDetails", n => { ActionDetails = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "actionDetails", n => { ActionDetails = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "actionProcessed", n => { ActionProcessed = n.GetBoolValue(); } },
                 { "actionType", n => { ActionType = n.GetEnumValue<global::Tillor.Generated.Models.InvoiceItemAction_actionType>(); } },
                 { "createdAt", n => { CreatedAt = n.GetDateTimeOffsetValue(); } },
@@ -90,7 +90,7 @@ namespace Tillor.Generated.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteObjectValue<UntypedNode>("actionDetails", ActionDetails);
+            writer.WriteObjectValue<UntypedNode>("actionDetails", global::Tillor.TillorJson.ToNode(ActionDetails));
             writer.WriteBoolValue("actionProcessed", ActionProcessed);
             writer.WriteEnumValue<global::Tillor.Generated.Models.InvoiceItemAction_actionType>("actionType", ActionType);
             writer.WriteDateTimeOffsetValue("createdAt", CreatedAt);

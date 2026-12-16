@@ -124,10 +124,10 @@ namespace Tillor.Generated.Orgs.Item.Customers
         /// <summary>The customFields property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? CustomFields { get; set; }
+        public global::System.Text.Json.JsonElement? CustomFields { get; set; }
 #nullable restore
 #else
-        public UntypedNode CustomFields { get; set; }
+        public global::System.Text.Json.JsonElement? CustomFields { get; set; }
 #endif
         /// <summary>The displayId property</summary>
         public double? DisplayId { get; set; }
@@ -254,10 +254,10 @@ namespace Tillor.Generated.Orgs.Item.Customers
         /// <summary>The metadata property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? Metadata { get; set; }
+        public global::System.Text.Json.JsonElement? Metadata { get; set; }
 #nullable restore
 #else
-        public UntypedNode Metadata { get; set; }
+        public global::System.Text.Json.JsonElement? Metadata { get; set; }
 #endif
         /// <summary>Only in the response when the request has `include=meterConsumptionBatches`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -472,7 +472,7 @@ namespace Tillor.Generated.Orgs.Item.Customers
                 { "contacts", n => { Contacts = n.GetCollectionOfObjectValues<global::Tillor.Generated.Models.Contact>(global::Tillor.Generated.Models.Contact.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "country", n => { Country = n.GetStringValue(); } },
                 { "createdAt", n => { CreatedAt = n.GetDateTimeOffsetValue(); } },
-                { "customFields", n => { CustomFields = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "customFields", n => { CustomFields = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "customerType", n => { CustomerType = n.GetEnumValue<global::Tillor.Generated.Orgs.Item.Customers.CustomersGetResponse_items_customerType>(); } },
                 { "displayId", n => { DisplayId = n.GetDoubleValue(); } },
                 { "documents", n => { Documents = n.GetCollectionOfObjectValues<global::Tillor.Generated.Models.Document>(global::Tillor.Generated.Models.Document.CreateFromDiscriminatorValue)?.AsList(); } },
@@ -490,7 +490,7 @@ namespace Tillor.Generated.Orgs.Item.Customers
                 { "locale", n => { Locale = n.GetStringValue(); } },
                 { "mandateAgreements", n => { MandateAgreements = n.GetCollectionOfObjectValues<global::Tillor.Generated.Models.MandateAgreement>(global::Tillor.Generated.Models.MandateAgreement.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "mandates", n => { Mandates = n.GetCollectionOfObjectValues<global::Tillor.Generated.Models.Mandate>(global::Tillor.Generated.Models.Mandate.CreateFromDiscriminatorValue)?.AsList(); } },
-                { "metadata", n => { Metadata = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "metadata", n => { Metadata = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "meterConsumptionBatches", n => { MeterConsumptionBatches = n.GetCollectionOfObjectValues<global::Tillor.Generated.Models.MeterConsumptionBatch>(global::Tillor.Generated.Models.MeterConsumptionBatch.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "mollieCustomer", n => { MollieCustomer = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Customers.CustomersGetResponse_items_mollieCustomer>(global::Tillor.Generated.Orgs.Item.Customers.CustomersGetResponse_items_mollieCustomer.CreateFromDiscriminatorValue); } },
                 { "nfcTags", n => { NfcTags = n.GetCollectionOfObjectValues<global::Tillor.Generated.Models.NfcTag>(global::Tillor.Generated.Models.NfcTag.CreateFromDiscriminatorValue)?.AsList(); } },
@@ -539,7 +539,7 @@ namespace Tillor.Generated.Orgs.Item.Customers
             writer.WriteCollectionOfObjectValues<global::Tillor.Generated.Models.Contact>("contacts", Contacts);
             writer.WriteStringValue("country", Country);
             writer.WriteDateTimeOffsetValue("createdAt", CreatedAt);
-            writer.WriteObjectValue<UntypedNode>("customFields", CustomFields);
+            writer.WriteObjectValue<UntypedNode>("customFields", global::Tillor.TillorJson.ToNode(CustomFields));
             writer.WriteEnumValue<global::Tillor.Generated.Orgs.Item.Customers.CustomersGetResponse_items_customerType>("customerType", CustomerType);
             writer.WriteDoubleValue("displayId", DisplayId);
             writer.WriteCollectionOfObjectValues<global::Tillor.Generated.Models.Document>("documents", Documents);
@@ -557,7 +557,7 @@ namespace Tillor.Generated.Orgs.Item.Customers
             writer.WriteStringValue("locale", Locale);
             writer.WriteCollectionOfObjectValues<global::Tillor.Generated.Models.MandateAgreement>("mandateAgreements", MandateAgreements);
             writer.WriteCollectionOfObjectValues<global::Tillor.Generated.Models.Mandate>("mandates", Mandates);
-            writer.WriteObjectValue<UntypedNode>("metadata", Metadata);
+            writer.WriteObjectValue<UntypedNode>("metadata", global::Tillor.TillorJson.ToNode(Metadata));
             writer.WriteCollectionOfObjectValues<global::Tillor.Generated.Models.MeterConsumptionBatch>("meterConsumptionBatches", MeterConsumptionBatches);
             writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Customers.CustomersGetResponse_items_mollieCustomer>("mollieCustomer", MollieCustomer);
             writer.WriteCollectionOfObjectValues<global::Tillor.Generated.Models.NfcTag>("nfcTags", NfcTags);

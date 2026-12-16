@@ -35,10 +35,10 @@ namespace Tillor.Generated.Models
         /// <summary>The metadata property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? Metadata { get; set; }
+        public global::System.Text.Json.JsonElement? Metadata { get; set; }
 #nullable restore
 #else
-        public UntypedNode Metadata { get; set; }
+        public global::System.Text.Json.JsonElement? Metadata { get; set; }
 #endif
         /// <summary>The source property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -78,7 +78,7 @@ namespace Tillor.Generated.Models
                 { "accessPointId", n => { AccessPointId = n.GetStringValue(); } },
                 { "createdAt", n => { CreatedAt = n.GetDateTimeOffsetValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
-                { "metadata", n => { Metadata = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "metadata", n => { Metadata = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "source", n => { Source = n.GetStringValue(); } },
                 { "state", n => { State = n.GetEnumValue<global::Tillor.Generated.Models.AccessPointWithRelations_stateEvents_state>(); } },
             };
@@ -93,7 +93,7 @@ namespace Tillor.Generated.Models
             writer.WriteStringValue("accessPointId", AccessPointId);
             writer.WriteDateTimeOffsetValue("createdAt", CreatedAt);
             writer.WriteStringValue("id", Id);
-            writer.WriteObjectValue<UntypedNode>("metadata", Metadata);
+            writer.WriteObjectValue<UntypedNode>("metadata", global::Tillor.TillorJson.ToNode(Metadata));
             writer.WriteStringValue("source", Source);
             writer.WriteEnumValue<global::Tillor.Generated.Models.AccessPointWithRelations_stateEvents_state>("state", State);
             writer.WriteAdditionalData(AdditionalData);

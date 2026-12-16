@@ -23,6 +23,10 @@ var page = await tillor.Customers.PageAsync(new() { Search = "Peeters", Limit = 
 
 `Organization` takes the organization's id or its slug.
 
+`BaseUrl` defaults to `https://api.tillor.eu`. The API also answers under `https://tillor.eu/api`;
+any base URL with a path works, with or without a trailing slash, and paths are appended to it as
+they are (`new Uri("https://tillor.eu/api")` calls `https://tillor.eu/api/orgs/...`).
+
 With dependency injection, `services.AddTillor(options)` registers one shared `TillorClient`.
 
 ## Organizations and credentials
@@ -57,6 +61,43 @@ var second = await first.NextPageAsync();       // null on the last page
 await foreach (var customer in tillor.Customers.IterateAsync(new() { Status = "ACTIVE" }))
     Console.WriteLine(customer.Id);
 ```
+
+## Filters
+
+Every list method takes a query object generated from the spec. Plain parameters are typed
+(`int?`, `bool?`, `DateTimeOffset?`, the generated enums); filters that accept several shapes are a
+`Filter`, which a string, a number, a boolean, a date or an array converts to:
+
+```csharp
+var groups = await tillor.PaymentGroups.PageAsync(new()
+{
+    Metadata = new Dictionary<string, object?> { ["externalShiftId"] = "shift-7" }, // metadata[externalShiftId]=shift-7
+    Status = Filter.In("OPEN", "ASSIGNED"),                                          // status[in][0]=OPEN&status[in][1]=ASSIGNED
+    CreatedAt = Filter.Range(from: DateTimeOffset.UtcNow.AddDays(-7)),               // createdAt[from]=…
+    InvoiceId = Filter.Null,                                                         // invoiceId=null (no invoice)
+    Name = Filter.Contains("shift", caseInsensitive: true),
+});
+var some = await tillor.Customers.PageAsync(new() { Status = new[] { "ACTIVE", "LEAD" } });
+```
+
+`Filter.NotIn`, `Filter.StartsWith`, `Filter.EndsWith` and `Filter.Between(min, max)` cover the
+other shapes; `Filter.Of(...)` takes any tree of dictionaries and lists. The XML docs of each query
+property list the shapes the API accepts. Objects are sent in bracket notation (`a[b]=c`), as the
+API reads them. A value the query string cannot carry (an empty list, a key with `[` or `]`, NaN)
+throws `TillorConfigurationException` instead of being left out.
+
+## Free-form JSON
+
+Fields without a fixed shape (`metadata`, settings, translations) are `System.Text.Json.JsonElement?`:
+
+```csharp
+var group = await tillor.PaymentGroups.GetAsync("pg_1");
+var shift = group.Metadata?.GetProperty("externalShiftId").GetString();
+
+await tillor.PaymentGroups.CreateAsync(new() { Name = "Shift 7", Metadata = JsonSerializer.SerializeToElement(new { externalShiftId = "shift-7" }) });
+```
+
+Fields the spec does not declare land in the model's `AdditionalData`, also as `JsonElement`s.
 
 ## Errors
 

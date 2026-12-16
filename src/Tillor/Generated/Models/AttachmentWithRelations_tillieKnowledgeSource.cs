@@ -18,10 +18,10 @@ namespace Tillor.Generated.Models
         /// <summary>The crawlState property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? CrawlState { get; set; }
+        public global::System.Text.Json.JsonElement? CrawlState { get; set; }
 #nullable restore
 #else
-        public UntypedNode CrawlState { get; set; }
+        public global::System.Text.Json.JsonElement? CrawlState { get; set; }
 #endif
         /// <summary>The createdAt property</summary>
         public DateTimeOffset? CreatedAt { get; set; }
@@ -170,7 +170,7 @@ namespace Tillor.Generated.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "crawlState", n => { CrawlState = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "crawlState", n => { CrawlState = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "createdAt", n => { CreatedAt = n.GetDateTimeOffsetValue(); } },
                 { "createdById", n => { CreatedById = n.GetStringValue(); } },
                 { "enabled", n => { Enabled = n.GetBoolValue(); } },
@@ -208,7 +208,7 @@ namespace Tillor.Generated.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteObjectValue<UntypedNode>("crawlState", CrawlState);
+            writer.WriteObjectValue<UntypedNode>("crawlState", global::Tillor.TillorJson.ToNode(CrawlState));
             writer.WriteDateTimeOffsetValue("createdAt", CreatedAt);
             writer.WriteStringValue("createdById", CreatedById);
             writer.WriteBoolValue("enabled", Enabled);

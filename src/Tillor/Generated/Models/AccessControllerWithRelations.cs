@@ -41,10 +41,10 @@ namespace Tillor.Generated.Models
         /// <summary>The commandConfig property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? CommandConfig { get; set; }
+        public global::System.Text.Json.JsonElement? CommandConfig { get; set; }
 #nullable restore
 #else
-        public UntypedNode CommandConfig { get; set; }
+        public global::System.Text.Json.JsonElement? CommandConfig { get; set; }
 #endif
         /// <summary>The controllerType property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -120,7 +120,7 @@ namespace Tillor.Generated.Models
                 { "accessMethodTypes", n => { AccessMethodTypes = n.GetCollectionOfEnumValues<global::Tillor.Generated.Models.AccessControllerWithRelations_accessMethodTypes>()?.AsList(); } },
                 { "accessPointLinks", n => { AccessPointLinks = n.GetCollectionOfObjectValues<global::Tillor.Generated.Models.AccessControllerWithRelations_accessPointLinks>(global::Tillor.Generated.Models.AccessControllerWithRelations_accessPointLinks.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "auditLogs", n => { AuditLogs = n.GetCollectionOfObjectValues<global::Tillor.Generated.Models.AuditLog>(global::Tillor.Generated.Models.AuditLog.CreateFromDiscriminatorValue)?.AsList(); } },
-                { "commandConfig", n => { CommandConfig = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "commandConfig", n => { CommandConfig = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "controllerType", n => { ControllerType = n.GetStringValue(); } },
                 { "createdAt", n => { CreatedAt = n.GetDateTimeOffsetValue(); } },
                 { "eventLogs", n => { EventLogs = n.GetCollectionOfObjectValues<global::Tillor.Generated.Models.EventLog>(global::Tillor.Generated.Models.EventLog.CreateFromDiscriminatorValue)?.AsList(); } },
@@ -141,7 +141,7 @@ namespace Tillor.Generated.Models
             writer.WriteCollectionOfEnumValues<global::Tillor.Generated.Models.AccessControllerWithRelations_accessMethodTypes>("accessMethodTypes", AccessMethodTypes);
             writer.WriteCollectionOfObjectValues<global::Tillor.Generated.Models.AccessControllerWithRelations_accessPointLinks>("accessPointLinks", AccessPointLinks);
             writer.WriteCollectionOfObjectValues<global::Tillor.Generated.Models.AuditLog>("auditLogs", AuditLogs);
-            writer.WriteObjectValue<UntypedNode>("commandConfig", CommandConfig);
+            writer.WriteObjectValue<UntypedNode>("commandConfig", global::Tillor.TillorJson.ToNode(CommandConfig));
             writer.WriteStringValue("controllerType", ControllerType);
             writer.WriteDateTimeOffsetValue("createdAt", CreatedAt);
             writer.WriteCollectionOfObjectValues<global::Tillor.Generated.Models.EventLog>("eventLogs", EventLogs);

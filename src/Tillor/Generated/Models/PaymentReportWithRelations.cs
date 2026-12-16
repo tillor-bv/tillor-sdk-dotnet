@@ -59,18 +59,18 @@ namespace Tillor.Generated.Models
         /// <summary>The metadata property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? Metadata { get; set; }
+        public global::System.Text.Json.JsonElement? Metadata { get; set; }
 #nullable restore
 #else
-        public UntypedNode Metadata { get; set; }
+        public global::System.Text.Json.JsonElement? Metadata { get; set; }
 #endif
         /// <summary>The mollieSettlement property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? MollieSettlement { get; set; }
+        public global::System.Text.Json.JsonElement? MollieSettlement { get; set; }
 #nullable restore
 #else
-        public UntypedNode MollieSettlement { get; set; }
+        public global::System.Text.Json.JsonElement? MollieSettlement { get; set; }
 #endif
         /// <summary>The mollieSettlementId property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -137,8 +137,8 @@ namespace Tillor.Generated.Models
                 { "displayId", n => { DisplayId = n.GetStringValue(); } },
                 { "eventLogs", n => { EventLogs = n.GetCollectionOfObjectValues<global::Tillor.Generated.Models.EventLog>(global::Tillor.Generated.Models.EventLog.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
-                { "metadata", n => { Metadata = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
-                { "mollieSettlement", n => { MollieSettlement = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "metadata", n => { Metadata = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
+                { "mollieSettlement", n => { MollieSettlement = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "mollieSettlementId", n => { MollieSettlementId = n.GetStringValue(); } },
                 { "paymentCount", n => { PaymentCount = n.GetDoubleValue(); } },
                 { "payments", n => { Payments = n.GetCollectionOfObjectValues<global::Tillor.Generated.Models.Payment>(global::Tillor.Generated.Models.Payment.CreateFromDiscriminatorValue)?.AsList(); } },
@@ -162,8 +162,8 @@ namespace Tillor.Generated.Models
             writer.WriteStringValue("displayId", DisplayId);
             writer.WriteCollectionOfObjectValues<global::Tillor.Generated.Models.EventLog>("eventLogs", EventLogs);
             writer.WriteStringValue("id", Id);
-            writer.WriteObjectValue<UntypedNode>("metadata", Metadata);
-            writer.WriteObjectValue<UntypedNode>("mollieSettlement", MollieSettlement);
+            writer.WriteObjectValue<UntypedNode>("metadata", global::Tillor.TillorJson.ToNode(Metadata));
+            writer.WriteObjectValue<UntypedNode>("mollieSettlement", global::Tillor.TillorJson.ToNode(MollieSettlement));
             writer.WriteStringValue("mollieSettlementId", MollieSettlementId);
             writer.WriteDoubleValue("paymentCount", PaymentCount);
             writer.WriteCollectionOfObjectValues<global::Tillor.Generated.Models.Payment>("payments", Payments);

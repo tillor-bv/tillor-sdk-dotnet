@@ -59,10 +59,10 @@ namespace Tillor.Generated.Orgs.Item.AutomationRuns
         /// <summary>The payload property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.AutomationRuns.AutomationRunsGetResponse_items_inheritedSteps_payload? Payload { get; set; }
+        public global::System.Text.Json.JsonElement? Payload { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.AutomationRuns.AutomationRunsGetResponse_items_inheritedSteps_payload Payload { get; set; }
+        public global::System.Text.Json.JsonElement? Payload { get; set; }
 #endif
         /// <summary>The rules property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -95,10 +95,10 @@ namespace Tillor.Generated.Orgs.Item.AutomationRuns
         /// <summary>The values property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.AutomationRuns.AutomationRunsGetResponse_items_inheritedSteps_values? Values { get; set; }
+        public global::System.Text.Json.JsonElement? Values { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.AutomationRuns.AutomationRunsGetResponse_items_inheritedSteps_values Values { get; set; }
+        public global::System.Text.Json.JsonElement? Values { get; set; }
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Tillor.Generated.Orgs.Item.AutomationRuns.AutomationRunsGetResponse_items_inheritedSteps"/> and sets the default values.
@@ -131,13 +131,13 @@ namespace Tillor.Generated.Orgs.Item.AutomationRuns
                 { "forked", n => { Forked = n.GetBoolValue(); } },
                 { "missingVariables", n => { MissingVariables = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "nodeId", n => { NodeId = n.GetStringValue(); } },
-                { "payload", n => { Payload = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.AutomationRuns.AutomationRunsGetResponse_items_inheritedSteps_payload>(global::Tillor.Generated.Orgs.Item.AutomationRuns.AutomationRunsGetResponse_items_inheritedSteps_payload.CreateFromDiscriminatorValue); } },
+                { "payload", n => { Payload = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "rules", n => { Rules = n.GetCollectionOfObjectValues<global::Tillor.Generated.Orgs.Item.AutomationRuns.AutomationRunsGetResponse_items_inheritedSteps_rules>(global::Tillor.Generated.Orgs.Item.AutomationRuns.AutomationRunsGetResponse_items_inheritedSteps_rules.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "status", n => { Status = n.GetEnumValue<global::Tillor.Generated.Orgs.Item.AutomationRuns.AutomationRunsGetResponse_items_inheritedSteps_status>(); } },
                 { "traceId", n => { TraceId = n.GetStringValue(); } },
                 { "triggerRunId", n => { TriggerRunId = n.GetStringValue(); } },
                 { "type", n => { Type = n.GetEnumValue<global::Tillor.Generated.Orgs.Item.AutomationRuns.AutomationRunsGetResponse_items_inheritedSteps_type>(); } },
-                { "values", n => { Values = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.AutomationRuns.AutomationRunsGetResponse_items_inheritedSteps_values>(global::Tillor.Generated.Orgs.Item.AutomationRuns.AutomationRunsGetResponse_items_inheritedSteps_values.CreateFromDiscriminatorValue); } },
+                { "values", n => { Values = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
             };
         }
         /// <summary>
@@ -153,13 +153,13 @@ namespace Tillor.Generated.Orgs.Item.AutomationRuns
             writer.WriteBoolValue("forked", Forked);
             writer.WriteCollectionOfPrimitiveValues<string>("missingVariables", MissingVariables);
             writer.WriteStringValue("nodeId", NodeId);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.AutomationRuns.AutomationRunsGetResponse_items_inheritedSteps_payload>("payload", Payload);
+            writer.WriteObjectValue<UntypedNode>("payload", global::Tillor.TillorJson.ToNode(Payload));
             writer.WriteCollectionOfObjectValues<global::Tillor.Generated.Orgs.Item.AutomationRuns.AutomationRunsGetResponse_items_inheritedSteps_rules>("rules", Rules);
             writer.WriteEnumValue<global::Tillor.Generated.Orgs.Item.AutomationRuns.AutomationRunsGetResponse_items_inheritedSteps_status>("status", Status);
             writer.WriteStringValue("traceId", TraceId);
             writer.WriteStringValue("triggerRunId", TriggerRunId);
             writer.WriteEnumValue<global::Tillor.Generated.Orgs.Item.AutomationRuns.AutomationRunsGetResponse_items_inheritedSteps_type>("type", Type);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.AutomationRuns.AutomationRunsGetResponse_items_inheritedSteps_values>("values", Values);
+            writer.WriteObjectValue<UntypedNode>("values", global::Tillor.TillorJson.ToNode(Values));
             writer.WriteAdditionalData(AdditionalData);
         }
     }

@@ -15,20 +15,20 @@ namespace Tillor.Generated.Models
         /// <summary>The accessPointLocation property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? AccessPointLocation { get; set; }
+        public global::System.Text.Json.JsonElement? AccessPointLocation { get; set; }
 #nullable restore
 #else
-        public UntypedNode AccessPointLocation { get; set; }
+        public global::System.Text.Json.JsonElement? AccessPointLocation { get; set; }
 #endif
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>The allTasksViewDefinition property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Models.GetOrganizationSettings_allTasksViewDefinition? AllTasksViewDefinition { get; set; }
+        public global::System.Text.Json.JsonElement? AllTasksViewDefinition { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Models.GetOrganizationSettings_allTasksViewDefinition AllTasksViewDefinition { get; set; }
+        public global::System.Text.Json.JsonElement? AllTasksViewDefinition { get; set; }
 #endif
         /// <summary>The autoGenerateUtilityInvoicesMinimumAmount property</summary>
         public double? AutoGenerateUtilityInvoicesMinimumAmount { get; set; }
@@ -101,10 +101,10 @@ namespace Tillor.Generated.Models
         /// <summary>The mapCenter property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? MapCenter { get; set; }
+        public global::System.Text.Json.JsonElement? MapCenter { get; set; }
 #nullable restore
 #else
-        public UntypedNode MapCenter { get; set; }
+        public global::System.Text.Json.JsonElement? MapCenter { get; set; }
 #endif
         /// <summary>The nativeDeviceSounds property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -261,8 +261,8 @@ namespace Tillor.Generated.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "accessPointLocation", n => { AccessPointLocation = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
-                { "allTasksViewDefinition", n => { AllTasksViewDefinition = n.GetObjectValue<global::Tillor.Generated.Models.GetOrganizationSettings_allTasksViewDefinition>(global::Tillor.Generated.Models.GetOrganizationSettings_allTasksViewDefinition.CreateFromDiscriminatorValue); } },
+                { "accessPointLocation", n => { AccessPointLocation = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
+                { "allTasksViewDefinition", n => { AllTasksViewDefinition = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "autoGenerateUtilityInvoicesMinimumAmount", n => { AutoGenerateUtilityInvoicesMinimumAmount = n.GetDoubleValue(); } },
                 { "autoPrintIdentityDocumentScanOnLink", n => { AutoPrintIdentityDocumentScanOnLink = n.GetBoolValue(); } },
                 { "autoPrintInvoiceOnPaid", n => { AutoPrintInvoiceOnPaid = n.GetBoolValue(); } },
@@ -282,7 +282,7 @@ namespace Tillor.Generated.Models
                 { "lprExitGraceDays", n => { LprExitGraceDays = n.GetDoubleValue(); } },
                 { "lprExitGraceEnabled", n => { LprExitGraceEnabled = n.GetBoolValue(); } },
                 { "mapBearing", n => { MapBearing = n.GetDoubleValue(); } },
-                { "mapCenter", n => { MapCenter = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "mapCenter", n => { MapCenter = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "nativeDeviceSounds", n => { NativeDeviceSounds = n.GetObjectValue<global::Tillor.Generated.Models.GetOrganizationSettings_nativeDeviceSounds>(global::Tillor.Generated.Models.GetOrganizationSettings_nativeDeviceSounds.CreateFromDiscriminatorValue); } },
                 { "nfcTopUpProductId", n => { NfcTopUpProductId = n.GetStringValue(); } },
                 { "occupationRentPeriods", n => { OccupationRentPeriods = n.GetCollectionOfObjectValues<global::Tillor.Generated.Models.GetOrganizationSettings_occupationRentPeriods>(global::Tillor.Generated.Models.GetOrganizationSettings_occupationRentPeriods.CreateFromDiscriminatorValue)?.AsList(); } },
@@ -315,8 +315,8 @@ namespace Tillor.Generated.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteObjectValue<UntypedNode>("accessPointLocation", AccessPointLocation);
-            writer.WriteObjectValue<global::Tillor.Generated.Models.GetOrganizationSettings_allTasksViewDefinition>("allTasksViewDefinition", AllTasksViewDefinition);
+            writer.WriteObjectValue<UntypedNode>("accessPointLocation", global::Tillor.TillorJson.ToNode(AccessPointLocation));
+            writer.WriteObjectValue<UntypedNode>("allTasksViewDefinition", global::Tillor.TillorJson.ToNode(AllTasksViewDefinition));
             writer.WriteDoubleValue("autoGenerateUtilityInvoicesMinimumAmount", AutoGenerateUtilityInvoicesMinimumAmount);
             writer.WriteBoolValue("autoPrintIdentityDocumentScanOnLink", AutoPrintIdentityDocumentScanOnLink);
             writer.WriteBoolValue("autoPrintInvoiceOnPaid", AutoPrintInvoiceOnPaid);
@@ -336,7 +336,7 @@ namespace Tillor.Generated.Models
             writer.WriteDoubleValue("lprExitGraceDays", LprExitGraceDays);
             writer.WriteBoolValue("lprExitGraceEnabled", LprExitGraceEnabled);
             writer.WriteDoubleValue("mapBearing", MapBearing);
-            writer.WriteObjectValue<UntypedNode>("mapCenter", MapCenter);
+            writer.WriteObjectValue<UntypedNode>("mapCenter", global::Tillor.TillorJson.ToNode(MapCenter));
             writer.WriteObjectValue<global::Tillor.Generated.Models.GetOrganizationSettings_nativeDeviceSounds>("nativeDeviceSounds", NativeDeviceSounds);
             writer.WriteStringValue("nfcTopUpProductId", NfcTopUpProductId);
             writer.WriteCollectionOfObjectValues<global::Tillor.Generated.Models.GetOrganizationSettings_occupationRentPeriods>("occupationRentPeriods", OccupationRentPeriods);

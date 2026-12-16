@@ -68,10 +68,10 @@ namespace Tillor.Generated.Orgs.Item.Meters.Item
         /// <summary>The customFields property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? CustomFields { get; set; }
+        public global::System.Text.Json.JsonElement? CustomFields { get; set; }
 #nullable restore
 #else
-        public UntypedNode CustomFields { get; set; }
+        public global::System.Text.Json.JsonElement? CustomFields { get; set; }
 #endif
         /// <summary>Only in the response when the request has `include=eventLogs`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -116,10 +116,10 @@ namespace Tillor.Generated.Orgs.Item.Meters.Item
         /// <summary>The manualMetadata property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? ManualMetadata { get; set; }
+        public global::System.Text.Json.JsonElement? ManualMetadata { get; set; }
 #nullable restore
 #else
-        public UntypedNode ManualMetadata { get; set; }
+        public global::System.Text.Json.JsonElement? ManualMetadata { get; set; }
 #endif
         /// <summary>Only in the response when the request has `include=meterCabinet`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -246,14 +246,14 @@ namespace Tillor.Generated.Orgs.Item.Meters.Item
                 { "comments", n => { Comments = n.GetCollectionOfObjectValues<global::Tillor.Generated.Models.Comment>(global::Tillor.Generated.Models.Comment.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "consumptionBatches", n => { ConsumptionBatches = n.GetCollectionOfObjectValues<global::Tillor.Generated.Models.MeterConsumptionBatch>(global::Tillor.Generated.Models.MeterConsumptionBatch.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "createdAt", n => { CreatedAt = n.GetDateTimeOffsetValue(); } },
-                { "customFields", n => { CustomFields = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "customFields", n => { CustomFields = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "customer", n => { Customer = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Meters.Item.WithMeterGetResponse_customer>(global::Tillor.Generated.Orgs.Item.Meters.Item.WithMeterGetResponse_customer.CreateFromDiscriminatorValue); } },
                 { "eventLogs", n => { EventLogs = n.GetCollectionOfObjectValues<global::Tillor.Generated.Models.EventLog>(global::Tillor.Generated.Models.EventLog.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "icyMetadata", n => { IcyMetadata = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Meters.Item.WithMeterGetResponse_icyMetadata>(global::Tillor.Generated.Orgs.Item.Meters.Item.WithMeterGetResponse_icyMetadata.CreateFromDiscriminatorValue); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "lastReading", n => { LastReading = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Meters.Item.WithMeterGetResponse_lastReading>(global::Tillor.Generated.Orgs.Item.Meters.Item.WithMeterGetResponse_lastReading.CreateFromDiscriminatorValue); } },
                 { "lastReadingId", n => { LastReadingId = n.GetStringValue(); } },
-                { "manualMetadata", n => { ManualMetadata = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "manualMetadata", n => { ManualMetadata = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "meterCabinet", n => { MeterCabinet = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Meters.Item.WithMeterGetResponse_meterCabinet>(global::Tillor.Generated.Orgs.Item.Meters.Item.WithMeterGetResponse_meterCabinet.CreateFromDiscriminatorValue); } },
                 { "meterCabinetId", n => { MeterCabinetId = n.GetStringValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
@@ -283,14 +283,14 @@ namespace Tillor.Generated.Orgs.Item.Meters.Item
             writer.WriteCollectionOfObjectValues<global::Tillor.Generated.Models.Comment>("comments", Comments);
             writer.WriteCollectionOfObjectValues<global::Tillor.Generated.Models.MeterConsumptionBatch>("consumptionBatches", ConsumptionBatches);
             writer.WriteDateTimeOffsetValue("createdAt", CreatedAt);
-            writer.WriteObjectValue<UntypedNode>("customFields", CustomFields);
+            writer.WriteObjectValue<UntypedNode>("customFields", global::Tillor.TillorJson.ToNode(CustomFields));
             writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Meters.Item.WithMeterGetResponse_customer>("customer", Customer);
             writer.WriteCollectionOfObjectValues<global::Tillor.Generated.Models.EventLog>("eventLogs", EventLogs);
             writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Meters.Item.WithMeterGetResponse_icyMetadata>("icyMetadata", IcyMetadata);
             writer.WriteStringValue("id", Id);
             writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Meters.Item.WithMeterGetResponse_lastReading>("lastReading", LastReading);
             writer.WriteStringValue("lastReadingId", LastReadingId);
-            writer.WriteObjectValue<UntypedNode>("manualMetadata", ManualMetadata);
+            writer.WriteObjectValue<UntypedNode>("manualMetadata", global::Tillor.TillorJson.ToNode(ManualMetadata));
             writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Meters.Item.WithMeterGetResponse_meterCabinet>("meterCabinet", MeterCabinet);
             writer.WriteStringValue("meterCabinetId", MeterCabinetId);
             writer.WriteStringValue("name", Name);

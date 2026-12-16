@@ -111,10 +111,10 @@ namespace Tillor.Generated.Orgs.Item.Inbox
         /// <summary>The participantCustomFields property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? ParticipantCustomFields { get; set; }
+        public global::System.Text.Json.JsonElement? ParticipantCustomFields { get; set; }
 #nullable restore
 #else
-        public UntypedNode ParticipantCustomFields { get; set; }
+        public global::System.Text.Json.JsonElement? ParticipantCustomFields { get; set; }
 #endif
         /// <summary>The participantDisplayName property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -169,10 +169,10 @@ namespace Tillor.Generated.Orgs.Item.Inbox
         /// <summary>The participantTracingData property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? ParticipantTracingData { get; set; }
+        public global::System.Text.Json.JsonElement? ParticipantTracingData { get; set; }
 #nullable restore
 #else
-        public UntypedNode ParticipantTracingData { get; set; }
+        public global::System.Text.Json.JsonElement? ParticipantTracingData { get; set; }
 #endif
         /// <summary>The participantTypingExpiresAt property</summary>
         public DateTimeOffset? ParticipantTypingExpiresAt { get; set; }
@@ -244,7 +244,7 @@ namespace Tillor.Generated.Orgs.Item.Inbox
                 { "participantAvatarS3Folder", n => { ParticipantAvatarS3Folder = n.GetStringValue(); } },
                 { "participantAvatarS3Key", n => { ParticipantAvatarS3Key = n.GetStringValue(); } },
                 { "participantCurrentPageUrl", n => { ParticipantCurrentPageUrl = n.GetStringValue(); } },
-                { "participantCustomFields", n => { ParticipantCustomFields = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "participantCustomFields", n => { ParticipantCustomFields = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "participantDisplayName", n => { ParticipantDisplayName = n.GetStringValue(); } },
                 { "participantEmail", n => { ParticipantEmail = n.GetStringValue(); } },
                 { "participantExternalId", n => { ParticipantExternalId = n.GetStringValue(); } },
@@ -252,7 +252,7 @@ namespace Tillor.Generated.Orgs.Item.Inbox
                 { "participantLastSeenAt", n => { ParticipantLastSeenAt = n.GetDateTimeOffsetValue(); } },
                 { "participantLocale", n => { ParticipantLocale = n.GetStringValue(); } },
                 { "participantPhone", n => { ParticipantPhone = n.GetStringValue(); } },
-                { "participantTracingData", n => { ParticipantTracingData = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "participantTracingData", n => { ParticipantTracingData = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "participantTypingExpiresAt", n => { ParticipantTypingExpiresAt = n.GetDateTimeOffsetValue(); } },
                 { "participantUnreadFollowupEmailSentAt", n => { ParticipantUnreadFollowupEmailSentAt = n.GetDateTimeOffsetValue(); } },
                 { "participantUserAgent", n => { ParticipantUserAgent = n.GetStringValue(); } },
@@ -287,7 +287,7 @@ namespace Tillor.Generated.Orgs.Item.Inbox
             writer.WriteStringValue("participantAvatarS3Folder", ParticipantAvatarS3Folder);
             writer.WriteStringValue("participantAvatarS3Key", ParticipantAvatarS3Key);
             writer.WriteStringValue("participantCurrentPageUrl", ParticipantCurrentPageUrl);
-            writer.WriteObjectValue<UntypedNode>("participantCustomFields", ParticipantCustomFields);
+            writer.WriteObjectValue<UntypedNode>("participantCustomFields", global::Tillor.TillorJson.ToNode(ParticipantCustomFields));
             writer.WriteStringValue("participantDisplayName", ParticipantDisplayName);
             writer.WriteStringValue("participantEmail", ParticipantEmail);
             writer.WriteStringValue("participantExternalId", ParticipantExternalId);
@@ -295,7 +295,7 @@ namespace Tillor.Generated.Orgs.Item.Inbox
             writer.WriteDateTimeOffsetValue("participantLastSeenAt", ParticipantLastSeenAt);
             writer.WriteStringValue("participantLocale", ParticipantLocale);
             writer.WriteStringValue("participantPhone", ParticipantPhone);
-            writer.WriteObjectValue<UntypedNode>("participantTracingData", ParticipantTracingData);
+            writer.WriteObjectValue<UntypedNode>("participantTracingData", global::Tillor.TillorJson.ToNode(ParticipantTracingData));
             writer.WriteDateTimeOffsetValue("participantTypingExpiresAt", ParticipantTypingExpiresAt);
             writer.WriteDateTimeOffsetValue("participantUnreadFollowupEmailSentAt", ParticipantUnreadFollowupEmailSentAt);
             writer.WriteStringValue("participantUserAgent", ParticipantUserAgent);

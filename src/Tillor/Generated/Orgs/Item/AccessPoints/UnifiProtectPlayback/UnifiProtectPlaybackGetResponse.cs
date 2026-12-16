@@ -15,10 +15,10 @@ namespace Tillor.Generated.Orgs.Item.AccessPoints.UnifiProtectPlayback
         /// <summary>The accessPointCameras property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.AccessPoints.UnifiProtectPlayback.UnifiProtectPlaybackGetResponse_accessPointCameras? AccessPointCameras { get; set; }
+        public global::System.Text.Json.JsonElement? AccessPointCameras { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.AccessPoints.UnifiProtectPlayback.UnifiProtectPlaybackGetResponse_accessPointCameras AccessPointCameras { get; set; }
+        public global::System.Text.Json.JsonElement? AccessPointCameras { get; set; }
 #endif
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
@@ -55,7 +55,7 @@ namespace Tillor.Generated.Orgs.Item.AccessPoints.UnifiProtectPlayback
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "accessPointCameras", n => { AccessPointCameras = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.AccessPoints.UnifiProtectPlayback.UnifiProtectPlaybackGetResponse_accessPointCameras>(global::Tillor.Generated.Orgs.Item.AccessPoints.UnifiProtectPlayback.UnifiProtectPlaybackGetResponse_accessPointCameras.CreateFromDiscriminatorValue); } },
+                { "accessPointCameras", n => { AccessPointCameras = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "consoleId", n => { ConsoleId = n.GetStringValue(); } },
             };
         }
@@ -66,7 +66,7 @@ namespace Tillor.Generated.Orgs.Item.AccessPoints.UnifiProtectPlayback
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.AccessPoints.UnifiProtectPlayback.UnifiProtectPlaybackGetResponse_accessPointCameras>("accessPointCameras", AccessPointCameras);
+            writer.WriteObjectValue<UntypedNode>("accessPointCameras", global::Tillor.TillorJson.ToNode(AccessPointCameras));
             writer.WriteStringValue("consoleId", ConsoleId);
             writer.WriteAdditionalData(AdditionalData);
         }

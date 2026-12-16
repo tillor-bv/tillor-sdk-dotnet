@@ -62,20 +62,20 @@ namespace Tillor.Generated.Models
         /// <summary>The metadata property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? Metadata { get; set; }
+        public global::System.Text.Json.JsonElement? Metadata { get; set; }
 #nullable restore
 #else
-        public UntypedNode Metadata { get; set; }
+        public global::System.Text.Json.JsonElement? Metadata { get; set; }
 #endif
         /// <summary>The outboundSenderType property</summary>
         public global::Tillor.Generated.Models.AttachmentWithRelations_inboxMessage_outboundSenderType? OutboundSenderType { get; set; }
         /// <summary>The reactions property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? Reactions { get; set; }
+        public global::System.Text.Json.JsonElement? Reactions { get; set; }
 #nullable restore
 #else
-        public UntypedNode Reactions { get; set; }
+        public global::System.Text.Json.JsonElement? Reactions { get; set; }
 #endif
         /// <summary>The readAt property</summary>
         public DateTimeOffset? ReadAt { get; set; }
@@ -140,9 +140,9 @@ namespace Tillor.Generated.Models
                 { "externalMessageId", n => { ExternalMessageId = n.GetStringValue(); } },
                 { "failedAt", n => { FailedAt = n.GetDateTimeOffsetValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
-                { "metadata", n => { Metadata = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "metadata", n => { Metadata = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "outboundSenderType", n => { OutboundSenderType = n.GetEnumValue<global::Tillor.Generated.Models.AttachmentWithRelations_inboxMessage_outboundSenderType>(); } },
-                { "reactions", n => { Reactions = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "reactions", n => { Reactions = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "readAt", n => { ReadAt = n.GetDateTimeOffsetValue(); } },
                 { "replyToMessageId", n => { ReplyToMessageId = n.GetStringValue(); } },
                 { "sentAt", n => { SentAt = n.GetDateTimeOffsetValue(); } },
@@ -167,9 +167,9 @@ namespace Tillor.Generated.Models
             writer.WriteStringValue("externalMessageId", ExternalMessageId);
             writer.WriteDateTimeOffsetValue("failedAt", FailedAt);
             writer.WriteStringValue("id", Id);
-            writer.WriteObjectValue<UntypedNode>("metadata", Metadata);
+            writer.WriteObjectValue<UntypedNode>("metadata", global::Tillor.TillorJson.ToNode(Metadata));
             writer.WriteEnumValue<global::Tillor.Generated.Models.AttachmentWithRelations_inboxMessage_outboundSenderType>("outboundSenderType", OutboundSenderType);
-            writer.WriteObjectValue<UntypedNode>("reactions", Reactions);
+            writer.WriteObjectValue<UntypedNode>("reactions", global::Tillor.TillorJson.ToNode(Reactions));
             writer.WriteDateTimeOffsetValue("readAt", ReadAt);
             writer.WriteStringValue("replyToMessageId", ReplyToMessageId);
             writer.WriteDateTimeOffsetValue("sentAt", SentAt);

@@ -25,10 +25,10 @@ namespace Tillor.Generated.Orgs.Item.CustomFields.Definitions.Item
         /// <summary>The fields property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? Fields { get; set; }
+        public global::System.Text.Json.JsonElement? Fields { get; set; }
 #nullable restore
 #else
-        public UntypedNode Fields { get; set; }
+        public global::System.Text.Json.JsonElement? Fields { get; set; }
 #endif
         /// <summary>The maxItems property</summary>
         public int? MaxItems { get; set; }
@@ -60,7 +60,7 @@ namespace Tillor.Generated.Orgs.Item.CustomFields.Definitions.Item
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "errorMessage", n => { ErrorMessage = n.GetStringValue(); } },
-                { "fields", n => { Fields = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "fields", n => { Fields = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "maxItems", n => { MaxItems = n.GetIntValue(); } },
                 { "minItems", n => { MinItems = n.GetIntValue(); } },
             };
@@ -73,7 +73,7 @@ namespace Tillor.Generated.Orgs.Item.CustomFields.Definitions.Item
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("errorMessage", ErrorMessage);
-            writer.WriteObjectValue<UntypedNode>("fields", Fields);
+            writer.WriteObjectValue<UntypedNode>("fields", global::Tillor.TillorJson.ToNode(Fields));
             writer.WriteIntValue("maxItems", MaxItems);
             writer.WriteIntValue("minItems", MinItems);
             writer.WriteAdditionalData(AdditionalData);

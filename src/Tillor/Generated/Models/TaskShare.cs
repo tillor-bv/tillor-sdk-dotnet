@@ -19,10 +19,10 @@ namespace Tillor.Generated.Models
         /// <summary>The filter property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? Filter { get; set; }
+        public global::System.Text.Json.JsonElement? Filter { get; set; }
 #nullable restore
 #else
-        public UntypedNode Filter { get; set; }
+        public global::System.Text.Json.JsonElement? Filter { get; set; }
 #endif
         /// <summary>The id property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -88,7 +88,7 @@ namespace Tillor.Generated.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "createdAt", n => { CreatedAt = n.GetDateTimeOffsetValue(); } },
-                { "filter", n => { Filter = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "filter", n => { Filter = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "kind", n => { Kind = n.GetEnumValue<global::Tillor.Generated.Models.TaskShare_kind>(); } },
                 { "revokedAt", n => { RevokedAt = n.GetDateTimeOffsetValue(); } },
@@ -106,7 +106,7 @@ namespace Tillor.Generated.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteDateTimeOffsetValue("createdAt", CreatedAt);
-            writer.WriteObjectValue<UntypedNode>("filter", Filter);
+            writer.WriteObjectValue<UntypedNode>("filter", global::Tillor.TillorJson.ToNode(Filter));
             writer.WriteStringValue("id", Id);
             writer.WriteEnumValue<global::Tillor.Generated.Models.TaskShare_kind>("kind", Kind);
             writer.WriteDateTimeOffsetValue("revokedAt", RevokedAt);

@@ -99,10 +99,10 @@ namespace Tillor.Generated.Models
         /// <summary>The metadata property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? Metadata { get; set; }
+        public global::System.Text.Json.JsonElement? Metadata { get; set; }
 #nullable restore
 #else
-        public UntypedNode Metadata { get; set; }
+        public global::System.Text.Json.JsonElement? Metadata { get; set; }
 #endif
         /// <summary>The notificationName property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -236,7 +236,7 @@ namespace Tillor.Generated.Models
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "invoice", n => { Invoice = n.GetObjectValue<global::Tillor.Generated.Models.NotificationDeliveryWithRelations_invoice>(global::Tillor.Generated.Models.NotificationDeliveryWithRelations_invoice.CreateFromDiscriminatorValue); } },
                 { "invoiceId", n => { InvoiceId = n.GetStringValue(); } },
-                { "metadata", n => { Metadata = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "metadata", n => { Metadata = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "notificationName", n => { NotificationName = n.GetStringValue(); } },
                 { "notificationType", n => { NotificationType = n.GetEnumValue<global::Tillor.Generated.Models.NotificationDeliveryWithRelations_notificationType>(); } },
                 { "payment", n => { Payment = n.GetObjectValue<global::Tillor.Generated.Models.NotificationDeliveryWithRelations_payment>(global::Tillor.Generated.Models.NotificationDeliveryWithRelations_payment.CreateFromDiscriminatorValue); } },
@@ -272,7 +272,7 @@ namespace Tillor.Generated.Models
             writer.WriteStringValue("id", Id);
             writer.WriteObjectValue<global::Tillor.Generated.Models.NotificationDeliveryWithRelations_invoice>("invoice", Invoice);
             writer.WriteStringValue("invoiceId", InvoiceId);
-            writer.WriteObjectValue<UntypedNode>("metadata", Metadata);
+            writer.WriteObjectValue<UntypedNode>("metadata", global::Tillor.TillorJson.ToNode(Metadata));
             writer.WriteStringValue("notificationName", NotificationName);
             writer.WriteEnumValue<global::Tillor.Generated.Models.NotificationDeliveryWithRelations_notificationType>("notificationType", NotificationType);
             writer.WriteObjectValue<global::Tillor.Generated.Models.NotificationDeliveryWithRelations_payment>("payment", Payment);

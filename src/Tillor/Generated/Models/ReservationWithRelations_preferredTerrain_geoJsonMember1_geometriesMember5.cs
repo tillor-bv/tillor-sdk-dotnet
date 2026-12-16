@@ -17,10 +17,10 @@ namespace Tillor.Generated.Models
         /// <summary>The coordinates property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? Coordinates { get; set; }
+        public global::System.Text.Json.JsonElement? Coordinates { get; set; }
 #nullable restore
 #else
-        public UntypedNode Coordinates { get; set; }
+        public global::System.Text.Json.JsonElement? Coordinates { get; set; }
 #endif
         /// <summary>The type property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -55,7 +55,7 @@ namespace Tillor.Generated.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "coordinates", n => { Coordinates = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "coordinates", n => { Coordinates = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "type", n => { Type = n.GetStringValue(); } },
             };
         }
@@ -66,7 +66,7 @@ namespace Tillor.Generated.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteObjectValue<UntypedNode>("coordinates", Coordinates);
+            writer.WriteObjectValue<UntypedNode>("coordinates", global::Tillor.TillorJson.ToNode(Coordinates));
             writer.WriteStringValue("type", Type);
             writer.WriteAdditionalData(AdditionalData);
         }

@@ -19,10 +19,10 @@ namespace Tillor.Generated.Orgs.Item.Misc.Display.Current
         /// <summary>The metadata property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.Misc.Display.Current.CurrentGetResponse_display_metadata? Metadata { get; set; }
+        public global::System.Text.Json.JsonElement? Metadata { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.Misc.Display.Current.CurrentGetResponse_display_metadata Metadata { get; set; }
+        public global::System.Text.Json.JsonElement? Metadata { get; set; }
 #endif
         /// <summary>The sentAt property</summary>
         public double? SentAt { get; set; }
@@ -60,7 +60,7 @@ namespace Tillor.Generated.Orgs.Item.Misc.Display.Current
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "kind", n => { Kind = n.GetEnumValue<global::Tillor.Generated.Orgs.Item.Misc.Display.Current.CurrentGetResponse_display_kind>(); } },
-                { "metadata", n => { Metadata = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Misc.Display.Current.CurrentGetResponse_display_metadata>(global::Tillor.Generated.Orgs.Item.Misc.Display.Current.CurrentGetResponse_display_metadata.CreateFromDiscriminatorValue); } },
+                { "metadata", n => { Metadata = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "sentAt", n => { SentAt = n.GetDoubleValue(); } },
                 { "url", n => { Url = n.GetStringValue(); } },
             };
@@ -73,7 +73,7 @@ namespace Tillor.Generated.Orgs.Item.Misc.Display.Current
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteEnumValue<global::Tillor.Generated.Orgs.Item.Misc.Display.Current.CurrentGetResponse_display_kind>("kind", Kind);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Misc.Display.Current.CurrentGetResponse_display_metadata>("metadata", Metadata);
+            writer.WriteObjectValue<UntypedNode>("metadata", global::Tillor.TillorJson.ToNode(Metadata));
             writer.WriteDoubleValue("sentAt", SentAt);
             writer.WriteStringValue("url", Url);
             writer.WriteAdditionalData(AdditionalData);

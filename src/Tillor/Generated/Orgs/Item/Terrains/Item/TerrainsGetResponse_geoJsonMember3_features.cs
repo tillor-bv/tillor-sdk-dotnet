@@ -17,10 +17,10 @@ namespace Tillor.Generated.Orgs.Item.Terrains.Item
         /// <summary>The geometry property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? Geometry { get; set; }
+        public global::System.Text.Json.JsonElement? Geometry { get; set; }
 #nullable restore
 #else
-        public UntypedNode Geometry { get; set; }
+        public global::System.Text.Json.JsonElement? Geometry { get; set; }
 #endif
         /// <summary>The id property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -33,10 +33,10 @@ namespace Tillor.Generated.Orgs.Item.Terrains.Item
         /// <summary>The properties property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? Properties { get; set; }
+        public global::System.Text.Json.JsonElement? Properties { get; set; }
 #nullable restore
 #else
-        public UntypedNode Properties { get; set; }
+        public global::System.Text.Json.JsonElement? Properties { get; set; }
 #endif
         /// <summary>The type property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -71,9 +71,9 @@ namespace Tillor.Generated.Orgs.Item.Terrains.Item
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "geometry", n => { Geometry = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "geometry", n => { Geometry = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "id", n => { Id = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Terrains.Item.TerrainsGetResponse_geoJsonMember3_features.TerrainsGetResponse_geoJsonMember3_features_id>(global::Tillor.Generated.Orgs.Item.Terrains.Item.TerrainsGetResponse_geoJsonMember3_features.TerrainsGetResponse_geoJsonMember3_features_id.CreateFromDiscriminatorValue); } },
-                { "properties", n => { Properties = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "properties", n => { Properties = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "type", n => { Type = n.GetStringValue(); } },
             };
         }
@@ -84,9 +84,9 @@ namespace Tillor.Generated.Orgs.Item.Terrains.Item
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteObjectValue<UntypedNode>("geometry", Geometry);
+            writer.WriteObjectValue<UntypedNode>("geometry", global::Tillor.TillorJson.ToNode(Geometry));
             writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Terrains.Item.TerrainsGetResponse_geoJsonMember3_features.TerrainsGetResponse_geoJsonMember3_features_id>("id", Id);
-            writer.WriteObjectValue<UntypedNode>("properties", Properties);
+            writer.WriteObjectValue<UntypedNode>("properties", global::Tillor.TillorJson.ToNode(Properties));
             writer.WriteStringValue("type", Type);
             writer.WriteAdditionalData(AdditionalData);
         }

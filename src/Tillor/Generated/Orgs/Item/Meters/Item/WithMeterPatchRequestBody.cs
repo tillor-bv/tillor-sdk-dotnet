@@ -17,10 +17,10 @@ namespace Tillor.Generated.Orgs.Item.Meters.Item
         /// <summary>The customFields property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.Meters.Item.WithMeterPatchRequestBody_customFields? CustomFields { get; set; }
+        public global::System.Text.Json.JsonElement? CustomFields { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.Meters.Item.WithMeterPatchRequestBody_customFields CustomFields { get; set; }
+        public global::System.Text.Json.JsonElement? CustomFields { get; set; }
 #endif
         /// <summary>The icyMetadata property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -99,7 +99,7 @@ namespace Tillor.Generated.Orgs.Item.Meters.Item
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "customFields", n => { CustomFields = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Meters.Item.WithMeterPatchRequestBody_customFields>(global::Tillor.Generated.Orgs.Item.Meters.Item.WithMeterPatchRequestBody_customFields.CreateFromDiscriminatorValue); } },
+                { "customFields", n => { CustomFields = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "icyMetadata", n => { IcyMetadata = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Meters.Item.WithMeterPatchRequestBody_icyMetadata>(global::Tillor.Generated.Orgs.Item.Meters.Item.WithMeterPatchRequestBody_icyMetadata.CreateFromDiscriminatorValue); } },
                 { "meterCabinetId", n => { MeterCabinetId = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Meters.Item.WithMeterPatchRequestBody.WithMeterPatchRequestBody_meterCabinetId>(global::Tillor.Generated.Orgs.Item.Meters.Item.WithMeterPatchRequestBody.WithMeterPatchRequestBody_meterCabinetId.CreateFromDiscriminatorValue); } },
                 { "name", n => { Name = n.GetStringValue(); } },
@@ -117,7 +117,7 @@ namespace Tillor.Generated.Orgs.Item.Meters.Item
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Meters.Item.WithMeterPatchRequestBody_customFields>("customFields", CustomFields);
+            writer.WriteObjectValue<UntypedNode>("customFields", global::Tillor.TillorJson.ToNode(CustomFields));
             writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Meters.Item.WithMeterPatchRequestBody_icyMetadata>("icyMetadata", IcyMetadata);
             writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Meters.Item.WithMeterPatchRequestBody.WithMeterPatchRequestBody_meterCabinetId>("meterCabinetId", MeterCabinetId);
             writer.WriteStringValue("name", Name);

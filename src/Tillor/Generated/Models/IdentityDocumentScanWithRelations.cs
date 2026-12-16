@@ -153,10 +153,10 @@ namespace Tillor.Generated.Models
         /// <summary>The metadata property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? Metadata { get; set; }
+        public global::System.Text.Json.JsonElement? Metadata { get; set; }
 #nullable restore
 #else
-        public UntypedNode Metadata { get; set; }
+        public global::System.Text.Json.JsonElement? Metadata { get; set; }
 #endif
         /// <summary>The mrzPersonalNumber property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -267,7 +267,7 @@ namespace Tillor.Generated.Models
                 { "matchingByPersonalNumber", n => { MatchingByPersonalNumber = n.GetBoolValue(); } },
                 { "matchingCustomer", n => { MatchingCustomer = n.GetObjectValue<global::Tillor.Generated.Models.IdentityDocumentScanWithRelations_matchingCustomer>(global::Tillor.Generated.Models.IdentityDocumentScanWithRelations_matchingCustomer.CreateFromDiscriminatorValue); } },
                 { "matchingCustomerId", n => { MatchingCustomerId = n.GetStringValue(); } },
-                { "metadata", n => { Metadata = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "metadata", n => { Metadata = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "mrzPersonalNumber", n => { MrzPersonalNumber = n.GetStringValue(); } },
                 { "nationality", n => { Nationality = n.GetStringValue(); } },
                 { "printQueueJobs", n => { PrintQueueJobs = n.GetCollectionOfObjectValues<global::Tillor.Generated.Models.PrintQueueJob>(global::Tillor.Generated.Models.PrintQueueJob.CreateFromDiscriminatorValue)?.AsList(); } },
@@ -305,7 +305,7 @@ namespace Tillor.Generated.Models
             writer.WriteBoolValue("matchingByPersonalNumber", MatchingByPersonalNumber);
             writer.WriteObjectValue<global::Tillor.Generated.Models.IdentityDocumentScanWithRelations_matchingCustomer>("matchingCustomer", MatchingCustomer);
             writer.WriteStringValue("matchingCustomerId", MatchingCustomerId);
-            writer.WriteObjectValue<UntypedNode>("metadata", Metadata);
+            writer.WriteObjectValue<UntypedNode>("metadata", global::Tillor.TillorJson.ToNode(Metadata));
             writer.WriteStringValue("mrzPersonalNumber", MrzPersonalNumber);
             writer.WriteStringValue("nationality", Nationality);
             writer.WriteCollectionOfObjectValues<global::Tillor.Generated.Models.PrintQueueJob>("printQueueJobs", PrintQueueJobs);

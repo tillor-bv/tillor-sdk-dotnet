@@ -31,10 +31,10 @@ namespace Tillor.Generated.Orgs.Item.Search
         /// <summary>The bookingSnapshot property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? BookingSnapshot { get; set; }
+        public global::System.Text.Json.JsonElement? BookingSnapshot { get; set; }
 #nullable restore
 #else
-        public UntypedNode BookingSnapshot { get; set; }
+        public global::System.Text.Json.JsonElement? BookingSnapshot { get; set; }
 #endif
         /// <summary>The canceledAt property</summary>
         public DateTimeOffset? CanceledAt { get; set; }
@@ -61,10 +61,10 @@ namespace Tillor.Generated.Orgs.Item.Search
         /// <summary>The customFields property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? CustomFields { get; set; }
+        public global::System.Text.Json.JsonElement? CustomFields { get; set; }
 #nullable restore
 #else
-        public UntypedNode CustomFields { get; set; }
+        public global::System.Text.Json.JsonElement? CustomFields { get; set; }
 #endif
         /// <summary>The description property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -199,7 +199,7 @@ namespace Tillor.Generated.Orgs.Item.Search
                 { "arrivalReminderSentAt", n => { ArrivalReminderSentAt = n.GetDateTimeOffsetValue(); } },
                 { "balanceReminderSentAt", n => { BalanceReminderSentAt = n.GetDateTimeOffsetValue(); } },
                 { "bookingReference", n => { BookingReference = n.GetStringValue(); } },
-                { "bookingSnapshot", n => { BookingSnapshot = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "bookingSnapshot", n => { BookingSnapshot = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "canceledAt", n => { CanceledAt = n.GetDateTimeOffsetValue(); } },
                 { "checkIn", n => { CheckIn = n.GetDateTimeOffsetValue(); } },
                 { "checkOut", n => { CheckOut = n.GetDateTimeOffsetValue(); } },
@@ -207,7 +207,7 @@ namespace Tillor.Generated.Orgs.Item.Search
                 { "checkedOutAt", n => { CheckedOutAt = n.GetDateTimeOffsetValue(); } },
                 { "checkoutFollowUpSentAt", n => { CheckoutFollowUpSentAt = n.GetDateTimeOffsetValue(); } },
                 { "createdAt", n => { CreatedAt = n.GetDateTimeOffsetValue(); } },
-                { "customFields", n => { CustomFields = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "customFields", n => { CustomFields = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "customerId", n => { CustomerId = n.GetStringValue(); } },
                 { "description", n => { Description = n.GetStringValue(); } },
                 { "displayId", n => { DisplayId = n.GetStringValue(); } },
@@ -244,7 +244,7 @@ namespace Tillor.Generated.Orgs.Item.Search
             writer.WriteDateTimeOffsetValue("arrivalReminderSentAt", ArrivalReminderSentAt);
             writer.WriteDateTimeOffsetValue("balanceReminderSentAt", BalanceReminderSentAt);
             writer.WriteStringValue("bookingReference", BookingReference);
-            writer.WriteObjectValue<UntypedNode>("bookingSnapshot", BookingSnapshot);
+            writer.WriteObjectValue<UntypedNode>("bookingSnapshot", global::Tillor.TillorJson.ToNode(BookingSnapshot));
             writer.WriteDateTimeOffsetValue("canceledAt", CanceledAt);
             writer.WriteDateTimeOffsetValue("checkIn", CheckIn);
             writer.WriteDateTimeOffsetValue("checkOut", CheckOut);
@@ -252,7 +252,7 @@ namespace Tillor.Generated.Orgs.Item.Search
             writer.WriteDateTimeOffsetValue("checkedOutAt", CheckedOutAt);
             writer.WriteDateTimeOffsetValue("checkoutFollowUpSentAt", CheckoutFollowUpSentAt);
             writer.WriteDateTimeOffsetValue("createdAt", CreatedAt);
-            writer.WriteObjectValue<UntypedNode>("customFields", CustomFields);
+            writer.WriteObjectValue<UntypedNode>("customFields", global::Tillor.TillorJson.ToNode(CustomFields));
             writer.WriteStringValue("customerId", CustomerId);
             writer.WriteStringValue("description", Description);
             writer.WriteStringValue("displayId", DisplayId);

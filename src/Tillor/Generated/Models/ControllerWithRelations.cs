@@ -25,10 +25,10 @@ namespace Tillor.Generated.Models
         /// <summary>The commandManifest property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? CommandManifest { get; set; }
+        public global::System.Text.Json.JsonElement? CommandManifest { get; set; }
 #nullable restore
 #else
-        public UntypedNode CommandManifest { get; set; }
+        public global::System.Text.Json.JsonElement? CommandManifest { get; set; }
 #endif
         /// <summary>Only in the response when the request has `include=controllerGroup`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -87,10 +87,10 @@ namespace Tillor.Generated.Models
         /// <summary>The metadata property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? Metadata { get; set; }
+        public global::System.Text.Json.JsonElement? Metadata { get; set; }
 #nullable restore
 #else
-        public UntypedNode Metadata { get; set; }
+        public global::System.Text.Json.JsonElement? Metadata { get; set; }
 #endif
         /// <summary>The model property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -210,7 +210,7 @@ namespace Tillor.Generated.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "auditLogs", n => { AuditLogs = n.GetCollectionOfObjectValues<global::Tillor.Generated.Models.AuditLog>(global::Tillor.Generated.Models.AuditLog.CreateFromDiscriminatorValue)?.AsList(); } },
-                { "commandManifest", n => { CommandManifest = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "commandManifest", n => { CommandManifest = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "controllerGroup", n => { ControllerGroup = n.GetObjectValue<global::Tillor.Generated.Models.ControllerWithRelations_controllerGroup>(global::Tillor.Generated.Models.ControllerWithRelations_controllerGroup.CreateFromDiscriminatorValue); } },
                 { "controllerGroupId", n => { ControllerGroupId = n.GetStringValue(); } },
                 { "controllerSettingsId", n => { ControllerSettingsId = n.GetStringValue(); } },
@@ -220,7 +220,7 @@ namespace Tillor.Generated.Models
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "lastSeenAt", n => { LastSeenAt = n.GetDateTimeOffsetValue(); } },
                 { "lastSyncAt", n => { LastSyncAt = n.GetDateTimeOffsetValue(); } },
-                { "metadata", n => { Metadata = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "metadata", n => { Metadata = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "model", n => { Model = n.GetStringValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "nfcTagTransactions", n => { NfcTagTransactions = n.GetCollectionOfObjectValues<global::Tillor.Generated.Models.NfcTagTransaction>(global::Tillor.Generated.Models.NfcTagTransaction.CreateFromDiscriminatorValue)?.AsList(); } },
@@ -244,7 +244,7 @@ namespace Tillor.Generated.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfObjectValues<global::Tillor.Generated.Models.AuditLog>("auditLogs", AuditLogs);
-            writer.WriteObjectValue<UntypedNode>("commandManifest", CommandManifest);
+            writer.WriteObjectValue<UntypedNode>("commandManifest", global::Tillor.TillorJson.ToNode(CommandManifest));
             writer.WriteObjectValue<global::Tillor.Generated.Models.ControllerWithRelations_controllerGroup>("controllerGroup", ControllerGroup);
             writer.WriteStringValue("controllerGroupId", ControllerGroupId);
             writer.WriteStringValue("controllerSettingsId", ControllerSettingsId);
@@ -254,7 +254,7 @@ namespace Tillor.Generated.Models
             writer.WriteStringValue("id", Id);
             writer.WriteDateTimeOffsetValue("lastSeenAt", LastSeenAt);
             writer.WriteDateTimeOffsetValue("lastSyncAt", LastSyncAt);
-            writer.WriteObjectValue<UntypedNode>("metadata", Metadata);
+            writer.WriteObjectValue<UntypedNode>("metadata", global::Tillor.TillorJson.ToNode(Metadata));
             writer.WriteStringValue("model", Model);
             writer.WriteStringValue("name", Name);
             writer.WriteCollectionOfObjectValues<global::Tillor.Generated.Models.NfcTagTransaction>("nfcTagTransactions", NfcTagTransactions);

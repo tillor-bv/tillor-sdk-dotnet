@@ -47,10 +47,10 @@ namespace Tillor.Generated.Models
         /// <summary>The bookingSnapshot property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? BookingSnapshot { get; set; }
+        public global::System.Text.Json.JsonElement? BookingSnapshot { get; set; }
 #nullable restore
 #else
-        public UntypedNode BookingSnapshot { get; set; }
+        public global::System.Text.Json.JsonElement? BookingSnapshot { get; set; }
 #endif
         /// <summary>The canceledAt property</summary>
         public DateTimeOffset? CanceledAt { get; set; }
@@ -93,10 +93,10 @@ namespace Tillor.Generated.Models
         /// <summary>The customFields property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? CustomFields { get; set; }
+        public global::System.Text.Json.JsonElement? CustomFields { get; set; }
 #nullable restore
 #else
-        public UntypedNode CustomFields { get; set; }
+        public global::System.Text.Json.JsonElement? CustomFields { get; set; }
 #endif
         /// <summary>The displayId property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -287,7 +287,7 @@ namespace Tillor.Generated.Models
                 { "auditLogs", n => { AuditLogs = n.GetCollectionOfObjectValues<global::Tillor.Generated.Models.AuditLog>(global::Tillor.Generated.Models.AuditLog.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "balanceReminderSentAt", n => { BalanceReminderSentAt = n.GetDateTimeOffsetValue(); } },
                 { "bookingReference", n => { BookingReference = n.GetStringValue(); } },
-                { "bookingSnapshot", n => { BookingSnapshot = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "bookingSnapshot", n => { BookingSnapshot = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "canceledAt", n => { CanceledAt = n.GetDateTimeOffsetValue(); } },
                 { "checkIn", n => { CheckIn = n.GetDateTimeOffsetValue(); } },
                 { "checkOut", n => { CheckOut = n.GetDateTimeOffsetValue(); } },
@@ -296,7 +296,7 @@ namespace Tillor.Generated.Models
                 { "checkoutFollowUpSentAt", n => { CheckoutFollowUpSentAt = n.GetDateTimeOffsetValue(); } },
                 { "comments", n => { Comments = n.GetCollectionOfObjectValues<global::Tillor.Generated.Models.Comment>(global::Tillor.Generated.Models.Comment.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "createdAt", n => { CreatedAt = n.GetDateTimeOffsetValue(); } },
-                { "customFields", n => { CustomFields = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "customFields", n => { CustomFields = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "customer", n => { Customer = n.GetObjectValue<global::Tillor.Generated.Models.ReservationWithRelations_customer>(global::Tillor.Generated.Models.ReservationWithRelations_customer.CreateFromDiscriminatorValue); } },
                 { "customerId", n => { CustomerId = n.GetStringValue(); } },
                 { "displayId", n => { DisplayId = n.GetStringValue(); } },
@@ -342,7 +342,7 @@ namespace Tillor.Generated.Models
             writer.WriteCollectionOfObjectValues<global::Tillor.Generated.Models.AuditLog>("auditLogs", AuditLogs);
             writer.WriteDateTimeOffsetValue("balanceReminderSentAt", BalanceReminderSentAt);
             writer.WriteStringValue("bookingReference", BookingReference);
-            writer.WriteObjectValue<UntypedNode>("bookingSnapshot", BookingSnapshot);
+            writer.WriteObjectValue<UntypedNode>("bookingSnapshot", global::Tillor.TillorJson.ToNode(BookingSnapshot));
             writer.WriteDateTimeOffsetValue("canceledAt", CanceledAt);
             writer.WriteDateTimeOffsetValue("checkIn", CheckIn);
             writer.WriteDateTimeOffsetValue("checkOut", CheckOut);
@@ -351,7 +351,7 @@ namespace Tillor.Generated.Models
             writer.WriteDateTimeOffsetValue("checkoutFollowUpSentAt", CheckoutFollowUpSentAt);
             writer.WriteCollectionOfObjectValues<global::Tillor.Generated.Models.Comment>("comments", Comments);
             writer.WriteDateTimeOffsetValue("createdAt", CreatedAt);
-            writer.WriteObjectValue<UntypedNode>("customFields", CustomFields);
+            writer.WriteObjectValue<UntypedNode>("customFields", global::Tillor.TillorJson.ToNode(CustomFields));
             writer.WriteObjectValue<global::Tillor.Generated.Models.ReservationWithRelations_customer>("customer", Customer);
             writer.WriteStringValue("customerId", CustomerId);
             writer.WriteStringValue("displayId", DisplayId);

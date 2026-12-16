@@ -27,10 +27,10 @@ namespace Tillor.Generated.Models
         /// <summary>The rowData property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Models.ImportXlsx_errors_rowData? RowData { get; set; }
+        public global::System.Text.Json.JsonElement? RowData { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Models.ImportXlsx_errors_rowData RowData { get; set; }
+        public global::System.Text.Json.JsonElement? RowData { get; set; }
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Tillor.Generated.Models.ImportXlsx_errors"/> and sets the default values.
@@ -59,7 +59,7 @@ namespace Tillor.Generated.Models
             {
                 { "error", n => { Error = n.GetStringValue(); } },
                 { "row", n => { Row = n.GetDoubleValue(); } },
-                { "rowData", n => { RowData = n.GetObjectValue<global::Tillor.Generated.Models.ImportXlsx_errors_rowData>(global::Tillor.Generated.Models.ImportXlsx_errors_rowData.CreateFromDiscriminatorValue); } },
+                { "rowData", n => { RowData = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
             };
         }
         /// <summary>
@@ -71,7 +71,7 @@ namespace Tillor.Generated.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("error", Error);
             writer.WriteDoubleValue("row", Row);
-            writer.WriteObjectValue<global::Tillor.Generated.Models.ImportXlsx_errors_rowData>("rowData", RowData);
+            writer.WriteObjectValue<UntypedNode>("rowData", global::Tillor.TillorJson.ToNode(RowData));
             writer.WriteAdditionalData(AdditionalData);
         }
     }

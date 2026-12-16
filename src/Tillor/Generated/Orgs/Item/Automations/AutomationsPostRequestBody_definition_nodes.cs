@@ -17,10 +17,10 @@ namespace Tillor.Generated.Orgs.Item.Automations
         /// <summary>The config property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.Automations.AutomationsPostRequestBody_definition_nodes_config? Config { get; set; }
+        public global::System.Text.Json.JsonElement? Config { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.Automations.AutomationsPostRequestBody_definition_nodes_config Config { get; set; }
+        public global::System.Text.Json.JsonElement? Config { get; set; }
 #endif
         /// <summary>The id property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -73,7 +73,7 @@ namespace Tillor.Generated.Orgs.Item.Automations
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "config", n => { Config = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Automations.AutomationsPostRequestBody_definition_nodes_config>(global::Tillor.Generated.Orgs.Item.Automations.AutomationsPostRequestBody_definition_nodes_config.CreateFromDiscriminatorValue); } },
+                { "config", n => { Config = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "label", n => { Label = n.GetStringValue(); } },
                 { "position", n => { Position = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Automations.AutomationsPostRequestBody_definition_nodes_position>(global::Tillor.Generated.Orgs.Item.Automations.AutomationsPostRequestBody_definition_nodes_position.CreateFromDiscriminatorValue); } },
@@ -87,7 +87,7 @@ namespace Tillor.Generated.Orgs.Item.Automations
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Automations.AutomationsPostRequestBody_definition_nodes_config>("config", Config);
+            writer.WriteObjectValue<UntypedNode>("config", global::Tillor.TillorJson.ToNode(Config));
             writer.WriteStringValue("id", Id);
             writer.WriteStringValue("label", Label);
             writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Automations.AutomationsPostRequestBody_definition_nodes_position>("position", Position);

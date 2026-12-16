@@ -25,10 +25,10 @@ namespace Tillor.Generated.Orgs.Item.PaymentGroups.Item
         /// <summary>The metadata property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? Metadata { get; set; }
+        public global::System.Text.Json.JsonElement? Metadata { get; set; }
 #nullable restore
 #else
-        public UntypedNode Metadata { get; set; }
+        public global::System.Text.Json.JsonElement? Metadata { get; set; }
 #endif
         /// <summary>The name property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -64,7 +64,7 @@ namespace Tillor.Generated.Orgs.Item.PaymentGroups.Item
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "description", n => { Description = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.PaymentGroups.Item.PaymentGroupsPatchRequestBody.PaymentGroupsPatchRequestBody_description>(global::Tillor.Generated.Orgs.Item.PaymentGroups.Item.PaymentGroupsPatchRequestBody.PaymentGroupsPatchRequestBody_description.CreateFromDiscriminatorValue); } },
-                { "metadata", n => { Metadata = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "metadata", n => { Metadata = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "name", n => { Name = n.GetStringValue(); } },
             };
         }
@@ -76,7 +76,7 @@ namespace Tillor.Generated.Orgs.Item.PaymentGroups.Item
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.PaymentGroups.Item.PaymentGroupsPatchRequestBody.PaymentGroupsPatchRequestBody_description>("description", Description);
-            writer.WriteObjectValue<UntypedNode>("metadata", Metadata);
+            writer.WriteObjectValue<UntypedNode>("metadata", global::Tillor.TillorJson.ToNode(Metadata));
             writer.WriteStringValue("name", Name);
             writer.WriteAdditionalData(AdditionalData);
         }

@@ -53,10 +53,10 @@ namespace Tillor.Generated.Orgs.Item.NfcTags.RegisterProvision
         /// <summary>The metadata property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? Metadata { get; set; }
+        public global::System.Text.Json.JsonElement? Metadata { get; set; }
 #nullable restore
 #else
-        public UntypedNode Metadata { get; set; }
+        public global::System.Text.Json.JsonElement? Metadata { get; set; }
 #endif
         /// <summary>The uid property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -99,7 +99,7 @@ namespace Tillor.Generated.Orgs.Item.NfcTags.RegisterProvision
                 { "customerId", n => { CustomerId = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.NfcTags.RegisterProvision.RegisterProvisionPostResponse_tag.RegisterProvisionPostResponse_tag_customerId>(global::Tillor.Generated.Orgs.Item.NfcTags.RegisterProvision.RegisterProvisionPostResponse_tag.RegisterProvisionPostResponse_tag_customerId.CreateFromDiscriminatorValue); } },
                 { "displayName", n => { DisplayName = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.NfcTags.RegisterProvision.RegisterProvisionPostResponse_tag.RegisterProvisionPostResponse_tag_displayName>(global::Tillor.Generated.Orgs.Item.NfcTags.RegisterProvision.RegisterProvisionPostResponse_tag.RegisterProvisionPostResponse_tag_displayName.CreateFromDiscriminatorValue); } },
                 { "id", n => { Id = n.GetStringValue(); } },
-                { "metadata", n => { Metadata = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "metadata", n => { Metadata = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "uid", n => { Uid = n.GetStringValue(); } },
                 { "updatedAt", n => { UpdatedAt = n.GetDateTimeOffsetValue(); } },
             };
@@ -117,7 +117,7 @@ namespace Tillor.Generated.Orgs.Item.NfcTags.RegisterProvision
             writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.NfcTags.RegisterProvision.RegisterProvisionPostResponse_tag.RegisterProvisionPostResponse_tag_customerId>("customerId", CustomerId);
             writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.NfcTags.RegisterProvision.RegisterProvisionPostResponse_tag.RegisterProvisionPostResponse_tag_displayName>("displayName", DisplayName);
             writer.WriteStringValue("id", Id);
-            writer.WriteObjectValue<UntypedNode>("metadata", Metadata);
+            writer.WriteObjectValue<UntypedNode>("metadata", global::Tillor.TillorJson.ToNode(Metadata));
             writer.WriteStringValue("uid", Uid);
             writer.WriteDateTimeOffsetValue("updatedAt", UpdatedAt);
             writer.WriteAdditionalData(AdditionalData);

@@ -1,6 +1,6 @@
 // Java facade: one class per resource over the Kiota request builders.
 import { existsSync, readFileSync } from "node:fs";
-import { join } from "node:path";
+import { join, relative } from "node:path";
 import { HEADER, attachBuilders, checkNames, docLines, methodNames, parseUriTemplate, pascal, resourceTree, walkFiles } from "./shared.mjs";
 
 const JAVA_LANG = new Set(["String", "Boolean", "Integer", "Long", "Double", "Float", "Object", "Void", "Byte", "Short"]);
@@ -64,6 +64,156 @@ function itemType(generatedDir, namespace, responseType) {
 const javadoc = (lines, indent = "    ") =>
   lines.length ? [`${indent}/**`, ...lines.map((l) => `${indent} * ${l.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/@/g, "&#64;")}`.trimEnd()), `${indent} */`] : [];
 
+
+// ---- Query parameters: own classes per operation, typed from the spec, serialized by the runtime ----
+
+const enumConstant = (value) => {
+  if (/^[A-Z][A-Z0-9_]*$/.test(String(value))) return String(value);
+  const parts = String(value).split(/[^A-Za-z0-9]+/).filter(Boolean);
+  let name = parts.map((p) => p[0].toUpperCase() + p.slice(1)).join("") || "Empty";
+  if (/^[0-9]/.test(name)) name = `_${name}`;
+  return name;
+};
+const jstr = (v) => JSON.stringify(String(v));
+const branchesOf = (schema) => {
+  if (Array.isArray(schema.type)) return schema.type.map((t) => ({ ...schema, type: t }));
+  const list = schema.anyOf ?? schema.oneOf;
+  return list ? list.flatMap((b) => (b.anyOf || b.oneOf ? branchesOf(b) : [b])) : null;
+};
+const isNull = (s) => s.type === "null";
+const stringish = (s) => !!s && (s.enum !== undefined || s.const !== undefined || (s.type === "string" && !s.format));
+
+/** Human-readable shape of a query schema, for the field docs. */
+function shape(schema) {
+  const b = branchesOf(schema);
+  if (b) return [...new Set(b.map(shape))].join(" | ");
+  if (schema.enum) return schema.enum.map((v) => JSON.stringify(v)).join(" | ");
+  if (schema.const !== undefined) return JSON.stringify(schema.const);
+  if (schema.type === "array") {
+    const inner = shape(schema.items ?? {});
+    return inner.includes("|") ? `(${inner})[]` : `${inner}[]`;
+  }
+  if (schema.type === "object" || schema.properties || schema.additionalProperties) {
+    const keys = Object.keys(schema.properties ?? {});
+    return keys.length ? `{${keys.join(", ")}}` : "{key: value}";
+  }
+  if (schema.type === "string" && schema.format === "date-time") return "date-time";
+  return schema.type ?? "any";
+}
+
+/** Java type of one query parameter and the enum values worth a nested enum. */
+function queryType(schema) {
+  const branches = branchesOf(schema);
+  if (branches) {
+    const nonNull = branches.filter((b) => !isNull(b));
+    const hasNull = nonNull.length !== branches.length;
+    const values = [...new Set(branches.flatMap((b) => b.enum ?? (b.const !== undefined ? [b.const] : b.items?.enum ?? [])))];
+    if (!hasNull && nonNull.length === 1) return queryType(nonNull[0]);
+    if (!hasNull && nonNull.every(stringish)) {
+      if (nonNull.some((b) => b.type === "string" && b.enum === undefined && b.const === undefined)) return { type: "String" };
+      return { type: "@ENUM", values };
+    }
+    const scalars = nonNull.filter((b) => b.type !== "array");
+    const arrays = nonNull.filter((b) => b.type === "array");
+    if (!hasNull && scalars.length && arrays.length === 1 && scalars.length + 1 === nonNull.length) {
+      const item = queryType(scalars.length === 1 ? scalars[0] : { anyOf: scalars });
+      const arrItem = queryType(arrays[0].items ?? {});
+      if (item.type === arrItem.type && item.type !== "Object" && item.type !== "eu.tillor.sdk.Filter") {
+        return { type: `java.util.List<${item.type}>`, values: [...new Set([...(item.values ?? []), ...(arrItem.values ?? [])])] };
+      }
+    }
+    return { type: "eu.tillor.sdk.Filter", values: values.filter((v) => typeof v === "string") };
+  }
+  if (schema.enum) return schema.enum.every((v) => typeof v === "string") ? { type: "@ENUM", values: schema.enum } : { type: "Object" };
+  if (schema.const !== undefined) return { type: typeof schema.const === "string" ? "String" : "Object" };
+  switch (schema.type) {
+    case "array": {
+      const item = queryType(schema.items ?? {});
+      return { type: `java.util.List<${item.type === "eu.tillor.sdk.Filter" ? "Object" : item.type}>`, values: item.values };
+    }
+    case "object":
+      return { type: "java.util.Map<String, Object>" };
+    case "string":
+      return { type: schema.format === "date-time" ? "java.time.OffsetDateTime" : "String" };
+    case "integer":
+      return { type: schema.format === "int32" ? "Integer" : schema.format === "int64" ? "Long" : "Integer" };
+    case "number":
+      return { type: "Double" };
+    case "boolean":
+      return { type: "Boolean" };
+    default:
+      return schema.properties || schema.additionalProperties ? { type: "java.util.Map<String, Object>" } : { type: "Object" };
+  }
+}
+
+function queryClass(op) {
+  const name = `${pascal(op.name)}Query`;
+  const used = new Set();
+  const fields = op.queryParams.map((p) => {
+    let field = safe(p.name.replace(/[^A-Za-z0-9]+(.)?/g, (_, c) => (c ? c.toUpperCase() : "")));
+    if (/^[0-9]/.test(field)) field = `_${field}`;
+    while (used.has(field)) field += "_";
+    used.add(field);
+    const t = queryType(p.schema);
+    let enumName = t.values?.length ? pascal(field) : null;
+    if (enumName && (JAVA_LANG.has(enumName) || ["Override", "Filter", "List", "Map", name].includes(enumName))) enumName += "Value";
+    const type = t.type === "@ENUM" ? enumName : t.type.replace("@ENUM", enumName);
+    return { p, field, type: t.type === "@ENUM" && !enumName ? "String" : type, enumName, values: t.values ?? [] };
+  });
+  const L = [``, `    /** Query parameters of {@code ${op.key}}. Unset fields are not sent. */`, `    public static final class ${name} implements eu.tillor.sdk.internal.TillorQuery {`];
+  for (const f of fields) {
+    const esc = (l) => l.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/@/g, "&#64;").replace(/\*\//g, "*&#47;");
+    const doc = [...(f.p.description ? f.p.description.split("\n").map(esc) : []), `Accepts: ${esc(shape(f.p.schema))}.`];
+    if (f.type === "eu.tillor.sdk.Filter") doc.push(`Build it with {@link eu.tillor.sdk.Filter}${f.enumName ? `; the values are in {@link ${f.enumName}}` : ""}.`);
+    else if (f.enumName) doc.push(`The values are in {@link ${f.enumName}}.`);
+    L.push(`        /**`, ...doc.map((l) => `         * ${l}`.trimEnd()), `         */`, `        public ${f.type} ${f.field};`);
+  }
+  for (const f of fields.filter((f) => f.enumName)) {
+    L.push(``, `        /** Values the API accepts for {@code ${f.p.name}}. */`, `        public enum ${f.enumName} implements com.microsoft.kiota.serialization.ValuedEnum {`);
+    const seen = new Set();
+    const consts = f.values.map((v) => {
+      let c = enumConstant(v);
+      while (seen.has(c)) c += "_";
+      seen.add(c);
+      return `            ${c}(${jstr(v)})`;
+    });
+    L.push(`${consts.join(",\n")};`, ``, `            private final String value;`, ``, `            ${f.enumName}(String value) {`, `                this.value = value;`, `            }`, ``, `            @Override`, `            public String getValue() {`, `                return value;`, `            }`, `        }`);
+  }
+  L.push(``, `        @Override`, `        public java.util.LinkedHashMap<String, Object> toQueryMap() {`, `            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();`);
+  for (const f of fields) L.push(`            query.put(${jstr(f.p.name)}, ${f.field});`);
+  L.push(`            return query;`, `        }`, `    }`);
+  return { name, lines: L };
+}
+
+// ---- Free-form JSON: Kiota's UntypedNode becomes plain Java values (Map, List, String, Number, Boolean, null) ----
+
+function nativeJson(generatedDir, root) {
+  const out = {};
+  const J = "eu.tillor.sdk.internal.Json";
+  for (const file of walkFiles(generatedDir, ".java")) {
+    if (file.text.includes("extends BaseRequestBuilder")) continue;
+    let text = file.text;
+    const fields = [...text.matchAll(/private UntypedNode (\w+);/g)].map((m) => m[1]);
+    const holder = text.includes("implements AdditionalDataHolder");
+    if (!fields.length && !holder) continue;
+    text = text.replace(/private UntypedNode (\w+);/g, "private Object $1;");
+    text = text.replace(/public UntypedNode get(\w+)\(\)/g, "public Object get$1()");
+    text = text.replace(/final UntypedNode value\)/g, "final Object value)");
+    text = text.replace(/@return a \{@link UntypedNode\}/g, "@return a {@link Object}: a Map, List, String, Number, Boolean or null");
+    text = text.replace(/this\.set(\w+)\(n\.getObjectValue\(UntypedNode::createFromDiscriminatorValue\)\)/g, `this.set$1(${J}.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)))`);
+    for (const f of fields) {
+      const getter = `get${f[0].toUpperCase()}${f.slice(1)}`;
+      text = text.split(`writer.writeObjectValue("`).map((part, i) => (i === 0 ? part : part.replace(new RegExp(`^([^"]+)", this\\.${getter}\\(\\)\\);`), `$1", ${J}.toNode(this.${getter}()));`))).join(`writer.writeObjectValue("`);
+    }
+    if (holder) {
+      text = text.replace(/return this\.additionalData;/g, `return ${J}.nativeValues(this.additionalData);`);
+      text = text.replace(/writer\.writeAdditionalData\(this\.getAdditionalData\(\)\);/g, `writer.writeAdditionalData(${J}.nodeValues(this.getAdditionalData()));`);
+    }
+    if (text !== file.text) out[relative(root, file.path)] = text;
+  }
+  return out;
+}
+
 export function emit({ ops, root, target }) {
   const generatedDir = join(root, target.generatedDir);
   attachBuilders(ops, scan(generatedDir));
@@ -97,24 +247,27 @@ export function emit({ ops, root, target }) {
         `    static final ClientContext.Operation ${id} = new ClientContext.Operation(${JSON.stringify(op.key)}, "${op.httpMethod.toUpperCase()}", ${op.orgScoped}, ${op.idempotent}, new String[] {${op.pathParams.map((p) => JSON.stringify(op.placeholder[p])).join(", ")}}, ${op.orgScoped ? JSON.stringify(op.placeholder.organizationId) : "null"});`,
       );
       const multipart = op.bodyMediaType === "multipart/form-data";
+      const untyped = (t) => t === "com.microsoft.kiota.serialization.UntypedNode";
+      const query = op.queryParams.length ? queryClass(op) : null;
+      if (query) L.push(...query.lines);
       const pathArgs = op.pathParams.map((p) => `String ${safe(p)}`);
-      const bodyArg = k.hasBody ? [`${multipart ? "java.util.Map<String, ?>" : k.body} body`] : [];
-      const queryArg = k.query ? [`Consumer<${k.query}> options`] : [];
+      const bodyArg = k.hasBody ? [`${multipart ? "java.util.Map<String, ?>" : untyped(k.body) ? "Object" : k.body} body`] : [];
+      const queryArg = query ? [`Consumer<${query.name}> options`] : [];
       const callArgs = (withQuery, withRequest) =>
-        [...op.pathParams.map(safe), ...(k.hasBody ? ["body"] : []), ...(k.query ? [withQuery ? "options" : "null"] : []), withRequest ? "request" : "null"].join(", ");
+        [...op.pathParams.map(safe), ...(k.hasBody ? ["body"] : []), ...(query ? [withQuery ? "options" : "null"] : []), withRequest ? "request" : "null"].join(", ");
       const values = `new String[] {${op.pathParams.map(safe).join(", ")}}`;
       const build = `(a, p) -> new ${op.builder.fqn}(p, a)`;
-      const kiotaBody = k.hasBody ? (multipart ? "ClientContext.multipart(body), " : "body, ") : "";
-      const pageSet = k.pageType === "Integer" || !k.pageType ? "page" : k.pageType === "Double" ? "page.doubleValue()" : k.pageType === "Long" ? "page.longValue()" : "page";
-      const configure = k.query
-        ? `rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters);${op.paginated ? ` if (page != null) rc.queryParameters.page = ${pageSet};` : ""} }`
-        : `rc -> c.accept(rc)`;
+      const kiotaBody = k.hasBody ? (multipart ? "ClientContext.multipart(body), " : untyped(k.body) ? "eu.tillor.sdk.internal.Json.toNode(body), " : "body, ") : "";
+      const configure = `rc -> c.accept(rc)`;
       const errorMap = `ClientContext.errors(${op.errors.map(([code, schema]) => `"${code}", (com.microsoft.kiota.serialization.ParsableFactory<?>) ${target.namespace}.models.${schema}::createFromDiscriminatorValue`).join(", ")})`;
       const call = op.fileRedirect
-        ? `(b, c, page) -> ctx.file(b.to${pascal(op.httpMethod)}RequestInformation(${kiotaBody}${configure}), ${errorMap})`
+        ? `(b, c) -> ctx.file(b.to${pascal(op.httpMethod)}RequestInformation(${kiotaBody}${configure}), ${errorMap})`
+        : untyped(k.returns)
+        ? `(b, c) -> eu.tillor.sdk.internal.Json.toNative(b.${op.httpMethod}(${kiotaBody}${configure}))`
         : k.returns
-        ? `(b, c, page) -> b.${op.httpMethod}(${kiotaBody}${configure})`
-        : `(b, c, page) -> { b.${op.httpMethod}(${kiotaBody}${configure}); return null; }`;
+        ? `(b, c) -> b.${op.httpMethod}(${kiotaBody}${configure})`
+        : `(b, c) -> { b.${op.httpMethod}(${kiotaBody}${configure}); return null; }`;
+      const q = query ? `ClientContext.query(new ${query.name}(), options)` : "null";
       const names = methodNames(op);
       const doc = docLines(op);
       const full = [...pathArgs, ...bodyArg, ...queryArg, "RequestOptions request"].join(", ");
@@ -122,7 +275,7 @@ export function emit({ ops, root, target }) {
         const out = [];
         const fileDoc = op.fileRedirect ? [...doc, "@return The file the API redirects to. Credentials are not sent to its host."] : doc;
         out.push(``, ...javadoc(fileDoc), ...(op.deprecated ? [`    @Deprecated`] : []), `    public ${ret} ${safe(name)}(${full}) {`, `        ${body}`, `    }`);
-        if (k.query) {
+        if (query) {
           out.push(``, ...javadoc(doc), `    public ${ret} ${safe(name)}(${[...pathArgs, ...bodyArg, ...queryArg].join(", ")}) {`, `        ${ret === "void" ? "" : "return "}${safe(name)}(${callArgs(true, false)});`, `    }`);
         }
         out.push(``, ...javadoc(doc), `    public ${ret} ${safe(name)}(${[...pathArgs, ...bodyArg].join(", ")}) {`, `        ${ret === "void" ? "" : "return "}${safe(name)}(${callArgs(false, false)});`, `    }`);
@@ -130,12 +283,12 @@ export function emit({ ops, root, target }) {
       };
       if (op.paginated) {
         const item = itemType(generatedDir, target.namespace, k.returns);
-        const tail = `${values}, ${build}, ${call}, r -> r.getItems(), r -> r.getMeta(), request);`;
+        const tail = `${values}, ${build}, ${call}, r -> r.getItems(), r -> r.getMeta(), ${q}, request);`;
         L.push(...overloads(names.page, `eu.tillor.sdk.Page<${item}>`, `return ctx.page(Ops.${id}, ${tail}`));
         L.push(...overloads(names.iterate, `eu.tillor.sdk.PageIterable<${item}>`, `return ctx.iterate(Ops.${id}, ${tail}`));
       } else {
-        const ret = op.fileRedirect ? "java.io.InputStream" : k.returns ?? "void";
-        L.push(...overloads(names.call, ret, `${ret !== "void" ? "return " : ""}ctx.send(Ops.${id}, ${values}, ${build}, ${call}, request);`));
+        const ret = op.fileRedirect ? "java.io.InputStream" : untyped(k.returns) ? "Object" : k.returns ?? "void";
+        L.push(...overloads(names.call, ret, `${ret !== "void" ? "return " : ""}ctx.send(Ops.${id}, ${values}, ${build}, ${call}, ${q}, request);`));
       }
     }
     L.push(`}`, ``);
@@ -161,6 +314,7 @@ export function emit({ ops, root, target }) {
     `}`,
     ``,
   ].join("\n");
+  Object.assign(files, nativeJson(generatedDir, root));
   files[`${dir}/Ops.java`] = [`// ${HEADER}`, `package ${pkg};`, ``, `import eu.tillor.sdk.internal.ClientContext;`, ``, `final class Ops {`, `    private Ops() {}`, ``, ...metas, `}`, ``].join("\n");
   return files;
 }

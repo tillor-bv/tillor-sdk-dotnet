@@ -186,10 +186,10 @@ namespace Tillor.Generated.Models
         /// <summary>The rawData property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? RawData { get; set; }
+        public global::System.Text.Json.JsonElement? RawData { get; set; }
 #nullable restore
 #else
-        public UntypedNode RawData { get; set; }
+        public global::System.Text.Json.JsonElement? RawData { get; set; }
 #endif
         /// <summary>The remittanceInformation property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -260,7 +260,7 @@ namespace Tillor.Generated.Models
                 { "paymentReportId", n => { PaymentReportId = n.GetStringValue(); } },
                 { "proprietaryBankTransactionCode", n => { ProprietaryBankTransactionCode = n.GetStringValue(); } },
                 { "purposeCode", n => { PurposeCode = n.GetStringValue(); } },
-                { "rawData", n => { RawData = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "rawData", n => { RawData = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "remittanceInformation", n => { RemittanceInformation = n.GetStringValue(); } },
                 { "remittanceInformationType", n => { RemittanceInformationType = n.GetStringValue(); } },
                 { "updatedAt", n => { UpdatedAt = n.GetDateTimeOffsetValue(); } },
@@ -298,7 +298,7 @@ namespace Tillor.Generated.Models
             writer.WriteStringValue("paymentReportId", PaymentReportId);
             writer.WriteStringValue("proprietaryBankTransactionCode", ProprietaryBankTransactionCode);
             writer.WriteStringValue("purposeCode", PurposeCode);
-            writer.WriteObjectValue<UntypedNode>("rawData", RawData);
+            writer.WriteObjectValue<UntypedNode>("rawData", global::Tillor.TillorJson.ToNode(RawData));
             writer.WriteStringValue("remittanceInformation", RemittanceInformation);
             writer.WriteStringValue("remittanceInformationType", RemittanceInformationType);
             writer.WriteDateTimeOffsetValue("updatedAt", UpdatedAt);

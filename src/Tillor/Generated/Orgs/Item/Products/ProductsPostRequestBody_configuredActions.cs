@@ -19,10 +19,10 @@ namespace Tillor.Generated.Orgs.Item.Products
         /// <summary>The config property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.Products.ProductsPostRequestBody_configuredActions_config? Config { get; set; }
+        public global::System.Text.Json.JsonElement? Config { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.Products.ProductsPostRequestBody_configuredActions_config Config { get; set; }
+        public global::System.Text.Json.JsonElement? Config { get; set; }
 #endif
         /// <summary>The id property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -61,7 +61,7 @@ namespace Tillor.Generated.Orgs.Item.Products
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "actionType", n => { ActionType = n.GetEnumValue<global::Tillor.Generated.Orgs.Item.Products.ProductsPostRequestBody_configuredActions_actionType>(); } },
-                { "config", n => { Config = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Products.ProductsPostRequestBody_configuredActions_config>(global::Tillor.Generated.Orgs.Item.Products.ProductsPostRequestBody_configuredActions_config.CreateFromDiscriminatorValue); } },
+                { "config", n => { Config = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "sortOrder", n => { SortOrder = n.GetIntValue(); } },
             };
@@ -74,7 +74,7 @@ namespace Tillor.Generated.Orgs.Item.Products
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteEnumValue<global::Tillor.Generated.Orgs.Item.Products.ProductsPostRequestBody_configuredActions_actionType>("actionType", ActionType);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Products.ProductsPostRequestBody_configuredActions_config>("config", Config);
+            writer.WriteObjectValue<UntypedNode>("config", global::Tillor.TillorJson.ToNode(Config));
             writer.WriteStringValue("id", Id);
             writer.WriteIntValue("sortOrder", SortOrder);
             writer.WriteAdditionalData(AdditionalData);

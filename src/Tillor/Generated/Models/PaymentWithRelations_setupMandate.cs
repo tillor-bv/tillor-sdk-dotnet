@@ -62,10 +62,10 @@ namespace Tillor.Generated.Models
         /// <summary>The providerInfo property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? ProviderInfo { get; set; }
+        public global::System.Text.Json.JsonElement? ProviderInfo { get; set; }
 #nullable restore
 #else
-        public UntypedNode ProviderInfo { get; set; }
+        public global::System.Text.Json.JsonElement? ProviderInfo { get; set; }
 #endif
         /// <summary>The setupPaymentId property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -114,7 +114,7 @@ namespace Tillor.Generated.Models
                 { "maximumAmount", n => { MaximumAmount = n.GetDoubleValue(); } },
                 { "paymentMethod", n => { PaymentMethod = n.GetEnumValue<global::Tillor.Generated.Models.PaymentWithRelations_setupMandate_paymentMethod>(); } },
                 { "provider", n => { Provider = n.GetEnumValue<global::Tillor.Generated.Models.PaymentWithRelations_setupMandate_provider>(); } },
-                { "providerInfo", n => { ProviderInfo = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "providerInfo", n => { ProviderInfo = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "setupPaymentId", n => { SetupPaymentId = n.GetStringValue(); } },
                 { "status", n => { Status = n.GetEnumValue<global::Tillor.Generated.Models.PaymentWithRelations_setupMandate_status>(); } },
                 { "updatedAt", n => { UpdatedAt = n.GetDateTimeOffsetValue(); } },
@@ -137,7 +137,7 @@ namespace Tillor.Generated.Models
             writer.WriteDoubleValue("maximumAmount", MaximumAmount);
             writer.WriteEnumValue<global::Tillor.Generated.Models.PaymentWithRelations_setupMandate_paymentMethod>("paymentMethod", PaymentMethod);
             writer.WriteEnumValue<global::Tillor.Generated.Models.PaymentWithRelations_setupMandate_provider>("provider", Provider);
-            writer.WriteObjectValue<UntypedNode>("providerInfo", ProviderInfo);
+            writer.WriteObjectValue<UntypedNode>("providerInfo", global::Tillor.TillorJson.ToNode(ProviderInfo));
             writer.WriteStringValue("setupPaymentId", SetupPaymentId);
             writer.WriteEnumValue<global::Tillor.Generated.Models.PaymentWithRelations_setupMandate_status>("status", Status);
             writer.WriteDateTimeOffsetValue("updatedAt", UpdatedAt);

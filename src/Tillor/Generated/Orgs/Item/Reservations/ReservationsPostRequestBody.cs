@@ -45,10 +45,10 @@ namespace Tillor.Generated.Orgs.Item.Reservations
         /// <summary>The customFields property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.Reservations.ReservationsPostRequestBody_customFields? CustomFields { get; set; }
+        public global::System.Text.Json.JsonElement? CustomFields { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.Reservations.ReservationsPostRequestBody_customFields CustomFields { get; set; }
+        public global::System.Text.Json.JsonElement? CustomFields { get; set; }
 #endif
         /// <summary>The guestSegments property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -130,7 +130,7 @@ namespace Tillor.Generated.Orgs.Item.Reservations
                 { "allowOnlinePayments", n => { AllowOnlinePayments = n.GetBoolValue(); } },
                 { "checkIn", n => { CheckIn = n.GetDateTimeOffsetValue(); } },
                 { "checkOut", n => { CheckOut = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Reservations.ReservationsPostRequestBody.ReservationsPostRequestBody_checkOut>(global::Tillor.Generated.Orgs.Item.Reservations.ReservationsPostRequestBody.ReservationsPostRequestBody_checkOut.CreateFromDiscriminatorValue); } },
-                { "customFields", n => { CustomFields = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Reservations.ReservationsPostRequestBody_customFields>(global::Tillor.Generated.Orgs.Item.Reservations.ReservationsPostRequestBody_customFields.CreateFromDiscriminatorValue); } },
+                { "customFields", n => { CustomFields = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "customer", n => { Customer = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Reservations.ReservationsPostRequestBody_customer>(global::Tillor.Generated.Orgs.Item.Reservations.ReservationsPostRequestBody_customer.CreateFromDiscriminatorValue); } },
                 { "customerId", n => { CustomerId = n.GetStringValue(); } },
                 { "guestSegments", n => { GuestSegments = n.GetCollectionOfObjectValues<global::Tillor.Generated.Orgs.Item.Reservations.ReservationsPostRequestBody_guestSegments>(global::Tillor.Generated.Orgs.Item.Reservations.ReservationsPostRequestBody_guestSegments.CreateFromDiscriminatorValue)?.AsList(); } },
@@ -155,7 +155,7 @@ namespace Tillor.Generated.Orgs.Item.Reservations
             writer.WriteBoolValue("allowOnlinePayments", AllowOnlinePayments);
             writer.WriteDateTimeOffsetValue("checkIn", CheckIn);
             writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Reservations.ReservationsPostRequestBody.ReservationsPostRequestBody_checkOut>("checkOut", CheckOut);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Reservations.ReservationsPostRequestBody_customFields>("customFields", CustomFields);
+            writer.WriteObjectValue<UntypedNode>("customFields", global::Tillor.TillorJson.ToNode(CustomFields));
             writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Reservations.ReservationsPostRequestBody_customer>("customer", Customer);
             writer.WriteStringValue("customerId", CustomerId);
             writer.WriteCollectionOfObjectValues<global::Tillor.Generated.Orgs.Item.Reservations.ReservationsPostRequestBody_guestSegments>("guestSegments", GuestSegments);

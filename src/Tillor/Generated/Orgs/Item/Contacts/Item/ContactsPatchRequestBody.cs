@@ -57,10 +57,10 @@ namespace Tillor.Generated.Orgs.Item.Contacts.Item
         /// <summary>The email property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? Email { get; set; }
+        public global::System.Text.Json.JsonElement? Email { get; set; }
 #nullable restore
 #else
-        public UntypedNode Email { get; set; }
+        public global::System.Text.Json.JsonElement? Email { get; set; }
 #endif
         /// <summary>The firstName property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -162,7 +162,7 @@ namespace Tillor.Generated.Orgs.Item.Contacts.Item
                 { "birthplace", n => { Birthplace = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Contacts.Item.ContactsPatchRequestBody.ContactsPatchRequestBody_birthplace>(global::Tillor.Generated.Orgs.Item.Contacts.Item.ContactsPatchRequestBody.ContactsPatchRequestBody_birthplace.CreateFromDiscriminatorValue); } },
                 { "comments", n => { Comments = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Contacts.Item.ContactsPatchRequestBody.ContactsPatchRequestBody_comments>(global::Tillor.Generated.Orgs.Item.Contacts.Item.ContactsPatchRequestBody.ContactsPatchRequestBody_comments.CreateFromDiscriminatorValue); } },
                 { "country", n => { Country = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Contacts.Item.ContactsPatchRequestBody.ContactsPatchRequestBody_country>(global::Tillor.Generated.Orgs.Item.Contacts.Item.ContactsPatchRequestBody.ContactsPatchRequestBody_country.CreateFromDiscriminatorValue); } },
-                { "email", n => { Email = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "email", n => { Email = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "firstName", n => { FirstName = n.GetStringValue(); } },
                 { "isEmergencyContact", n => { IsEmergencyContact = n.GetBoolValue(); } },
                 { "lastName", n => { LastName = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Contacts.Item.ContactsPatchRequestBody.ContactsPatchRequestBody_lastName>(global::Tillor.Generated.Orgs.Item.Contacts.Item.ContactsPatchRequestBody.ContactsPatchRequestBody_lastName.CreateFromDiscriminatorValue); } },
@@ -188,7 +188,7 @@ namespace Tillor.Generated.Orgs.Item.Contacts.Item
             writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Contacts.Item.ContactsPatchRequestBody.ContactsPatchRequestBody_birthplace>("birthplace", Birthplace);
             writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Contacts.Item.ContactsPatchRequestBody.ContactsPatchRequestBody_comments>("comments", Comments);
             writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Contacts.Item.ContactsPatchRequestBody.ContactsPatchRequestBody_country>("country", Country);
-            writer.WriteObjectValue<UntypedNode>("email", Email);
+            writer.WriteObjectValue<UntypedNode>("email", global::Tillor.TillorJson.ToNode(Email));
             writer.WriteStringValue("firstName", FirstName);
             writer.WriteBoolValue("isEmergencyContact", IsEmergencyContact);
             writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Contacts.Item.ContactsPatchRequestBody.ContactsPatchRequestBody_lastName>("lastName", LastName);

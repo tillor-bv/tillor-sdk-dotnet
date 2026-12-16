@@ -37,10 +37,10 @@ namespace Tillor.Generated.Models
         /// <summary>The customFields property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? CustomFields { get; set; }
+        public global::System.Text.Json.JsonElement? CustomFields { get; set; }
 #nullable restore
 #else
-        public UntypedNode CustomFields { get; set; }
+        public global::System.Text.Json.JsonElement? CustomFields { get; set; }
 #endif
         /// <summary>The description property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -163,7 +163,7 @@ namespace Tillor.Generated.Models
                 { "auditLogs", n => { AuditLogs = n.GetCollectionOfObjectValues<global::Tillor.Generated.Models.AuditLog>(global::Tillor.Generated.Models.AuditLog.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "configuredActions", n => { ConfiguredActions = n.GetCollectionOfObjectValues<global::Tillor.Generated.Models.ProductConfiguredAction>(global::Tillor.Generated.Models.ProductConfiguredAction.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "createdAt", n => { CreatedAt = n.GetDateTimeOffsetValue(); } },
-                { "customFields", n => { CustomFields = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "customFields", n => { CustomFields = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "description", n => { Description = n.GetStringValue(); } },
                 { "disabled", n => { Disabled = n.GetBoolValue(); } },
                 { "eventLogs", n => { EventLogs = n.GetCollectionOfObjectValues<global::Tillor.Generated.Models.EventLog>(global::Tillor.Generated.Models.EventLog.CreateFromDiscriminatorValue)?.AsList(); } },
@@ -193,7 +193,7 @@ namespace Tillor.Generated.Models
             writer.WriteCollectionOfObjectValues<global::Tillor.Generated.Models.AuditLog>("auditLogs", AuditLogs);
             writer.WriteCollectionOfObjectValues<global::Tillor.Generated.Models.ProductConfiguredAction>("configuredActions", ConfiguredActions);
             writer.WriteDateTimeOffsetValue("createdAt", CreatedAt);
-            writer.WriteObjectValue<UntypedNode>("customFields", CustomFields);
+            writer.WriteObjectValue<UntypedNode>("customFields", global::Tillor.TillorJson.ToNode(CustomFields));
             writer.WriteStringValue("description", Description);
             writer.WriteBoolValue("disabled", Disabled);
             writer.WriteCollectionOfObjectValues<global::Tillor.Generated.Models.EventLog>("eventLogs", EventLogs);

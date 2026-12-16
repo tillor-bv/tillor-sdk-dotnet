@@ -73,10 +73,10 @@ namespace Tillor.Generated.Orgs.Item.Tasks.Item
         /// <summary>The commentId property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? CommentId { get; set; }
+        public global::System.Text.Json.JsonElement? CommentId { get; set; }
 #nullable restore
 #else
-        public UntypedNode CommentId { get; set; }
+        public global::System.Text.Json.JsonElement? CommentId { get; set; }
 #endif
         /// <summary>The customerIds property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -89,10 +89,10 @@ namespace Tillor.Generated.Orgs.Item.Tasks.Item
         /// <summary>The customFields property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.Tasks.Item.PatchRequestBody_customFields? CustomFields { get; set; }
+        public global::System.Text.Json.JsonElement? CustomFields { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.Tasks.Item.PatchRequestBody_customFields CustomFields { get; set; }
+        public global::System.Text.Json.JsonElement? CustomFields { get; set; }
 #endif
         /// <summary>The description property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -246,8 +246,8 @@ namespace Tillor.Generated.Orgs.Item.Tasks.Item
                 { "bankAccountTransactionIds", n => { BankAccountTransactionIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "blockedByIds", n => { BlockedByIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "blockingIds", n => { BlockingIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
-                { "commentId", n => { CommentId = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
-                { "customFields", n => { CustomFields = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Tasks.Item.PatchRequestBody_customFields>(global::Tillor.Generated.Orgs.Item.Tasks.Item.PatchRequestBody_customFields.CreateFromDiscriminatorValue); } },
+                { "commentId", n => { CommentId = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
+                { "customFields", n => { CustomFields = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "customerIds", n => { CustomerIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "description", n => { Description = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Tasks.Item.PatchRequestBody.PatchRequestBody_description>(global::Tillor.Generated.Orgs.Item.Tasks.Item.PatchRequestBody.PatchRequestBody_description.CreateFromDiscriminatorValue); } },
                 { "dueDate", n => { DueDate = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Tasks.Item.PatchRequestBody.PatchRequestBody_dueDate>(global::Tillor.Generated.Orgs.Item.Tasks.Item.PatchRequestBody.PatchRequestBody_dueDate.CreateFromDiscriminatorValue); } },
@@ -283,8 +283,8 @@ namespace Tillor.Generated.Orgs.Item.Tasks.Item
             writer.WriteCollectionOfPrimitiveValues<string>("bankAccountTransactionIds", BankAccountTransactionIds);
             writer.WriteCollectionOfPrimitiveValues<string>("blockedByIds", BlockedByIds);
             writer.WriteCollectionOfPrimitiveValues<string>("blockingIds", BlockingIds);
-            writer.WriteObjectValue<UntypedNode>("commentId", CommentId);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Tasks.Item.PatchRequestBody_customFields>("customFields", CustomFields);
+            writer.WriteObjectValue<UntypedNode>("commentId", global::Tillor.TillorJson.ToNode(CommentId));
+            writer.WriteObjectValue<UntypedNode>("customFields", global::Tillor.TillorJson.ToNode(CustomFields));
             writer.WriteCollectionOfPrimitiveValues<string>("customerIds", CustomerIds);
             writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Tasks.Item.PatchRequestBody.PatchRequestBody_description>("description", Description);
             writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Tasks.Item.PatchRequestBody.PatchRequestBody_dueDate>("dueDate", DueDate);

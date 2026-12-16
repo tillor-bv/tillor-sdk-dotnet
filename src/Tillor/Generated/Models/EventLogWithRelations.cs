@@ -525,10 +525,10 @@ namespace Tillor.Generated.Models
         /// <summary>The metadata property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? Metadata { get; set; }
+        public global::System.Text.Json.JsonElement? Metadata { get; set; }
 #nullable restore
 #else
-        public UntypedNode Metadata { get; set; }
+        public global::System.Text.Json.JsonElement? Metadata { get; set; }
 #endif
         /// <summary>Only in the response when the request has `include=meter`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -957,10 +957,10 @@ namespace Tillor.Generated.Models
         /// <summary>The translationData property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? TranslationData { get; set; }
+        public global::System.Text.Json.JsonElement? TranslationData { get; set; }
 #nullable restore
 #else
-        public UntypedNode TranslationData { get; set; }
+        public global::System.Text.Json.JsonElement? TranslationData { get; set; }
 #endif
         /// <summary>The translationKey property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -1120,7 +1120,7 @@ namespace Tillor.Generated.Models
                 { "ipAddress", n => { IpAddress = n.GetStringValue(); } },
                 { "mandate", n => { Mandate = n.GetObjectValue<global::Tillor.Generated.Models.EventLogWithRelations_mandate>(global::Tillor.Generated.Models.EventLogWithRelations_mandate.CreateFromDiscriminatorValue); } },
                 { "mandateId", n => { MandateId = n.GetStringValue(); } },
-                { "metadata", n => { Metadata = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "metadata", n => { Metadata = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "meter", n => { Meter = n.GetObjectValue<global::Tillor.Generated.Models.EventLogWithRelations_meter>(global::Tillor.Generated.Models.EventLogWithRelations_meter.CreateFromDiscriminatorValue); } },
                 { "meterCabinet", n => { MeterCabinet = n.GetObjectValue<global::Tillor.Generated.Models.EventLogWithRelations_meterCabinet>(global::Tillor.Generated.Models.EventLogWithRelations_meterCabinet.CreateFromDiscriminatorValue); } },
                 { "meterCabinetId", n => { MeterCabinetId = n.GetStringValue(); } },
@@ -1174,7 +1174,7 @@ namespace Tillor.Generated.Models
                 { "tillieKnowledgeSourceId", n => { TillieKnowledgeSourceId = n.GetStringValue(); } },
                 { "tillieMcpServer", n => { TillieMcpServer = n.GetObjectValue<global::Tillor.Generated.Models.EventLogWithRelations_tillieMcpServer>(global::Tillor.Generated.Models.EventLogWithRelations_tillieMcpServer.CreateFromDiscriminatorValue); } },
                 { "tillieMcpServerId", n => { TillieMcpServerId = n.GetStringValue(); } },
-                { "translationData", n => { TranslationData = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "translationData", n => { TranslationData = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "translationKey", n => { TranslationKey = n.GetStringValue(); } },
                 { "triggeredBy", n => { TriggeredBy = n.GetObjectValue<global::Tillor.Generated.Models.EventLogWithRelations_triggeredBy>(global::Tillor.Generated.Models.EventLogWithRelations_triggeredBy.CreateFromDiscriminatorValue); } },
                 { "triggeredById", n => { TriggeredById = n.GetStringValue(); } },
@@ -1259,7 +1259,7 @@ namespace Tillor.Generated.Models
             writer.WriteStringValue("ipAddress", IpAddress);
             writer.WriteObjectValue<global::Tillor.Generated.Models.EventLogWithRelations_mandate>("mandate", Mandate);
             writer.WriteStringValue("mandateId", MandateId);
-            writer.WriteObjectValue<UntypedNode>("metadata", Metadata);
+            writer.WriteObjectValue<UntypedNode>("metadata", global::Tillor.TillorJson.ToNode(Metadata));
             writer.WriteObjectValue<global::Tillor.Generated.Models.EventLogWithRelations_meter>("meter", Meter);
             writer.WriteObjectValue<global::Tillor.Generated.Models.EventLogWithRelations_meterCabinet>("meterCabinet", MeterCabinet);
             writer.WriteStringValue("meterCabinetId", MeterCabinetId);
@@ -1313,7 +1313,7 @@ namespace Tillor.Generated.Models
             writer.WriteStringValue("tillieKnowledgeSourceId", TillieKnowledgeSourceId);
             writer.WriteObjectValue<global::Tillor.Generated.Models.EventLogWithRelations_tillieMcpServer>("tillieMcpServer", TillieMcpServer);
             writer.WriteStringValue("tillieMcpServerId", TillieMcpServerId);
-            writer.WriteObjectValue<UntypedNode>("translationData", TranslationData);
+            writer.WriteObjectValue<UntypedNode>("translationData", global::Tillor.TillorJson.ToNode(TranslationData));
             writer.WriteStringValue("translationKey", TranslationKey);
             writer.WriteObjectValue<global::Tillor.Generated.Models.EventLogWithRelations_triggeredBy>("triggeredBy", TriggeredBy);
             writer.WriteStringValue("triggeredById", TriggeredById);

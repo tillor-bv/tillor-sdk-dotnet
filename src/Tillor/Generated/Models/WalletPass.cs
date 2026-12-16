@@ -95,10 +95,10 @@ namespace Tillor.Generated.Models
         /// <summary>The deviceRawData property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? DeviceRawData { get; set; }
+        public global::System.Text.Json.JsonElement? DeviceRawData { get; set; }
 #nullable restore
 #else
-        public UntypedNode DeviceRawData { get; set; }
+        public global::System.Text.Json.JsonElement? DeviceRawData { get; set; }
 #endif
         /// <summary>The id property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -193,7 +193,7 @@ namespace Tillor.Generated.Models
                 { "deviceName", n => { DeviceName = n.GetStringValue(); } },
                 { "deviceOs", n => { DeviceOs = n.GetStringValue(); } },
                 { "devicePlatform", n => { DevicePlatform = n.GetStringValue(); } },
-                { "deviceRawData", n => { DeviceRawData = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "deviceRawData", n => { DeviceRawData = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "issuedUserAgent", n => { IssuedUserAgent = n.GetStringValue(); } },
                 { "issuedVia", n => { IssuedVia = n.GetEnumValue<global::Tillor.Generated.Models.WalletPass_issuedVia>(); } },
@@ -225,7 +225,7 @@ namespace Tillor.Generated.Models
             writer.WriteStringValue("deviceName", DeviceName);
             writer.WriteStringValue("deviceOs", DeviceOs);
             writer.WriteStringValue("devicePlatform", DevicePlatform);
-            writer.WriteObjectValue<UntypedNode>("deviceRawData", DeviceRawData);
+            writer.WriteObjectValue<UntypedNode>("deviceRawData", global::Tillor.TillorJson.ToNode(DeviceRawData));
             writer.WriteStringValue("id", Id);
             writer.WriteStringValue("issuedUserAgent", IssuedUserAgent);
             writer.WriteEnumValue<global::Tillor.Generated.Models.WalletPass_issuedVia>("issuedVia", IssuedVia);

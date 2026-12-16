@@ -17,10 +17,10 @@ namespace Tillor.Generated.Orgs.Item.Misc.Display.SendPdf
         /// <summary>The metadata property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.Misc.Display.SendPdf.SendPdfPostRequestBody_metadata? Metadata { get; set; }
+        public global::System.Text.Json.JsonElement? Metadata { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.Misc.Display.SendPdf.SendPdfPostRequestBody_metadata Metadata { get; set; }
+        public global::System.Text.Json.JsonElement? Metadata { get; set; }
 #endif
         /// <summary>The pdfUrl property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -55,7 +55,7 @@ namespace Tillor.Generated.Orgs.Item.Misc.Display.SendPdf
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "metadata", n => { Metadata = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Misc.Display.SendPdf.SendPdfPostRequestBody_metadata>(global::Tillor.Generated.Orgs.Item.Misc.Display.SendPdf.SendPdfPostRequestBody_metadata.CreateFromDiscriminatorValue); } },
+                { "metadata", n => { Metadata = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "pdfUrl", n => { PdfUrl = n.GetStringValue(); } },
             };
         }
@@ -66,7 +66,7 @@ namespace Tillor.Generated.Orgs.Item.Misc.Display.SendPdf
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Misc.Display.SendPdf.SendPdfPostRequestBody_metadata>("metadata", Metadata);
+            writer.WriteObjectValue<UntypedNode>("metadata", global::Tillor.TillorJson.ToNode(Metadata));
             writer.WriteStringValue("pdfUrl", PdfUrl);
             writer.WriteAdditionalData(AdditionalData);
         }

@@ -33,10 +33,10 @@ namespace Tillor.Generated.Orgs.Item.AccessControllers.Item
         /// <summary>The commandConfig property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.AccessControllers.Item.AccessControllersPatchRequestBody_commandConfig? CommandConfig { get; set; }
+        public global::System.Text.Json.JsonElement? CommandConfig { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.AccessControllers.Item.AccessControllersPatchRequestBody_commandConfig CommandConfig { get; set; }
+        public global::System.Text.Json.JsonElement? CommandConfig { get; set; }
 #endif
         /// <summary>The controllerType property</summary>
         public global::Tillor.Generated.Orgs.Item.AccessControllers.Item.AccessControllersPatchRequestBody_controllerType? ControllerType { get; set; }
@@ -77,7 +77,7 @@ namespace Tillor.Generated.Orgs.Item.AccessControllers.Item
             {
                 { "accessMethodTypes", n => { AccessMethodTypes = n.GetCollectionOfEnumValues<global::Tillor.Generated.Orgs.Item.AccessControllers.Item.AccessControllersPatchRequestBody_accessMethodTypes>()?.AsList(); } },
                 { "accessPointLinks", n => { AccessPointLinks = n.GetCollectionOfObjectValues<global::Tillor.Generated.Orgs.Item.AccessControllers.Item.AccessControllersPatchRequestBody_accessPointLinks>(global::Tillor.Generated.Orgs.Item.AccessControllers.Item.AccessControllersPatchRequestBody_accessPointLinks.CreateFromDiscriminatorValue)?.AsList(); } },
-                { "commandConfig", n => { CommandConfig = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.AccessControllers.Item.AccessControllersPatchRequestBody_commandConfig>(global::Tillor.Generated.Orgs.Item.AccessControllers.Item.AccessControllersPatchRequestBody_commandConfig.CreateFromDiscriminatorValue); } },
+                { "commandConfig", n => { CommandConfig = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "controllerType", n => { ControllerType = n.GetEnumValue<global::Tillor.Generated.Orgs.Item.AccessControllers.Item.AccessControllersPatchRequestBody_controllerType>(); } },
                 { "isActive", n => { IsActive = n.GetBoolValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
@@ -92,7 +92,7 @@ namespace Tillor.Generated.Orgs.Item.AccessControllers.Item
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfEnumValues<global::Tillor.Generated.Orgs.Item.AccessControllers.Item.AccessControllersPatchRequestBody_accessMethodTypes>("accessMethodTypes", AccessMethodTypes);
             writer.WriteCollectionOfObjectValues<global::Tillor.Generated.Orgs.Item.AccessControllers.Item.AccessControllersPatchRequestBody_accessPointLinks>("accessPointLinks", AccessPointLinks);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.AccessControllers.Item.AccessControllersPatchRequestBody_commandConfig>("commandConfig", CommandConfig);
+            writer.WriteObjectValue<UntypedNode>("commandConfig", global::Tillor.TillorJson.ToNode(CommandConfig));
             writer.WriteEnumValue<global::Tillor.Generated.Orgs.Item.AccessControllers.Item.AccessControllersPatchRequestBody_controllerType>("controllerType", ControllerType);
             writer.WriteBoolValue("isActive", IsActive);
             writer.WriteStringValue("name", Name);

@@ -36,10 +36,10 @@ namespace Tillor.Generated.Models
         /// <summary>The procedure property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? Procedure { get; set; }
+        public global::System.Text.Json.JsonElement? Procedure { get; set; }
 #nullable restore
 #else
-        public UntypedNode Procedure { get; set; }
+        public global::System.Text.Json.JsonElement? Procedure { get; set; }
 #endif
         /// <summary>The updatedAt property</summary>
         public DateTimeOffset? UpdatedAt { get; set; }
@@ -79,7 +79,7 @@ namespace Tillor.Generated.Models
                 { "body", n => { Body = n.GetStringValue(); } },
                 { "createdAt", n => { CreatedAt = n.GetDateTimeOffsetValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
-                { "procedure", n => { Procedure = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "procedure", n => { Procedure = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "updatedAt", n => { UpdatedAt = n.GetDateTimeOffsetValue(); } },
                 { "updatedById", n => { UpdatedById = n.GetStringValue(); } },
             };
@@ -94,7 +94,7 @@ namespace Tillor.Generated.Models
             writer.WriteStringValue("body", Body);
             writer.WriteDateTimeOffsetValue("createdAt", CreatedAt);
             writer.WriteStringValue("id", Id);
-            writer.WriteObjectValue<UntypedNode>("procedure", Procedure);
+            writer.WriteObjectValue<UntypedNode>("procedure", global::Tillor.TillorJson.ToNode(Procedure));
             writer.WriteDateTimeOffsetValue("updatedAt", UpdatedAt);
             writer.WriteStringValue("updatedById", UpdatedById);
             writer.WriteAdditionalData(AdditionalData);

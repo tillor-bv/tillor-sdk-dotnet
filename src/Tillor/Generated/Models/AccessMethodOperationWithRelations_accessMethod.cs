@@ -54,10 +54,10 @@ namespace Tillor.Generated.Models
         /// <summary>The customFields property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? CustomFields { get; set; }
+        public global::System.Text.Json.JsonElement? CustomFields { get; set; }
 #nullable restore
 #else
-        public UntypedNode CustomFields { get; set; }
+        public global::System.Text.Json.JsonElement? CustomFields { get; set; }
 #endif
         /// <summary>The doNotAutoExtend property</summary>
         public bool? DoNotAutoExtend { get; set; }
@@ -84,10 +84,10 @@ namespace Tillor.Generated.Models
         /// <summary>The metadata property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? Metadata { get; set; }
+        public global::System.Text.Json.JsonElement? Metadata { get; set; }
 #nullable restore
 #else
-        public UntypedNode Metadata { get; set; }
+        public global::System.Text.Json.JsonElement? Metadata { get; set; }
 #endif
         /// <summary>The model property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -153,14 +153,14 @@ namespace Tillor.Generated.Models
                 { "color", n => { Color = n.GetStringValue(); } },
                 { "comments", n => { Comments = n.GetStringValue(); } },
                 { "createdAt", n => { CreatedAt = n.GetDateTimeOffsetValue(); } },
-                { "customFields", n => { CustomFields = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "customFields", n => { CustomFields = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "customerId", n => { CustomerId = n.GetStringValue(); } },
                 { "doNotAutoExtend", n => { DoNotAutoExtend = n.GetBoolValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "lastAccessLogAt", n => { LastAccessLogAt = n.GetDateTimeOffsetValue(); } },
                 { "lastAccessLogEntryId", n => { LastAccessLogEntryId = n.GetStringValue(); } },
                 { "lastSyncedAt", n => { LastSyncedAt = n.GetDateTimeOffsetValue(); } },
-                { "metadata", n => { Metadata = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "metadata", n => { Metadata = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "model", n => { Model = n.GetStringValue(); } },
                 { "periodFrom", n => { PeriodFrom = n.GetDateTimeOffsetValue(); } },
                 { "periodTo", n => { PeriodTo = n.GetDateTimeOffsetValue(); } },
@@ -183,14 +183,14 @@ namespace Tillor.Generated.Models
             writer.WriteStringValue("color", Color);
             writer.WriteStringValue("comments", Comments);
             writer.WriteDateTimeOffsetValue("createdAt", CreatedAt);
-            writer.WriteObjectValue<UntypedNode>("customFields", CustomFields);
+            writer.WriteObjectValue<UntypedNode>("customFields", global::Tillor.TillorJson.ToNode(CustomFields));
             writer.WriteStringValue("customerId", CustomerId);
             writer.WriteBoolValue("doNotAutoExtend", DoNotAutoExtend);
             writer.WriteStringValue("id", Id);
             writer.WriteDateTimeOffsetValue("lastAccessLogAt", LastAccessLogAt);
             writer.WriteStringValue("lastAccessLogEntryId", LastAccessLogEntryId);
             writer.WriteDateTimeOffsetValue("lastSyncedAt", LastSyncedAt);
-            writer.WriteObjectValue<UntypedNode>("metadata", Metadata);
+            writer.WriteObjectValue<UntypedNode>("metadata", global::Tillor.TillorJson.ToNode(Metadata));
             writer.WriteStringValue("model", Model);
             writer.WriteDateTimeOffsetValue("periodFrom", PeriodFrom);
             writer.WriteDateTimeOffsetValue("periodTo", PeriodTo);

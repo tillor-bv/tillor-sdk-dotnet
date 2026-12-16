@@ -25,18 +25,18 @@ namespace Tillor.Generated.Orgs.Item.AutomationRuns
         /// <summary>The context property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? Context { get; set; }
+        public global::System.Text.Json.JsonElement? Context { get; set; }
 #nullable restore
 #else
-        public UntypedNode Context { get; set; }
+        public global::System.Text.Json.JsonElement? Context { get; set; }
 #endif
         /// <summary>The definition property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? Definition { get; set; }
+        public global::System.Text.Json.JsonElement? Definition { get; set; }
 #nullable restore
 #else
-        public UntypedNode Definition { get; set; }
+        public global::System.Text.Json.JsonElement? Definition { get; set; }
 #endif
         /// <summary>The error property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -115,10 +115,10 @@ namespace Tillor.Generated.Orgs.Item.AutomationRuns
         /// <summary>The steps property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? Steps { get; set; }
+        public global::System.Text.Json.JsonElement? Steps { get; set; }
 #nullable restore
 #else
-        public UntypedNode Steps { get; set; }
+        public global::System.Text.Json.JsonElement? Steps { get; set; }
 #endif
         /// <summary>The subjectId property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -204,8 +204,8 @@ namespace Tillor.Generated.Orgs.Item.AutomationRuns
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "automationId", n => { AutomationId = n.GetStringValue(); } },
-                { "context", n => { Context = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
-                { "definition", n => { Definition = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "context", n => { Context = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
+                { "definition", n => { Definition = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "error", n => { Error = n.GetStringValue(); } },
                 { "eventKey", n => { EventKey = n.GetStringValue(); } },
                 { "finishedAt", n => { FinishedAt = n.GetDateTimeOffsetValue(); } },
@@ -219,7 +219,7 @@ namespace Tillor.Generated.Orgs.Item.AutomationRuns
                 { "resumeAt", n => { ResumeAt = n.GetDateTimeOffsetValue(); } },
                 { "startedAt", n => { StartedAt = n.GetDateTimeOffsetValue(); } },
                 { "status", n => { Status = n.GetEnumValue<global::Tillor.Generated.Orgs.Item.AutomationRuns.AutomationRunsGetResponse_items_status>(); } },
-                { "steps", n => { Steps = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "steps", n => { Steps = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "subjectId", n => { SubjectId = n.GetStringValue(); } },
                 { "traceId", n => { TraceId = n.GetStringValue(); } },
                 { "triggerRunUrl", n => { TriggerRunUrl = n.GetStringValue(); } },
@@ -238,8 +238,8 @@ namespace Tillor.Generated.Orgs.Item.AutomationRuns
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("automationId", AutomationId);
-            writer.WriteObjectValue<UntypedNode>("context", Context);
-            writer.WriteObjectValue<UntypedNode>("definition", Definition);
+            writer.WriteObjectValue<UntypedNode>("context", global::Tillor.TillorJson.ToNode(Context));
+            writer.WriteObjectValue<UntypedNode>("definition", global::Tillor.TillorJson.ToNode(Definition));
             writer.WriteStringValue("error", Error);
             writer.WriteStringValue("eventKey", EventKey);
             writer.WriteDateTimeOffsetValue("finishedAt", FinishedAt);
@@ -253,7 +253,7 @@ namespace Tillor.Generated.Orgs.Item.AutomationRuns
             writer.WriteDateTimeOffsetValue("resumeAt", ResumeAt);
             writer.WriteDateTimeOffsetValue("startedAt", StartedAt);
             writer.WriteEnumValue<global::Tillor.Generated.Orgs.Item.AutomationRuns.AutomationRunsGetResponse_items_status>("status", Status);
-            writer.WriteObjectValue<UntypedNode>("steps", Steps);
+            writer.WriteObjectValue<UntypedNode>("steps", global::Tillor.TillorJson.ToNode(Steps));
             writer.WriteStringValue("subjectId", SubjectId);
             writer.WriteStringValue("traceId", TraceId);
             writer.WriteStringValue("triggerRunUrl", TriggerRunUrl);

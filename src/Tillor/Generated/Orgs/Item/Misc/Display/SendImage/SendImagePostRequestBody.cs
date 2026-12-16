@@ -25,10 +25,10 @@ namespace Tillor.Generated.Orgs.Item.Misc.Display.SendImage
         /// <summary>The metadata property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.Misc.Display.SendImage.SendImagePostRequestBody_metadata? Metadata { get; set; }
+        public global::System.Text.Json.JsonElement? Metadata { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.Misc.Display.SendImage.SendImagePostRequestBody_metadata Metadata { get; set; }
+        public global::System.Text.Json.JsonElement? Metadata { get; set; }
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Tillor.Generated.Orgs.Item.Misc.Display.SendImage.SendImagePostRequestBody"/> and sets the default values.
@@ -56,7 +56,7 @@ namespace Tillor.Generated.Orgs.Item.Misc.Display.SendImage
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "imageUrl", n => { ImageUrl = n.GetStringValue(); } },
-                { "metadata", n => { Metadata = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Misc.Display.SendImage.SendImagePostRequestBody_metadata>(global::Tillor.Generated.Orgs.Item.Misc.Display.SendImage.SendImagePostRequestBody_metadata.CreateFromDiscriminatorValue); } },
+                { "metadata", n => { Metadata = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
             };
         }
         /// <summary>
@@ -67,7 +67,7 @@ namespace Tillor.Generated.Orgs.Item.Misc.Display.SendImage
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("imageUrl", ImageUrl);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Misc.Display.SendImage.SendImagePostRequestBody_metadata>("metadata", Metadata);
+            writer.WriteObjectValue<UntypedNode>("metadata", global::Tillor.TillorJson.ToNode(Metadata));
             writer.WriteAdditionalData(AdditionalData);
         }
     }

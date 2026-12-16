@@ -170,10 +170,10 @@ namespace Tillor.Generated.Orgs.Item.Tasks.Item.Card
         /// <summary>The customFields property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? CustomFields { get; set; }
+        public global::System.Text.Json.JsonElement? CustomFields { get; set; }
 #nullable restore
 #else
-        public UntypedNode CustomFields { get; set; }
+        public global::System.Text.Json.JsonElement? CustomFields { get; set; }
 #endif
         /// <summary>The deadlineNotifiedAt property</summary>
         public DateTimeOffset? DeadlineNotifiedAt { get; set; }
@@ -385,7 +385,7 @@ namespace Tillor.Generated.Orgs.Item.Tasks.Item.Card
                 { "createdAt", n => { CreatedAt = n.GetDateTimeOffsetValue(); } },
                 { "createdBy", n => { CreatedBy = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Tasks.Item.Card.CardGetResponse_createdBy>(global::Tillor.Generated.Orgs.Item.Tasks.Item.Card.CardGetResponse_createdBy.CreateFromDiscriminatorValue); } },
                 { "createdById", n => { CreatedById = n.GetStringValue(); } },
-                { "customFields", n => { CustomFields = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "customFields", n => { CustomFields = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "customers", n => { Customers = n.GetCollectionOfObjectValues<global::Tillor.Generated.Models.Customer>(global::Tillor.Generated.Models.Customer.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "deadlineNotifiedAt", n => { DeadlineNotifiedAt = n.GetDateTimeOffsetValue(); } },
                 { "description", n => { Description = n.GetStringValue(); } },
@@ -445,7 +445,7 @@ namespace Tillor.Generated.Orgs.Item.Tasks.Item.Card
             writer.WriteDateTimeOffsetValue("createdAt", CreatedAt);
             writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Tasks.Item.Card.CardGetResponse_createdBy>("createdBy", CreatedBy);
             writer.WriteStringValue("createdById", CreatedById);
-            writer.WriteObjectValue<UntypedNode>("customFields", CustomFields);
+            writer.WriteObjectValue<UntypedNode>("customFields", global::Tillor.TillorJson.ToNode(CustomFields));
             writer.WriteCollectionOfObjectValues<global::Tillor.Generated.Models.Customer>("customers", Customers);
             writer.WriteDateTimeOffsetValue("deadlineNotifiedAt", DeadlineNotifiedAt);
             writer.WriteStringValue("description", Description);

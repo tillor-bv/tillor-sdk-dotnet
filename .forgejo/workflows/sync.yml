@@ -9,8 +9,9 @@ name: 🔄 Sync with the API spec and release
 #   - tagged but its publish did not finish (no Forgejo release for the tag): publish that tag again.
 # Missing secrets fail the job before anything is committed, tagged or published; a failing build
 # or test leaves no tag. A Forgejo release on the tag marks a finished publish.
-# The hourly schedule is paused until the query-serialization fix ships; the fix turns it back on.
 on:
+  schedule:
+    - cron: "17 * * * *"
   workflow_dispatch:
 
 concurrency:

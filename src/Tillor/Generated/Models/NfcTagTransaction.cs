@@ -83,10 +83,10 @@ namespace Tillor.Generated.Models
         /// <summary>The reasonTranslationData property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? ReasonTranslationData { get; set; }
+        public global::System.Text.Json.JsonElement? ReasonTranslationData { get; set; }
 #nullable restore
 #else
-        public UntypedNode ReasonTranslationData { get; set; }
+        public global::System.Text.Json.JsonElement? ReasonTranslationData { get; set; }
 #endif
         /// <summary>The reasonTranslationKey property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -161,7 +161,7 @@ namespace Tillor.Generated.Models
                 { "occurredAt", n => { OccurredAt = n.GetDateTimeOffsetValue(); } },
                 { "origin", n => { Origin = n.GetEnumValue<global::Tillor.Generated.Models.NfcTagTransaction_origin>(); } },
                 { "projectedBalance", n => { ProjectedBalance = n.GetDoubleValue(); } },
-                { "reasonTranslationData", n => { ReasonTranslationData = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "reasonTranslationData", n => { ReasonTranslationData = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "reasonTranslationKey", n => { ReasonTranslationKey = n.GetStringValue(); } },
                 { "status", n => { Status = n.GetEnumValue<global::Tillor.Generated.Models.NfcTagTransaction_status>(); } },
                 { "syncedAt", n => { SyncedAt = n.GetDateTimeOffsetValue(); } },
@@ -195,7 +195,7 @@ namespace Tillor.Generated.Models
             writer.WriteDateTimeOffsetValue("occurredAt", OccurredAt);
             writer.WriteEnumValue<global::Tillor.Generated.Models.NfcTagTransaction_origin>("origin", Origin);
             writer.WriteDoubleValue("projectedBalance", ProjectedBalance);
-            writer.WriteObjectValue<UntypedNode>("reasonTranslationData", ReasonTranslationData);
+            writer.WriteObjectValue<UntypedNode>("reasonTranslationData", global::Tillor.TillorJson.ToNode(ReasonTranslationData));
             writer.WriteStringValue("reasonTranslationKey", ReasonTranslationKey);
             writer.WriteEnumValue<global::Tillor.Generated.Models.NfcTagTransaction_status>("status", Status);
             writer.WriteDateTimeOffsetValue("syncedAt", SyncedAt);

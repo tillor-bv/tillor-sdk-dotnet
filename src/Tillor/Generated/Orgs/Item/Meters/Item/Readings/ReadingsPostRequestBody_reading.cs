@@ -25,10 +25,10 @@ namespace Tillor.Generated.Orgs.Item.Meters.Item.Readings
         /// <summary>The metadata property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.Meters.Item.Readings.ReadingsPostRequestBody_reading_metadata? Metadata { get; set; }
+        public global::System.Text.Json.JsonElement? Metadata { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.Meters.Item.Readings.ReadingsPostRequestBody_reading_metadata Metadata { get; set; }
+        public global::System.Text.Json.JsonElement? Metadata { get; set; }
 #endif
         /// <summary>The readingAt property</summary>
         public DateTimeOffset? ReadingAt { get; set; }
@@ -60,7 +60,7 @@ namespace Tillor.Generated.Orgs.Item.Meters.Item.Readings
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "attachmentIds", n => { AttachmentIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
-                { "metadata", n => { Metadata = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Meters.Item.Readings.ReadingsPostRequestBody_reading_metadata>(global::Tillor.Generated.Orgs.Item.Meters.Item.Readings.ReadingsPostRequestBody_reading_metadata.CreateFromDiscriminatorValue); } },
+                { "metadata", n => { Metadata = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "readingAt", n => { ReadingAt = n.GetDateTimeOffsetValue(); } },
                 { "value", n => { Value = n.GetDoubleValue(); } },
             };
@@ -73,7 +73,7 @@ namespace Tillor.Generated.Orgs.Item.Meters.Item.Readings
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfPrimitiveValues<string>("attachmentIds", AttachmentIds);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Meters.Item.Readings.ReadingsPostRequestBody_reading_metadata>("metadata", Metadata);
+            writer.WriteObjectValue<UntypedNode>("metadata", global::Tillor.TillorJson.ToNode(Metadata));
             writer.WriteDateTimeOffsetValue("readingAt", ReadingAt);
             writer.WriteDoubleValue("value", Value);
             writer.WriteAdditionalData(AdditionalData);

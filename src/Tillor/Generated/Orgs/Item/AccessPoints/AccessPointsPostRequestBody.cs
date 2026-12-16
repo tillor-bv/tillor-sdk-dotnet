@@ -19,10 +19,10 @@ namespace Tillor.Generated.Orgs.Item.AccessPoints
         /// <summary>The closeConfig property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? CloseConfig { get; set; }
+        public global::System.Text.Json.JsonElement? CloseConfig { get; set; }
 #nullable restore
 #else
-        public UntypedNode CloseConfig { get; set; }
+        public global::System.Text.Json.JsonElement? CloseConfig { get; set; }
 #endif
         /// <summary>The description property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -35,10 +35,10 @@ namespace Tillor.Generated.Orgs.Item.AccessPoints
         /// <summary>The dialPinCodes property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.AccessPoints.AccessPointsPostRequestBody_dialPinCodes? DialPinCodes { get; set; }
+        public global::System.Text.Json.JsonElement? DialPinCodes { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.AccessPoints.AccessPointsPostRequestBody_dialPinCodes DialPinCodes { get; set; }
+        public global::System.Text.Json.JsonElement? DialPinCodes { get; set; }
 #endif
         /// <summary>The name property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -51,10 +51,10 @@ namespace Tillor.Generated.Orgs.Item.AccessPoints
         /// <summary>The openConfig property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? OpenConfig { get; set; }
+        public global::System.Text.Json.JsonElement? OpenConfig { get; set; }
 #nullable restore
 #else
-        public UntypedNode OpenConfig { get; set; }
+        public global::System.Text.Json.JsonElement? OpenConfig { get; set; }
 #endif
         /// <summary>The type property</summary>
         public global::Tillor.Generated.Orgs.Item.AccessPoints.AccessPointsPostRequestBody_type? Type { get; set; }
@@ -84,11 +84,11 @@ namespace Tillor.Generated.Orgs.Item.AccessPoints
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "actuatorType", n => { ActuatorType = n.GetEnumValue<global::Tillor.Generated.Orgs.Item.AccessPoints.AccessPointsPostRequestBody_actuatorType>(); } },
-                { "closeConfig", n => { CloseConfig = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "closeConfig", n => { CloseConfig = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "description", n => { Description = n.GetStringValue(); } },
-                { "dialPinCodes", n => { DialPinCodes = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.AccessPoints.AccessPointsPostRequestBody_dialPinCodes>(global::Tillor.Generated.Orgs.Item.AccessPoints.AccessPointsPostRequestBody_dialPinCodes.CreateFromDiscriminatorValue); } },
+                { "dialPinCodes", n => { DialPinCodes = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "name", n => { Name = n.GetStringValue(); } },
-                { "openConfig", n => { OpenConfig = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "openConfig", n => { OpenConfig = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "type", n => { Type = n.GetEnumValue<global::Tillor.Generated.Orgs.Item.AccessPoints.AccessPointsPostRequestBody_type>(); } },
             };
         }
@@ -100,11 +100,11 @@ namespace Tillor.Generated.Orgs.Item.AccessPoints
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteEnumValue<global::Tillor.Generated.Orgs.Item.AccessPoints.AccessPointsPostRequestBody_actuatorType>("actuatorType", ActuatorType);
-            writer.WriteObjectValue<UntypedNode>("closeConfig", CloseConfig);
+            writer.WriteObjectValue<UntypedNode>("closeConfig", global::Tillor.TillorJson.ToNode(CloseConfig));
             writer.WriteStringValue("description", Description);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.AccessPoints.AccessPointsPostRequestBody_dialPinCodes>("dialPinCodes", DialPinCodes);
+            writer.WriteObjectValue<UntypedNode>("dialPinCodes", global::Tillor.TillorJson.ToNode(DialPinCodes));
             writer.WriteStringValue("name", Name);
-            writer.WriteObjectValue<UntypedNode>("openConfig", OpenConfig);
+            writer.WriteObjectValue<UntypedNode>("openConfig", global::Tillor.TillorJson.ToNode(OpenConfig));
             writer.WriteEnumValue<global::Tillor.Generated.Orgs.Item.AccessPoints.AccessPointsPostRequestBody_type>("type", Type);
             writer.WriteAdditionalData(AdditionalData);
         }

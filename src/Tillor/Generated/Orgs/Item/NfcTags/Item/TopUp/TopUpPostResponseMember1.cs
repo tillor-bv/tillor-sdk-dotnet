@@ -83,10 +83,10 @@ namespace Tillor.Generated.Orgs.Item.NfcTags.Item.TopUp
         /// <summary>The invoice property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? Invoice { get; set; }
+        public global::System.Text.Json.JsonElement? Invoice { get; set; }
 #nullable restore
 #else
-        public UntypedNode Invoice { get; set; }
+        public global::System.Text.Json.JsonElement? Invoice { get; set; }
 #endif
         /// <summary>The invoiceDate property</summary>
         public DateTimeOffset? InvoiceDate { get; set; }
@@ -216,7 +216,7 @@ namespace Tillor.Generated.Orgs.Item.NfcTags.Item.TopUp
                 { "excludeFromAutomatedRemindersUntil", n => { ExcludeFromAutomatedRemindersUntil = n.GetDateTimeOffsetValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "internalNote", n => { InternalNote = n.GetStringValue(); } },
-                { "invoice", n => { Invoice = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "invoice", n => { Invoice = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "invoiceDate", n => { InvoiceDate = n.GetDateTimeOffsetValue(); } },
                 { "mandateCollectionScheduledAt", n => { MandateCollectionScheduledAt = n.GetDateTimeOffsetValue(); } },
                 { "mandateId", n => { MandateId = n.GetStringValue(); } },
@@ -258,7 +258,7 @@ namespace Tillor.Generated.Orgs.Item.NfcTags.Item.TopUp
             writer.WriteDateTimeOffsetValue("excludeFromAutomatedRemindersUntil", ExcludeFromAutomatedRemindersUntil);
             writer.WriteStringValue("id", Id);
             writer.WriteStringValue("internalNote", InternalNote);
-            writer.WriteObjectValue<UntypedNode>("invoice", Invoice);
+            writer.WriteObjectValue<UntypedNode>("invoice", global::Tillor.TillorJson.ToNode(Invoice));
             writer.WriteDateTimeOffsetValue("invoiceDate", InvoiceDate);
             writer.WriteDateTimeOffsetValue("mandateCollectionScheduledAt", MandateCollectionScheduledAt);
             writer.WriteStringValue("mandateId", MandateId);

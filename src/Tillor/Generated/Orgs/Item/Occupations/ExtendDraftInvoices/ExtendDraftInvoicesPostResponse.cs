@@ -29,10 +29,10 @@ namespace Tillor.Generated.Orgs.Item.Occupations.ExtendDraftInvoices
         /// <summary>The invoice property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? Invoice { get; set; }
+        public global::System.Text.Json.JsonElement? Invoice { get; set; }
 #nullable restore
 #else
-        public UntypedNode Invoice { get; set; }
+        public global::System.Text.Json.JsonElement? Invoice { get; set; }
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Tillor.Generated.Orgs.Item.Occupations.ExtendDraftInvoices.ExtendDraftInvoicesPostResponse"/> and sets the default values.
@@ -62,7 +62,7 @@ namespace Tillor.Generated.Orgs.Item.Occupations.ExtendDraftInvoices
                 { "consumptionLinesAdded", n => { ConsumptionLinesAdded = n.GetBoolValue(); } },
                 { "extendInvoiceId", n => { ExtendInvoiceId = n.GetStringValue(); } },
                 { "includeConsumptionRequested", n => { IncludeConsumptionRequested = n.GetBoolValue(); } },
-                { "invoice", n => { Invoice = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "invoice", n => { Invoice = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
             };
         }
         /// <summary>
@@ -75,7 +75,7 @@ namespace Tillor.Generated.Orgs.Item.Occupations.ExtendDraftInvoices
             writer.WriteBoolValue("consumptionLinesAdded", ConsumptionLinesAdded);
             writer.WriteStringValue("extendInvoiceId", ExtendInvoiceId);
             writer.WriteBoolValue("includeConsumptionRequested", IncludeConsumptionRequested);
-            writer.WriteObjectValue<UntypedNode>("invoice", Invoice);
+            writer.WriteObjectValue<UntypedNode>("invoice", global::Tillor.TillorJson.ToNode(Invoice));
             writer.WriteAdditionalData(AdditionalData);
         }
     }

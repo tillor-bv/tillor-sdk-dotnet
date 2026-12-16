@@ -28,10 +28,10 @@ namespace Tillor.Generated.Orgs.Item.Terrains
         /// <summary>The calculatedTariff property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? CalculatedTariff { get; set; }
+        public global::System.Text.Json.JsonElement? CalculatedTariff { get; set; }
 #nullable restore
 #else
-        public UntypedNode CalculatedTariff { get; set; }
+        public global::System.Text.Json.JsonElement? CalculatedTariff { get; set; }
 #endif
         /// <summary>Only in the response when the request has `include=comments`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -54,10 +54,10 @@ namespace Tillor.Generated.Orgs.Item.Terrains
         /// <summary>The customFields property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? CustomFields { get; set; }
+        public global::System.Text.Json.JsonElement? CustomFields { get; set; }
 #nullable restore
 #else
-        public UntypedNode CustomFields { get; set; }
+        public global::System.Text.Json.JsonElement? CustomFields { get; set; }
 #endif
         /// <summary>The description property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -94,10 +94,10 @@ namespace Tillor.Generated.Orgs.Item.Terrains
         /// <summary>The metadata property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? Metadata { get; set; }
+        public global::System.Text.Json.JsonElement? Metadata { get; set; }
 #nullable restore
 #else
-        public UntypedNode Metadata { get; set; }
+        public global::System.Text.Json.JsonElement? Metadata { get; set; }
 #endif
         /// <summary>Only in the response when the request has `include=meterCabinets`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -210,16 +210,16 @@ namespace Tillor.Generated.Orgs.Item.Terrains
             {
                 { "auditLogs", n => { AuditLogs = n.GetCollectionOfObjectValues<global::Tillor.Generated.Models.AuditLog>(global::Tillor.Generated.Models.AuditLog.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "bookable", n => { Bookable = n.GetBoolValue(); } },
-                { "calculatedTariff", n => { CalculatedTariff = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "calculatedTariff", n => { CalculatedTariff = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "comments", n => { Comments = n.GetCollectionOfObjectValues<global::Tillor.Generated.Models.Comment>(global::Tillor.Generated.Models.Comment.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "createdAt", n => { CreatedAt = n.GetDateTimeOffsetValue(); } },
-                { "customFields", n => { CustomFields = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "customFields", n => { CustomFields = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "customer", n => { Customer = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Terrains.TerrainsGetResponse_items_customer>(global::Tillor.Generated.Orgs.Item.Terrains.TerrainsGetResponse_items_customer.CreateFromDiscriminatorValue); } },
                 { "description", n => { Description = n.GetStringValue(); } },
                 { "eventLogs", n => { EventLogs = n.GetCollectionOfObjectValues<global::Tillor.Generated.Models.EventLog>(global::Tillor.Generated.Models.EventLog.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "geoJson", n => { GeoJson = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Terrains.TerrainsGetResponse_items.TerrainsGetResponse_items_geoJson>(global::Tillor.Generated.Orgs.Item.Terrains.TerrainsGetResponse_items.TerrainsGetResponse_items_geoJson.CreateFromDiscriminatorValue); } },
                 { "id", n => { Id = n.GetStringValue(); } },
-                { "metadata", n => { Metadata = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "metadata", n => { Metadata = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "meterCabinets", n => { MeterCabinets = n.GetCollectionOfObjectValues<global::Tillor.Generated.Orgs.Item.Terrains.TerrainsGetResponse_items_meterCabinets>(global::Tillor.Generated.Orgs.Item.Terrains.TerrainsGetResponse_items_meterCabinets.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "meters", n => { Meters = n.GetCollectionOfObjectValues<global::Tillor.Generated.Models.MeterWithLastReading>(global::Tillor.Generated.Models.MeterWithLastReading.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
@@ -243,16 +243,16 @@ namespace Tillor.Generated.Orgs.Item.Terrains
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfObjectValues<global::Tillor.Generated.Models.AuditLog>("auditLogs", AuditLogs);
             writer.WriteBoolValue("bookable", Bookable);
-            writer.WriteObjectValue<UntypedNode>("calculatedTariff", CalculatedTariff);
+            writer.WriteObjectValue<UntypedNode>("calculatedTariff", global::Tillor.TillorJson.ToNode(CalculatedTariff));
             writer.WriteCollectionOfObjectValues<global::Tillor.Generated.Models.Comment>("comments", Comments);
             writer.WriteDateTimeOffsetValue("createdAt", CreatedAt);
-            writer.WriteObjectValue<UntypedNode>("customFields", CustomFields);
+            writer.WriteObjectValue<UntypedNode>("customFields", global::Tillor.TillorJson.ToNode(CustomFields));
             writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Terrains.TerrainsGetResponse_items_customer>("customer", Customer);
             writer.WriteStringValue("description", Description);
             writer.WriteCollectionOfObjectValues<global::Tillor.Generated.Models.EventLog>("eventLogs", EventLogs);
             writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Terrains.TerrainsGetResponse_items.TerrainsGetResponse_items_geoJson>("geoJson", GeoJson);
             writer.WriteStringValue("id", Id);
-            writer.WriteObjectValue<UntypedNode>("metadata", Metadata);
+            writer.WriteObjectValue<UntypedNode>("metadata", global::Tillor.TillorJson.ToNode(Metadata));
             writer.WriteCollectionOfObjectValues<global::Tillor.Generated.Orgs.Item.Terrains.TerrainsGetResponse_items_meterCabinets>("meterCabinets", MeterCabinets);
             writer.WriteCollectionOfObjectValues<global::Tillor.Generated.Models.MeterWithLastReading>("meters", Meters);
             writer.WriteStringValue("name", Name);

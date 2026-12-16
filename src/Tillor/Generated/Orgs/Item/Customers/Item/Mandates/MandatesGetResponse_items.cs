@@ -118,10 +118,10 @@ namespace Tillor.Generated.Orgs.Item.Customers.Item.Mandates
         /// <summary>The providerInfo property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? ProviderInfo { get; set; }
+        public global::System.Text.Json.JsonElement? ProviderInfo { get; set; }
 #nullable restore
 #else
-        public UntypedNode ProviderInfo { get; set; }
+        public global::System.Text.Json.JsonElement? ProviderInfo { get; set; }
 #endif
         /// <summary>Only in the response when the request has `include=setupPayment`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -185,7 +185,7 @@ namespace Tillor.Generated.Orgs.Item.Customers.Item.Mandates
                 { "paymentMethod", n => { PaymentMethod = n.GetEnumValue<global::Tillor.Generated.Orgs.Item.Customers.Item.Mandates.MandatesGetResponse_items_paymentMethod>(); } },
                 { "payments", n => { Payments = n.GetCollectionOfObjectValues<global::Tillor.Generated.Models.Payment>(global::Tillor.Generated.Models.Payment.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "provider", n => { Provider = n.GetEnumValue<global::Tillor.Generated.Orgs.Item.Customers.Item.Mandates.MandatesGetResponse_items_provider>(); } },
-                { "providerInfo", n => { ProviderInfo = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "providerInfo", n => { ProviderInfo = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "setupPayment", n => { SetupPayment = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Customers.Item.Mandates.MandatesGetResponse_items_setupPayment>(global::Tillor.Generated.Orgs.Item.Customers.Item.Mandates.MandatesGetResponse_items_setupPayment.CreateFromDiscriminatorValue); } },
                 { "setupPaymentId", n => { SetupPaymentId = n.GetStringValue(); } },
                 { "status", n => { Status = n.GetEnumValue<global::Tillor.Generated.Orgs.Item.Customers.Item.Mandates.MandatesGetResponse_items_status>(); } },
@@ -216,7 +216,7 @@ namespace Tillor.Generated.Orgs.Item.Customers.Item.Mandates
             writer.WriteEnumValue<global::Tillor.Generated.Orgs.Item.Customers.Item.Mandates.MandatesGetResponse_items_paymentMethod>("paymentMethod", PaymentMethod);
             writer.WriteCollectionOfObjectValues<global::Tillor.Generated.Models.Payment>("payments", Payments);
             writer.WriteEnumValue<global::Tillor.Generated.Orgs.Item.Customers.Item.Mandates.MandatesGetResponse_items_provider>("provider", Provider);
-            writer.WriteObjectValue<UntypedNode>("providerInfo", ProviderInfo);
+            writer.WriteObjectValue<UntypedNode>("providerInfo", global::Tillor.TillorJson.ToNode(ProviderInfo));
             writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Customers.Item.Mandates.MandatesGetResponse_items_setupPayment>("setupPayment", SetupPayment);
             writer.WriteStringValue("setupPaymentId", SetupPaymentId);
             writer.WriteEnumValue<global::Tillor.Generated.Orgs.Item.Customers.Item.Mandates.MandatesGetResponse_items_status>("status", Status);

@@ -21,20 +21,20 @@ namespace Tillor.Generated.Orgs.Item.Occupations
         /// <summary>The calculatedTariff property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? CalculatedTariff { get; set; }
+        public global::System.Text.Json.JsonElement? CalculatedTariff { get; set; }
 #nullable restore
 #else
-        public UntypedNode CalculatedTariff { get; set; }
+        public global::System.Text.Json.JsonElement? CalculatedTariff { get; set; }
 #endif
         /// <summary>The createdAt property</summary>
         public DateTimeOffset? CreatedAt { get; set; }
         /// <summary>The customFields property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? CustomFields { get; set; }
+        public global::System.Text.Json.JsonElement? CustomFields { get; set; }
 #nullable restore
 #else
-        public UntypedNode CustomFields { get; set; }
+        public global::System.Text.Json.JsonElement? CustomFields { get; set; }
 #endif
         /// <summary>The description property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -63,10 +63,10 @@ namespace Tillor.Generated.Orgs.Item.Occupations
         /// <summary>The metadata property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? Metadata { get; set; }
+        public global::System.Text.Json.JsonElement? Metadata { get; set; }
 #nullable restore
 #else
-        public UntypedNode Metadata { get; set; }
+        public global::System.Text.Json.JsonElement? Metadata { get; set; }
 #endif
         /// <summary>The meters property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -122,13 +122,13 @@ namespace Tillor.Generated.Orgs.Item.Occupations
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "bookable", n => { Bookable = n.GetBoolValue(); } },
-                { "calculatedTariff", n => { CalculatedTariff = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "calculatedTariff", n => { CalculatedTariff = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "createdAt", n => { CreatedAt = n.GetDateTimeOffsetValue(); } },
-                { "customFields", n => { CustomFields = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "customFields", n => { CustomFields = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "description", n => { Description = n.GetStringValue(); } },
                 { "geoJson", n => { GeoJson = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items_terrain.OccupationsGetResponse_items_terrain_geoJson>(global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items_terrain.OccupationsGetResponse_items_terrain_geoJson.CreateFromDiscriminatorValue); } },
                 { "id", n => { Id = n.GetStringValue(); } },
-                { "metadata", n => { Metadata = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "metadata", n => { Metadata = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "meters", n => { Meters = n.GetCollectionOfObjectValues<global::Tillor.Generated.Models.Meter>(global::Tillor.Generated.Models.Meter.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "surfaceArea", n => { SurfaceArea = n.GetDoubleValue(); } },
@@ -144,13 +144,13 @@ namespace Tillor.Generated.Orgs.Item.Occupations
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteBoolValue("bookable", Bookable);
-            writer.WriteObjectValue<UntypedNode>("calculatedTariff", CalculatedTariff);
+            writer.WriteObjectValue<UntypedNode>("calculatedTariff", global::Tillor.TillorJson.ToNode(CalculatedTariff));
             writer.WriteDateTimeOffsetValue("createdAt", CreatedAt);
-            writer.WriteObjectValue<UntypedNode>("customFields", CustomFields);
+            writer.WriteObjectValue<UntypedNode>("customFields", global::Tillor.TillorJson.ToNode(CustomFields));
             writer.WriteStringValue("description", Description);
             writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items_terrain.OccupationsGetResponse_items_terrain_geoJson>("geoJson", GeoJson);
             writer.WriteStringValue("id", Id);
-            writer.WriteObjectValue<UntypedNode>("metadata", Metadata);
+            writer.WriteObjectValue<UntypedNode>("metadata", global::Tillor.TillorJson.ToNode(Metadata));
             writer.WriteCollectionOfObjectValues<global::Tillor.Generated.Models.Meter>("meters", Meters);
             writer.WriteStringValue("name", Name);
             writer.WriteDoubleValue("surfaceArea", SurfaceArea);

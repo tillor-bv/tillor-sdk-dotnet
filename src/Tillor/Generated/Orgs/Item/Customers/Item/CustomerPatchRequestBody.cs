@@ -63,18 +63,18 @@ namespace Tillor.Generated.Orgs.Item.Customers.Item
         /// <summary>The customFields property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.Customers.Item.CustomerPatchRequestBody_customFields? CustomFields { get; set; }
+        public global::System.Text.Json.JsonElement? CustomFields { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.Customers.Item.CustomerPatchRequestBody_customFields CustomFields { get; set; }
+        public global::System.Text.Json.JsonElement? CustomFields { get; set; }
 #endif
         /// <summary>The email property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? Email { get; set; }
+        public global::System.Text.Json.JsonElement? Email { get; set; }
 #nullable restore
 #else
-        public UntypedNode Email { get; set; }
+        public global::System.Text.Json.JsonElement? Email { get; set; }
 #endif
         /// <summary>The firstName property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -190,9 +190,9 @@ namespace Tillor.Generated.Orgs.Item.Customers.Item
                 { "consentToCommunications", n => { ConsentToCommunications = n.GetBoolValue(); } },
                 { "consentToMarketing", n => { ConsentToMarketing = n.GetBoolValue(); } },
                 { "country", n => { Country = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Customers.Item.CustomerPatchRequestBody.CustomerPatchRequestBody_country>(global::Tillor.Generated.Orgs.Item.Customers.Item.CustomerPatchRequestBody.CustomerPatchRequestBody_country.CreateFromDiscriminatorValue); } },
-                { "customFields", n => { CustomFields = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Customers.Item.CustomerPatchRequestBody_customFields>(global::Tillor.Generated.Orgs.Item.Customers.Item.CustomerPatchRequestBody_customFields.CreateFromDiscriminatorValue); } },
+                { "customFields", n => { CustomFields = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "customerType", n => { CustomerType = n.GetEnumValue<global::Tillor.Generated.Orgs.Item.Customers.Item.CustomerPatchRequestBody_customerType>(); } },
-                { "email", n => { Email = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "email", n => { Email = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "firstName", n => { FirstName = n.GetStringValue(); } },
                 { "lastName", n => { LastName = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Customers.Item.CustomerPatchRequestBody.CustomerPatchRequestBody_lastName>(global::Tillor.Generated.Orgs.Item.Customers.Item.CustomerPatchRequestBody.CustomerPatchRequestBody_lastName.CreateFromDiscriminatorValue); } },
                 { "locale", n => { Locale = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Customers.Item.CustomerPatchRequestBody.CustomerPatchRequestBody_locale>(global::Tillor.Generated.Orgs.Item.Customers.Item.CustomerPatchRequestBody.CustomerPatchRequestBody_locale.CreateFromDiscriminatorValue); } },
@@ -220,9 +220,9 @@ namespace Tillor.Generated.Orgs.Item.Customers.Item
             writer.WriteBoolValue("consentToCommunications", ConsentToCommunications);
             writer.WriteBoolValue("consentToMarketing", ConsentToMarketing);
             writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Customers.Item.CustomerPatchRequestBody.CustomerPatchRequestBody_country>("country", Country);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Customers.Item.CustomerPatchRequestBody_customFields>("customFields", CustomFields);
+            writer.WriteObjectValue<UntypedNode>("customFields", global::Tillor.TillorJson.ToNode(CustomFields));
             writer.WriteEnumValue<global::Tillor.Generated.Orgs.Item.Customers.Item.CustomerPatchRequestBody_customerType>("customerType", CustomerType);
-            writer.WriteObjectValue<UntypedNode>("email", Email);
+            writer.WriteObjectValue<UntypedNode>("email", global::Tillor.TillorJson.ToNode(Email));
             writer.WriteStringValue("firstName", FirstName);
             writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Customers.Item.CustomerPatchRequestBody.CustomerPatchRequestBody_lastName>("lastName", LastName);
             writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Customers.Item.CustomerPatchRequestBody.CustomerPatchRequestBody_locale>("locale", Locale);

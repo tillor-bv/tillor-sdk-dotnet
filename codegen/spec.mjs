@@ -23,6 +23,18 @@ function ref(spec, node) {
   return n;
 }
 
+/** A schema with every $ref inlined (a ref back into itself stays a $ref). */
+export function deref(spec, node, seen = new Set()) {
+  if (Array.isArray(node)) return node.map((n) => deref(spec, n, seen));
+  if (!node || typeof node !== "object") return node;
+  if (node.$ref) {
+    if (seen.has(node.$ref)) return { $ref: node.$ref };
+    const inner = new Set(seen).add(node.$ref);
+    return deref(spec, ref(spec, node), inner);
+  }
+  return Object.fromEntries(Object.entries(node).map(([k, v]) => [k, deref(spec, v, seen)]));
+}
+
 function* operations(spec) {
   for (const [path, item] of Object.entries(spec.paths)) {
     for (const method of METHODS) {
@@ -133,6 +145,13 @@ export function buildOperations(spec) {
       orgScoped,
       query,
       bodyMediaType: body,
+      // Query parameters as the spec declares them; the SDKs serialize these themselves (deepObject included).
+      queryParams: params
+        .filter((p) => p.in === "query")
+        .map((p) => {
+          const style = p.style ?? "form";
+          return { name: p.name, required: !!p.required, style, explode: p.explode ?? style === "form", description: p.description ?? "", schema: deref(spec, p.schema ?? {}) };
+        }),
       responseMediaTypes: okMedia,
       binaryResponse: okMedia.length > 0 && !okMedia.includes("application/json"),
       // A redirect and no 2xx: the facade follows the Location and returns the file it points at.
@@ -164,4 +183,4 @@ export function resourceTree(ops) {
   return root;
 }
 
-export { camel, pascal };
+export { camel, pascal, ref };

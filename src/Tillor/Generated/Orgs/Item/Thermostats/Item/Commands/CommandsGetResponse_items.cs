@@ -57,10 +57,10 @@ namespace Tillor.Generated.Orgs.Item.Thermostats.Item.Commands
         /// <summary>The parameters property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? Parameters { get; set; }
+        public global::System.Text.Json.JsonElement? Parameters { get; set; }
 #nullable restore
 #else
-        public UntypedNode Parameters { get; set; }
+        public global::System.Text.Json.JsonElement? Parameters { get; set; }
 #endif
         /// <summary>The payload property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -140,7 +140,7 @@ namespace Tillor.Generated.Orgs.Item.Thermostats.Item.Commands
                 { "lastError", n => { LastError = n.GetStringValue(); } },
                 { "lastSentAt", n => { LastSentAt = n.GetDateTimeOffsetValue(); } },
                 { "nextAttemptAt", n => { NextAttemptAt = n.GetDateTimeOffsetValue(); } },
-                { "parameters", n => { Parameters = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "parameters", n => { Parameters = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "payload", n => { Payload = n.GetStringValue(); } },
                 { "settingKey", n => { SettingKey = n.GetStringValue(); } },
                 { "status", n => { Status = n.GetEnumValue<global::Tillor.Generated.Orgs.Item.Thermostats.Item.Commands.CommandsGetResponse_items_status>(); } },
@@ -167,7 +167,7 @@ namespace Tillor.Generated.Orgs.Item.Thermostats.Item.Commands
             writer.WriteStringValue("lastError", LastError);
             writer.WriteDateTimeOffsetValue("lastSentAt", LastSentAt);
             writer.WriteDateTimeOffsetValue("nextAttemptAt", NextAttemptAt);
-            writer.WriteObjectValue<UntypedNode>("parameters", Parameters);
+            writer.WriteObjectValue<UntypedNode>("parameters", global::Tillor.TillorJson.ToNode(Parameters));
             writer.WriteStringValue("payload", Payload);
             writer.WriteStringValue("settingKey", SettingKey);
             writer.WriteEnumValue<global::Tillor.Generated.Orgs.Item.Thermostats.Item.Commands.CommandsGetResponse_items_status>("status", Status);

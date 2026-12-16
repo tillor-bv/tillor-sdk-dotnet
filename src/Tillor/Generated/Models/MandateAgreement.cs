@@ -37,10 +37,10 @@ namespace Tillor.Generated.Models
         /// <summary>The creditorSnapshot property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? CreditorSnapshot { get; set; }
+        public global::System.Text.Json.JsonElement? CreditorSnapshot { get; set; }
 #nullable restore
 #else
-        public UntypedNode CreditorSnapshot { get; set; }
+        public global::System.Text.Json.JsonElement? CreditorSnapshot { get; set; }
 #endif
         /// <summary>The customerId property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -53,10 +53,10 @@ namespace Tillor.Generated.Models
         /// <summary>The debtorAddress property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? DebtorAddress { get; set; }
+        public global::System.Text.Json.JsonElement? DebtorAddress { get; set; }
 #nullable restore
 #else
-        public UntypedNode DebtorAddress { get; set; }
+        public global::System.Text.Json.JsonElement? DebtorAddress { get; set; }
 #endif
         /// <summary>The debtorEmail property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -265,9 +265,9 @@ namespace Tillor.Generated.Models
                 { "codeSentAt", n => { CodeSentAt = n.GetDateTimeOffsetValue(); } },
                 { "createdAt", n => { CreatedAt = n.GetDateTimeOffsetValue(); } },
                 { "createdById", n => { CreatedById = n.GetStringValue(); } },
-                { "creditorSnapshot", n => { CreditorSnapshot = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "creditorSnapshot", n => { CreditorSnapshot = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "customerId", n => { CustomerId = n.GetStringValue(); } },
-                { "debtorAddress", n => { DebtorAddress = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "debtorAddress", n => { DebtorAddress = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "debtorEmail", n => { DebtorEmail = n.GetStringValue(); } },
                 { "debtorName", n => { DebtorName = n.GetStringValue(); } },
                 { "debtorPhone", n => { DebtorPhone = n.GetStringValue(); } },
@@ -310,9 +310,9 @@ namespace Tillor.Generated.Models
             writer.WriteDateTimeOffsetValue("codeSentAt", CodeSentAt);
             writer.WriteDateTimeOffsetValue("createdAt", CreatedAt);
             writer.WriteStringValue("createdById", CreatedById);
-            writer.WriteObjectValue<UntypedNode>("creditorSnapshot", CreditorSnapshot);
+            writer.WriteObjectValue<UntypedNode>("creditorSnapshot", global::Tillor.TillorJson.ToNode(CreditorSnapshot));
             writer.WriteStringValue("customerId", CustomerId);
-            writer.WriteObjectValue<UntypedNode>("debtorAddress", DebtorAddress);
+            writer.WriteObjectValue<UntypedNode>("debtorAddress", global::Tillor.TillorJson.ToNode(DebtorAddress));
             writer.WriteStringValue("debtorEmail", DebtorEmail);
             writer.WriteStringValue("debtorName", DebtorName);
             writer.WriteStringValue("debtorPhone", DebtorPhone);

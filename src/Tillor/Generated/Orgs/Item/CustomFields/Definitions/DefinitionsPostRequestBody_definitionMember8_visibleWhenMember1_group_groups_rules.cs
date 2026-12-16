@@ -43,10 +43,10 @@ namespace Tillor.Generated.Orgs.Item.CustomFields.Definitions
         /// <summary>The values property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? Values { get; set; }
+        public global::System.Text.Json.JsonElement? Values { get; set; }
 #nullable restore
 #else
-        public UntypedNode Values { get; set; }
+        public global::System.Text.Json.JsonElement? Values { get; set; }
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Tillor.Generated.Orgs.Item.CustomFields.Definitions.DefinitionsPostRequestBody_definitionMember8_visibleWhenMember1_group_groups_rules"/> and sets the default values.
@@ -77,7 +77,7 @@ namespace Tillor.Generated.Orgs.Item.CustomFields.Definitions
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "operator", n => { Operator = n.GetEnumValue<global::Tillor.Generated.Orgs.Item.CustomFields.Definitions.DefinitionsPostRequestBody_definitionMember8_visibleWhenMember1_group_groups_rules_operator>(); } },
                 { "value", n => { Value = n.GetStringValue(); } },
-                { "values", n => { Values = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "values", n => { Values = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
             };
         }
         /// <summary>
@@ -91,7 +91,7 @@ namespace Tillor.Generated.Orgs.Item.CustomFields.Definitions
             writer.WriteStringValue("id", Id);
             writer.WriteEnumValue<global::Tillor.Generated.Orgs.Item.CustomFields.Definitions.DefinitionsPostRequestBody_definitionMember8_visibleWhenMember1_group_groups_rules_operator>("operator", Operator);
             writer.WriteStringValue("value", Value);
-            writer.WriteObjectValue<UntypedNode>("values", Values);
+            writer.WriteObjectValue<UntypedNode>("values", global::Tillor.TillorJson.ToNode(Values));
             writer.WriteAdditionalData(AdditionalData);
         }
     }

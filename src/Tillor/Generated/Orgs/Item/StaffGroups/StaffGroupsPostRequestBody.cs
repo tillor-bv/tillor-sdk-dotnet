@@ -25,10 +25,10 @@ namespace Tillor.Generated.Orgs.Item.StaffGroups
         /// <summary>The permissionOverrides property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.StaffGroups.StaffGroupsPostRequestBody_permissionOverrides? PermissionOverrides { get; set; }
+        public global::System.Text.Json.JsonElement? PermissionOverrides { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.StaffGroups.StaffGroupsPostRequestBody_permissionOverrides PermissionOverrides { get; set; }
+        public global::System.Text.Json.JsonElement? PermissionOverrides { get; set; }
 #endif
         /// <summary>The userIds property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -64,7 +64,7 @@ namespace Tillor.Generated.Orgs.Item.StaffGroups
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "name", n => { Name = n.GetStringValue(); } },
-                { "permissionOverrides", n => { PermissionOverrides = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.StaffGroups.StaffGroupsPostRequestBody_permissionOverrides>(global::Tillor.Generated.Orgs.Item.StaffGroups.StaffGroupsPostRequestBody_permissionOverrides.CreateFromDiscriminatorValue); } },
+                { "permissionOverrides", n => { PermissionOverrides = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "userIds", n => { UserIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
             };
         }
@@ -76,7 +76,7 @@ namespace Tillor.Generated.Orgs.Item.StaffGroups
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("name", Name);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.StaffGroups.StaffGroupsPostRequestBody_permissionOverrides>("permissionOverrides", PermissionOverrides);
+            writer.WriteObjectValue<UntypedNode>("permissionOverrides", global::Tillor.TillorJson.ToNode(PermissionOverrides));
             writer.WriteCollectionOfPrimitiveValues<string>("userIds", UserIds);
             writer.WriteAdditionalData(AdditionalData);
         }

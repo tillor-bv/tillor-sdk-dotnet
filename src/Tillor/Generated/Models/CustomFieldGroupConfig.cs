@@ -21,10 +21,10 @@ namespace Tillor.Generated.Models
         /// <summary>The fields property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? Fields { get; set; }
+        public global::System.Text.Json.JsonElement? Fields { get; set; }
 #nullable restore
 #else
-        public UntypedNode Fields { get; set; }
+        public global::System.Text.Json.JsonElement? Fields { get; set; }
 #endif
         /// <summary>The overflow property</summary>
         public global::Tillor.Generated.Models.CustomFieldGroupConfig_overflow? Overflow { get; set; }
@@ -59,7 +59,7 @@ namespace Tillor.Generated.Models
             {
                 { "columns", n => { Columns = n.GetDoubleValue(); } },
                 { "display", n => { Display = n.GetEnumValue<global::Tillor.Generated.Models.CustomFieldGroupConfig_display>(); } },
-                { "fields", n => { Fields = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "fields", n => { Fields = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "overflow", n => { Overflow = n.GetEnumValue<global::Tillor.Generated.Models.CustomFieldGroupConfig_overflow>(); } },
                 { "separator", n => { Separator = n.GetBoolValue(); } },
                 { "showTitle", n => { ShowTitle = n.GetBoolValue(); } },
@@ -74,7 +74,7 @@ namespace Tillor.Generated.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteDoubleValue("columns", Columns);
             writer.WriteEnumValue<global::Tillor.Generated.Models.CustomFieldGroupConfig_display>("display", Display);
-            writer.WriteObjectValue<UntypedNode>("fields", Fields);
+            writer.WriteObjectValue<UntypedNode>("fields", global::Tillor.TillorJson.ToNode(Fields));
             writer.WriteEnumValue<global::Tillor.Generated.Models.CustomFieldGroupConfig_overflow>("overflow", Overflow);
             writer.WriteBoolValue("separator", Separator);
             writer.WriteBoolValue("showTitle", ShowTitle);

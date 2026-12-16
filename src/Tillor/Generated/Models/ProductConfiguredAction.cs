@@ -19,10 +19,10 @@ namespace Tillor.Generated.Models
         /// <summary>The config property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? Config { get; set; }
+        public global::System.Text.Json.JsonElement? Config { get; set; }
 #nullable restore
 #else
-        public UntypedNode Config { get; set; }
+        public global::System.Text.Json.JsonElement? Config { get; set; }
 #endif
         /// <summary>The createdAt property</summary>
         public DateTimeOffset? CreatedAt { get; set; }
@@ -72,7 +72,7 @@ namespace Tillor.Generated.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "actionType", n => { ActionType = n.GetEnumValue<global::Tillor.Generated.Models.ProductConfiguredAction_actionType>(); } },
-                { "config", n => { Config = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "config", n => { Config = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "createdAt", n => { CreatedAt = n.GetDateTimeOffsetValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "productId", n => { ProductId = n.GetStringValue(); } },
@@ -88,7 +88,7 @@ namespace Tillor.Generated.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteEnumValue<global::Tillor.Generated.Models.ProductConfiguredAction_actionType>("actionType", ActionType);
-            writer.WriteObjectValue<UntypedNode>("config", Config);
+            writer.WriteObjectValue<UntypedNode>("config", global::Tillor.TillorJson.ToNode(Config));
             writer.WriteDateTimeOffsetValue("createdAt", CreatedAt);
             writer.WriteStringValue("id", Id);
             writer.WriteStringValue("productId", ProductId);

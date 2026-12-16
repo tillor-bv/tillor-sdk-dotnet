@@ -76,10 +76,10 @@ namespace Tillor.Generated.Models
         /// <summary>The metadata property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? Metadata { get; set; }
+        public global::System.Text.Json.JsonElement? Metadata { get; set; }
 #nullable restore
 #else
-        public UntypedNode Metadata { get; set; }
+        public global::System.Text.Json.JsonElement? Metadata { get; set; }
 #endif
         /// <summary>The notificationName property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -154,7 +154,7 @@ namespace Tillor.Generated.Models
                 { "externalSource", n => { ExternalSource = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "invoiceId", n => { InvoiceId = n.GetStringValue(); } },
-                { "metadata", n => { Metadata = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "metadata", n => { Metadata = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "notificationName", n => { NotificationName = n.GetStringValue(); } },
                 { "notificationType", n => { NotificationType = n.GetEnumValue<global::Tillor.Generated.Models.PushNotificationDeliveryWithNotificationDelivery_notificationDelivery_notificationType>(); } },
                 { "paymentId", n => { PaymentId = n.GetStringValue(); } },
@@ -180,7 +180,7 @@ namespace Tillor.Generated.Models
             writer.WriteStringValue("externalSource", ExternalSource);
             writer.WriteStringValue("id", Id);
             writer.WriteStringValue("invoiceId", InvoiceId);
-            writer.WriteObjectValue<UntypedNode>("metadata", Metadata);
+            writer.WriteObjectValue<UntypedNode>("metadata", global::Tillor.TillorJson.ToNode(Metadata));
             writer.WriteStringValue("notificationName", NotificationName);
             writer.WriteEnumValue<global::Tillor.Generated.Models.PushNotificationDeliveryWithNotificationDelivery_notificationDelivery_notificationType>("notificationType", NotificationType);
             writer.WriteStringValue("paymentId", PaymentId);

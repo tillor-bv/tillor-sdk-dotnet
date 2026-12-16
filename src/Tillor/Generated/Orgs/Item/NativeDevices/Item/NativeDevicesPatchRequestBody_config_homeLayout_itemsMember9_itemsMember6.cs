@@ -25,10 +25,10 @@ namespace Tillor.Generated.Orgs.Item.NativeDevices.Item
         /// <summary>The items property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? Items { get; set; }
+        public global::System.Text.Json.JsonElement? Items { get; set; }
 #nullable restore
 #else
-        public UntypedNode Items { get; set; }
+        public global::System.Text.Json.JsonElement? Items { get; set; }
 #endif
         /// <summary>The label property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -74,7 +74,7 @@ namespace Tillor.Generated.Orgs.Item.NativeDevices.Item
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "id", n => { Id = n.GetStringValue(); } },
-                { "items", n => { Items = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "items", n => { Items = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "label", n => { Label = n.GetStringValue(); } },
                 { "layout", n => { Layout = n.GetEnumValue<global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesPatchRequestBody_config_homeLayout_itemsMember9_itemsMember6_layout>(); } },
                 { "type", n => { Type = n.GetStringValue(); } },
@@ -88,7 +88,7 @@ namespace Tillor.Generated.Orgs.Item.NativeDevices.Item
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("id", Id);
-            writer.WriteObjectValue<UntypedNode>("items", Items);
+            writer.WriteObjectValue<UntypedNode>("items", global::Tillor.TillorJson.ToNode(Items));
             writer.WriteStringValue("label", Label);
             writer.WriteEnumValue<global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesPatchRequestBody_config_homeLayout_itemsMember9_itemsMember6_layout>("layout", Layout);
             writer.WriteStringValue("type", Type);

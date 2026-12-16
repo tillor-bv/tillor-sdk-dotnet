@@ -28,10 +28,10 @@ namespace Tillor.Generated.Orgs.Item.Customers.Item.KeyInfo
         /// <summary>The customFields property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? CustomFields { get; set; }
+        public global::System.Text.Json.JsonElement? CustomFields { get; set; }
 #nullable restore
 #else
-        public UntypedNode CustomFields { get; set; }
+        public global::System.Text.Json.JsonElement? CustomFields { get; set; }
 #endif
         /// <summary>The icyMetadata property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -60,10 +60,10 @@ namespace Tillor.Generated.Orgs.Item.Customers.Item.KeyInfo
         /// <summary>The manualMetadata property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? ManualMetadata { get; set; }
+        public global::System.Text.Json.JsonElement? ManualMetadata { get; set; }
 #nullable restore
 #else
-        public UntypedNode ManualMetadata { get; set; }
+        public global::System.Text.Json.JsonElement? ManualMetadata { get; set; }
 #endif
         /// <summary>The meterCabinetId property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -130,11 +130,11 @@ namespace Tillor.Generated.Orgs.Item.Customers.Item.KeyInfo
             {
                 { "alarms", n => { Alarms = n.GetCollectionOfObjectValues<global::Tillor.Generated.Models.IntegrationAlarm>(global::Tillor.Generated.Models.IntegrationAlarm.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "createdAt", n => { CreatedAt = n.GetDateTimeOffsetValue(); } },
-                { "customFields", n => { CustomFields = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "customFields", n => { CustomFields = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "icyMetadata", n => { IcyMetadata = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Customers.Item.KeyInfo.KeyInfoGetResponse_alarmedMeters_icyMetadata>(global::Tillor.Generated.Orgs.Item.Customers.Item.KeyInfo.KeyInfoGetResponse_alarmedMeters_icyMetadata.CreateFromDiscriminatorValue); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "lastReadingId", n => { LastReadingId = n.GetStringValue(); } },
-                { "manualMetadata", n => { ManualMetadata = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "manualMetadata", n => { ManualMetadata = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "meterCabinetId", n => { MeterCabinetId = n.GetStringValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "provider", n => { Provider = n.GetEnumValue<global::Tillor.Generated.Orgs.Item.Customers.Item.KeyInfo.KeyInfoGetResponse_alarmedMeters_provider>(); } },
@@ -153,11 +153,11 @@ namespace Tillor.Generated.Orgs.Item.Customers.Item.KeyInfo
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfObjectValues<global::Tillor.Generated.Models.IntegrationAlarm>("alarms", Alarms);
             writer.WriteDateTimeOffsetValue("createdAt", CreatedAt);
-            writer.WriteObjectValue<UntypedNode>("customFields", CustomFields);
+            writer.WriteObjectValue<UntypedNode>("customFields", global::Tillor.TillorJson.ToNode(CustomFields));
             writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Customers.Item.KeyInfo.KeyInfoGetResponse_alarmedMeters_icyMetadata>("icyMetadata", IcyMetadata);
             writer.WriteStringValue("id", Id);
             writer.WriteStringValue("lastReadingId", LastReadingId);
-            writer.WriteObjectValue<UntypedNode>("manualMetadata", ManualMetadata);
+            writer.WriteObjectValue<UntypedNode>("manualMetadata", global::Tillor.TillorJson.ToNode(ManualMetadata));
             writer.WriteStringValue("meterCabinetId", MeterCabinetId);
             writer.WriteStringValue("name", Name);
             writer.WriteEnumValue<global::Tillor.Generated.Orgs.Item.Customers.Item.KeyInfo.KeyInfoGetResponse_alarmedMeters_provider>("provider", Provider);

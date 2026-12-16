@@ -72,18 +72,18 @@ namespace Tillor.Generated.Models
         /// <summary>The metadata property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? Metadata { get; set; }
+        public global::System.Text.Json.JsonElement? Metadata { get; set; }
 #nullable restore
 #else
-        public UntypedNode Metadata { get; set; }
+        public global::System.Text.Json.JsonElement? Metadata { get; set; }
 #endif
         /// <summary>The secondReading property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? SecondReading { get; set; }
+        public global::System.Text.Json.JsonElement? SecondReading { get; set; }
 #nullable restore
 #else
-        public UntypedNode SecondReading { get; set; }
+        public global::System.Text.Json.JsonElement? SecondReading { get; set; }
 #endif
         /// <summary>The secondReadingAt property</summary>
         public DateTimeOffset? SecondReadingAt { get; set; }
@@ -143,8 +143,8 @@ namespace Tillor.Generated.Models
                 { "externalUuid", n => { ExternalUuid = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "matchedLprEntryId", n => { MatchedLprEntryId = n.GetStringValue(); } },
-                { "metadata", n => { Metadata = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
-                { "secondReading", n => { SecondReading = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "metadata", n => { Metadata = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
+                { "secondReading", n => { SecondReading = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "secondReadingAt", n => { SecondReadingAt = n.GetDateTimeOffsetValue(); } },
                 { "secondReadingOutcome", n => { SecondReadingOutcome = n.GetEnumValue<global::Tillor.Generated.Models.AccessLogEntryWithRelations_matchedLprEntry_secondReadingOutcome>(); } },
                 { "secondReadingPlate", n => { SecondReadingPlate = n.GetStringValue(); } },
@@ -169,8 +169,8 @@ namespace Tillor.Generated.Models
             writer.WriteStringValue("externalUuid", ExternalUuid);
             writer.WriteStringValue("id", Id);
             writer.WriteStringValue("matchedLprEntryId", MatchedLprEntryId);
-            writer.WriteObjectValue<UntypedNode>("metadata", Metadata);
-            writer.WriteObjectValue<UntypedNode>("secondReading", SecondReading);
+            writer.WriteObjectValue<UntypedNode>("metadata", global::Tillor.TillorJson.ToNode(Metadata));
+            writer.WriteObjectValue<UntypedNode>("secondReading", global::Tillor.TillorJson.ToNode(SecondReading));
             writer.WriteDateTimeOffsetValue("secondReadingAt", SecondReadingAt);
             writer.WriteEnumValue<global::Tillor.Generated.Models.AccessLogEntryWithRelations_matchedLprEntry_secondReadingOutcome>("secondReadingOutcome", SecondReadingOutcome);
             writer.WriteStringValue("secondReadingPlate", SecondReadingPlate);

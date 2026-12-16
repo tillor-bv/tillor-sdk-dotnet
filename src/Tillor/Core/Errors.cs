@@ -115,7 +115,7 @@ public sealed class TillorApiException : TillorException
         return new TillorApiException(api.ResponseStatusCode, null, $"HTTP {api.ResponseStatusCode}", new Dictionary<string, object?>(), organizationId, headers, error);
     }
 
-    /// <summary>Kiota keeps schema-less JSON as UntypedNode trees; turn them into plain values.</summary>
+    /// <summary>Schema-less JSON (UntypedNode trees, JsonElements) as plain values.</summary>
     internal static object? Plain(object? value) => value switch
     {
         UntypedArray a => a.GetValue().Select(Plain).ToList(),
@@ -128,6 +128,16 @@ public sealed class TillorApiException : TillorException
         UntypedFloat f => f.GetValue(),
         UntypedDecimal m => m.GetValue(),
         UntypedNull => null,
+        System.Text.Json.JsonElement e => e.ValueKind switch
+        {
+            System.Text.Json.JsonValueKind.Object => e.EnumerateObject().ToDictionary(p => p.Name, p => Plain(p.Value)),
+            System.Text.Json.JsonValueKind.Array => e.EnumerateArray().Select(x => Plain(x)).ToList(),
+            System.Text.Json.JsonValueKind.String => e.GetString(),
+            System.Text.Json.JsonValueKind.Number => e.TryGetInt64(out var n) ? n : e.GetDouble(),
+            System.Text.Json.JsonValueKind.True => true,
+            System.Text.Json.JsonValueKind.False => false,
+            _ => null,
+        },
         _ => value,
     };
 }

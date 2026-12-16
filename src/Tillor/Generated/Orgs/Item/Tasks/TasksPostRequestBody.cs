@@ -89,10 +89,10 @@ namespace Tillor.Generated.Orgs.Item.Tasks
         /// <summary>The customFields property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_customFields? CustomFields { get; set; }
+        public global::System.Text.Json.JsonElement? CustomFields { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_customFields CustomFields { get; set; }
+        public global::System.Text.Json.JsonElement? CustomFields { get; set; }
 #endif
         /// <summary>The description property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -279,7 +279,7 @@ namespace Tillor.Generated.Orgs.Item.Tasks
                 { "blockedByIds", n => { BlockedByIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "blockingIds", n => { BlockingIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "commentId", n => { CommentId = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody.TasksPostRequestBody_commentId>(global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody.TasksPostRequestBody_commentId.CreateFromDiscriminatorValue); } },
-                { "customFields", n => { CustomFields = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_customFields>(global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_customFields.CreateFromDiscriminatorValue); } },
+                { "customFields", n => { CustomFields = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "customerIds", n => { CustomerIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "description", n => { Description = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody.TasksPostRequestBody_description>(global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody.TasksPostRequestBody_description.CreateFromDiscriminatorValue); } },
                 { "dueDate", n => { DueDate = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody.TasksPostRequestBody_dueDate>(global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody.TasksPostRequestBody_dueDate.CreateFromDiscriminatorValue); } },
@@ -320,7 +320,7 @@ namespace Tillor.Generated.Orgs.Item.Tasks
             writer.WriteCollectionOfPrimitiveValues<string>("blockedByIds", BlockedByIds);
             writer.WriteCollectionOfPrimitiveValues<string>("blockingIds", BlockingIds);
             writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody.TasksPostRequestBody_commentId>("commentId", CommentId);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_customFields>("customFields", CustomFields);
+            writer.WriteObjectValue<UntypedNode>("customFields", global::Tillor.TillorJson.ToNode(CustomFields));
             writer.WriteCollectionOfPrimitiveValues<string>("customerIds", CustomerIds);
             writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody.TasksPostRequestBody_description>("description", Description);
             writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody.TasksPostRequestBody_dueDate>("dueDate", DueDate);

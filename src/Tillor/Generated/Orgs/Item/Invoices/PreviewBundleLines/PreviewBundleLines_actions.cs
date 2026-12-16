@@ -15,10 +15,10 @@ namespace Tillor.Generated.Orgs.Item.Invoices.PreviewBundleLines
         /// <summary>The actionDetails property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? ActionDetails { get; set; }
+        public global::System.Text.Json.JsonElement? ActionDetails { get; set; }
 #nullable restore
 #else
-        public UntypedNode ActionDetails { get; set; }
+        public global::System.Text.Json.JsonElement? ActionDetails { get; set; }
 #endif
         /// <summary>The actionType property</summary>
         public global::Tillor.Generated.Orgs.Item.Invoices.PreviewBundleLines.PreviewBundleLines_actions_actionType? ActionType { get; set; }
@@ -57,7 +57,7 @@ namespace Tillor.Generated.Orgs.Item.Invoices.PreviewBundleLines
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "actionDetails", n => { ActionDetails = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "actionDetails", n => { ActionDetails = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "actionType", n => { ActionType = n.GetEnumValue<global::Tillor.Generated.Orgs.Item.Invoices.PreviewBundleLines.PreviewBundleLines_actions_actionType>(); } },
                 { "id", n => { Id = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Invoices.PreviewBundleLines.PreviewBundleLines_actions.PreviewBundleLines_actions_id>(global::Tillor.Generated.Orgs.Item.Invoices.PreviewBundleLines.PreviewBundleLines_actions.PreviewBundleLines_actions_id.CreateFromDiscriminatorValue); } },
             };
@@ -69,7 +69,7 @@ namespace Tillor.Generated.Orgs.Item.Invoices.PreviewBundleLines
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteObjectValue<UntypedNode>("actionDetails", ActionDetails);
+            writer.WriteObjectValue<UntypedNode>("actionDetails", global::Tillor.TillorJson.ToNode(ActionDetails));
             writer.WriteEnumValue<global::Tillor.Generated.Orgs.Item.Invoices.PreviewBundleLines.PreviewBundleLines_actions_actionType>("actionType", ActionType);
             writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Invoices.PreviewBundleLines.PreviewBundleLines_actions.PreviewBundleLines_actions_id>("id", Id);
             writer.WriteAdditionalData(AdditionalData);

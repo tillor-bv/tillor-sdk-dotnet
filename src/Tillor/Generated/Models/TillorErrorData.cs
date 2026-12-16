@@ -25,10 +25,10 @@ namespace Tillor.Generated.Models
         /// <summary>What was wrong with the input (400 only).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? Issues { get; set; }
+        public global::System.Text.Json.JsonElement? Issues { get; set; }
 #nullable restore
 #else
-        public UntypedNode Issues { get; set; }
+        public global::System.Text.Json.JsonElement? Issues { get; set; }
 #endif
         /// <summary>The spanId property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -72,7 +72,7 @@ namespace Tillor.Generated.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "domainCode", n => { DomainCode = n.GetStringValue(); } },
-                { "issues", n => { Issues = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "issues", n => { Issues = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "spanId", n => { SpanId = n.GetStringValue(); } },
                 { "traceId", n => { TraceId = n.GetStringValue(); } },
             };
@@ -85,7 +85,7 @@ namespace Tillor.Generated.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("domainCode", DomainCode);
-            writer.WriteObjectValue<UntypedNode>("issues", Issues);
+            writer.WriteObjectValue<UntypedNode>("issues", global::Tillor.TillorJson.ToNode(Issues));
             writer.WriteStringValue("spanId", SpanId);
             writer.WriteStringValue("traceId", TraceId);
             writer.WriteAdditionalData(AdditionalData);

@@ -71,20 +71,20 @@ namespace Tillor.Generated.Orgs.Item.Inbox.Threads.Item.Messages
         /// <summary>The metadata property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? Metadata { get; set; }
+        public global::System.Text.Json.JsonElement? Metadata { get; set; }
 #nullable restore
 #else
-        public UntypedNode Metadata { get; set; }
+        public global::System.Text.Json.JsonElement? Metadata { get; set; }
 #endif
         /// <summary>The outboundSenderType property</summary>
         public global::Tillor.Generated.Orgs.Item.Inbox.Threads.Item.Messages.MessagesGetResponse_items_outboundSenderType? OutboundSenderType { get; set; }
         /// <summary>The reactions property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? Reactions { get; set; }
+        public global::System.Text.Json.JsonElement? Reactions { get; set; }
 #nullable restore
 #else
-        public UntypedNode Reactions { get; set; }
+        public global::System.Text.Json.JsonElement? Reactions { get; set; }
 #endif
         /// <summary>The readAt property</summary>
         public DateTimeOffset? ReadAt { get; set; }
@@ -167,9 +167,9 @@ namespace Tillor.Generated.Orgs.Item.Inbox.Threads.Item.Messages
                 { "failedAt", n => { FailedAt = n.GetDateTimeOffsetValue(); } },
                 { "hasAiSources", n => { HasAiSources = n.GetBoolValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
-                { "metadata", n => { Metadata = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "metadata", n => { Metadata = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "outboundSenderType", n => { OutboundSenderType = n.GetEnumValue<global::Tillor.Generated.Orgs.Item.Inbox.Threads.Item.Messages.MessagesGetResponse_items_outboundSenderType>(); } },
-                { "reactions", n => { Reactions = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "reactions", n => { Reactions = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "readAt", n => { ReadAt = n.GetDateTimeOffsetValue(); } },
                 { "replyToMessage", n => { ReplyToMessage = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Inbox.Threads.Item.Messages.MessagesGetResponse_items_replyToMessage>(global::Tillor.Generated.Orgs.Item.Inbox.Threads.Item.Messages.MessagesGetResponse_items_replyToMessage.CreateFromDiscriminatorValue); } },
                 { "replyToMessageId", n => { ReplyToMessageId = n.GetStringValue(); } },
@@ -198,9 +198,9 @@ namespace Tillor.Generated.Orgs.Item.Inbox.Threads.Item.Messages
             writer.WriteDateTimeOffsetValue("failedAt", FailedAt);
             writer.WriteBoolValue("hasAiSources", HasAiSources);
             writer.WriteStringValue("id", Id);
-            writer.WriteObjectValue<UntypedNode>("metadata", Metadata);
+            writer.WriteObjectValue<UntypedNode>("metadata", global::Tillor.TillorJson.ToNode(Metadata));
             writer.WriteEnumValue<global::Tillor.Generated.Orgs.Item.Inbox.Threads.Item.Messages.MessagesGetResponse_items_outboundSenderType>("outboundSenderType", OutboundSenderType);
-            writer.WriteObjectValue<UntypedNode>("reactions", Reactions);
+            writer.WriteObjectValue<UntypedNode>("reactions", global::Tillor.TillorJson.ToNode(Reactions));
             writer.WriteDateTimeOffsetValue("readAt", ReadAt);
             writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Inbox.Threads.Item.Messages.MessagesGetResponse_items_replyToMessage>("replyToMessage", ReplyToMessage);
             writer.WriteStringValue("replyToMessageId", ReplyToMessageId);

@@ -133,8 +133,8 @@ internal sealed class ClientContext
         return body;
     }
 
-    private (Dictionary<string, object> PathParameters, Action<RequestConfiguration<TQuery>> Configure, string? Org) Prepare<TQuery>(
-        OperationMeta meta, string[] pathValues, TQuery? query, RequestOptions? request) where TQuery : class, new()
+    private (Dictionary<string, object> PathParameters, Action<RequestConfiguration<TKiota>> Configure, string? Org) Prepare<TKiota>(
+        OperationMeta meta, string[] pathValues, ITillorQuery? query, RequestOptions? request) where TKiota : class, new()
     {
         string? org = null;
         if (meta.OrgScoped)
@@ -161,10 +161,10 @@ internal sealed class ClientContext
             Credentials = Credentials,
             Timeout = request?.Timeout,
             MaxRetries = request?.MaxRetries,
+            Query = QueryString.Build(meta.Key, query),
         };
-        void Configure(RequestConfiguration<TQuery> c)
+        void Configure(RequestConfiguration<TKiota> c)
         {
-            if (query is not null) c.QueryParameters = query;
             foreach (var (k, v) in headers) c.Headers.Add(k, v);
             c.Options.Add(option);
         }
@@ -175,16 +175,18 @@ internal sealed class ClientContext
     public async Task<Stream> FileAsync(RequestInformation info, Dictionary<string, ParsableFactory<IParsable>> errorMapping, CancellationToken cancellationToken)
         => await Adapter.SendPrimitiveAsync<Stream>(info, errorMapping, cancellationToken).ConfigureAwait(false) ?? Stream.Null;
 
-    public async Task<TResult> SendAsync<TBuilder, TQuery, TResult>(
+    // TKiota is the generated builder's query type; it only types the request configuration (always empty: the
+    // query string comes from the ITillorQuery). The `kiota` argument exists so the compiler can infer it.
+    public async Task<TResult> SendAsync<TBuilder, TKiota, TResult>(
         OperationMeta meta, string[] pathValues,
         Func<IRequestAdapter, Dictionary<string, object>, TBuilder> build,
-        Func<TBuilder, Action<RequestConfiguration<TQuery>>, CancellationToken, Task<TResult>> run,
-        TQuery? query, RequestOptions? request, CancellationToken cancellationToken) where TQuery : class, new()
+        Func<TBuilder, Action<RequestConfiguration<TKiota>>, CancellationToken, Task<TResult>> run,
+        TKiota? kiota, ITillorQuery? query, RequestOptions? request, CancellationToken cancellationToken) where TKiota : class, new()
     {
-        var (pathParameters, configure, org) = Prepare(meta, pathValues, query, request);
+        var (pathParameters, configure, org) = Prepare<TKiota>(meta, pathValues, query, request);
         try
         {
-            return await run(build(Adapter, pathParameters), configure, cancellationToken).ConfigureAwait(false);
+            return TillorJson.Normalize(await run(build(Adapter, pathParameters), configure, cancellationToken).ConfigureAwait(false));
         }
         catch (ApiException e)
         {
@@ -192,13 +194,13 @@ internal sealed class ClientContext
         }
     }
 
-    public async Task SendAsync<TBuilder, TQuery>(
+    public async Task SendAsync<TBuilder, TKiota>(
         OperationMeta meta, string[] pathValues,
         Func<IRequestAdapter, Dictionary<string, object>, TBuilder> build,
-        Func<TBuilder, Action<RequestConfiguration<TQuery>>, CancellationToken, Task> run,
-        TQuery? query, RequestOptions? request, CancellationToken cancellationToken) where TQuery : class, new()
+        Func<TBuilder, Action<RequestConfiguration<TKiota>>, CancellationToken, Task> run,
+        TKiota? kiota, ITillorQuery? query, RequestOptions? request, CancellationToken cancellationToken) where TKiota : class, new()
     {
-        var (pathParameters, configure, org) = Prepare(meta, pathValues, query, request);
+        var (pathParameters, configure, org) = Prepare<TKiota>(meta, pathValues, query, request);
         try
         {
             await run(build(Adapter, pathParameters), configure, cancellationToken).ConfigureAwait(false);
@@ -209,31 +211,33 @@ internal sealed class ClientContext
         }
     }
 
-    public Task<Page<TItem>> PageAsync<TBuilder, TQuery, TResponse, TItem>(
+    public Task<Page<TItem>> PageAsync<TBuilder, TKiota, TQuery, TResponse, TItem>(
         OperationMeta meta, string[] pathValues,
         Func<IRequestAdapter, Dictionary<string, object>, TBuilder> build,
-        Func<TBuilder, Action<RequestConfiguration<TQuery>>, CancellationToken, Task<TResponse?>> run,
+        Func<TBuilder, Action<RequestConfiguration<TKiota>>, CancellationToken, Task<TResponse?>> run,
         Func<TResponse, List<TItem>?> items, Func<TResponse, object?> pageMeta,
-        TQuery? query, RequestOptions? request, CancellationToken cancellationToken) where TQuery : class, new() where TResponse : class
+        TQuery? query, RequestOptions? request, CancellationToken cancellationToken)
+        where TKiota : class, new() where TQuery : class, ITillorQuery, new() where TResponse : class
     {
         async Task<Page<TItem>> Load(int? page, CancellationToken ct)
         {
             var q = page is null ? query : QueryWithPage(query, page.Value);
-            var response = await SendAsync(meta, pathValues, build, run, q, request, ct).ConfigureAwait(false);
+            var response = await SendAsync(meta, pathValues, build, run, (TKiota?)null, q, request, ct).ConfigureAwait(false);
             return new Page<TItem>(response is null ? Array.Empty<TItem>() : (IReadOnlyList<TItem>?)items(response) ?? Array.Empty<TItem>(),
                 PaginationInfo.From(response is null ? null : pageMeta(response)), (p, c) => Load(p, c));
         }
         return Load(null, cancellationToken);
     }
 
-    public async IAsyncEnumerable<TItem> IterateAsync<TBuilder, TQuery, TResponse, TItem>(
+    public async IAsyncEnumerable<TItem> IterateAsync<TBuilder, TKiota, TQuery, TResponse, TItem>(
         OperationMeta meta, string[] pathValues,
         Func<IRequestAdapter, Dictionary<string, object>, TBuilder> build,
-        Func<TBuilder, Action<RequestConfiguration<TQuery>>, CancellationToken, Task<TResponse?>> run,
+        Func<TBuilder, Action<RequestConfiguration<TKiota>>, CancellationToken, Task<TResponse?>> run,
         Func<TResponse, List<TItem>?> items, Func<TResponse, object?> pageMeta,
-        TQuery? query, RequestOptions? request, [EnumeratorCancellation] CancellationToken cancellationToken) where TQuery : class, new() where TResponse : class
+        TQuery? query, RequestOptions? request, [EnumeratorCancellation] CancellationToken cancellationToken)
+        where TKiota : class, new() where TQuery : class, ITillorQuery, new() where TResponse : class
     {
-        var page = await PageAsync(meta, pathValues, build, run, items, pageMeta, query, request, cancellationToken).ConfigureAwait(false);
+        var page = await PageAsync<TBuilder, TKiota, TQuery, TResponse, TItem>(meta, pathValues, build, run, items, pageMeta, query, request, cancellationToken).ConfigureAwait(false);
         while (page is not null)
         {
             foreach (var item in page.Items) yield return item;

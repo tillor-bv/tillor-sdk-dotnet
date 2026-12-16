@@ -48,10 +48,10 @@ namespace Tillor.Generated.Models
         /// <summary>The knownTools property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? KnownTools { get; set; }
+        public global::System.Text.Json.JsonElement? KnownTools { get; set; }
 #nullable restore
 #else
-        public UntypedNode KnownTools { get; set; }
+        public global::System.Text.Json.JsonElement? KnownTools { get; set; }
 #endif
         /// <summary>The lastTestedAt property</summary>
         public DateTimeOffset? LastTestedAt { get; set; }
@@ -74,10 +74,10 @@ namespace Tillor.Generated.Models
         /// <summary>The toolOverrides property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? ToolOverrides { get; set; }
+        public global::System.Text.Json.JsonElement? ToolOverrides { get; set; }
 #nullable restore
 #else
-        public UntypedNode ToolOverrides { get; set; }
+        public global::System.Text.Json.JsonElement? ToolOverrides { get; set; }
 #endif
         /// <summary>The updatedAt property</summary>
         public DateTimeOffset? UpdatedAt { get; set; }
@@ -120,11 +120,11 @@ namespace Tillor.Generated.Models
                 { "headerName", n => { HeaderName = n.GetStringValue(); } },
                 { "headerValue", n => { HeaderValue = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
-                { "knownTools", n => { KnownTools = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "knownTools", n => { KnownTools = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "lastTestError", n => { LastTestError = n.GetStringValue(); } },
                 { "lastTestedAt", n => { LastTestedAt = n.GetDateTimeOffsetValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
-                { "toolOverrides", n => { ToolOverrides = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "toolOverrides", n => { ToolOverrides = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "updatedAt", n => { UpdatedAt = n.GetDateTimeOffsetValue(); } },
                 { "url", n => { Url = n.GetStringValue(); } },
             };
@@ -142,11 +142,11 @@ namespace Tillor.Generated.Models
             writer.WriteStringValue("headerName", HeaderName);
             writer.WriteStringValue("headerValue", HeaderValue);
             writer.WriteStringValue("id", Id);
-            writer.WriteObjectValue<UntypedNode>("knownTools", KnownTools);
+            writer.WriteObjectValue<UntypedNode>("knownTools", global::Tillor.TillorJson.ToNode(KnownTools));
             writer.WriteStringValue("lastTestError", LastTestError);
             writer.WriteDateTimeOffsetValue("lastTestedAt", LastTestedAt);
             writer.WriteStringValue("name", Name);
-            writer.WriteObjectValue<UntypedNode>("toolOverrides", ToolOverrides);
+            writer.WriteObjectValue<UntypedNode>("toolOverrides", global::Tillor.TillorJson.ToNode(ToolOverrides));
             writer.WriteDateTimeOffsetValue("updatedAt", UpdatedAt);
             writer.WriteStringValue("url", Url);
             writer.WriteAdditionalData(AdditionalData);

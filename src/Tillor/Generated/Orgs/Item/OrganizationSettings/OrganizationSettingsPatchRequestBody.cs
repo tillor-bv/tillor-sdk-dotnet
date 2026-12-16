@@ -89,10 +89,10 @@ namespace Tillor.Generated.Orgs.Item.OrganizationSettings
         /// <summary>The mapCenter property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? MapCenter { get; set; }
+        public global::System.Text.Json.JsonElement? MapCenter { get; set; }
 #nullable restore
 #else
-        public UntypedNode MapCenter { get; set; }
+        public global::System.Text.Json.JsonElement? MapCenter { get; set; }
 #endif
         /// <summary>The nfcTopUpProductId property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -245,7 +245,7 @@ namespace Tillor.Generated.Orgs.Item.OrganizationSettings
                 { "lprExitGraceDays", n => { LprExitGraceDays = n.GetIntValue(); } },
                 { "lprExitGraceEnabled", n => { LprExitGraceEnabled = n.GetBoolValue(); } },
                 { "mapBearing", n => { MapBearing = n.GetDoubleValue(); } },
-                { "mapCenter", n => { MapCenter = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "mapCenter", n => { MapCenter = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "nfcTopUpProductId", n => { NfcTopUpProductId = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody.OrganizationSettingsPatchRequestBody_nfcTopUpProductId>(global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody.OrganizationSettingsPatchRequestBody_nfcTopUpProductId.CreateFromDiscriminatorValue); } },
                 { "occupationRentPeriods", n => { OccupationRentPeriods = n.GetCollectionOfObjectValues<global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody_occupationRentPeriods>(global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody_occupationRentPeriods.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "openingHoursSchedule", n => { OpeningHoursSchedule = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody_openingHoursSchedule>(global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody_openingHoursSchedule.CreateFromDiscriminatorValue); } },
@@ -292,7 +292,7 @@ namespace Tillor.Generated.Orgs.Item.OrganizationSettings
             writer.WriteIntValue("lprExitGraceDays", LprExitGraceDays);
             writer.WriteBoolValue("lprExitGraceEnabled", LprExitGraceEnabled);
             writer.WriteDoubleValue("mapBearing", MapBearing);
-            writer.WriteObjectValue<UntypedNode>("mapCenter", MapCenter);
+            writer.WriteObjectValue<UntypedNode>("mapCenter", global::Tillor.TillorJson.ToNode(MapCenter));
             writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody.OrganizationSettingsPatchRequestBody_nfcTopUpProductId>("nfcTopUpProductId", NfcTopUpProductId);
             writer.WriteCollectionOfObjectValues<global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody_occupationRentPeriods>("occupationRentPeriods", OccupationRentPeriods);
             writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody_openingHoursSchedule>("openingHoursSchedule", OpeningHoursSchedule);

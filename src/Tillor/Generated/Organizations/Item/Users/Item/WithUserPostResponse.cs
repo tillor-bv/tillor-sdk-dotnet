@@ -25,10 +25,10 @@ namespace Tillor.Generated.Organizations.Item.Users.Item
         /// <summary>The notificationPreferences property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? NotificationPreferences { get; set; }
+        public global::System.Text.Json.JsonElement? NotificationPreferences { get; set; }
 #nullable restore
 #else
-        public UntypedNode NotificationPreferences { get; set; }
+        public global::System.Text.Json.JsonElement? NotificationPreferences { get; set; }
 #endif
         /// <summary>The organizationId property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -80,7 +80,7 @@ namespace Tillor.Generated.Organizations.Item.Users.Item
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "id", n => { Id = n.GetStringValue(); } },
-                { "notificationPreferences", n => { NotificationPreferences = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "notificationPreferences", n => { NotificationPreferences = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "organizationId", n => { OrganizationId = n.GetStringValue(); } },
                 { "permissions", n => { Permissions = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "userId", n => { UserId = n.GetStringValue(); } },
@@ -94,7 +94,7 @@ namespace Tillor.Generated.Organizations.Item.Users.Item
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("id", Id);
-            writer.WriteObjectValue<UntypedNode>("notificationPreferences", NotificationPreferences);
+            writer.WriteObjectValue<UntypedNode>("notificationPreferences", global::Tillor.TillorJson.ToNode(NotificationPreferences));
             writer.WriteStringValue("organizationId", OrganizationId);
             writer.WriteCollectionOfPrimitiveValues<string>("permissions", Permissions);
             writer.WriteStringValue("userId", UserId);

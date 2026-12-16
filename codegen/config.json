@@ -7,7 +7,7 @@
   },
   "languages": {
     "typescript": {
-      "kiotaLanguage": "typescript",
+      "kiotaLanguage": null,
       "generatedDir": "src/generated",
       "clientClass": "TillorApiClient",
       "namespace": "Tillor.Generated"

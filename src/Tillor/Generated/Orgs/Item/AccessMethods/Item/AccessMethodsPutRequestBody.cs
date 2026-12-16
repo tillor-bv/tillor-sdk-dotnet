@@ -41,10 +41,10 @@ namespace Tillor.Generated.Orgs.Item.AccessMethods.Item
         /// <summary>The customFields property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.AccessMethods.Item.AccessMethodsPutRequestBody_customFields? CustomFields { get; set; }
+        public global::System.Text.Json.JsonElement? CustomFields { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.AccessMethods.Item.AccessMethodsPutRequestBody_customFields CustomFields { get; set; }
+        public global::System.Text.Json.JsonElement? CustomFields { get; set; }
 #endif
         /// <summary>The doNotAutoExtend property</summary>
         public bool? DoNotAutoExtend { get; set; }
@@ -104,7 +104,7 @@ namespace Tillor.Generated.Orgs.Item.AccessMethods.Item
                 { "brand", n => { Brand = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.AccessMethods.Item.AccessMethodsPutRequestBody.AccessMethodsPutRequestBody_brand>(global::Tillor.Generated.Orgs.Item.AccessMethods.Item.AccessMethodsPutRequestBody.AccessMethodsPutRequestBody_brand.CreateFromDiscriminatorValue); } },
                 { "color", n => { Color = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.AccessMethods.Item.AccessMethodsPutRequestBody.AccessMethodsPutRequestBody_color>(global::Tillor.Generated.Orgs.Item.AccessMethods.Item.AccessMethodsPutRequestBody.AccessMethodsPutRequestBody_color.CreateFromDiscriminatorValue); } },
                 { "comments", n => { Comments = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.AccessMethods.Item.AccessMethodsPutRequestBody.AccessMethodsPutRequestBody_comments>(global::Tillor.Generated.Orgs.Item.AccessMethods.Item.AccessMethodsPutRequestBody.AccessMethodsPutRequestBody_comments.CreateFromDiscriminatorValue); } },
-                { "customFields", n => { CustomFields = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.AccessMethods.Item.AccessMethodsPutRequestBody_customFields>(global::Tillor.Generated.Orgs.Item.AccessMethods.Item.AccessMethodsPutRequestBody_customFields.CreateFromDiscriminatorValue); } },
+                { "customFields", n => { CustomFields = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "doNotAutoExtend", n => { DoNotAutoExtend = n.GetBoolValue(); } },
                 { "model", n => { Model = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.AccessMethods.Item.AccessMethodsPutRequestBody.AccessMethodsPutRequestBody_model>(global::Tillor.Generated.Orgs.Item.AccessMethods.Item.AccessMethodsPutRequestBody.AccessMethodsPutRequestBody_model.CreateFromDiscriminatorValue); } },
                 { "periodFrom", n => { PeriodFrom = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.AccessMethods.Item.AccessMethodsPutRequestBody.AccessMethodsPutRequestBody_periodFrom>(global::Tillor.Generated.Orgs.Item.AccessMethods.Item.AccessMethodsPutRequestBody.AccessMethodsPutRequestBody_periodFrom.CreateFromDiscriminatorValue); } },
@@ -124,7 +124,7 @@ namespace Tillor.Generated.Orgs.Item.AccessMethods.Item
             writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.AccessMethods.Item.AccessMethodsPutRequestBody.AccessMethodsPutRequestBody_brand>("brand", Brand);
             writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.AccessMethods.Item.AccessMethodsPutRequestBody.AccessMethodsPutRequestBody_color>("color", Color);
             writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.AccessMethods.Item.AccessMethodsPutRequestBody.AccessMethodsPutRequestBody_comments>("comments", Comments);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.AccessMethods.Item.AccessMethodsPutRequestBody_customFields>("customFields", CustomFields);
+            writer.WriteObjectValue<UntypedNode>("customFields", global::Tillor.TillorJson.ToNode(CustomFields));
             writer.WriteBoolValue("doNotAutoExtend", DoNotAutoExtend);
             writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.AccessMethods.Item.AccessMethodsPutRequestBody.AccessMethodsPutRequestBody_model>("model", Model);
             writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.AccessMethods.Item.AccessMethodsPutRequestBody.AccessMethodsPutRequestBody_periodFrom>("periodFrom", PeriodFrom);

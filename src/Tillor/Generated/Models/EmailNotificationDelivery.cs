@@ -17,10 +17,10 @@ namespace Tillor.Generated.Models
         /// <summary>The attachments property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? Attachments { get; set; }
+        public global::System.Text.Json.JsonElement? Attachments { get; set; }
 #nullable restore
 #else
-        public UntypedNode Attachments { get; set; }
+        public global::System.Text.Json.JsonElement? Attachments { get; set; }
 #endif
         /// <summary>The body property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -133,7 +133,7 @@ namespace Tillor.Generated.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "attachments", n => { Attachments = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "attachments", n => { Attachments = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "body", n => { Body = n.GetStringValue(); } },
                 { "clickedAt", n => { ClickedAt = n.GetDateTimeOffsetValue(); } },
                 { "createdAt", n => { CreatedAt = n.GetDateTimeOffsetValue(); } },
@@ -159,7 +159,7 @@ namespace Tillor.Generated.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteObjectValue<UntypedNode>("attachments", Attachments);
+            writer.WriteObjectValue<UntypedNode>("attachments", global::Tillor.TillorJson.ToNode(Attachments));
             writer.WriteStringValue("body", Body);
             writer.WriteDateTimeOffsetValue("clickedAt", ClickedAt);
             writer.WriteDateTimeOffsetValue("createdAt", CreatedAt);

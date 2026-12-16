@@ -59,10 +59,10 @@ namespace Tillor.Generated.Orgs.Item.Contacts
         /// <summary>The email property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? Email { get; set; }
+        public global::System.Text.Json.JsonElement? Email { get; set; }
 #nullable restore
 #else
-        public UntypedNode Email { get; set; }
+        public global::System.Text.Json.JsonElement? Email { get; set; }
 #endif
         /// <summary>The firstName property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -167,7 +167,7 @@ namespace Tillor.Generated.Orgs.Item.Contacts
                 { "comments", n => { Comments = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Contacts.ContactsPostRequestBody.ContactsPostRequestBody_comments>(global::Tillor.Generated.Orgs.Item.Contacts.ContactsPostRequestBody.ContactsPostRequestBody_comments.CreateFromDiscriminatorValue); } },
                 { "country", n => { Country = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Contacts.ContactsPostRequestBody.ContactsPostRequestBody_country>(global::Tillor.Generated.Orgs.Item.Contacts.ContactsPostRequestBody.ContactsPostRequestBody_country.CreateFromDiscriminatorValue); } },
                 { "customerId", n => { CustomerId = n.GetStringValue(); } },
-                { "email", n => { Email = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "email", n => { Email = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "firstName", n => { FirstName = n.GetStringValue(); } },
                 { "identityDocumentScanId", n => { IdentityDocumentScanId = n.GetStringValue(); } },
                 { "isEmergencyContact", n => { IsEmergencyContact = n.GetBoolValue(); } },
@@ -195,7 +195,7 @@ namespace Tillor.Generated.Orgs.Item.Contacts
             writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Contacts.ContactsPostRequestBody.ContactsPostRequestBody_comments>("comments", Comments);
             writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Contacts.ContactsPostRequestBody.ContactsPostRequestBody_country>("country", Country);
             writer.WriteStringValue("customerId", CustomerId);
-            writer.WriteObjectValue<UntypedNode>("email", Email);
+            writer.WriteObjectValue<UntypedNode>("email", global::Tillor.TillorJson.ToNode(Email));
             writer.WriteStringValue("firstName", FirstName);
             writer.WriteStringValue("identityDocumentScanId", IdentityDocumentScanId);
             writer.WriteBoolValue("isEmergencyContact", IsEmergencyContact);

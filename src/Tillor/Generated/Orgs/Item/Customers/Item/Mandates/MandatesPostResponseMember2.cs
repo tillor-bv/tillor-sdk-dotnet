@@ -25,10 +25,10 @@ namespace Tillor.Generated.Orgs.Item.Customers.Item.Mandates
         /// <summary>The authorizationUrl property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? AuthorizationUrl { get; set; }
+        public global::System.Text.Json.JsonElement? AuthorizationUrl { get; set; }
 #nullable restore
 #else
-        public UntypedNode AuthorizationUrl { get; set; }
+        public global::System.Text.Json.JsonElement? AuthorizationUrl { get; set; }
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Tillor.Generated.Orgs.Item.Customers.Item.Mandates.MandatesPostResponseMember2"/> and sets the default values.
@@ -56,7 +56,7 @@ namespace Tillor.Generated.Orgs.Item.Customers.Item.Mandates
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "agreementId", n => { AgreementId = n.GetStringValue(); } },
-                { "authorizationUrl", n => { AuthorizationUrl = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "authorizationUrl", n => { AuthorizationUrl = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
             };
         }
         /// <summary>
@@ -67,7 +67,7 @@ namespace Tillor.Generated.Orgs.Item.Customers.Item.Mandates
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("agreementId", AgreementId);
-            writer.WriteObjectValue<UntypedNode>("authorizationUrl", AuthorizationUrl);
+            writer.WriteObjectValue<UntypedNode>("authorizationUrl", global::Tillor.TillorJson.ToNode(AuthorizationUrl));
             writer.WriteAdditionalData(AdditionalData);
         }
     }

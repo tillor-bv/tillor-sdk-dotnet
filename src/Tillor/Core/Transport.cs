@@ -80,6 +80,8 @@ internal sealed class TillorRequestContext : IRequestOption
     public required TillorCredentials Credentials { get; init; }
     public TimeSpan? Timeout { get; init; }
     public int? MaxRetries { get; init; }
+    /// <summary>The serialized query string (without '?'); Kiota gets no query parameters of its own.</summary>
+    public string? Query { get; init; }
 }
 
 /// <summary>Caches provider tokens per provider and organization, and shares one refresh between callers.</summary>
@@ -145,13 +147,15 @@ internal sealed class TillorHandler : DelegatingHandler
     {
         var ctx = request.GetRequestOption<TillorRequestContext>();
         var method = request.Method.Method;
+        // RedirectHandler sends every hop through here: only the API's own origin gets credentials.
+        var trusted = Uri.Compare(request.RequestUri!, _apiBase, UriComponents.SchemeAndServer, UriFormat.Unescaped, StringComparison.OrdinalIgnoreCase) == 0;
+        if (trusted && ctx?.Query is { Length: > 0 } query && string.IsNullOrEmpty(request.RequestUri!.Query))
+            request.RequestUri = new Uri(request.RequestUri.GetLeftPart(UriPartial.Path) + "?" + query);
         var url = request.RequestUri!;
         var org = ctx?.OrganizationId;
         var maxRetries = ctx is { Retryable: true } ? ctx.MaxRetries ?? _retry.MaxRetries : 0;
         var timeout = ctx?.Timeout ?? _timeout;
         var refreshed = false;
-        // RedirectHandler sends every hop through here: only the API's own origin gets credentials.
-        var trusted = Uri.Compare(url, _apiBase, UriComponents.SchemeAndServer, UriFormat.Unescaped, StringComparison.OrdinalIgnoreCase) == 0;
 
         for (var attempt = 0; ; attempt++)
         {

@@ -12,7 +12,7 @@ namespace Tillor.Tests;
 /// <summary>A local HTTP server that records requests and answers with a handler.</summary>
 public sealed class MockServer : IDisposable
 {
-    public sealed record Seen(string Method, string Path, System.Collections.Specialized.NameValueCollection Query, WebHeaderCollection Headers, string Body);
+    public sealed record Seen(string Method, string Path, System.Collections.Specialized.NameValueCollection Query, WebHeaderCollection Headers, string Body, string RawUrl = "");
 
     private readonly HttpListener _listener = new();
     public ConcurrentQueue<Seen> Requests { get; } = new();
@@ -44,7 +44,7 @@ public sealed class MockServer : IDisposable
             HttpListenerContext ctx;
             try { ctx = await _listener.GetContextAsync(); } catch { return; }
             using var reader = new StreamReader(ctx.Request.InputStream, Encoding.UTF8);
-            var seen = new Seen(ctx.Request.HttpMethod, ctx.Request.Url!.AbsolutePath, ctx.Request.QueryString, (WebHeaderCollection)ctx.Request.Headers, await reader.ReadToEndAsync());
+            var seen = new Seen(ctx.Request.HttpMethod, ctx.Request.Url!.AbsolutePath, ctx.Request.QueryString, (WebHeaderCollection)ctx.Request.Headers, await reader.ReadToEndAsync(), ctx.Request.RawUrl ?? "");
             Requests.Enqueue(seen);
             var answer = Handler(seen);
             if (answer is null) continue; // never answer: lets a timeout happen
@@ -257,5 +257,80 @@ public sealed class SmokeTests : IDisposable
         var hop = Assert.Single(storage.Requests);
         Assert.Null(hop.Headers["Authorization"]);
         Assert.Null(hop.Headers["x-api-key"]);
+    }
+
+    private static string RawQuery(MockServer.Seen seen) => seen.RawUrl.Contains('?') ? seen.RawUrl[(seen.RawUrl.IndexOf('?') + 1)..] : "";
+
+    [Fact]
+    public async Task Sends_a_metadata_filter_in_bracket_notation()
+    {
+        _server.Handler = _ => (200, $"{{\"items\":[],\"meta\":{Meta(1, 1)}}}", null);
+        await Client().PaymentGroups.PageAsync(new()
+        {
+            Limit = 5,
+            SortBy = Tillor.Generated.Orgs.Item.PaymentGroups.GetSortByQueryParameterType.CreatedAt,
+            Metadata = new Dictionary<string, object?> { ["externalShiftId"] = "shift 7" },
+        });
+        Assert.Equal("limit=5&sortBy=createdAt&metadata[externalShiftId]=shift%207", RawQuery(Assert.Single(_server.Requests)));
+    }
+
+    [Fact]
+    public async Task Sends_in_filters_date_ranges_include_lists_and_null()
+    {
+        _server.Handler = _ => (200, $"{{\"items\":[],\"meta\":{Meta(1, 1)}}}", null);
+        await Client().PaymentGroups.PageAsync(new()
+        {
+            Include = [GetIncludeQueryParameterType.Invoice, GetIncludeQueryParameterType.Payments],
+            Status = Filter.In("OPEN", "ASSIGNED"),
+            CreatedAt = Filter.Range(new DateTimeOffset(2026, 1, 1, 0, 0, 0, TimeSpan.Zero), new DateTimeOffset(2026, 2, 1, 12, 0, 0, TimeSpan.FromHours(1))),
+            InvoiceId = Filter.Null,
+            Name = new[] { "a", "b" },
+        });
+        Assert.Equal(
+            "include=invoice&include=payments&invoiceId=null&status[in][0]=OPEN&status[in][1]=ASSIGNED"
+            + "&createdAt[from]=2026-01-01T00%3A00%3A00.000Z&createdAt[to]=2026-02-01T11%3A00%3A00.000Z&name=a&name=b",
+            RawQuery(Assert.Single(_server.Requests)));
+    }
+
+    [Fact]
+    public async Task Refuses_a_filter_it_cannot_send()
+    {
+        var error = await Assert.ThrowsAsync<TillorConfigurationException>(() => Client().PaymentGroups.PageAsync(new() { Status = Filter.In() }));
+        Assert.Contains("'status'", error.Message);
+        Assert.Contains("empty list", error.Message);
+        Assert.Empty(_server.Requests);
+        await Assert.ThrowsAsync<TillorConfigurationException>(() => Client().PaymentGroups.PageAsync(new() { Metadata = new Dictionary<string, object?> { ["a[b]"] = "x" } }));
+    }
+
+    [Fact]
+    public async Task Returns_free_json_as_a_JsonElement_and_writes_it_back()
+    {
+        _server.Handler = _ => (200, "{\"id\":\"pg_1\",\"metadata\":{\"externalShiftId\":\"s1\",\"tries\":3,\"tags\":[\"a\"]},\"extra\":{\"x\":1}}", null);
+        var group = await Client().PaymentGroups.GetAsync("pg_1");
+        var metadata = Assert.IsType<System.Text.Json.JsonElement>(group.Metadata);
+        Assert.Equal("s1", metadata.GetProperty("externalShiftId").GetString());
+        Assert.Equal(3, metadata.GetProperty("tries").GetInt32());
+        Assert.Equal("a", metadata.GetProperty("tags")[0].GetString());
+        var extra = Assert.IsType<System.Text.Json.JsonElement>(group.AdditionalData["extra"]);
+        Assert.Equal(1, extra.GetProperty("x").GetInt32());
+
+        _server.Handler = _ => (200, "{\"id\":\"pg_2\"}", null);
+        await Client().PaymentGroups.CreateAsync(new Tillor.Generated.Orgs.Item.PaymentGroups.PaymentGroupsPostRequestBody
+        {
+            Name = "Shift",
+            Metadata = System.Text.Json.JsonSerializer.SerializeToElement(new Dictionary<string, object> { ["externalShiftId"] = "s2" }),
+        });
+        Assert.Contains("\"metadata\":{\"externalShiftId\":\"s2\"}", _server.Requests.Last().Body);
+    }
+
+    [Theory]
+    [InlineData("/api")]
+    [InlineData("/api/")]
+    public async Task Accepts_a_base_url_with_a_path(string path)
+    {
+        _server.Handler = _ => (200, "{\"id\":\"pg_1\"}", null);
+        var tillor = new TillorClient(new TillorOptions { ApiKey = "k", Organization = "o", BaseUrl = new Uri(_server.BaseUrl + path), Retry = Fast });
+        await tillor.PaymentGroups.GetAsync("pg_1");
+        Assert.Equal("/api/orgs/o/payment-groups/pg_1", Assert.Single(_server.Requests).Path);
     }
 }

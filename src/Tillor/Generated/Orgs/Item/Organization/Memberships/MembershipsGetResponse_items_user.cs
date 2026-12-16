@@ -74,10 +74,10 @@ namespace Tillor.Generated.Orgs.Item.Organization.Memberships
         /// <summary>The notificationSettings property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? NotificationSettings { get; set; }
+        public global::System.Text.Json.JsonElement? NotificationSettings { get; set; }
 #nullable restore
 #else
-        public UntypedNode NotificationSettings { get; set; }
+        public global::System.Text.Json.JsonElement? NotificationSettings { get; set; }
 #endif
         /// <summary>The phone property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -98,10 +98,10 @@ namespace Tillor.Generated.Orgs.Item.Organization.Memberships
         /// <summary>The settings property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? Settings { get; set; }
+        public global::System.Text.Json.JsonElement? Settings { get; set; }
 #nullable restore
 #else
-        public UntypedNode Settings { get; set; }
+        public global::System.Text.Json.JsonElement? Settings { get; set; }
 #endif
         /// <summary>The updatedAt property</summary>
         public DateTimeOffset? UpdatedAt { get; set; }
@@ -140,10 +140,10 @@ namespace Tillor.Generated.Orgs.Item.Organization.Memberships
                 { "image", n => { Image = n.GetStringValue(); } },
                 { "locale", n => { Locale = n.GetStringValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
-                { "notificationSettings", n => { NotificationSettings = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "notificationSettings", n => { NotificationSettings = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "phone", n => { Phone = n.GetStringValue(); } },
                 { "role", n => { Role = n.GetStringValue(); } },
-                { "settings", n => { Settings = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "settings", n => { Settings = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "updatedAt", n => { UpdatedAt = n.GetDateTimeOffsetValue(); } },
             };
         }
@@ -164,10 +164,10 @@ namespace Tillor.Generated.Orgs.Item.Organization.Memberships
             writer.WriteStringValue("image", Image);
             writer.WriteStringValue("locale", Locale);
             writer.WriteStringValue("name", Name);
-            writer.WriteObjectValue<UntypedNode>("notificationSettings", NotificationSettings);
+            writer.WriteObjectValue<UntypedNode>("notificationSettings", global::Tillor.TillorJson.ToNode(NotificationSettings));
             writer.WriteStringValue("phone", Phone);
             writer.WriteStringValue("role", Role);
-            writer.WriteObjectValue<UntypedNode>("settings", Settings);
+            writer.WriteObjectValue<UntypedNode>("settings", global::Tillor.TillorJson.ToNode(Settings));
             writer.WriteDateTimeOffsetValue("updatedAt", UpdatedAt);
             writer.WriteAdditionalData(AdditionalData);
         }

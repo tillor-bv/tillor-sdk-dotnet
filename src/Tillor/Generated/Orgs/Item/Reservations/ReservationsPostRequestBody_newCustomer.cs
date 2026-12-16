@@ -57,10 +57,10 @@ namespace Tillor.Generated.Orgs.Item.Reservations
         /// <summary>The customFields property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.Reservations.ReservationsPostRequestBody_newCustomer_customFields? CustomFields { get; set; }
+        public global::System.Text.Json.JsonElement? CustomFields { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.Reservations.ReservationsPostRequestBody_newCustomer_customFields CustomFields { get; set; }
+        public global::System.Text.Json.JsonElement? CustomFields { get; set; }
 #endif
         /// <summary>The displayId property</summary>
         public int? DisplayId { get; set; }
@@ -194,7 +194,7 @@ namespace Tillor.Generated.Orgs.Item.Reservations
                 { "consentToCommunications", n => { ConsentToCommunications = n.GetBoolValue(); } },
                 { "consentToMarketing", n => { ConsentToMarketing = n.GetBoolValue(); } },
                 { "country", n => { Country = n.GetStringValue(); } },
-                { "customFields", n => { CustomFields = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Reservations.ReservationsPostRequestBody_newCustomer_customFields>(global::Tillor.Generated.Orgs.Item.Reservations.ReservationsPostRequestBody_newCustomer_customFields.CreateFromDiscriminatorValue); } },
+                { "customFields", n => { CustomFields = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "customerType", n => { CustomerType = n.GetEnumValue<global::Tillor.Generated.Orgs.Item.Reservations.ReservationsPostRequestBody_newCustomer_customerType>(); } },
                 { "displayId", n => { DisplayId = n.GetIntValue(); } },
                 { "email", n => { Email = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Reservations.ReservationsPostRequestBody_newCustomer.ReservationsPostRequestBody_newCustomer_email>(global::Tillor.Generated.Orgs.Item.Reservations.ReservationsPostRequestBody_newCustomer.ReservationsPostRequestBody_newCustomer_email.CreateFromDiscriminatorValue); } },
@@ -226,7 +226,7 @@ namespace Tillor.Generated.Orgs.Item.Reservations
             writer.WriteBoolValue("consentToCommunications", ConsentToCommunications);
             writer.WriteBoolValue("consentToMarketing", ConsentToMarketing);
             writer.WriteStringValue("country", Country);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Reservations.ReservationsPostRequestBody_newCustomer_customFields>("customFields", CustomFields);
+            writer.WriteObjectValue<UntypedNode>("customFields", global::Tillor.TillorJson.ToNode(CustomFields));
             writer.WriteEnumValue<global::Tillor.Generated.Orgs.Item.Reservations.ReservationsPostRequestBody_newCustomer_customerType>("customerType", CustomerType);
             writer.WriteIntValue("displayId", DisplayId);
             writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Reservations.ReservationsPostRequestBody_newCustomer.ReservationsPostRequestBody_newCustomer_email>("email", Email);

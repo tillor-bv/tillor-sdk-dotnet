@@ -51,10 +51,10 @@ namespace Tillor.Generated.Orgs.Item.AccessMethods
         /// <summary>The customFields property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.AccessMethods.AccessMethodsPostRequestBody_customFields? CustomFields { get; set; }
+        public global::System.Text.Json.JsonElement? CustomFields { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.AccessMethods.AccessMethodsPostRequestBody_customFields CustomFields { get; set; }
+        public global::System.Text.Json.JsonElement? CustomFields { get; set; }
 #endif
         /// <summary>The doNotAutoExtend property</summary>
         public bool? DoNotAutoExtend { get; set; }
@@ -129,7 +129,7 @@ namespace Tillor.Generated.Orgs.Item.AccessMethods
                 { "brand", n => { Brand = n.GetStringValue(); } },
                 { "color", n => { Color = n.GetStringValue(); } },
                 { "comments", n => { Comments = n.GetStringValue(); } },
-                { "customFields", n => { CustomFields = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.AccessMethods.AccessMethodsPostRequestBody_customFields>(global::Tillor.Generated.Orgs.Item.AccessMethods.AccessMethodsPostRequestBody_customFields.CreateFromDiscriminatorValue); } },
+                { "customFields", n => { CustomFields = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "customerId", n => { CustomerId = n.GetStringValue(); } },
                 { "doNotAutoExtend", n => { DoNotAutoExtend = n.GetBoolValue(); } },
                 { "model", n => { Model = n.GetStringValue(); } },
@@ -154,7 +154,7 @@ namespace Tillor.Generated.Orgs.Item.AccessMethods
             writer.WriteStringValue("brand", Brand);
             writer.WriteStringValue("color", Color);
             writer.WriteStringValue("comments", Comments);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.AccessMethods.AccessMethodsPostRequestBody_customFields>("customFields", CustomFields);
+            writer.WriteObjectValue<UntypedNode>("customFields", global::Tillor.TillorJson.ToNode(CustomFields));
             writer.WriteStringValue("customerId", CustomerId);
             writer.WriteBoolValue("doNotAutoExtend", DoNotAutoExtend);
             writer.WriteStringValue("model", Model);

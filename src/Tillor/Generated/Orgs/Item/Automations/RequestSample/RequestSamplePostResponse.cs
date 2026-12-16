@@ -17,10 +17,10 @@ namespace Tillor.Generated.Orgs.Item.Automations.RequestSample
         /// <summary>The data property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? Data { get; set; }
+        public global::System.Text.Json.JsonElement? Data { get; set; }
 #nullable restore
 #else
-        public UntypedNode Data { get; set; }
+        public global::System.Text.Json.JsonElement? Data { get; set; }
 #endif
         /// <summary>The status property</summary>
         public int? Status { get; set; }
@@ -49,7 +49,7 @@ namespace Tillor.Generated.Orgs.Item.Automations.RequestSample
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "data", n => { Data = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "data", n => { Data = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "status", n => { Status = n.GetIntValue(); } },
             };
         }
@@ -60,7 +60,7 @@ namespace Tillor.Generated.Orgs.Item.Automations.RequestSample
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteObjectValue<UntypedNode>("data", Data);
+            writer.WriteObjectValue<UntypedNode>("data", global::Tillor.TillorJson.ToNode(Data));
             writer.WriteIntValue("status", Status);
             writer.WriteAdditionalData(AdditionalData);
         }

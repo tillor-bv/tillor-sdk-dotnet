@@ -43,10 +43,10 @@ namespace Tillor.Generated.Orgs.Item.StaffGroups
         /// <summary>The permissionOverrides property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? PermissionOverrides { get; set; }
+        public global::System.Text.Json.JsonElement? PermissionOverrides { get; set; }
 #nullable restore
 #else
-        public UntypedNode PermissionOverrides { get; set; }
+        public global::System.Text.Json.JsonElement? PermissionOverrides { get; set; }
 #endif
         /// <summary>The updatedAt property</summary>
         public DateTimeOffset? UpdatedAt { get; set; }
@@ -79,7 +79,7 @@ namespace Tillor.Generated.Orgs.Item.StaffGroups
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "members", n => { Members = n.GetCollectionOfObjectValues<global::Tillor.Generated.Orgs.Item.StaffGroups.StaffGroupsGetResponse_items_members>(global::Tillor.Generated.Orgs.Item.StaffGroups.StaffGroupsGetResponse_items_members.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
-                { "permissionOverrides", n => { PermissionOverrides = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "permissionOverrides", n => { PermissionOverrides = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "updatedAt", n => { UpdatedAt = n.GetDateTimeOffsetValue(); } },
             };
         }
@@ -94,7 +94,7 @@ namespace Tillor.Generated.Orgs.Item.StaffGroups
             writer.WriteStringValue("id", Id);
             writer.WriteCollectionOfObjectValues<global::Tillor.Generated.Orgs.Item.StaffGroups.StaffGroupsGetResponse_items_members>("members", Members);
             writer.WriteStringValue("name", Name);
-            writer.WriteObjectValue<UntypedNode>("permissionOverrides", PermissionOverrides);
+            writer.WriteObjectValue<UntypedNode>("permissionOverrides", global::Tillor.TillorJson.ToNode(PermissionOverrides));
             writer.WriteDateTimeOffsetValue("updatedAt", UpdatedAt);
             writer.WriteAdditionalData(AdditionalData);
         }

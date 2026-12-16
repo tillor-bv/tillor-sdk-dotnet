@@ -218398,13 +218398,6 @@
                 },
                 "required": true
               }
-            },
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "string"
-                }
-              }
             }
           },
           "400": {
@@ -218490,13 +218483,6 @@
                   "type": "string"
                 },
                 "required": true
-              }
-            },
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "string"
-                }
               }
             }
           },

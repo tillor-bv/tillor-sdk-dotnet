@@ -17,18 +17,18 @@ namespace Tillor.Generated.Orgs.Item.Automations.RequestSample
         /// <summary>The config property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.Automations.RequestSample.RequestSamplePostRequestBody_config? Config { get; set; }
+        public global::System.Text.Json.JsonElement? Config { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.Automations.RequestSample.RequestSamplePostRequestBody_config Config { get; set; }
+        public global::System.Text.Json.JsonElement? Config { get; set; }
 #endif
         /// <summary>The context property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.Automations.RequestSample.RequestSamplePostRequestBody_context? Context { get; set; }
+        public global::System.Text.Json.JsonElement? Context { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.Automations.RequestSample.RequestSamplePostRequestBody_context Context { get; set; }
+        public global::System.Text.Json.JsonElement? Context { get; set; }
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Tillor.Generated.Orgs.Item.Automations.RequestSample.RequestSamplePostRequestBody"/> and sets the default values.
@@ -55,8 +55,8 @@ namespace Tillor.Generated.Orgs.Item.Automations.RequestSample
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "config", n => { Config = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Automations.RequestSample.RequestSamplePostRequestBody_config>(global::Tillor.Generated.Orgs.Item.Automations.RequestSample.RequestSamplePostRequestBody_config.CreateFromDiscriminatorValue); } },
-                { "context", n => { Context = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Automations.RequestSample.RequestSamplePostRequestBody_context>(global::Tillor.Generated.Orgs.Item.Automations.RequestSample.RequestSamplePostRequestBody_context.CreateFromDiscriminatorValue); } },
+                { "config", n => { Config = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
+                { "context", n => { Context = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
             };
         }
         /// <summary>
@@ -66,8 +66,8 @@ namespace Tillor.Generated.Orgs.Item.Automations.RequestSample
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Automations.RequestSample.RequestSamplePostRequestBody_config>("config", Config);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Automations.RequestSample.RequestSamplePostRequestBody_context>("context", Context);
+            writer.WriteObjectValue<UntypedNode>("config", global::Tillor.TillorJson.ToNode(Config));
+            writer.WriteObjectValue<UntypedNode>("context", global::Tillor.TillorJson.ToNode(Context));
             writer.WriteAdditionalData(AdditionalData);
         }
     }

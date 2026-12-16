@@ -59,10 +59,10 @@ namespace Tillor.Generated.Orgs.Item.Customers.Item.Invoices
         /// <summary>The customFields property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? CustomFields { get; set; }
+        public global::System.Text.Json.JsonElement? CustomFields { get; set; }
 #nullable restore
 #else
-        public UntypedNode CustomFields { get; set; }
+        public global::System.Text.Json.JsonElement? CustomFields { get; set; }
 #endif
         /// <summary>The displayId property</summary>
         public double? DisplayId { get; set; }
@@ -117,10 +117,10 @@ namespace Tillor.Generated.Orgs.Item.Customers.Item.Invoices
         /// <summary>The metadata property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? Metadata { get; set; }
+        public global::System.Text.Json.JsonElement? Metadata { get; set; }
 #nullable restore
 #else
-        public UntypedNode Metadata { get; set; }
+        public global::System.Text.Json.JsonElement? Metadata { get; set; }
 #endif
         /// <summary>The notes property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -215,7 +215,7 @@ namespace Tillor.Generated.Orgs.Item.Customers.Item.Invoices
                 { "consentToMarketing", n => { ConsentToMarketing = n.GetBoolValue(); } },
                 { "country", n => { Country = n.GetStringValue(); } },
                 { "createdAt", n => { CreatedAt = n.GetDateTimeOffsetValue(); } },
-                { "customFields", n => { CustomFields = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "customFields", n => { CustomFields = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "customerType", n => { CustomerType = n.GetEnumValue<global::Tillor.Generated.Orgs.Item.Customers.Item.Invoices.InvoicesPatchResponse_customerType>(); } },
                 { "displayId", n => { DisplayId = n.GetDoubleValue(); } },
                 { "email", n => { Email = n.GetStringValue(); } },
@@ -224,7 +224,7 @@ namespace Tillor.Generated.Orgs.Item.Customers.Item.Invoices
                 { "invoicingSettings", n => { InvoicingSettings = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Customers.Item.Invoices.InvoicesPatchResponse_invoicingSettings>(global::Tillor.Generated.Orgs.Item.Customers.Item.Invoices.InvoicesPatchResponse_invoicingSettings.CreateFromDiscriminatorValue); } },
                 { "lastName", n => { LastName = n.GetStringValue(); } },
                 { "locale", n => { Locale = n.GetStringValue(); } },
-                { "metadata", n => { Metadata = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "metadata", n => { Metadata = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "notes", n => { Notes = n.GetStringValue(); } },
                 { "personalNumber", n => { PersonalNumber = n.GetStringValue(); } },
                 { "phone", n => { Phone = n.GetStringValue(); } },
@@ -251,7 +251,7 @@ namespace Tillor.Generated.Orgs.Item.Customers.Item.Invoices
             writer.WriteBoolValue("consentToMarketing", ConsentToMarketing);
             writer.WriteStringValue("country", Country);
             writer.WriteDateTimeOffsetValue("createdAt", CreatedAt);
-            writer.WriteObjectValue<UntypedNode>("customFields", CustomFields);
+            writer.WriteObjectValue<UntypedNode>("customFields", global::Tillor.TillorJson.ToNode(CustomFields));
             writer.WriteEnumValue<global::Tillor.Generated.Orgs.Item.Customers.Item.Invoices.InvoicesPatchResponse_customerType>("customerType", CustomerType);
             writer.WriteDoubleValue("displayId", DisplayId);
             writer.WriteStringValue("email", Email);
@@ -260,7 +260,7 @@ namespace Tillor.Generated.Orgs.Item.Customers.Item.Invoices
             writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Customers.Item.Invoices.InvoicesPatchResponse_invoicingSettings>("invoicingSettings", InvoicingSettings);
             writer.WriteStringValue("lastName", LastName);
             writer.WriteStringValue("locale", Locale);
-            writer.WriteObjectValue<UntypedNode>("metadata", Metadata);
+            writer.WriteObjectValue<UntypedNode>("metadata", global::Tillor.TillorJson.ToNode(Metadata));
             writer.WriteStringValue("notes", Notes);
             writer.WriteStringValue("personalNumber", PersonalNumber);
             writer.WriteStringValue("phone", Phone);
