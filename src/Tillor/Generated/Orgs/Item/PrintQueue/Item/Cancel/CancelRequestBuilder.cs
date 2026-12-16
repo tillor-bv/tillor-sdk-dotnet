@@ -36,7 +36,7 @@ namespace Tillor.Generated.Orgs.Item.PrintQueue.Item.Cancel
         /// <summary>
         /// Cancels a pending, scheduled, or failed print queue job so it will not be printed.
         /// </summary>
-        /// <returns>A <see cref="global::Tillor.Generated.Models.PrintQueueJobWithRelationsForCancelPrintQueueJob"/></returns>
+        /// <returns>A <see cref="global::Tillor.Generated.Models.PrintQueueJobWithRelationsForCancel"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::Tillor.Generated.Models.TillorError">When receiving a 400 status code</exception>
@@ -52,11 +52,11 @@ namespace Tillor.Generated.Orgs.Item.PrintQueue.Item.Cancel
         /// <exception cref="global::Tillor.Generated.Models.TillorError">When receiving a 503 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Tillor.Generated.Models.PrintQueueJobWithRelationsForCancelPrintQueueJob?> PostAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Tillor.Generated.Models.PrintQueueJobWithRelationsForCancel?> PostAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Tillor.Generated.Models.PrintQueueJobWithRelationsForCancelPrintQueueJob> PostAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Tillor.Generated.Models.PrintQueueJobWithRelationsForCancel> PostAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToPostRequestInformation(requestConfiguration);
@@ -74,7 +74,7 @@ namespace Tillor.Generated.Orgs.Item.PrintQueue.Item.Cancel
                 { "500", global::Tillor.Generated.Models.TillorError.CreateFromDiscriminatorValue },
                 { "503", global::Tillor.Generated.Models.TillorError.CreateFromDiscriminatorValue },
             };
-            return await RequestAdapter.SendAsync<global::Tillor.Generated.Models.PrintQueueJobWithRelationsForCancelPrintQueueJob>(requestInfo, global::Tillor.Generated.Models.PrintQueueJobWithRelationsForCancelPrintQueueJob.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+            return await RequestAdapter.SendAsync<global::Tillor.Generated.Models.PrintQueueJobWithRelationsForCancel>(requestInfo, global::Tillor.Generated.Models.PrintQueueJobWithRelationsForCancel.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// Cancels a pending, scheduled, or failed print queue job so it will not be printed.

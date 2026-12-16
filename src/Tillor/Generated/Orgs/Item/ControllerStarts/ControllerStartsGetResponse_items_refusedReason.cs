@@ -20,9 +20,37 @@ namespace Tillor.Generated.Orgs.Item.ControllerStarts
         #pragma warning disable CS1591
         INSUFFICIENT_BALANCE,
         #pragma warning restore CS1591
+        [EnumMember(Value = "NOT_ALLOWED_HERE")]
+        #pragma warning disable CS1591
+        NOT_ALLOWED_HERE,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "NO_CUSTOMER")]
+        #pragma warning disable CS1591
+        NO_CUSTOMER,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "TAG_BLOCKED")]
+        #pragma warning disable CS1591
+        TAG_BLOCKED,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "TAG_EXPIRED")]
+        #pragma warning disable CS1591
+        TAG_EXPIRED,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "TAG_NOT_PROVISIONED")]
+        #pragma warning disable CS1591
+        TAG_NOT_PROVISIONED,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "TAG_NOT_YET_ACTIVE")]
+        #pragma warning disable CS1591
+        TAG_NOT_YET_ACTIVE,
+        #pragma warning restore CS1591
         [EnumMember(Value = "UNAUTHORIZED")]
         #pragma warning disable CS1591
         UNAUTHORIZED,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "WRONG_CREDENTIAL")]
+        #pragma warning disable CS1591
+        WRONG_CREDENTIAL,
         #pragma warning restore CS1591
         [EnumMember(Value = "openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464")]
         #pragma warning disable CS1591

@@ -36,7 +36,7 @@ namespace Tillor.Generated.Orgs.Item.Terrains.Import
         /// <summary>
         /// Imports terrain data from an XLSX file and upserts changes. Creates new terrains or updates existing ones based on ID (primary) or name (fallback). Only requires ID or name column, all other fields are optional.
         /// </summary>
-        /// <returns>A <see cref="global::Tillor.Generated.Models.ImportXlsx"/></returns>
+        /// <returns>A <see cref="global::Tillor.Generated.Models.ImportMeters"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -53,11 +53,11 @@ namespace Tillor.Generated.Orgs.Item.Terrains.Import
         /// <exception cref="global::Tillor.Generated.Models.TillorError">When receiving a 503 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Tillor.Generated.Models.ImportXlsx?> PostAsync(MultipartBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Tillor.Generated.Models.ImportMeters?> PostAsync(MultipartBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Tillor.Generated.Models.ImportXlsx> PostAsync(MultipartBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Tillor.Generated.Models.ImportMeters> PostAsync(MultipartBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
@@ -76,7 +76,7 @@ namespace Tillor.Generated.Orgs.Item.Terrains.Import
                 { "500", global::Tillor.Generated.Models.TillorError.CreateFromDiscriminatorValue },
                 { "503", global::Tillor.Generated.Models.TillorError.CreateFromDiscriminatorValue },
             };
-            return await RequestAdapter.SendAsync<global::Tillor.Generated.Models.ImportXlsx>(requestInfo, global::Tillor.Generated.Models.ImportXlsx.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+            return await RequestAdapter.SendAsync<global::Tillor.Generated.Models.ImportMeters>(requestInfo, global::Tillor.Generated.Models.ImportMeters.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// Imports terrain data from an XLSX file and upserts changes. Creates new terrains or updates existing ones based on ID (primary) or name (fallback). Only requires ID or name column, all other fields are optional.

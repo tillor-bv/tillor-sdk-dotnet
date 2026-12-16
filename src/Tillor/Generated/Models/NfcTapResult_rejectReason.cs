@@ -16,5 +16,29 @@ namespace Tillor.Generated.Models
         #pragma warning disable CS1591
         No_customer,
         #pragma warning restore CS1591
+        [EnumMember(Value = "not_allowed_here")]
+        #pragma warning disable CS1591
+        Not_allowed_here,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "tag_blocked")]
+        #pragma warning disable CS1591
+        Tag_blocked,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "tag_expired")]
+        #pragma warning disable CS1591
+        Tag_expired,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "tag_not_provisioned")]
+        #pragma warning disable CS1591
+        Tag_not_provisioned,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "tag_not_yet_active")]
+        #pragma warning disable CS1591
+        Tag_not_yet_active,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "wrong_credential")]
+        #pragma warning disable CS1591
+        Wrong_credential,
+        #pragma warning restore CS1591
     }
 }

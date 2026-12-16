@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.0 (2026-12-16)
+
+- Sync with API spec 51932578898f (info.version 1.0.0).
+- Breaking: 306 change(s) found by oasdiff and in the SDK names, e.g. GET /orgs/{organizationId}/controller-starts: added the new `NOT_ALLOWED_HERE` enum value to the `items/items/refusedReason` response property for the response status `200`.
+
 ## 0.4.0 (2026-12-16)
 
 - Sync with API spec fbc82412b2ce (info.version 1.0.0).

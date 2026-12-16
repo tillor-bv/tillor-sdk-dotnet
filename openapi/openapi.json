@@ -19581,6 +19581,477 @@
         ],
         "type": "object"
       },
+      "DeleteWalletPassBackground": {
+        "properties": {
+          "accessPointLocation": {
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "allTasksViewDefinition": {
+            "additionalProperties": {},
+            "type": "object"
+          },
+          "autoGenerateUtilityInvoicesMinimumAmount": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "autoPrintIdentityDocumentScanOnLink": {
+            "type": "boolean"
+          },
+          "autoPrintInvoiceOnPaid": {
+            "type": "boolean"
+          },
+          "cashPaymentMaxAmount": {
+            "type": "number"
+          },
+          "customerPortalEnabled": {
+            "type": "boolean"
+          },
+          "defaultCountry": {
+            "type": "string"
+          },
+          "defaultManualBankTransferReminder": {
+            "type": "boolean"
+          },
+          "emailFrom": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "featureFlags": {
+            "properties": {
+              "lprAccessMethods": {
+                "type": "boolean"
+              },
+              "nfcAccessMethods": {
+                "type": "boolean"
+              },
+              "pinCodeAccessMethods": {
+                "type": "boolean"
+              },
+              "qrCodeAccessMethods": {
+                "type": "boolean"
+              },
+              "sendRealEmailsOutsideProduction": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "lprAccessMethods",
+              "nfcAccessMethods",
+              "pinCodeAccessMethods",
+              "qrCodeAccessMethods",
+              "sendRealEmailsOutsideProduction"
+            ],
+            "type": "object"
+          },
+          "headerColor": {
+            "type": "string"
+          },
+          "invoiceDueDateDays": {
+            "type": "number"
+          },
+          "invoiceItemsPerPage": {
+            "type": "number"
+          },
+          "invoicePdfShowGeneralTerms": {
+            "type": "boolean"
+          },
+          "invoicePrintTimingByChannel": {
+            "$ref": "#/components/schemas/DeleteWalletPassBackgroundInvoicePrintTimingByChannel"
+          },
+          "invoiceShowLineItemTaxDropdown": {
+            "type": "boolean"
+          },
+          "invoiceShowTaxTable": {
+            "type": "boolean"
+          },
+          "lprExitGraceDays": {
+            "type": "number"
+          },
+          "lprExitGraceEnabled": {
+            "type": "boolean"
+          },
+          "mapBearing": {
+            "type": "number"
+          },
+          "mapCenter": {
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "type": "array"
+          },
+          "nativeDeviceSounds": {
+            "properties": {
+              "batteryLow": {
+                "type": "string"
+              },
+              "birthday": {
+                "type": "string"
+              },
+              "invoicePaid": {
+                "type": "string"
+              },
+              "nfcFail": {
+                "type": "string"
+              },
+              "nfcSuccess": {
+                "type": "string"
+              },
+              "pdfReceived": {
+                "type": "string"
+              },
+              "updateComplete": {
+                "type": "string"
+              }
+            },
+            "type": "object"
+          },
+          "nfcTopUpProductId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "occupationRentPeriods": {
+            "items": {
+              "properties": {
+                "label": {
+                  "type": "string"
+                },
+                "monthCount": {
+                  "type": "number"
+                },
+                "roundToNextPeriod": {
+                  "type": "boolean"
+                },
+                "startMonth": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "monthCount",
+                "startMonth"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "openingHoursSchedule": {
+            "$ref": "#/components/schemas/DeleteWalletPassBackgroundOpeningHoursSchedule"
+          },
+          "pdfPrintingEnabled": {
+            "type": "boolean"
+          },
+          "posTopUpMaxAmount": {
+            "type": "number"
+          },
+          "primaryColor": {
+            "type": "string"
+          },
+          "printCutoffSchedule": {
+            "$ref": "#/components/schemas/DeleteWalletPassBackgroundPrintCutoffSchedule"
+          },
+          "printerIp": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "printingPausedUntil": {
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "secondaryColor": {
+            "type": "string"
+          },
+          "showOthersPaymentMethod": {
+            "type": "boolean"
+          },
+          "storeIdentityDocumentScanConnectorPackage": {
+            "type": "boolean"
+          },
+          "terrainTariffFormula": {
+            "type": "string"
+          },
+          "thermalPrinterIp": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "thermalPrinterPaperWidthMm": {
+            "enum": [
+              58,
+              80
+            ],
+            "type": "number"
+          },
+          "timeZone": {
+            "type": "string"
+          },
+          "validTaxPercentages": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array"
+          },
+          "walletPassBackgroundFocusX": {
+            "type": "number"
+          },
+          "walletPassBackgroundFocusY": {
+            "type": "number"
+          },
+          "walletPassBackgroundRevision": {
+            "type": "number"
+          },
+          "walletPassBackgroundS3Bucket": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "walletPassBackgroundS3Key": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "accessPointLocation",
+          "allTasksViewDefinition",
+          "autoGenerateUtilityInvoicesMinimumAmount",
+          "autoPrintIdentityDocumentScanOnLink",
+          "autoPrintInvoiceOnPaid",
+          "cashPaymentMaxAmount",
+          "customerPortalEnabled",
+          "defaultCountry",
+          "defaultManualBankTransferReminder",
+          "emailFrom",
+          "featureFlags",
+          "headerColor",
+          "invoiceDueDateDays",
+          "invoiceItemsPerPage",
+          "invoicePdfShowGeneralTerms",
+          "invoicePrintTimingByChannel",
+          "invoiceShowLineItemTaxDropdown",
+          "invoiceShowTaxTable",
+          "lprExitGraceDays",
+          "lprExitGraceEnabled",
+          "mapBearing",
+          "mapCenter",
+          "nativeDeviceSounds",
+          "nfcTopUpProductId",
+          "occupationRentPeriods",
+          "openingHoursSchedule",
+          "pdfPrintingEnabled",
+          "posTopUpMaxAmount",
+          "primaryColor",
+          "printCutoffSchedule",
+          "printerIp",
+          "printingPausedUntil",
+          "secondaryColor",
+          "showOthersPaymentMethod",
+          "storeIdentityDocumentScanConnectorPackage",
+          "terrainTariffFormula",
+          "thermalPrinterIp",
+          "thermalPrinterPaperWidthMm",
+          "timeZone",
+          "validTaxPercentages",
+          "walletPassBackgroundFocusX",
+          "walletPassBackgroundFocusY",
+          "walletPassBackgroundRevision",
+          "walletPassBackgroundS3Bucket",
+          "walletPassBackgroundS3Key"
+        ],
+        "type": "object"
+      },
+      "DeleteWalletPassBackgroundInvoicePrintTimingByChannel": {
+        "properties": {
+          "BANK_TRANSFER": {
+            "enum": [
+              "cutoff",
+              "immediate",
+              "off"
+            ],
+            "type": "string"
+          },
+          "MANDATE": {
+            "enum": [
+              "cutoff",
+              "immediate",
+              "off"
+            ],
+            "type": "string"
+          },
+          "MANUAL": {
+            "enum": [
+              "cutoff",
+              "immediate",
+              "off"
+            ],
+            "type": "string"
+          },
+          "ONLINE": {
+            "enum": [
+              "cutoff",
+              "immediate",
+              "off"
+            ],
+            "type": "string"
+          },
+          "TERMINAL": {
+            "enum": [
+              "cutoff",
+              "immediate",
+              "off"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "BANK_TRANSFER",
+          "MANDATE",
+          "MANUAL",
+          "ONLINE",
+          "TERMINAL"
+        ],
+        "type": "object"
+      },
+      "DeleteWalletPassBackgroundOpeningHoursSchedule": {
+        "properties": {
+          "exceptions": {
+            "items": {
+              "properties": {
+                "blocks": {
+                  "items": {
+                    "properties": {
+                      "endMinutes": {
+                        "type": "number"
+                      },
+                      "startMinutes": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "endMinutes",
+                      "startMinutes"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "from": {
+                  "type": "string"
+                },
+                "until": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "blocks",
+                "from",
+                "until"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "periods": {
+            "items": {
+              "$ref": "#/components/schemas/OpeningHoursSchedulePeriods"
+            },
+            "type": "array"
+          },
+          "weekdays": {
+            "$ref": "#/components/schemas/OpeningHoursScheduleWeekdays"
+          }
+        },
+        "required": [
+          "exceptions",
+          "periods",
+          "weekdays"
+        ],
+        "type": "object"
+      },
+      "DeleteWalletPassBackgroundPrintCutoffSchedule": {
+        "properties": {
+          "friday": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array"
+          },
+          "monday": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array"
+          },
+          "saturday": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array"
+          },
+          "sunday": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array"
+          },
+          "thursday": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array"
+          },
+          "tuesday": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array"
+          },
+          "wednesday": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "friday",
+          "monday",
+          "saturday",
+          "sunday",
+          "thursday",
+          "tuesday",
+          "wednesday"
+        ],
+        "type": "object"
+      },
       "Document": {
         "properties": {
           "contentType": {
@@ -30798,477 +31269,6 @@
         ],
         "type": "object"
       },
-      "GetOrganizationSettings": {
-        "properties": {
-          "accessPointLocation": {
-            "prefixItems": [
-              {
-                "type": "number"
-              },
-              {
-                "type": "number"
-              }
-            ],
-            "type": [
-              "array",
-              "null"
-            ]
-          },
-          "allTasksViewDefinition": {
-            "additionalProperties": {},
-            "type": "object"
-          },
-          "autoGenerateUtilityInvoicesMinimumAmount": {
-            "type": [
-              "number",
-              "null"
-            ]
-          },
-          "autoPrintIdentityDocumentScanOnLink": {
-            "type": "boolean"
-          },
-          "autoPrintInvoiceOnPaid": {
-            "type": "boolean"
-          },
-          "cashPaymentMaxAmount": {
-            "type": "number"
-          },
-          "customerPortalEnabled": {
-            "type": "boolean"
-          },
-          "defaultCountry": {
-            "type": "string"
-          },
-          "defaultManualBankTransferReminder": {
-            "type": "boolean"
-          },
-          "emailFrom": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "featureFlags": {
-            "properties": {
-              "lprAccessMethods": {
-                "type": "boolean"
-              },
-              "nfcAccessMethods": {
-                "type": "boolean"
-              },
-              "pinCodeAccessMethods": {
-                "type": "boolean"
-              },
-              "qrCodeAccessMethods": {
-                "type": "boolean"
-              },
-              "sendRealEmailsOutsideProduction": {
-                "type": "boolean"
-              }
-            },
-            "required": [
-              "lprAccessMethods",
-              "nfcAccessMethods",
-              "pinCodeAccessMethods",
-              "qrCodeAccessMethods",
-              "sendRealEmailsOutsideProduction"
-            ],
-            "type": "object"
-          },
-          "headerColor": {
-            "type": "string"
-          },
-          "invoiceDueDateDays": {
-            "type": "number"
-          },
-          "invoiceItemsPerPage": {
-            "type": "number"
-          },
-          "invoicePdfShowGeneralTerms": {
-            "type": "boolean"
-          },
-          "invoicePrintTimingByChannel": {
-            "$ref": "#/components/schemas/GetOrganizationSettingsInvoicePrintTimingByChannel"
-          },
-          "invoiceShowLineItemTaxDropdown": {
-            "type": "boolean"
-          },
-          "invoiceShowTaxTable": {
-            "type": "boolean"
-          },
-          "lprExitGraceDays": {
-            "type": "number"
-          },
-          "lprExitGraceEnabled": {
-            "type": "boolean"
-          },
-          "mapBearing": {
-            "type": "number"
-          },
-          "mapCenter": {
-            "prefixItems": [
-              {
-                "type": "number"
-              },
-              {
-                "type": "number"
-              }
-            ],
-            "type": "array"
-          },
-          "nativeDeviceSounds": {
-            "properties": {
-              "batteryLow": {
-                "type": "string"
-              },
-              "birthday": {
-                "type": "string"
-              },
-              "invoicePaid": {
-                "type": "string"
-              },
-              "nfcFail": {
-                "type": "string"
-              },
-              "nfcSuccess": {
-                "type": "string"
-              },
-              "pdfReceived": {
-                "type": "string"
-              },
-              "updateComplete": {
-                "type": "string"
-              }
-            },
-            "type": "object"
-          },
-          "nfcTopUpProductId": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "occupationRentPeriods": {
-            "items": {
-              "properties": {
-                "label": {
-                  "type": "string"
-                },
-                "monthCount": {
-                  "type": "number"
-                },
-                "roundToNextPeriod": {
-                  "type": "boolean"
-                },
-                "startMonth": {
-                  "type": "number"
-                }
-              },
-              "required": [
-                "monthCount",
-                "startMonth"
-              ],
-              "type": "object"
-            },
-            "type": "array"
-          },
-          "openingHoursSchedule": {
-            "$ref": "#/components/schemas/GetOrganizationSettingsOpeningHoursSchedule"
-          },
-          "pdfPrintingEnabled": {
-            "type": "boolean"
-          },
-          "posTopUpMaxAmount": {
-            "type": "number"
-          },
-          "primaryColor": {
-            "type": "string"
-          },
-          "printCutoffSchedule": {
-            "$ref": "#/components/schemas/GetOrganizationSettingsPrintCutoffSchedule"
-          },
-          "printerIp": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "printingPausedUntil": {
-            "format": "date-time",
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "secondaryColor": {
-            "type": "string"
-          },
-          "showOthersPaymentMethod": {
-            "type": "boolean"
-          },
-          "storeIdentityDocumentScanConnectorPackage": {
-            "type": "boolean"
-          },
-          "terrainTariffFormula": {
-            "type": "string"
-          },
-          "thermalPrinterIp": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "thermalPrinterPaperWidthMm": {
-            "enum": [
-              58,
-              80
-            ],
-            "type": "number"
-          },
-          "timeZone": {
-            "type": "string"
-          },
-          "validTaxPercentages": {
-            "items": {
-              "type": "number"
-            },
-            "type": "array"
-          },
-          "walletPassBackgroundFocusX": {
-            "type": "number"
-          },
-          "walletPassBackgroundFocusY": {
-            "type": "number"
-          },
-          "walletPassBackgroundRevision": {
-            "type": "number"
-          },
-          "walletPassBackgroundS3Bucket": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "walletPassBackgroundS3Key": {
-            "type": [
-              "string",
-              "null"
-            ]
-          }
-        },
-        "required": [
-          "accessPointLocation",
-          "allTasksViewDefinition",
-          "autoGenerateUtilityInvoicesMinimumAmount",
-          "autoPrintIdentityDocumentScanOnLink",
-          "autoPrintInvoiceOnPaid",
-          "cashPaymentMaxAmount",
-          "customerPortalEnabled",
-          "defaultCountry",
-          "defaultManualBankTransferReminder",
-          "emailFrom",
-          "featureFlags",
-          "headerColor",
-          "invoiceDueDateDays",
-          "invoiceItemsPerPage",
-          "invoicePdfShowGeneralTerms",
-          "invoicePrintTimingByChannel",
-          "invoiceShowLineItemTaxDropdown",
-          "invoiceShowTaxTable",
-          "lprExitGraceDays",
-          "lprExitGraceEnabled",
-          "mapBearing",
-          "mapCenter",
-          "nativeDeviceSounds",
-          "nfcTopUpProductId",
-          "occupationRentPeriods",
-          "openingHoursSchedule",
-          "pdfPrintingEnabled",
-          "posTopUpMaxAmount",
-          "primaryColor",
-          "printCutoffSchedule",
-          "printerIp",
-          "printingPausedUntil",
-          "secondaryColor",
-          "showOthersPaymentMethod",
-          "storeIdentityDocumentScanConnectorPackage",
-          "terrainTariffFormula",
-          "thermalPrinterIp",
-          "thermalPrinterPaperWidthMm",
-          "timeZone",
-          "validTaxPercentages",
-          "walletPassBackgroundFocusX",
-          "walletPassBackgroundFocusY",
-          "walletPassBackgroundRevision",
-          "walletPassBackgroundS3Bucket",
-          "walletPassBackgroundS3Key"
-        ],
-        "type": "object"
-      },
-      "GetOrganizationSettingsInvoicePrintTimingByChannel": {
-        "properties": {
-          "BANK_TRANSFER": {
-            "enum": [
-              "cutoff",
-              "immediate",
-              "off"
-            ],
-            "type": "string"
-          },
-          "MANDATE": {
-            "enum": [
-              "cutoff",
-              "immediate",
-              "off"
-            ],
-            "type": "string"
-          },
-          "MANUAL": {
-            "enum": [
-              "cutoff",
-              "immediate",
-              "off"
-            ],
-            "type": "string"
-          },
-          "ONLINE": {
-            "enum": [
-              "cutoff",
-              "immediate",
-              "off"
-            ],
-            "type": "string"
-          },
-          "TERMINAL": {
-            "enum": [
-              "cutoff",
-              "immediate",
-              "off"
-            ],
-            "type": "string"
-          }
-        },
-        "required": [
-          "BANK_TRANSFER",
-          "MANDATE",
-          "MANUAL",
-          "ONLINE",
-          "TERMINAL"
-        ],
-        "type": "object"
-      },
-      "GetOrganizationSettingsOpeningHoursSchedule": {
-        "properties": {
-          "exceptions": {
-            "items": {
-              "properties": {
-                "blocks": {
-                  "items": {
-                    "properties": {
-                      "endMinutes": {
-                        "type": "number"
-                      },
-                      "startMinutes": {
-                        "type": "number"
-                      }
-                    },
-                    "required": [
-                      "endMinutes",
-                      "startMinutes"
-                    ],
-                    "type": "object"
-                  },
-                  "type": "array"
-                },
-                "from": {
-                  "type": "string"
-                },
-                "until": {
-                  "type": "string"
-                }
-              },
-              "required": [
-                "blocks",
-                "from",
-                "until"
-              ],
-              "type": "object"
-            },
-            "type": "array"
-          },
-          "periods": {
-            "items": {
-              "$ref": "#/components/schemas/OpeningHoursSchedulePeriods"
-            },
-            "type": "array"
-          },
-          "weekdays": {
-            "$ref": "#/components/schemas/OpeningHoursScheduleWeekdays"
-          }
-        },
-        "required": [
-          "exceptions",
-          "periods",
-          "weekdays"
-        ],
-        "type": "object"
-      },
-      "GetOrganizationSettingsPrintCutoffSchedule": {
-        "properties": {
-          "friday": {
-            "items": {
-              "type": "number"
-            },
-            "type": "array"
-          },
-          "monday": {
-            "items": {
-              "type": "number"
-            },
-            "type": "array"
-          },
-          "saturday": {
-            "items": {
-              "type": "number"
-            },
-            "type": "array"
-          },
-          "sunday": {
-            "items": {
-              "type": "number"
-            },
-            "type": "array"
-          },
-          "thursday": {
-            "items": {
-              "type": "number"
-            },
-            "type": "array"
-          },
-          "tuesday": {
-            "items": {
-              "type": "number"
-            },
-            "type": "array"
-          },
-          "wednesday": {
-            "items": {
-              "type": "number"
-            },
-            "type": "array"
-          }
-        },
-        "required": [
-          "friday",
-          "monday",
-          "saturday",
-          "sunday",
-          "thursday",
-          "tuesday",
-          "wednesday"
-        ],
-        "type": "object"
-      },
       "IdentityDocumentScan": {
         "properties": {
           "backPageS3Key": {
@@ -32113,7 +32113,7 @@
         ],
         "type": "object"
       },
-      "ImportXlsx": {
+      "ImportMeters": {
         "properties": {
           "created": {
             "type": "number"
@@ -39891,7 +39891,14 @@
               "CARD_WRITE_FAILED",
               "EXPIRED",
               "INSUFFICIENT_BALANCE",
+              "NOT_ALLOWED_HERE",
+              "NO_CUSTOMER",
+              "TAG_BLOCKED",
+              "TAG_EXPIRED",
+              "TAG_NOT_PROVISIONED",
+              "TAG_NOT_YET_ACTIVE",
               "UNAUTHORIZED",
+              "WRONG_CREDENTIAL",
               null
             ],
             "type": [
@@ -40065,7 +40072,14 @@
               "CARD_WRITE_FAILED",
               "EXPIRED",
               "INSUFFICIENT_BALANCE",
+              "NOT_ALLOWED_HERE",
+              "NO_CUSTOMER",
+              "TAG_BLOCKED",
+              "TAG_EXPIRED",
+              "TAG_NOT_PROVISIONED",
+              "TAG_NOT_YET_ACTIVE",
               "UNAUTHORIZED",
+              "WRONG_CREDENTIAL",
               null
             ],
             "type": [
@@ -40883,7 +40897,13 @@
           "rejectReason": {
             "enum": [
               "insufficient_balance",
-              "no_customer"
+              "no_customer",
+              "not_allowed_here",
+              "tag_blocked",
+              "tag_expired",
+              "tag_not_provisioned",
+              "tag_not_yet_active",
+              "wrong_credential"
             ],
             "type": "string"
           },
@@ -47641,7 +47661,7 @@
         ],
         "type": "object"
       },
-      "PrintQueueJobWithRelationsForCancelPrintQueueJob": {
+      "PrintQueueJobWithRelationsForCancel": {
         "properties": {
           "accessMethod": {
             "properties": {
@@ -87137,7 +87157,7 @@
     },
     "/organizations/{organizationId}/users/{userId}": {
       "post": {
-        "operationId": "nonOrganizationRouters.organizations.assignUserToOrganization",
+        "operationId": "nonOrganizationRouters.organizations.addOrganizationUser",
         "summary": "Add User",
         "description": "Assigns a user to an organization. Requires `organization:memberships:write` in that organization.",
         "tags": [
@@ -87281,19 +87301,19 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "organizations.users",
+          "method": "add"
+        },
         "x-tillor-access": {
           "access": "user",
           "permissions": []
-        },
-        "x-tillor-sdk": {
-          "resource": "organizationUsers",
-          "method": "assignTo"
         }
       }
     },
     "/account/me": {
       "get": {
-        "operationId": "nonOrganizationRouters.account.me",
+        "operationId": "nonOrganizationRouters.account.getAccount",
         "summary": "Get Current User",
         "description": "Returns the current user's session information",
         "tags": [
@@ -87488,7 +87508,7 @@
         },
         "x-tillor-sdk": {
           "resource": "account",
-          "method": "me"
+          "method": "get"
         }
       }
     },
@@ -87703,7 +87723,7 @@
     },
     "/account/settings": {
       "get": {
-        "operationId": "nonOrganizationRouters.account.settings",
+        "operationId": "nonOrganizationRouters.account.getAccountSettings",
         "summary": "Get User Settings",
         "description": "Returns the authenticated user's own app settings, with defaults filled in",
         "tags": [
@@ -87782,7 +87802,7 @@
         },
         "x-tillor-sdk": {
           "resource": "account",
-          "method": "settings"
+          "method": "getSettings"
         }
       },
       "post": {
@@ -88204,13 +88224,13 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "account.sessions",
+          "method": "list"
+        },
         "x-tillor-access": {
           "access": "user",
           "permissions": []
-        },
-        "x-tillor-sdk": {
-          "resource": "account",
-          "method": "listSessions"
         }
       }
     },
@@ -88345,13 +88365,13 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "account.sessions",
+          "method": "revoke"
+        },
         "x-tillor-access": {
           "access": "user",
           "permissions": []
-        },
-        "x-tillor-sdk": {
-          "resource": "account",
-          "method": "revokeSession"
         }
       }
     },
@@ -91185,14 +91205,14 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "members.memberships",
+          "method": "list",
+          "pagination": "page"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": []
-        },
-        "x-tillor-sdk": {
-          "resource": "members",
-          "method": "listMemberships",
-          "pagination": "page"
         }
       }
     },
@@ -91335,7 +91355,7 @@
     },
     "/orgs/{organizationId}/organization/invitations": {
       "post": {
-        "operationId": "modifiedOrganizationRouters.organization.inviteOrganizationMember",
+        "operationId": "modifiedOrganizationRouters.organization.createOrganizationInvitation",
         "summary": "Invite Organization Member",
         "description": "Invites a user by email. Existing accounts are added as members immediately; unknown emails get a pending invitation that is redeemed when they first sign in. Requires organization:memberships:write.",
         "tags": [
@@ -91536,6 +91556,10 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "members.invitations",
+          "method": "create"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
@@ -91546,11 +91570,7 @@
           {
             "$ref": "#/components/parameters/PathOrganizationId"
           }
-        ],
-        "x-tillor-sdk": {
-          "resource": "members",
-          "method": "invite"
-        }
+        ]
       },
       "get": {
         "operationId": "modifiedOrganizationRouters.organization.listOrganizationInvitations",
@@ -91679,6 +91699,10 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "members.invitations",
+          "method": "list"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
@@ -91689,11 +91713,7 @@
           {
             "$ref": "#/components/parameters/PathOrganizationId"
           }
-        ],
-        "x-tillor-sdk": {
-          "resource": "members",
-          "method": "listInvitations"
-        }
+        ]
       }
     },
     "/orgs/{organizationId}/organization/invitations/{invitationId}": {
@@ -91822,15 +91842,15 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "members.invitations",
+          "method": "delete"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
             "organization:memberships:write"
           ]
-        },
-        "x-tillor-sdk": {
-          "resource": "members",
-          "method": "deleteInvitation"
         }
       }
     },
@@ -91972,15 +91992,15 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "members.memberships",
+          "method": "delete"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
             "organization:memberships:write"
           ]
-        },
-        "x-tillor-sdk": {
-          "resource": "members",
-          "method": "deleteMembership"
         }
       }
     },
@@ -92161,15 +92181,15 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "members.memberships",
+          "method": "updatePermissions"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
             "organization:memberships:write"
           ]
-        },
-        "x-tillor-sdk": {
-          "resource": "members",
-          "method": "updateMembershipPermissions"
         }
       }
     },
@@ -93285,19 +93305,19 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "organizationProfile.assets",
+          "method": "upload"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
             "organization:settings:write"
           ]
-        },
-        "x-tillor-sdk": {
-          "resource": "organizationProfile",
-          "method": "uploadAsset"
         }
       },
       "delete": {
-        "operationId": "modifiedOrganizationRouters.organization.removeOrganizationAsset",
+        "operationId": "modifiedOrganizationRouters.organization.deleteOrganizationAsset",
         "summary": "Remove organization logo or background",
         "description": "Falls back to the Tillor mark (logo) or the default public-page background.",
         "tags": [
@@ -93559,15 +93579,15 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "organizationProfile.assets",
+          "method": "delete"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
             "organization:settings:write"
           ]
-        },
-        "x-tillor-sdk": {
-          "resource": "organizationProfile",
-          "method": "removeAsset"
         }
       }
     },
@@ -101048,7 +101068,7 @@
     },
     "/orgs/{organizationId}/terrains/export": {
       "post": {
-        "operationId": "modifiedOrganizationRouters.terrain.generateXlsxExport",
+        "operationId": "modifiedOrganizationRouters.terrain.exportTerrains",
         "summary": "Export Terrains",
         "description": "Generates an XLSX export of all terrains with their details.",
         "tags": [
@@ -101127,7 +101147,7 @@
         ],
         "x-tillor-sdk": {
           "resource": "terrains",
-          "method": "generateXlsxExport"
+          "method": "export"
         }
       }
     },
@@ -101250,7 +101270,7 @@
     },
     "/orgs/{organizationId}/terrains/import": {
       "post": {
-        "operationId": "modifiedOrganizationRouters.terrain.importXlsx",
+        "operationId": "modifiedOrganizationRouters.terrain.importTerrains",
         "summary": "Import Terrains",
         "description": "Imports terrain data from an XLSX file and upserts changes. Creates new terrains or updates existing ones based on ID (primary) or name (fallback). Only requires ID or name column, all other fields are optional.",
         "tags": [
@@ -101282,7 +101302,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ImportXlsx"
+                  "$ref": "#/components/schemas/ImportMeters"
                 }
               }
             },
@@ -101348,7 +101368,7 @@
         ],
         "x-tillor-sdk": {
           "resource": "terrains",
-          "method": "importXlsx"
+          "method": "import"
         }
       }
     },
@@ -103465,15 +103485,15 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "tasks.shares",
+          "method": "list"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
             "tasks:read"
           ]
-        },
-        "x-tillor-sdk": {
-          "resource": "tasks",
-          "method": "listShares"
         }
       },
       "post": {
@@ -103659,6 +103679,10 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "tasks.shares",
+          "method": "create"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
@@ -103669,11 +103693,7 @@
           {
             "$ref": "#/components/parameters/PathOrganizationId"
           }
-        ],
-        "x-tillor-sdk": {
-          "resource": "tasks",
-          "method": "createShare"
-        }
+        ]
       }
     },
     "/orgs/{organizationId}/tasks/shares/{id}/revoke": {
@@ -103788,15 +103808,15 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "tasks.shares",
+          "method": "revoke"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
             "tasks:write"
           ]
-        },
-        "x-tillor-sdk": {
-          "resource": "tasks",
-          "method": "revokeShare"
         }
       }
     },
@@ -103878,15 +103898,15 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "tasks.timeEntries",
+          "method": "list"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
             "tasks:read"
           ]
-        },
-        "x-tillor-sdk": {
-          "resource": "tasks",
-          "method": "listTimeEntries"
         }
       },
       "post": {
@@ -104005,15 +104025,15 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "tasks.timeEntries",
+          "method": "create"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
             "tasks:write"
           ]
-        },
-        "x-tillor-sdk": {
-          "resource": "tasks",
-          "method": "createTimeEntry"
         }
       }
     },
@@ -104166,15 +104186,15 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "tasks.timeEntries",
+          "method": "delete"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
             "tasks:write"
           ]
-        },
-        "x-tillor-sdk": {
-          "resource": "tasks",
-          "method": "deleteTimeEntry"
         }
       }
     },
@@ -104256,15 +104276,15 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "tasks.timeTrackers",
+          "method": "list"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
             "tasks:read"
           ]
-        },
-        "x-tillor-sdk": {
-          "resource": "tasks",
-          "method": "listTimeTrackers"
         }
       }
     },
@@ -106712,7 +106732,7 @@
     },
     "/orgs/{organizationId}/tasks/open": {
       "get": {
-        "operationId": "modifiedOrganizationRouters.task.listOpenEntityTasks",
+        "operationId": "modifiedOrganizationRouters.task.listOpenTasks",
         "summary": "List Open Entity Tasks",
         "description": "Lists the open tasks linked to one customer, terrain, meter, invoice, reservation or product, in the same order as List Tasks.",
         "tags": [
@@ -106847,7 +106867,7 @@
         },
         "x-tillor-sdk": {
           "resource": "tasks",
-          "method": "listOpenEntity"
+          "method": "listOpen"
         }
       }
     },
@@ -107160,15 +107180,15 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "tasks.subtasks",
+          "method": "reorder"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
             "tasks:write"
           ]
-        },
-        "x-tillor-sdk": {
-          "resource": "tasks",
-          "method": "reorderSub"
         }
       }
     },
@@ -110468,7 +110488,7 @@
     },
     "/orgs/{organizationId}/tasks/{id}/print-pdf": {
       "post": {
-        "operationId": "modifiedOrganizationRouters.task.sendTaskPdfToPrinter",
+        "operationId": "modifiedOrganizationRouters.task.printTaskPdf",
         "summary": "Print Task",
         "description": "Enqueues a task print job for the A4 network printer or the POS/thermal printer.",
         "tags": [
@@ -110564,13 +110584,13 @@
         },
         "x-tillor-sdk": {
           "resource": "tasks",
-          "method": "sendPdfToPrinter"
+          "method": "printPdf"
         }
       }
     },
     "/orgs/{organizationId}/task-labels": {
       "get": {
-        "operationId": "modifiedOrganizationRouters.task.listLabels",
+        "operationId": "modifiedOrganizationRouters.task.listTaskLabels",
         "summary": "List Task Labels",
         "description": "Lists available task labels.",
         "tags": [
@@ -110852,12 +110872,12 @@
         },
         "x-tillor-sdk": {
           "resource": "taskLabels",
-          "method": "listLabels",
+          "method": "list",
           "pagination": "page"
         }
       },
       "post": {
-        "operationId": "modifiedOrganizationRouters.task.createLabel",
+        "operationId": "modifiedOrganizationRouters.task.createTaskLabel",
         "summary": "Create Task Label",
         "description": "Creates a task label.",
         "tags": [
@@ -111042,13 +111062,13 @@
         ],
         "x-tillor-sdk": {
           "resource": "taskLabels",
-          "method": "createLabel"
+          "method": "create"
         }
       }
     },
     "/orgs/{organizationId}/task-labels/{id}": {
       "get": {
-        "operationId": "modifiedOrganizationRouters.task.getLabelById",
+        "operationId": "modifiedOrganizationRouters.task.getTaskLabel",
         "summary": "Get Task Label",
         "description": "Gets a task label by its ID.",
         "tags": [
@@ -111169,11 +111189,11 @@
         },
         "x-tillor-sdk": {
           "resource": "taskLabels",
-          "method": "getLabel"
+          "method": "get"
         }
       },
       "patch": {
-        "operationId": "modifiedOrganizationRouters.task.updateLabel",
+        "operationId": "modifiedOrganizationRouters.task.updateTaskLabel",
         "summary": "Update Task Label",
         "description": "Updates a task label.",
         "tags": [
@@ -111357,11 +111377,11 @@
         },
         "x-tillor-sdk": {
           "resource": "taskLabels",
-          "method": "updateLabel"
+          "method": "update"
         }
       },
       "delete": {
-        "operationId": "modifiedOrganizationRouters.task.deleteLabel",
+        "operationId": "modifiedOrganizationRouters.task.deleteTaskLabel",
         "summary": "Delete Task Label",
         "description": "Deletes a task label. Tasks keep their other labels.",
         "tags": [
@@ -111482,7 +111502,7 @@
         },
         "x-tillor-sdk": {
           "resource": "taskLabels",
-          "method": "deleteLabel"
+          "method": "delete"
         }
       }
     },
@@ -113621,6 +113641,10 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "taskViews.allTasks",
+          "method": "get"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
@@ -113631,14 +113655,10 @@
           {
             "$ref": "#/components/parameters/PathOrganizationId"
           }
-        ],
-        "x-tillor-sdk": {
-          "resource": "taskViews",
-          "method": "getAllTasksView"
-        }
+        ]
       },
       "put": {
-        "operationId": "modifiedOrganizationRouters.task.replaceAllTasksView",
+        "operationId": "modifiedOrganizationRouters.task.updateAllTasksView",
         "summary": "Save All Tasks View",
         "description": "Saves the filter, grouping and layout of the built-in view of every task for the whole organization.",
         "tags": [
@@ -113958,6 +113978,10 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "taskViews.allTasks",
+          "method": "update"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
@@ -113968,11 +113992,7 @@
           {
             "$ref": "#/components/parameters/PathOrganizationId"
           }
-        ],
-        "x-tillor-sdk": {
-          "resource": "taskViews",
-          "method": "replaceAllTasksView"
-        }
+        ]
       }
     },
     "/orgs/{organizationId}/task-views/{id}": {
@@ -115374,15 +115394,15 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "taskViews.groups",
+          "method": "list"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
             "tasks:read"
           ]
-        },
-        "x-tillor-sdk": {
-          "resource": "taskViews",
-          "method": "listTaskGroups"
         }
       }
     },
@@ -115732,15 +115752,15 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "taskViews.tasks",
+          "method": "add"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
             "tasks:write"
           ]
-        },
-        "x-tillor-sdk": {
-          "resource": "taskViews",
-          "method": "addTasksTo"
         }
       },
       "delete": {
@@ -115832,15 +115852,15 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "taskViews.tasks",
+          "method": "remove"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
             "tasks:write"
           ]
-        },
-        "x-tillor-sdk": {
-          "resource": "taskViews",
-          "method": "removeTasksFrom"
         }
       }
     },
@@ -116781,13 +116801,13 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "customFields.definitions",
+          "method": "list"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": []
-        },
-        "x-tillor-sdk": {
-          "resource": "customFields",
-          "method": "listDefinitions"
         }
       },
       "post": {
@@ -124054,6 +124074,10 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "customFields.definitions",
+          "method": "create"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
@@ -124064,11 +124088,7 @@
           {
             "$ref": "#/components/parameters/PathOrganizationId"
           }
-        ],
-        "x-tillor-sdk": {
-          "resource": "customFields",
-          "method": "createDefinition"
-        }
+        ]
       }
     },
     "/orgs/{organizationId}/custom-fields/definitions/{id}": {
@@ -131322,15 +131342,15 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "customFields.definitions",
+          "method": "update"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
             "custom-fields:manage"
           ]
-        },
-        "x-tillor-sdk": {
-          "resource": "customFields",
-          "method": "updateDefinition"
         }
       },
       "delete": {
@@ -131452,15 +131472,15 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "customFields.definitions",
+          "method": "delete"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
             "custom-fields:manage"
           ]
-        },
-        "x-tillor-sdk": {
-          "resource": "customFields",
-          "method": "deleteDefinition"
         }
       }
     },
@@ -131718,15 +131738,15 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "customFields.definitions",
+          "method": "previewConversion"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
             "custom-fields:manage"
           ]
-        },
-        "x-tillor-sdk": {
-          "resource": "customFields",
-          "method": "previewDefinitionTypeConversion"
         }
       }
     },
@@ -131945,15 +131965,15 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "customFields.definitions",
+          "method": "convert"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
             "custom-fields:manage"
           ]
-        },
-        "x-tillor-sdk": {
-          "resource": "customFields",
-          "method": "convertDefinitionType"
         }
       }
     },
@@ -132105,6 +132125,10 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "customFields.definitions",
+          "method": "reorder"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
@@ -132115,11 +132139,7 @@
           {
             "$ref": "#/components/parameters/PathOrganizationId"
           }
-        ],
-        "x-tillor-sdk": {
-          "resource": "customFields",
-          "method": "reorderDefinitions"
-        }
+        ]
       }
     },
     "/orgs/{organizationId}/custom-fields/references": {
@@ -132340,6 +132360,10 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "customFields.enums",
+          "method": "list"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": []
@@ -132348,11 +132372,7 @@
           {
             "$ref": "#/components/parameters/PathOrganizationId"
           }
-        ],
-        "x-tillor-sdk": {
-          "resource": "customFields",
-          "method": "listCustomEnums"
-        }
+        ]
       },
       "post": {
         "operationId": "modifiedOrganizationRouters.customField.createCustomEnum",
@@ -132549,6 +132569,10 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "customFields.enums",
+          "method": "create"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
@@ -132559,11 +132583,7 @@
           {
             "$ref": "#/components/parameters/PathOrganizationId"
           }
-        ],
-        "x-tillor-sdk": {
-          "resource": "customFields",
-          "method": "createCustomEnum"
-        }
+        ]
       }
     },
     "/orgs/{organizationId}/custom-fields/enums/{id}": {
@@ -132728,15 +132748,15 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "customFields.enums",
+          "method": "update"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
             "custom-fields:manage"
           ]
-        },
-        "x-tillor-sdk": {
-          "resource": "customFields",
-          "method": "updateCustomEnum"
         }
       },
       "delete": {
@@ -132858,15 +132878,15 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "customFields.enums",
+          "method": "delete"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
             "custom-fields:manage"
           ]
-        },
-        "x-tillor-sdk": {
-          "resource": "customFields",
-          "method": "deleteCustomEnum"
         }
       }
     },
@@ -133734,6 +133754,10 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "scim.setup",
+          "method": "start"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
@@ -133744,14 +133768,10 @@
           {
             "$ref": "#/components/parameters/PathOrganizationId"
           }
-        ],
-        "x-tillor-sdk": {
-          "resource": "scim",
-          "method": "startEntraSetup"
-        }
+        ]
       },
       "get": {
-        "operationId": "modifiedOrganizationRouters.scim.getEntraSetupRun",
+        "operationId": "modifiedOrganizationRouters.scim.getEntraSetup",
         "summary": "Latest guided Entra setup run",
         "description": "The last setup run while it runs and for an hour after it finished, with a read-only token to follow it. Null when there is none.",
         "tags": [
@@ -133834,6 +133854,10 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "scim.setup",
+          "method": "get"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
@@ -133844,11 +133868,7 @@
           {
             "$ref": "#/components/parameters/PathOrganizationId"
           }
-        ],
-        "x-tillor-sdk": {
-          "resource": "scim",
-          "method": "getEntraSetupRun"
-        }
+        ]
       }
     },
     "/orgs/{organizationId}/nfc-tags": {
@@ -134525,7 +134545,7 @@
     },
     "/orgs/{organizationId}/nfc-tags/card-key": {
       "post": {
-        "operationId": "modifiedOrganizationRouters.nfcTag.getNfcCardKey",
+        "operationId": "modifiedOrganizationRouters.nfcTag.getNfcTagCardKey",
         "summary": "Get NFC Card Key",
         "description": "Returns the diversified Ultralight C key for one card UID under the organization's current master, plus the keys a card may still carry (NXP factory key, card keys under older masters) so a provisioning session can re-key it.",
         "tags": [
@@ -134659,7 +134679,7 @@
         ],
         "x-tillor-sdk": {
           "resource": "nfcTags",
-          "method": "getNfcCardKey"
+          "method": "getCardKey"
         }
       }
     },
@@ -135106,7 +135126,7 @@
     },
     "/orgs/{organizationId}/nfc-tags/tap": {
       "post": {
-        "operationId": "modifiedOrganizationRouters.nfcTag.reserveNfcTap",
+        "operationId": "modifiedOrganizationRouters.nfcTag.reserveNfcTagTap",
         "summary": "Reserve NFC Tap (POS)",
         "description": "Reserve an NFC POS tap. amount is required in euros (negative = charge, positive = top-up). Requires nfc-tags:pos:charge or nfc-tags:pos:top-up matching the sign.",
         "tags": [
@@ -135451,13 +135471,13 @@
         ],
         "x-tillor-sdk": {
           "resource": "nfcTags",
-          "method": "reserveNfcTap"
+          "method": "reserveTap"
         }
       }
     },
     "/orgs/{organizationId}/nfc-tags/physical-check": {
       "post": {
-        "operationId": "modifiedOrganizationRouters.nfcTag.reportNfcPhysicalCheck",
+        "operationId": "modifiedOrganizationRouters.nfcTag.reportNfcTagPhysicalCheck",
         "summary": "Report NFC Physical Check",
         "description": "Records the balance observed on the tag and the outcome of any corrective write. Pass ndefUrl (the URL read from the card, null when it has none); personalUrl in the answer is the URL that belongs on the card: rewrite the card's NDEF URL when they differ.",
         "tags": [
@@ -135705,13 +135725,13 @@
         ],
         "x-tillor-sdk": {
           "resource": "nfcTags",
-          "method": "reportNfcPhysicalCheck"
+          "method": "reportPhysicalCheck"
         }
       }
     },
     "/orgs/{organizationId}/nfc-tags/tap/confirm": {
       "post": {
-        "operationId": "modifiedOrganizationRouters.nfcTag.confirmNfcTap",
+        "operationId": "modifiedOrganizationRouters.nfcTag.confirmNfcTagTap",
         "summary": "Confirm NFC Tap (POS)",
         "description": "Confirm or cancel a reserved NFC POS tap.",
         "tags": [
@@ -135918,7 +135938,7 @@
         ],
         "x-tillor-sdk": {
           "resource": "nfcTags",
-          "method": "confirmNfcTap"
+          "method": "confirmTap"
         }
       }
     },
@@ -136056,7 +136076,7 @@
     },
     "/orgs/{organizationId}/nfc-tags/{id}/personal-url": {
       "post": {
-        "operationId": "modifiedOrganizationRouters.nfcTag.generatePersonalUrl",
+        "operationId": "modifiedOrganizationRouters.nfcTag.createNfcTagPersonalUrl",
         "summary": "Generate Personal URL",
         "description": "Generates a personal URL for accessing NFC tag information.",
         "tags": [
@@ -136188,7 +136208,7 @@
         },
         "x-tillor-sdk": {
           "resource": "nfcTags",
-          "method": "generatePersonalUrl"
+          "method": "createPersonalUrl"
         }
       }
     },
@@ -136495,21 +136515,21 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "nfcTags",
+          "method": "assignToCustomer"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
             "nfc-tags:write"
           ]
-        },
-        "x-tillor-sdk": {
-          "resource": "nfcTagAssign",
-          "method": "assignToCustomer"
         }
       }
     },
     "/orgs/{organizationId}/nfc-tags/{id}/unassign": {
       "post": {
-        "operationId": "modifiedOrganizationRouters.nfcTag.unassignFromCustomer",
+        "operationId": "modifiedOrganizationRouters.nfcTag.unassignNfcTag",
         "summary": "Unassign from Customer",
         "description": "Removes the customer assignment from an NFC tag.",
         "tags": [
@@ -136598,7 +136618,7 @@
         },
         "x-tillor-sdk": {
           "resource": "nfcTags",
-          "method": "unassignFromCustomer"
+          "method": "unassign"
         }
       }
     },
@@ -137896,6 +137916,10 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "nfcTags.posTopUps",
+          "method": "create"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
@@ -137906,11 +137930,7 @@
           {
             "$ref": "#/components/parameters/PathOrganizationId"
           }
-        ],
-        "x-tillor-sdk": {
-          "resource": "nfcTags",
-          "method": "createPosTopUp"
-        }
+        ]
       }
     },
     "/orgs/{organizationId}/nfc-tags/pos-top-ups/{topupId}": {
@@ -138081,15 +138101,15 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "nfcTags.posTopUps",
+          "method": "get"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
             "nfc-tags:pos:top-up"
           ]
-        },
-        "x-tillor-sdk": {
-          "resource": "nfcTags",
-          "method": "getPosTopUp"
         }
       },
       "delete": {
@@ -138273,15 +138293,15 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "nfcTags.posTopUps",
+          "method": "cancel"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
             "nfc-tags:pos:top-up"
           ]
-        },
-        "x-tillor-sdk": {
-          "resource": "nfcTags",
-          "method": "cancelPosTopUp"
         }
       }
     },
@@ -139384,7 +139404,7 @@
     },
     "/orgs/{organizationId}/nfc-tags/{nfcTagId}/self-service/blocked": {
       "put": {
-        "operationId": "modifiedOrganizationRouters.nfcTagSelfService.setBlocked",
+        "operationId": "modifiedOrganizationRouters.nfcTagSelfService.setNfcTagSelfServiceBlocked",
         "summary": "Set NFC Tag Block Status",
         "description": "Sets whether an NFC tag is blocked or unblocked.",
         "tags": [
@@ -139490,7 +139510,7 @@
         },
         "x-tillor-sdk": {
           "resource": "nfcTags",
-          "method": "nfcTagSelfServiceSetBlocked"
+          "method": "setSelfServiceBlocked"
         }
       }
     },
@@ -139845,7 +139865,14 @@
                         "INSUFFICIENT_BALANCE",
                         "UNAUTHORIZED",
                         "CARD_WRITE_FAILED",
-                        "EXPIRED"
+                        "EXPIRED",
+                        "NO_CUSTOMER",
+                        "TAG_BLOCKED",
+                        "TAG_NOT_YET_ACTIVE",
+                        "TAG_EXPIRED",
+                        "TAG_NOT_PROVISIONED",
+                        "WRONG_CREDENTIAL",
+                        "NOT_ALLOWED_HERE"
                       ],
                       "type": "string"
                     },
@@ -139856,7 +139883,14 @@
                           "INSUFFICIENT_BALANCE",
                           "UNAUTHORIZED",
                           "CARD_WRITE_FAILED",
-                          "EXPIRED"
+                          "EXPIRED",
+                          "NO_CUSTOMER",
+                          "TAG_BLOCKED",
+                          "TAG_NOT_YET_ACTIVE",
+                          "TAG_EXPIRED",
+                          "TAG_NOT_PROVISIONED",
+                          "WRONG_CREDENTIAL",
+                          "NOT_ALLOWED_HERE"
                         ],
                         "type": "string"
                       }
@@ -139873,7 +139907,14 @@
                           "INSUFFICIENT_BALANCE",
                           "UNAUTHORIZED",
                           "CARD_WRITE_FAILED",
-                          "EXPIRED"
+                          "EXPIRED",
+                          "NO_CUSTOMER",
+                          "TAG_BLOCKED",
+                          "TAG_NOT_YET_ACTIVE",
+                          "TAG_EXPIRED",
+                          "TAG_NOT_PROVISIONED",
+                          "WRONG_CREDENTIAL",
+                          "NOT_ALLOWED_HERE"
                         ],
                         "type": "string"
                       }
@@ -139885,7 +139926,14 @@
                           "INSUFFICIENT_BALANCE",
                           "UNAUTHORIZED",
                           "CARD_WRITE_FAILED",
-                          "EXPIRED"
+                          "EXPIRED",
+                          "NO_CUSTOMER",
+                          "TAG_BLOCKED",
+                          "TAG_NOT_YET_ACTIVE",
+                          "TAG_EXPIRED",
+                          "TAG_NOT_PROVISIONED",
+                          "WRONG_CREDENTIAL",
+                          "NOT_ALLOWED_HERE"
                         ],
                         "type": "string"
                       }
@@ -143476,13 +143524,13 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "nativeDeviceSounds.files",
+          "method": "get"
+        },
         "x-tillor-access": {
           "access": "public",
           "permissions": []
-        },
-        "x-tillor-sdk": {
-          "resource": "nativeDeviceSounds",
-          "method": "getFile"
         }
       }
     },
@@ -143618,6 +143666,10 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "nativeDevices.slides",
+          "method": "upload"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
@@ -143628,11 +143680,7 @@
           {
             "$ref": "#/components/parameters/PathOrganizationId"
           }
-        ],
-        "x-tillor-sdk": {
-          "resource": "nativeDevices",
-          "method": "uploadSlide"
-        }
+        ]
       }
     },
     "/orgs/{organizationId}/native-devices/{id}/apply-to-same-kind": {
@@ -144063,7 +144111,7 @@
     },
     "/orgs/{organizationId}/calls": {
       "get": {
-        "operationId": "modifiedOrganizationRouters.voip.listVoipCalls",
+        "operationId": "modifiedOrganizationRouters.voip.listCalls",
         "summary": "List Calls",
         "description": "Lists VOIP calls with filtering, sorting, and pagination",
         "tags": [
@@ -144846,12 +144894,12 @@
         },
         "x-tillor-sdk": {
           "resource": "calls",
-          "method": "listVoip",
+          "method": "list",
           "pagination": "page"
         }
       },
       "post": {
-        "operationId": "modifiedOrganizationRouters.voip.initiateCall",
+        "operationId": "modifiedOrganizationRouters.voip.createCall",
         "summary": "Initiate VOIP Call",
         "description": "Initiates a new VOIP call between two phone numbers.",
         "tags": [
@@ -144948,13 +144996,13 @@
         ],
         "x-tillor-sdk": {
           "resource": "calls",
-          "method": "initiate"
+          "method": "create"
         }
       }
     },
     "/orgs/{organizationId}/calls/{id}": {
       "get": {
-        "operationId": "modifiedOrganizationRouters.voip.getVoipCallById",
+        "operationId": "modifiedOrganizationRouters.voip.getCall",
         "summary": "Get VOIP Call",
         "description": "Gets a VOIP call by ID with optional includes",
         "tags": [
@@ -145038,7 +145086,7 @@
         },
         "x-tillor-sdk": {
           "resource": "calls",
-          "method": "getVoip"
+          "method": "get"
         }
       }
     },
@@ -145324,7 +145372,7 @@
     },
     "/orgs/{organizationId}/calls/{callId}/recording": {
       "get": {
-        "operationId": "modifiedOrganizationRouters.voip.downloadRecording",
+        "operationId": "modifiedOrganizationRouters.voip.getCallRecording",
         "summary": "Download Call Recording",
         "description": "Downloads the recording for a specific call",
         "tags": [
@@ -145442,7 +145490,7 @@
         },
         "x-tillor-sdk": {
           "resource": "calls",
-          "method": "downloadRecording"
+          "method": "getRecording"
         }
       }
     },
@@ -147771,16 +147819,16 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "inbox.threads",
+          "method": "list",
+          "pagination": "page"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
             "inbox:read"
           ]
-        },
-        "x-tillor-sdk": {
-          "resource": "inbox",
-          "method": "listThreads",
-          "pagination": "page"
         }
       }
     },
@@ -148063,16 +148111,16 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "inbox.tags",
+          "method": "list",
+          "pagination": "page"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
             "inbox:read"
           ]
-        },
-        "x-tillor-sdk": {
-          "resource": "inbox",
-          "method": "listTags",
-          "pagination": "page"
         }
       },
       "post": {
@@ -148221,6 +148269,10 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "inbox.tags",
+          "method": "create"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
@@ -148231,11 +148283,7 @@
           {
             "$ref": "#/components/parameters/PathOrganizationId"
           }
-        ],
-        "x-tillor-sdk": {
-          "resource": "inbox",
-          "method": "createTag"
-        }
+        ]
       }
     },
     "/orgs/{organizationId}/inbox/tags/{id}": {
@@ -148346,15 +148394,15 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "inbox.tags",
+          "method": "get"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
             "inbox:read"
           ]
-        },
-        "x-tillor-sdk": {
-          "resource": "inbox",
-          "method": "getTag"
         }
       },
       "patch": {
@@ -148506,15 +148554,15 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "inbox.tags",
+          "method": "update"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
             "inbox:write"
           ]
-        },
-        "x-tillor-sdk": {
-          "resource": "inbox",
-          "method": "updateTag"
         }
       },
       "delete": {
@@ -148584,15 +148632,15 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "inbox.tags",
+          "method": "delete"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
             "inbox:write"
           ]
-        },
-        "x-tillor-sdk": {
-          "resource": "inbox",
-          "method": "deleteTag"
         }
       }
     },
@@ -149025,15 +149073,15 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "inbox.threads",
+          "method": "get"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
             "inbox:read"
           ]
-        },
-        "x-tillor-sdk": {
-          "resource": "inbox",
-          "method": "getThread"
         }
       },
       "patch": {
@@ -149220,15 +149268,15 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "inbox.threads",
+          "method": "update"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
             "inbox:write"
           ]
-        },
-        "x-tillor-sdk": {
-          "resource": "inbox",
-          "method": "updateThread"
         }
       }
     },
@@ -149336,15 +149384,15 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "inbox.threads",
+          "method": "getParticipantProfile"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
             "inbox:read"
           ]
-        },
-        "x-tillor-sdk": {
-          "resource": "inbox",
-          "method": "getThreadParticipantProfile"
         }
       }
     },
@@ -150206,22 +150254,22 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "inbox.threads.messages",
+          "method": "list",
+          "pagination": "page"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
             "inbox:read"
           ]
-        },
-        "x-tillor-sdk": {
-          "resource": "inbox",
-          "method": "listThreadMessages",
-          "pagination": "page"
         }
       }
     },
     "/orgs/{organizationId}/inbox/threads/{id}/participant-avatar": {
       "get": {
-        "operationId": "modifiedOrganizationRouters.inbox.downloadInboxThreadParticipantAvatar",
+        "operationId": "modifiedOrganizationRouters.inbox.getInboxThreadParticipantAvatar",
         "summary": "Download inbox participant avatar",
         "description": "Returns the stored participant profile image for an inbox thread when one has been saved.",
         "tags": [
@@ -150298,15 +150346,15 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "inbox.threads",
+          "method": "getParticipantAvatar"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
             "inbox:read"
           ]
-        },
-        "x-tillor-sdk": {
-          "resource": "inbox",
-          "method": "downloadThreadParticipantAvatar"
         }
       }
     },
@@ -150593,6 +150641,10 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "inbox.threads",
+          "method": "markAllRead"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
@@ -150603,11 +150655,7 @@
           {
             "$ref": "#/components/parameters/PathOrganizationId"
           }
-        ],
-        "x-tillor-sdk": {
-          "resource": "inbox",
-          "method": "markAllThreadsRead"
-        }
+        ]
       }
     },
     "/orgs/{organizationId}/inbox/messages": {
@@ -150944,6 +150992,10 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "inbox.messages",
+          "method": "send"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
@@ -150954,11 +151006,7 @@
           {
             "$ref": "#/components/parameters/PathOrganizationId"
           }
-        ],
-        "x-tillor-sdk": {
-          "resource": "inbox",
-          "method": "sendMessage"
-        }
+        ]
       }
     },
     "/orgs/{organizationId}/inbox/threads/typing": {
@@ -151060,6 +151108,10 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "inbox.threads",
+          "method": "signalTyping"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
@@ -151070,11 +151122,7 @@
           {
             "$ref": "#/components/parameters/PathOrganizationId"
           }
-        ],
-        "x-tillor-sdk": {
-          "resource": "inbox",
-          "method": "signalTyping"
-        }
+        ]
       }
     },
     "/orgs/{organizationId}/inbox/threads/{id}/typing": {
@@ -151225,15 +151273,15 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "inbox.threads",
+          "method": "getTyping"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
             "inbox:read"
           ]
-        },
-        "x-tillor-sdk": {
-          "resource": "inbox",
-          "method": "getThreadTyping"
         }
       }
     },
@@ -151414,15 +151462,15 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "inbox.threads",
+          "method": "sync"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
             "inbox:write"
           ]
-        },
-        "x-tillor-sdk": {
-          "resource": "inbox",
-          "method": "syncThread"
         }
       }
     },
@@ -151502,15 +151550,15 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "inbox.threads",
+          "method": "export"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
             "inbox:read"
           ]
-        },
-        "x-tillor-sdk": {
-          "resource": "inbox",
-          "method": "exportThread"
         }
       }
     },
@@ -151589,15 +151637,15 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "inbox.threads",
+          "method": "archive"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
             "inbox:write"
           ]
-        },
-        "x-tillor-sdk": {
-          "resource": "inbox",
-          "method": "archiveThread"
         }
       }
     },
@@ -151676,21 +151724,21 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "inbox.threads",
+          "method": "unarchive"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
             "inbox:write"
           ]
-        },
-        "x-tillor-sdk": {
-          "resource": "inbox",
-          "method": "unarchiveThread"
         }
       }
     },
     "/orgs/{organizationId}/inbox/threads/bulk-archive": {
       "post": {
-        "operationId": "modifiedOrganizationRouters.inbox.archiveInboxThreads",
+        "operationId": "modifiedOrganizationRouters.inbox.archiveManyInboxThreads",
         "summary": "Archive inbox threads",
         "description": "Marks multiple open inbox threads as archived (maximum 1000).",
         "tags": [
@@ -151788,6 +151836,10 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "inbox.threads",
+          "method": "archiveMany"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
@@ -151798,16 +151850,12 @@
           {
             "$ref": "#/components/parameters/PathOrganizationId"
           }
-        ],
-        "x-tillor-sdk": {
-          "resource": "inbox",
-          "method": "archiveThreads"
-        }
+        ]
       }
     },
     "/orgs/{organizationId}/inbox/threads/bulk-unarchive": {
       "post": {
-        "operationId": "modifiedOrganizationRouters.inbox.unarchiveInboxThreads",
+        "operationId": "modifiedOrganizationRouters.inbox.unarchiveManyInboxThreads",
         "summary": "Unarchive inbox threads",
         "description": "Restores multiple archived inbox threads to the open conversations list (maximum 1000).",
         "tags": [
@@ -151905,6 +151953,10 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "inbox.threads",
+          "method": "unarchiveMany"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
@@ -151915,11 +151967,7 @@
           {
             "$ref": "#/components/parameters/PathOrganizationId"
           }
-        ],
-        "x-tillor-sdk": {
-          "resource": "inbox",
-          "method": "unarchiveThreads"
-        }
+        ]
       }
     },
     "/orgs/{organizationId}/inbox/threads/{id}/generate-ai-draft-reply": {
@@ -152151,15 +152199,15 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "inbox.threads",
+          "method": "generateAiDraftReply"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
             "inbox:write"
           ]
-        },
-        "x-tillor-sdk": {
-          "resource": "inbox",
-          "method": "generateAiDraftReply"
         }
       }
     },
@@ -152303,15 +152351,15 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "inbox.threads",
+          "method": "previewOutboundTranslation"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
             "inbox:write"
           ]
-        },
-        "x-tillor-sdk": {
-          "resource": "inbox",
-          "method": "previewOutboundTranslation"
         }
       }
     },
@@ -152399,15 +152447,15 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "inbox.threads",
+          "method": "ensureTranslations"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
             "inbox:read"
           ]
-        },
-        "x-tillor-sdk": {
-          "resource": "inbox",
-          "method": "ensureThreadTranslations"
         }
       }
     },
@@ -152505,7 +152553,7 @@
     },
     "/orgs/{organizationId}/inbox/threads/{id}/detect-language": {
       "post": {
-        "operationId": "modifiedOrganizationRouters.inbox.redetectInboxThreadLanguage",
+        "operationId": "modifiedOrganizationRouters.inbox.detectInboxThreadLanguage",
         "summary": "Detect inbox thread language again",
         "description": "Clears the language stored on the thread and detects it again from the guest's recent messages, translating them into the organization language.",
         "tags": [
@@ -152631,15 +152679,15 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "inbox.threads",
+          "method": "detectLanguage"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
             "inbox:write"
           ]
-        },
-        "x-tillor-sdk": {
-          "resource": "inbox",
-          "method": "redetectThreadLanguage"
         }
       }
     },
@@ -152727,15 +152775,15 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "inbox.threads",
+          "method": "markInboundDelivered"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
             "inbox:write"
           ]
-        },
-        "x-tillor-sdk": {
-          "resource": "inbox",
-          "method": "markThreadInboundDelivered"
         }
       }
     },
@@ -152814,15 +152862,15 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "inbox.threads",
+          "method": "pin"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
             "inbox:write"
           ]
-        },
-        "x-tillor-sdk": {
-          "resource": "inbox",
-          "method": "pinThread"
         }
       }
     },
@@ -152901,15 +152949,15 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "inbox.threads",
+          "method": "unpin"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
             "inbox:write"
           ]
-        },
-        "x-tillor-sdk": {
-          "resource": "inbox",
-          "method": "unpinThread"
         }
       }
     },
@@ -153198,21 +153246,21 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "inbox.messages",
+          "method": "delete"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
             "inbox:write"
           ]
-        },
-        "x-tillor-sdk": {
-          "resource": "inbox",
-          "method": "deleteMessage"
         }
       }
     },
     "/orgs/{organizationId}/inbox/messages/{id}": {
       "patch": {
-        "operationId": "modifiedOrganizationRouters.inbox.editInboxMessage",
+        "operationId": "modifiedOrganizationRouters.inbox.updateInboxMessage",
         "summary": "Edit outbound inbox message",
         "description": "Updates the text and attachments of an outbound message on channels that support it. Website inbox messages are updated in Tillor only. Staff can edit their own messages with inbox:write; other staff messages require inbox:messages:manage-others; AI assistant messages require inbox:messages:edit-ai.",
         "tags": [
@@ -153601,15 +153649,15 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "inbox.messages",
+          "method": "update"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
             "inbox:write"
           ]
-        },
-        "x-tillor-sdk": {
-          "resource": "inbox",
-          "method": "editMessage"
         }
       }
     },
@@ -162211,7 +162259,7 @@
     },
     "/orgs/{organizationId}/customers/export": {
       "post": {
-        "operationId": "modifiedOrganizationRouters.customer.generateXlsxExport",
+        "operationId": "modifiedOrganizationRouters.customer.exportCustomers",
         "summary": "Export Customers",
         "description": "Generates an XLSX export of customers with insurance documents.",
         "tags": [
@@ -162290,7 +162338,7 @@
         ],
         "x-tillor-sdk": {
           "resource": "customers",
-          "method": "generateXlsxExport"
+          "method": "export"
         }
       }
     },
@@ -162567,7 +162615,7 @@
     },
     "/orgs/{organizationId}/customers/{id}/export-to-accounting": {
       "post": {
-        "operationId": "modifiedOrganizationRouters.customer.exportCustomer",
+        "operationId": "modifiedOrganizationRouters.customer.exportCustomerToAccounting",
         "summary": "Export Customer to Accounting",
         "description": "Sends the customer address to the organization's installed accounting integration.",
         "tags": [
@@ -162656,7 +162704,7 @@
         },
         "x-tillor-sdk": {
           "resource": "customers",
-          "method": "export"
+          "method": "exportToAccounting"
         }
       }
     },
@@ -163308,15 +163356,15 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "customers.contacts",
+          "method": "list"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
             "customers:read"
           ]
-        },
-        "x-tillor-sdk": {
-          "resource": "customers",
-          "method": "listContacts"
         }
       }
     },
@@ -167722,7 +167770,7 @@
         }
       },
       "put": {
-        "operationId": "modifiedOrganizationRouters.invoice.replaceInvoice",
+        "operationId": "modifiedOrganizationRouters.invoice.updateInvoice",
         "summary": "Replace Invoice",
         "description": "Replaces an existing invoice with new data. For lines whose product defines metadata.invoiceBundle, bundle child rows are regenerated server-side only when that anchor's product, quantity, or (Extend occupation period) occupation changed versus the stored invoice; otherwise the submitted bundle children are preserved.",
         "tags": [
@@ -168006,7 +168054,7 @@
         },
         "x-tillor-sdk": {
           "resource": "invoices",
-          "method": "replace"
+          "method": "update"
         }
       }
     },
@@ -168539,7 +168587,7 @@
     },
     "/orgs/{organizationId}/customers/{customerId}/invoices/balance": {
       "get": {
-        "operationId": "modifiedOrganizationRouters.invoice.getOustandingBalanceByCustomerId",
+        "operationId": "modifiedOrganizationRouters.invoice.getCustomerOutstandingBalance",
         "summary": "Get Customer Outstanding Balance",
         "description": "Gets the total outstanding balance for a customer's invoices.",
         "tags": [
@@ -168620,7 +168668,7 @@
         },
         "x-tillor-sdk": {
           "resource": "customers",
-          "method": "getOustandingBalance"
+          "method": "getOutstandingBalance"
         }
       }
     },
@@ -168937,7 +168985,7 @@
     },
     "/orgs/{organizationId}/invoices/{id}/personal-url": {
       "post": {
-        "operationId": "modifiedOrganizationRouters.invoice.generatePersonalUrl",
+        "operationId": "modifiedOrganizationRouters.invoice.createInvoicePersonalUrl",
         "summary": "Generate Personal URL",
         "description": "Generates a personal URL for accessing the invoice.",
         "tags": [
@@ -169034,7 +169082,7 @@
         },
         "x-tillor-sdk": {
           "resource": "invoices",
-          "method": "generatePersonalUrl"
+          "method": "createPersonalUrl"
         }
       }
     },
@@ -170644,7 +170692,7 @@
     },
     "/orgs/{organizationId}/invoices/{id}/print-pdf": {
       "post": {
-        "operationId": "modifiedOrganizationRouters.invoice.sendInvoicePdfToPrinter",
+        "operationId": "modifiedOrganizationRouters.invoice.printInvoicePdf",
         "summary": "Print Invoice PDF",
         "description": "Prints an invoice PDF.",
         "tags": [
@@ -170740,7 +170788,7 @@
         },
         "x-tillor-sdk": {
           "resource": "invoices",
-          "method": "sendPdfToPrinter"
+          "method": "printPdf"
         }
       }
     },
@@ -170886,7 +170934,7 @@
     },
     "/orgs/{organizationId}/invoices/{id}/send-notification": {
       "post": {
-        "operationId": "modifiedOrganizationRouters.invoice.sendNewInvoiceNotification",
+        "operationId": "modifiedOrganizationRouters.invoice.sendInvoiceNotification",
         "summary": "Send New Invoice Notification",
         "description": "Manually sends a new invoice notification for the specified invoice.",
         "tags": [
@@ -171007,13 +171055,13 @@
         },
         "x-tillor-sdk": {
           "resource": "invoices",
-          "method": "sendNewNotification"
+          "method": "sendNotification"
         }
       }
     },
     "/orgs/{organizationId}/invoices/{id}/send-reminder": {
       "post": {
-        "operationId": "modifiedOrganizationRouters.invoice.sendReminderNotification",
+        "operationId": "modifiedOrganizationRouters.invoice.sendInvoiceReminder",
         "summary": "Send Invoice Reminder Notification",
         "description": "Manually sends a reminder notification for the specified invoice.",
         "tags": [
@@ -171250,7 +171298,7 @@
         },
         "x-tillor-sdk": {
           "resource": "invoices",
-          "method": "sendReminderNotification"
+          "method": "sendReminder"
         }
       }
     },
@@ -172358,7 +172406,7 @@
     },
     "/orgs/{organizationId}/invoices/{id}/export-to-accounting": {
       "post": {
-        "operationId": "modifiedOrganizationRouters.invoice.exportInvoice",
+        "operationId": "modifiedOrganizationRouters.invoice.exportInvoiceToAccounting",
         "summary": "Export Invoice to Accounting",
         "description": "Exports a booked invoice to the organization's installed accounting integration.",
         "tags": [
@@ -172484,7 +172532,7 @@
         },
         "x-tillor-sdk": {
           "resource": "invoices",
-          "method": "export"
+          "method": "exportToAccounting"
         }
       }
     },
@@ -173527,15 +173575,15 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "customers.ledgerOpeningBalances",
+          "method": "list"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
             "invoices:read"
           ]
-        },
-        "x-tillor-sdk": {
-          "resource": "customers",
-          "method": "listLedgerOpeningBalances"
         }
       },
       "post": {
@@ -173670,15 +173718,15 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "customers.ledgerOpeningBalances",
+          "method": "create"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
             "invoicing:manage-opening-balances"
           ]
-        },
-        "x-tillor-sdk": {
-          "resource": "customers",
-          "method": "createLedgerOpeningBalance"
         }
       }
     },
@@ -180665,7 +180713,7 @@
     },
     "/orgs/{organizationId}/meters/{meterId}/sync": {
       "post": {
-        "operationId": "modifiedOrganizationRouters.meter.synchronizeMeter",
+        "operationId": "modifiedOrganizationRouters.meter.syncMeter",
         "summary": "Synchronize Meter",
         "description": "Synchronizes a meter with its external provider. With `requestDevice: true` the provider asks the device for a fresh reading (iCY), which can take up to a minute.",
         "tags": [
@@ -180798,13 +180846,13 @@
         },
         "x-tillor-sdk": {
           "resource": "meters",
-          "method": "synchronize"
+          "method": "sync"
         }
       }
     },
     "/orgs/{organizationId}/meters/export": {
       "post": {
-        "operationId": "modifiedOrganizationRouters.meter.generateXlsxExport",
+        "operationId": "modifiedOrganizationRouters.meter.exportMeters",
         "summary": "Export Meters",
         "description": "Generates an XLSX export of meters grouped by provider with provider-specific sheets.",
         "tags": [
@@ -180883,13 +180931,13 @@
         ],
         "x-tillor-sdk": {
           "resource": "meters",
-          "method": "generateXlsxExport"
+          "method": "export"
         }
       }
     },
     "/orgs/{organizationId}/meters/import": {
       "post": {
-        "operationId": "modifiedOrganizationRouters.meter.importXlsx",
+        "operationId": "modifiedOrganizationRouters.meter.importMeters",
         "summary": "Import Meters",
         "description": "Imports meter data from an XLSX file and upserts changes. Creates new meters or updates existing ones based on ID (primary) or name+provider (fallback). Only requires name, type, and provider columns. Optional: serial, terrainName, meterCabinetName.",
         "tags": [
@@ -180921,7 +180969,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ImportXlsx"
+                  "$ref": "#/components/schemas/ImportMeters"
                 }
               }
             },
@@ -180987,7 +181035,7 @@
         ],
         "x-tillor-sdk": {
           "resource": "meters",
-          "method": "importXlsx"
+          "method": "import"
         }
       }
     },
@@ -181378,7 +181426,7 @@
     },
     "/orgs/{organizationId}/meters/{meterId}/assign/{terrainId}": {
       "put": {
-        "operationId": "modifiedOrganizationRouters.meter.assignMeter",
+        "operationId": "modifiedOrganizationRouters.meter.assignMeterToTerrain",
         "summary": "Assign Meter",
         "description": "Assigns a meter to a terrain.",
         "tags": [
@@ -181459,15 +181507,15 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "meters",
+          "method": "assignToTerrain"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
             "meters:write"
           ]
-        },
-        "x-tillor-sdk": {
-          "resource": "meterAssign",
-          "method": "assign"
         }
       }
     },
@@ -181640,7 +181688,7 @@
     },
     "/orgs/{organizationId}/meters/{meterId}/amperage-warnings/reset": {
       "post": {
-        "operationId": "modifiedOrganizationRouters.meter.resetAmperageWarningNotificationCount",
+        "operationId": "modifiedOrganizationRouters.meter.resetMeterAmperageWarnings",
         "summary": "Reset Amperage Warning Count",
         "description": "Resets the amperage warning notification count for a meter.",
         "tags": [
@@ -181758,7 +181806,7 @@
         },
         "x-tillor-sdk": {
           "resource": "meters",
-          "method": "resetAmperageWarningNotificationCount"
+          "method": "resetAmperageWarnings"
         }
       }
     },
@@ -182105,7 +182153,7 @@
     },
     "/orgs/{organizationId}/meters/{meterId}/readings": {
       "get": {
-        "operationId": "modifiedOrganizationRouters.meterReading.getReadings",
+        "operationId": "modifiedOrganizationRouters.meterReading.listReadings",
         "summary": "Get Meter Readings",
         "description": "Gets readings for a meter within an optional date range.",
         "tags": [
@@ -182295,19 +182343,19 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "meters.readings",
+          "method": "list"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
             "meters:read"
           ]
-        },
-        "x-tillor-sdk": {
-          "resource": "meters",
-          "method": "getReadings"
         }
       },
       "post": {
-        "operationId": "modifiedOrganizationRouters.meterReading.addReading",
+        "operationId": "modifiedOrganizationRouters.meterReading.createReading",
         "summary": "Add Meter Readings",
         "description": "Adds readings for a meter.",
         "tags": [
@@ -182613,15 +182661,15 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "meters.readings",
+          "method": "create"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
             "meters:write"
           ]
-        },
-        "x-tillor-sdk": {
-          "resource": "meters",
-          "method": "addReading"
         }
       }
     },
@@ -183209,15 +183257,15 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "meters.readings",
+          "method": "delete"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
             "meters:write"
           ]
-        },
-        "x-tillor-sdk": {
-          "resource": "meters",
-          "method": "deleteReading"
         }
       }
     },
@@ -183339,15 +183387,15 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "meters.readings",
+          "method": "getLast"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
             "meters:read"
           ]
-        },
-        "x-tillor-sdk": {
-          "resource": "meters",
-          "method": "getLastReading"
         }
       }
     },
@@ -185183,7 +185231,7 @@
     },
     "/orgs/{organizationId}/consumption/batches/{batchId}/mark-invoiced": {
       "post": {
-        "operationId": "modifiedOrganizationRouters.customerMeterConsumption.markBatchAsInvoiced",
+        "operationId": "modifiedOrganizationRouters.customerMeterConsumption.markBatchInvoiced",
         "summary": "Mark Batch as Invoiced",
         "description": "Marks a consumption batch as invoiced without creating an invoice.",
         "tags": [
@@ -185362,21 +185410,21 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "consumption.batches",
+          "method": "markInvoiced"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
             "meters:write"
           ]
-        },
-        "x-tillor-sdk": {
-          "resource": "consumption",
-          "method": "markBatchAsInvoiced"
         }
       }
     },
     "/orgs/{organizationId}/consumption/batches/{batchId}/mark-not-invoiced": {
       "post": {
-        "operationId": "modifiedOrganizationRouters.customerMeterConsumption.markBatchAsNotInvoiced",
+        "operationId": "modifiedOrganizationRouters.customerMeterConsumption.markBatchNotInvoiced",
         "summary": "Mark Batch as Not Invoiced",
         "description": "Marks a consumption batch as not invoiced. Only works for manually marked batches without an invoice.",
         "tags": [
@@ -185527,15 +185575,15 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "consumption.batches",
+          "method": "markNotInvoiced"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
             "meters:write"
           ]
-        },
-        "x-tillor-sdk": {
-          "resource": "consumption",
-          "method": "markBatchAsNotInvoiced"
         }
       }
     },
@@ -185730,21 +185778,21 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "customers.meters",
+          "method": "getOpenBatch"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
             "meters:read"
           ]
-        },
-        "x-tillor-sdk": {
-          "resource": "customerMeters",
-          "method": "getOpenBatch"
         }
       }
     },
     "/orgs/{organizationId}/meters/{meterId}/batches": {
       "get": {
-        "operationId": "modifiedOrganizationRouters.customerMeterConsumption.getBatchesByMeter",
+        "operationId": "modifiedOrganizationRouters.customerMeterConsumption.listMeterBatches",
         "summary": "Get Meter Batches",
         "description": "Gets all consumption batches for a meter across all customers.",
         "tags": [
@@ -185980,7 +186028,7 @@
         },
         "x-tillor-sdk": {
           "resource": "meters",
-          "method": "getBatchesBy"
+          "method": "listBatches"
         }
       }
     },
@@ -191670,7 +191718,7 @@
     },
     "/orgs/{organizationId}/occupations/terrains/{terrainId}": {
       "get": {
-        "operationId": "modifiedOrganizationRouters.occupation.getOccupationByTerrainId",
+        "operationId": "modifiedOrganizationRouters.occupation.getOccupationByTerrain",
         "summary": "Get Occupation by Terrain ID",
         "description": "Gets the occupation for a specific terrain, if it exists.",
         "tags": [
@@ -191913,7 +191961,7 @@
         },
         "x-tillor-sdk": {
           "resource": "occupations",
-          "method": "getByTerrainId"
+          "method": "getByTerrain"
         }
       }
     },
@@ -196713,7 +196761,14 @@
                               "CARD_WRITE_FAILED",
                               "EXPIRED",
                               "INSUFFICIENT_BALANCE",
+                              "NOT_ALLOWED_HERE",
+                              "NO_CUSTOMER",
+                              "TAG_BLOCKED",
+                              "TAG_EXPIRED",
+                              "TAG_NOT_PROVISIONED",
+                              "TAG_NOT_YET_ACTIVE",
                               "UNAUTHORIZED",
+                              "WRONG_CREDENTIAL",
                               null
                             ],
                             "type": [
@@ -203190,15 +203245,15 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "thermostats",
+          "method": "sendCommand"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
             "thermostats:control"
           ]
-        },
-        "x-tillor-sdk": {
-          "resource": "thermostatCommands",
-          "method": "send"
         }
       },
       "get": {
@@ -204486,15 +204541,15 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "thermostats",
+          "method": "cancelCommand"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
             "thermostats:control"
           ]
-        },
-        "x-tillor-sdk": {
-          "resource": "thermostatCommands",
-          "method": "cancel"
         }
       }
     },
@@ -206275,7 +206330,7 @@
         }
       },
       "put": {
-        "operationId": "modifiedOrganizationRouters.reservation.replace",
+        "operationId": "modifiedOrganizationRouters.reservation.updateReservation",
         "summary": "Replace Reservation",
         "description": "Replaces an existing reservation.",
         "tags": [
@@ -206692,7 +206747,7 @@
         },
         "x-tillor-sdk": {
           "resource": "reservations",
-          "method": "replace"
+          "method": "update"
         }
       }
     },
@@ -208816,15 +208871,15 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "reservations",
+          "method": "getGroup"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
             "reservations:read"
           ]
-        },
-        "x-tillor-sdk": {
-          "resource": "reservations",
-          "method": "getGroupFor"
         }
       }
     },
@@ -209197,15 +209252,15 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "reservationGroups.stays",
+          "method": "add"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
             "reservations:write"
           ]
-        },
-        "x-tillor-sdk": {
-          "resource": "reservationGroupStays",
-          "method": "add"
         }
       }
     },
@@ -209340,15 +209395,15 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "reservationGroups.stays",
+          "method": "link"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
             "reservations:write"
           ]
-        },
-        "x-tillor-sdk": {
-          "resource": "reservationGroupStays",
-          "method": "link"
         }
       }
     },
@@ -209908,15 +209963,15 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "reservationGroups.stays",
+          "method": "remove"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
             "reservations:write"
           ]
-        },
-        "x-tillor-sdk": {
-          "resource": "reservationGroupStays",
-          "method": "remove"
         }
       }
     },
@@ -211056,15 +211111,15 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "booking.accommodations",
+          "method": "update"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
             "organization:settings:write"
           ]
-        },
-        "x-tillor-sdk": {
-          "resource": "booking",
-          "method": "updateTerrainTypeSettings"
         }
       }
     },
@@ -211197,6 +211252,10 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "booking.rates",
+          "method": "create"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
@@ -211207,11 +211266,7 @@
           {
             "$ref": "#/components/parameters/PathOrganizationId"
           }
-        ],
-        "x-tillor-sdk": {
-          "resource": "booking",
-          "method": "createRate"
-        }
+        ]
       }
     },
     "/orgs/{organizationId}/booking/rates/{id}": {
@@ -211351,15 +211406,15 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "booking.rates",
+          "method": "update"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
             "organization:settings:write"
           ]
-        },
-        "x-tillor-sdk": {
-          "resource": "booking",
-          "method": "updateRate"
         }
       },
       "delete": {
@@ -211436,15 +211491,15 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "booking.rates",
+          "method": "delete"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
             "organization:settings:write"
           ]
-        },
-        "x-tillor-sdk": {
-          "resource": "booking",
-          "method": "deleteRate"
         }
       }
     },
@@ -211603,6 +211658,10 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "booking.extras",
+          "method": "create"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
@@ -211613,11 +211672,7 @@
           {
             "$ref": "#/components/parameters/PathOrganizationId"
           }
-        ],
-        "x-tillor-sdk": {
-          "resource": "booking",
-          "method": "createExtra"
-        }
+        ]
       }
     },
     "/orgs/{organizationId}/booking/extras/{id}": {
@@ -211783,15 +211838,15 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "booking.extras",
+          "method": "update"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
             "organization:settings:write"
           ]
-        },
-        "x-tillor-sdk": {
-          "resource": "booking",
-          "method": "updateExtra"
         }
       },
       "delete": {
@@ -211868,15 +211923,15 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "booking.extras",
+          "method": "delete"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
             "organization:settings:write"
           ]
-        },
-        "x-tillor-sdk": {
-          "resource": "booking",
-          "method": "deleteExtra"
         }
       }
     },
@@ -212120,6 +212175,10 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "booking.promoCodes",
+          "method": "create"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
@@ -212130,11 +212189,7 @@
           {
             "$ref": "#/components/parameters/PathOrganizationId"
           }
-        ],
-        "x-tillor-sdk": {
-          "resource": "booking",
-          "method": "createPromoCode"
-        }
+        ]
       }
     },
     "/orgs/{organizationId}/booking/promo-codes/{id}": {
@@ -212385,15 +212440,15 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "booking.promoCodes",
+          "method": "update"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
             "organization:settings:write"
           ]
-        },
-        "x-tillor-sdk": {
-          "resource": "booking",
-          "method": "updatePromoCode"
         }
       },
       "delete": {
@@ -212470,15 +212525,15 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "booking.promoCodes",
+          "method": "delete"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
             "organization:settings:write"
           ]
-        },
-        "x-tillor-sdk": {
-          "resource": "booking",
-          "method": "deletePromoCode"
         }
       }
     },
@@ -212617,6 +212672,10 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "booking.closures",
+          "method": "create"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
@@ -212627,11 +212686,7 @@
           {
             "$ref": "#/components/parameters/PathOrganizationId"
           }
-        ],
-        "x-tillor-sdk": {
-          "resource": "booking",
-          "method": "createClosure"
-        }
+        ]
       }
     },
     "/orgs/{organizationId}/booking/closures/{id}": {
@@ -212777,15 +212832,15 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "booking.closures",
+          "method": "update"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
             "organization:settings:write"
           ]
-        },
-        "x-tillor-sdk": {
-          "resource": "booking",
-          "method": "updateClosure"
         }
       },
       "delete": {
@@ -212889,15 +212944,15 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "booking.closures",
+          "method": "delete"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
             "organization:settings:write"
           ]
-        },
-        "x-tillor-sdk": {
-          "resource": "booking",
-          "method": "deleteClosure"
         }
       }
     },
@@ -213413,15 +213468,15 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "booking.requests",
+          "method": "list"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
             "reservations:read"
           ]
-        },
-        "x-tillor-sdk": {
-          "resource": "booking",
-          "method": "listRequests"
         }
       }
     },
@@ -214031,15 +214086,15 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "booking.reservations",
+          "method": "getQuote"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
             "reservations:read"
           ]
-        },
-        "x-tillor-sdk": {
-          "resource": "booking",
-          "method": "getReservationQuote"
         }
       }
     },
@@ -214752,15 +214807,15 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "booking.reservations",
+          "method": "applyPromoCode"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
             "reservations:write"
           ]
-        },
-        "x-tillor-sdk": {
-          "resource": "booking",
-          "method": "applyReservationPromoCode"
         }
       },
       "delete": {
@@ -215368,15 +215423,15 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "booking.reservations",
+          "method": "removePromoCode"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
             "reservations:write"
           ]
-        },
-        "x-tillor-sdk": {
-          "resource": "booking",
-          "method": "removeReservationPromoCode"
         }
       }
     },
@@ -215520,16 +215575,16 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "booking.promoCodes.redemptions",
+          "method": "list"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
             "organization:settings:read",
             "organization:settings:write"
           ]
-        },
-        "x-tillor-sdk": {
-          "resource": "booking",
-          "method": "listPromoCodeRedemptions"
         }
       }
     },
@@ -216002,15 +216057,15 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "booking.reservations",
+          "method": "createInvoice"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
             "invoices:write"
           ]
-        },
-        "x-tillor-sdk": {
-          "resource": "booking",
-          "method": "createReservationInvoice"
         }
       }
     },
@@ -216474,15 +216529,15 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "booking.reservations",
+          "method": "createInvoiceAdjustment"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
             "invoices:write"
           ]
-        },
-        "x-tillor-sdk": {
-          "resource": "booking",
-          "method": "createReservationInvoiceAdjustment"
         }
       }
     },
@@ -216829,15 +216884,15 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "booking.requests",
+          "method": "confirm"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
             "reservations:write"
           ]
-        },
-        "x-tillor-sdk": {
-          "resource": "booking",
-          "method": "confirmRequest"
         }
       }
     },
@@ -216983,15 +217038,15 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "booking.requests",
+          "method": "decline"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
             "reservations:write"
           ]
-        },
-        "x-tillor-sdk": {
-          "resource": "booking",
-          "method": "declineRequest"
         }
       }
     },
@@ -217123,15 +217178,15 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "booking.requests",
+          "method": "declineCancellation"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
             "reservations:write"
           ]
-        },
-        "x-tillor-sdk": {
-          "resource": "booking",
-          "method": "declineCancellationRequest"
         }
       }
     },
@@ -218448,7 +218503,7 @@
     },
     "/orgs/{organizationId}/documents/{documentId}/download": {
       "get": {
-        "operationId": "modifiedOrganizationRouters.document.getDocumentDownload",
+        "operationId": "modifiedOrganizationRouters.document.downloadDocument",
         "summary": "Download Document",
         "description": "Retrieves the original document file for download.",
         "tags": [
@@ -218528,7 +218583,7 @@
         },
         "x-tillor-sdk": {
           "resource": "documents",
-          "method": "getDownload"
+          "method": "download"
         }
       }
     },
@@ -220378,7 +220433,7 @@
     },
     "/orgs/{organizationId}/signature-requests/{requestId}": {
       "patch": {
-        "operationId": "modifiedOrganizationRouters.signatureRequest.updateSignatureRequestDraft",
+        "operationId": "modifiedOrganizationRouters.signatureRequest.updateSignatureRequest",
         "summary": "Update Signature Request Draft",
         "description": "Replaces the title, message, expiry, signers (in signing order) and signature fields of a draft. Sent requests cannot be edited.",
         "tags": [
@@ -220869,11 +220924,11 @@
         },
         "x-tillor-sdk": {
           "resource": "signatureRequests",
-          "method": "updateDraft"
+          "method": "update"
         }
       },
       "delete": {
-        "operationId": "modifiedOrganizationRouters.signatureRequest.deleteSignatureRequestDraft",
+        "operationId": "modifiedOrganizationRouters.signatureRequest.deleteSignatureRequest",
         "summary": "Delete Signature Request Draft",
         "description": "Deletes a draft that was never sent. The uploaded PDF stays on the customer. Sent requests are evidence: cancel them instead.",
         "tags": [
@@ -220947,7 +221002,7 @@
         },
         "x-tillor-sdk": {
           "resource": "signatureRequests",
-          "method": "deleteDraft"
+          "method": "delete"
         }
       },
       "get": {
@@ -221614,15 +221669,15 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "signatureRequests.signers",
+          "method": "remind"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
             "signature-requests:manage"
           ]
-        },
-        "x-tillor-sdk": {
-          "resource": "signatureRequests",
-          "method": "remindSigner"
         }
       }
     },
@@ -221746,15 +221801,15 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "signatureRequests.signers",
+          "method": "sendToTablet"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
             "signature-requests:manage"
           ]
-        },
-        "x-tillor-sdk": {
-          "resource": "signatureRequests",
-          "method": "sendSignerToTablet"
         }
       }
     },
@@ -221946,15 +222001,15 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "signatureRequests.signers",
+          "method": "startTabletSession"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
             "signature-requests:read"
           ]
-        },
-        "x-tillor-sdk": {
-          "resource": "signatureRequests",
-          "method": "startTabletSigningSession"
         }
       }
     },
@@ -226956,15 +227011,15 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "terminals.payments",
+          "method": "cancel"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
             "payments:charge"
           ]
-        },
-        "x-tillor-sdk": {
-          "resource": "terminals",
-          "method": "cancelPayment"
         }
       }
     },
@@ -229044,7 +229099,7 @@
     },
     "/orgs/{organizationId}/mandates/supported-methods": {
       "get": {
-        "operationId": "modifiedOrganizationRouters.payment.mandate.supportedMandateMethods",
+        "operationId": "modifiedOrganizationRouters.payment.mandate.listSupportedMandateMethods",
         "summary": "Get Supported Mandate Methods",
         "description": "Gets the supported mandate methods.",
         "tags": [
@@ -229186,7 +229241,7 @@
         ],
         "x-tillor-sdk": {
           "resource": "mandates",
-          "method": "supportedMethods"
+          "method": "listSupportedMethods"
         }
       }
     },
@@ -231848,7 +231903,7 @@
     },
     "/orgs/{organizationId}/mandate-agreements/signing-device": {
       "get": {
-        "operationId": "modifiedOrganizationRouters.payment.mandateAgreement.signingDeviceAvailable",
+        "operationId": "modifiedOrganizationRouters.payment.mandateAgreement.getSigningDeviceAvailability",
         "summary": "Is a Signing iPad Online",
         "description": "Whether a reception iPad (Tillor app) of this organization is online, so mandates can be signed there.",
         "tags": [
@@ -231934,7 +231989,7 @@
         ],
         "x-tillor-sdk": {
           "resource": "mandateAgreements",
-          "method": "signingDeviceAvailable"
+          "method": "getSigningDeviceAvailability"
         }
       }
     },
@@ -233426,7 +233481,7 @@
     },
     "/orgs/{organizationId}/bank-transactions": {
       "get": {
-        "operationId": "modifiedOrganizationRouters.bankTransactions.listBankAccountTransactions",
+        "operationId": "modifiedOrganizationRouters.bankTransactions.listBankTransactions",
         "summary": "List Bank Account Transactions",
         "description": "Lists bank account transactions with filtering, sorting, and pagination",
         "tags": [
@@ -233824,7 +233879,7 @@
         },
         "x-tillor-sdk": {
           "resource": "bankTransactions",
-          "method": "listBankAccountTransactions",
+          "method": "list",
           "pagination": "page"
         }
       }
@@ -234049,7 +234104,7 @@
     },
     "/orgs/{organizationId}/bank-transactions/{id}": {
       "get": {
-        "operationId": "modifiedOrganizationRouters.bankTransactions.getBankAccountTransactionById",
+        "operationId": "modifiedOrganizationRouters.bankTransactions.getBankTransaction",
         "summary": "Get Bank Account Transaction",
         "description": "Get a bank account transaction by ID",
         "tags": [
@@ -234170,13 +234225,13 @@
         },
         "x-tillor-sdk": {
           "resource": "bankTransactions",
-          "method": "getBankAccountTransaction"
+          "method": "get"
         }
       }
     },
     "/orgs/{organizationId}/bank-transactions/sync": {
       "post": {
-        "operationId": "modifiedOrganizationRouters.bankTransactions.syncBankAccountTransactions",
+        "operationId": "modifiedOrganizationRouters.bankTransactions.syncBankTransactions",
         "summary": "Sync Bank Account Transactions",
         "description": "Starts a background run that requests a fresh bank synchronization for all linked accounts and imports the transactions into Tillor. Returns the run with a read-only token to follow it over Trigger.dev realtime.",
         "tags": [
@@ -234306,13 +234361,13 @@
         ],
         "x-tillor-sdk": {
           "resource": "bankTransactions",
-          "method": "syncBankAccountTransactions"
+          "method": "sync"
         }
       }
     },
     "/orgs/{organizationId}/bank-transactions/{id}/assign-invoice": {
       "post": {
-        "operationId": "modifiedOrganizationRouters.bankTransactions.assignBankAccountTransactionToInvoice",
+        "operationId": "modifiedOrganizationRouters.bankTransactions.assignBankTransactionToInvoice",
         "summary": "Assign Bank Account Transaction to Invoice",
         "description": "Creates or reuses a Ponto bank-transfer payment for the transaction and assigns it to a booked invoice. Manual assignment allows later unassignment from the payment or bank transactions table.",
         "tags": [
@@ -234594,7 +234649,7 @@
         },
         "x-tillor-sdk": {
           "resource": "bankTransactions",
-          "method": "assignBankAccountTransactionToInvoice"
+          "method": "assignToInvoice"
         }
       }
     },
@@ -234839,7 +234894,7 @@
     },
     "/orgs/{organizationId}/mqtt/credentials": {
       "post": {
-        "operationId": "modifiedOrganizationRouters.mqtt.getCredentials",
+        "operationId": "modifiedOrganizationRouters.mqtt.createMqttCredentials",
         "summary": "Get MQTT Credentials",
         "description": "Generates JWT credentials for MQTT client connections. Tokens allow publish and subscribe under tillor/{env}/{orgId}/integration/# (or a narrower topic prefix). A clientId of your own must start with tillor-{orgId}-.",
         "tags": [
@@ -234999,7 +235054,7 @@
         ],
         "x-tillor-sdk": {
           "resource": "mqtt",
-          "method": "getCredentials"
+          "method": "createCredentials"
         }
       }
     },
@@ -235097,6 +235152,10 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "mqtt.staticCredentials",
+          "method": "list"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
@@ -235107,11 +235166,7 @@
           {
             "$ref": "#/components/parameters/PathOrganizationId"
           }
-        ],
-        "x-tillor-sdk": {
-          "resource": "mqtt",
-          "method": "listStaticCredentials"
-        }
+        ]
       },
       "post": {
         "operationId": "modifiedOrganizationRouters.mqtt.createStaticCredentials",
@@ -235318,6 +235373,10 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "mqtt.staticCredentials",
+          "method": "create"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
@@ -235328,11 +235387,7 @@
           {
             "$ref": "#/components/parameters/PathOrganizationId"
           }
-        ],
-        "x-tillor-sdk": {
-          "resource": "mqtt",
-          "method": "createStaticCredentials"
-        }
+        ]
       }
     },
     "/orgs/{organizationId}/mqtt/static-credentials/{id}": {
@@ -235455,15 +235510,15 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "mqtt.staticCredentials",
+          "method": "delete"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
             "mqtt:write"
           ]
-        },
-        "x-tillor-sdk": {
-          "resource": "mqtt",
-          "method": "deleteStaticCredentials"
         }
       }
     },
@@ -236335,7 +236390,7 @@
     },
     "/orgs/{organizationId}/identity-document-scans/{id}/download": {
       "get": {
-        "operationId": "modifiedOrganizationRouters.identityDocumentScan.downloadIdentityDocumentScanFiles",
+        "operationId": "modifiedOrganizationRouters.identityDocumentScan.downloadIdentityDocumentScan",
         "summary": "Download Identity Document Scan Files",
         "description": "Downloads all decrypted files for an identity document scan as a ZIP archive.",
         "tags": [
@@ -236420,13 +236475,13 @@
         },
         "x-tillor-sdk": {
           "resource": "identityDocumentScans",
-          "method": "downloadFiles"
+          "method": "download"
         }
       }
     },
     "/orgs/{organizationId}/identity-document-scans/{id}/raster/{kind}": {
       "get": {
-        "operationId": "modifiedOrganizationRouters.identityDocumentScan.downloadIdentityDocumentScanRaster",
+        "operationId": "modifiedOrganizationRouters.identityDocumentScan.getIdentityDocumentScanRaster",
         "summary": "Download Identity Document Scan Raster",
         "description": "Downloads a decrypted raster image: document front, document back, or face portrait.",
         "tags": [
@@ -236513,21 +236568,21 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "identityDocumentScans",
+          "method": "getRaster"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
             "identity-document-scans:read"
           ]
-        },
-        "x-tillor-sdk": {
-          "resource": "identityDocumentScanRaster",
-          "method": "download"
         }
       }
     },
     "/orgs/{organizationId}/identity-document-scans/{id}/pdf": {
       "get": {
-        "operationId": "modifiedOrganizationRouters.identityDocumentScan.downloadIdentityDocumentScanPdf",
+        "operationId": "modifiedOrganizationRouters.identityDocumentScan.getIdentityDocumentScanPdf",
         "summary": "Download Identity Document Scan PDF",
         "description": "Generates a PDF with organization header, extracted metadata, and embedded document images (front, back, portrait when available).",
         "tags": [
@@ -236612,13 +236667,13 @@
         },
         "x-tillor-sdk": {
           "resource": "identityDocumentScans",
-          "method": "downloadPdf"
+          "method": "getPdf"
         }
       }
     },
     "/orgs/{organizationId}/identity-document-scans/{id}/print-pdf": {
       "post": {
-        "operationId": "modifiedOrganizationRouters.identityDocumentScan.sendIdentityDocumentScanPdfToPrinter",
+        "operationId": "modifiedOrganizationRouters.identityDocumentScan.printIdentityDocumentScanPdf",
         "summary": "Print Identity Document Scan PDF",
         "description": "Queues the identity document scan PDF for the organization's A4 printer.",
         "tags": [
@@ -236707,7 +236762,7 @@
         },
         "x-tillor-sdk": {
           "resource": "identityDocumentScans",
-          "method": "sendPdfToPrinter"
+          "method": "printPdf"
         }
       }
     },
@@ -237194,7 +237249,7 @@
     },
     "/orgs/{organizationId}/identity-document-scans/{id}/create-customer": {
       "post": {
-        "operationId": "modifiedOrganizationRouters.identityDocumentScan.createCustomerFromIdentityDocumentScan",
+        "operationId": "modifiedOrganizationRouters.identityDocumentScan.createIdentityDocumentScanCustomer",
         "summary": "Create customer from identity document scan",
         "description": "Creates a customer from MRZ-derived scan fields, applies extra fields where possible, and links the scan. Returns 400 if the scan is already linked or has no given name.",
         "tags": [
@@ -237393,13 +237448,13 @@
         },
         "x-tillor-sdk": {
           "resource": "identityDocumentScans",
-          "method": "createCustomerFrom"
+          "method": "createCustomer"
         }
       }
     },
     "/orgs/{organizationId}/identity-document-scans/{id}/create-contact": {
       "post": {
-        "operationId": "modifiedOrganizationRouters.identityDocumentScan.createContactFromIdentityDocumentScan",
+        "operationId": "modifiedOrganizationRouters.identityDocumentScan.createIdentityDocumentScanContact",
         "summary": "Create contact from identity document scan",
         "description": "Creates a contact for the given customer using MRZ-derived scan fields (where present), assigns the scan to that customer if needed, and links the scan to the new contact in one step. The scan must not already be linked to another customer or to a contact. Returns 400 if data is insufficient.",
         "tags": [
@@ -237567,7 +237622,7 @@
         },
         "x-tillor-sdk": {
           "resource": "identityDocumentScans",
-          "method": "createContactFrom"
+          "method": "createContact"
         }
       }
     },
@@ -237840,7 +237895,7 @@
     },
     "/orgs/{organizationId}/identity-document-reader/certificates": {
       "post": {
-        "operationId": "modifiedOrganizationRouters.identityDocumentScan.issueIdentityDocumentReaderCertificate",
+        "operationId": "modifiedOrganizationRouters.identityDocumentScan.createIdentityDocumentReaderCertificate",
         "summary": "Issue an ID-card reader client certificate",
         "description": "Issues a client certificate and private key for one ID-card reader, signed by the organization's reader certificate authority (created on first use). Returns a zip with the authority certificate, the client certificate and its private key, as PEM files. The private key is not stored.",
         "tags": [
@@ -237927,6 +237982,10 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "identityDocumentReader.certificates",
+          "method": "create"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
@@ -237937,16 +237996,12 @@
           {
             "$ref": "#/components/parameters/PathOrganizationId"
           }
-        ],
-        "x-tillor-sdk": {
-          "resource": "identityDocumentReader",
-          "method": "issueCertificate"
-        }
+        ]
       }
     },
     "/orgs/{organizationId}/identity-document-reader/web-certificates": {
       "post": {
-        "operationId": "modifiedOrganizationRouters.identityDocumentScan.issueIdentityDocumentReaderWebCertificate",
+        "operationId": "modifiedOrganizationRouters.identityDocumentScan.createIdentityDocumentReaderWebCertificate",
         "summary": "Issue an HTTPS certificate for an ID-card reader's web interface",
         "description": "Issues an HTTPS server certificate for the web interface of one ID-card reader, for the given host names and IP addresses (the first is the common name), signed by the organization's reader certificate authority. Returns a zip with `<host>.ssl.pem` (certificate followed by its unencrypted private key, the format the reader's Web server page takes) and the authority certificate to trust in the browser. The private key is not stored.",
         "tags": [
@@ -238038,6 +238093,10 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "identityDocumentReader.webCertificates",
+          "method": "create"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
@@ -238048,11 +238107,7 @@
           {
             "$ref": "#/components/parameters/PathOrganizationId"
           }
-        ],
-        "x-tillor-sdk": {
-          "resource": "identityDocumentReader",
-          "method": "issueWebCertificate"
-        }
+        ]
       }
     },
     "/orgs/{organizationId}/identity-document-reader/authority/replace": {
@@ -238149,7 +238204,7 @@
     },
     "/orgs/{organizationId}/access-logs": {
       "get": {
-        "operationId": "modifiedOrganizationRouters.accessControl.listAccessLogEntries",
+        "operationId": "modifiedOrganizationRouters.accessControl.listAccessLogs",
         "summary": "List Access Log Entries",
         "description": "Lists access log entries with filtering, sorting, and pagination",
         "tags": [
@@ -238897,14 +238952,14 @@
         },
         "x-tillor-sdk": {
           "resource": "accessLogs",
-          "method": "listEntries",
+          "method": "list",
           "pagination": "page"
         }
       }
     },
     "/orgs/{organizationId}/access-logs/{id}": {
       "get": {
-        "operationId": "modifiedOrganizationRouters.accessControl.getAccessLogEntryById",
+        "operationId": "modifiedOrganizationRouters.accessControl.getAccessLog",
         "summary": "Get Access Log Entry",
         "description": "Returns one access log entry by ID, with optional includes",
         "tags": [
@@ -239025,13 +239080,13 @@
         },
         "x-tillor-sdk": {
           "resource": "accessLogs",
-          "method": "getEntry"
+          "method": "get"
         }
       }
     },
     "/orgs/{organizationId}/access-logs/{id}/camera-snapshot": {
       "get": {
-        "operationId": "modifiedOrganizationRouters.accessControl.getAccessLogEntryCameraSnapshot",
+        "operationId": "modifiedOrganizationRouters.accessControl.getAccessLogCameraSnapshot",
         "summary": "Get Access Log Entry Camera Snapshot",
         "description": "The camera frame at the entry's detection time. Without an offset it returns imageUrl, a short-lived Tillor URL to the stored frame (kept 12 months as a 960 px WebP; NFC/QR entries use their coupled LPR entry's frame); a frame not stored yet is fetched live through the on-site connector and stored first. With offsetSeconds it returns the live recording frame inline as imageDataUrl.",
         "tags": [
@@ -239237,13 +239292,13 @@
         },
         "x-tillor-sdk": {
           "resource": "accessLogs",
-          "method": "getEntryCameraSnapshot"
+          "method": "getCameraSnapshot"
         }
       }
     },
     "/orgs/{organizationId}/access-logs/{id}/read-plate-from-recording": {
       "post": {
-        "operationId": "modifiedOrganizationRouters.accessControl.readAccessLogEntryPlateFromRecording",
+        "operationId": "modifiedOrganizationRouters.accessControl.readAccessLogPlateFromRecording",
         "summary": "Read the plate of a tap from the recording",
         "description": "Queues a reading of the UniFi Protect recording around an NFC/QR entry that has no coupled LPR entry. A plate found in it becomes an LPR entry at the tap time, coupled to the tap (and converts the QR when it auto-converts and the reading is unambiguous); no plate is stored on the tap as NO_PLATE or PARTIAL. Protect must still have the recording.",
         "tags": [
@@ -239333,13 +239388,13 @@
         },
         "x-tillor-sdk": {
           "resource": "accessLogs",
-          "method": "readEntryPlateFromRecording"
+          "method": "readPlateFromRecording"
         }
       }
     },
     "/orgs/{organizationId}/access-logs/{id}/second-reading": {
       "get": {
-        "operationId": "modifiedOrganizationRouters.accessControl.getAccessLogEntrySecondReading",
+        "operationId": "modifiedOrganizationRouters.accessControl.getAccessLogSecondReading",
         "summary": "Get Access Log Entry Second Reading",
         "description": "The second reading of the plate by the local LPR reader service: the outcome compared with the stored plate (CONFIRMED, MISMATCH, REGISTRATION_SUSPECT, PARTIAL or NO_PLATE), the plate the reader read, the reader's details and a crop of the plate. NFC/QR entries return the reading of their coupled LPR entry, or their own NO_PLATE / PARTIAL reading when the recording of a tap without a camera read had no plate. Null when the entry has not been read.",
         "tags": [
@@ -239634,7 +239689,7 @@
         },
         "x-tillor-sdk": {
           "resource": "accessLogs",
-          "method": "getEntrySecondReading"
+          "method": "getSecondReading"
         }
       }
     },
@@ -239840,7 +239895,7 @@
     },
     "/orgs/{organizationId}/access-controllers/clear-apb-list": {
       "post": {
-        "operationId": "modifiedOrganizationRouters.accessControl.clearApbListOnAccessControllers",
+        "operationId": "modifiedOrganizationRouters.accessControl.clearAccessControllerApbList",
         "summary": "Clear APB list on KC80 controllers (by credential type)",
         "description": "Creates SYSTEM controller operations (CBLADALL) for each active Koole KC80 whose access method types include NFC or QR_CODE, then pings the connector via operation-sync MQTT to claim and execute them immediately (no full access-control sync).",
         "tags": [
@@ -239960,7 +240015,7 @@
         ],
         "x-tillor-sdk": {
           "resource": "accessControllers",
-          "method": "clearApbListOn"
+          "method": "clearApbList"
         }
       }
     },
@@ -240069,7 +240124,7 @@
     },
     "/orgs/{organizationId}/connector/reset-cache": {
       "post": {
-        "operationId": "modifiedOrganizationRouters.accessControl.requestConnectorResetCache",
+        "operationId": "modifiedOrganizationRouters.accessControl.resetConnectorCache",
         "summary": "Reset connector access-control cache",
         "description": "Publishes MQTT so the connector clears its local access-control cache (queued logs, synced methods/points, device logs) and then runs a full sync to rebuild. Intended for debug/ops recovery.",
         "tags": [
@@ -240166,7 +240221,7 @@
         ],
         "x-tillor-sdk": {
           "resource": "connector",
-          "method": "requestResetCache"
+          "method": "resetCache"
         }
       }
     },
@@ -240837,7 +240892,7 @@
         }
       },
       "post": {
-        "operationId": "modifiedOrganizationRouters.accessControl.addAccessMethod",
+        "operationId": "modifiedOrganizationRouters.accessControl.createAccessMethod",
         "summary": "Add Access Method",
         "description": "Adds one or more access methods. For QR_CODE, optional quantity creates multiple distinct QR methods with generated values; optional printThermalOnCreate queues a thermal ticket print per created QR.",
         "tags": [
@@ -241209,7 +241264,7 @@
         ],
         "x-tillor-sdk": {
           "resource": "accessMethods",
-          "method": "add"
+          "method": "create"
         }
       }
     },
@@ -241377,7 +241432,7 @@
         },
         "x-tillor-sdk": {
           "resource": "accessMethods",
-          "method": "deleteAccessMethod"
+          "method": "delete"
         }
       },
       "put": {
@@ -241876,7 +241931,7 @@
     },
     "/orgs/{organizationId}/access-methods/bulk-delete": {
       "post": {
-        "operationId": "modifiedOrganizationRouters.accessControl.deleteAccessMethods",
+        "operationId": "modifiedOrganizationRouters.accessControl.deleteManyAccessMethods",
         "summary": "Delete Access Methods",
         "description": "Deletes multiple access methods by id (maximum 100)",
         "tags": [
@@ -241986,7 +242041,7 @@
         ],
         "x-tillor-sdk": {
           "resource": "accessMethods",
-          "method": "deleteAccessMethods"
+          "method": "deleteMany"
         }
       }
     },
@@ -242091,7 +242146,7 @@
     },
     "/orgs/{organizationId}/access-methods/{id}/send-notification": {
       "post": {
-        "operationId": "modifiedOrganizationRouters.accessControl.sendQrAccessMethodNotification",
+        "operationId": "modifiedOrganizationRouters.accessControl.sendAccessMethodNotification",
         "summary": "Send QR Access Method Notification",
         "description": "Sends the QR code personal URL to the customer by email, SMS, and/or WhatsApp.",
         "tags": [
@@ -242263,7 +242318,7 @@
         },
         "x-tillor-sdk": {
           "resource": "accessMethods",
-          "method": "sendQrNotification"
+          "method": "sendNotification"
         }
       }
     },
@@ -242401,7 +242456,7 @@
     },
     "/orgs/{organizationId}/access-methods/{id}/sync-connector": {
       "post": {
-        "operationId": "modifiedOrganizationRouters.accessControl.syncAccessMethodWithConnector",
+        "operationId": "modifiedOrganizationRouters.accessControl.syncAccessMethod",
         "summary": "Sync access method with connector",
         "description": "For NFC/QR, queues remove+add whitelist operations on matching controllers and pings the connector. For LPR, queues empty-command operations on LPR controllers when present, otherwise one controller-less history op (connector ACK), and pings the connector to refetch access methods.",
         "tags": [
@@ -242490,7 +242545,7 @@
         },
         "x-tillor-sdk": {
           "resource": "accessMethods",
-          "method": "syncWithConnector"
+          "method": "sync"
         }
       }
     },
@@ -244150,7 +244205,7 @@
     },
     "/orgs/{organizationId}/access-logs/export": {
       "post": {
-        "operationId": "modifiedOrganizationRouters.accessControl.generateXlsxExport",
+        "operationId": "modifiedOrganizationRouters.accessControl.exportAccessLogs",
         "summary": "Export Access Log Entries",
         "description": "Generates an XLSX export of all access log entries.",
         "tags": [
@@ -244239,13 +244294,13 @@
         ],
         "x-tillor-sdk": {
           "resource": "accessLogs",
-          "method": "generateXlsxExport"
+          "method": "export"
         }
       }
     },
     "/orgs/{organizationId}/access-logs/export/customer/{customerId}": {
       "post": {
-        "operationId": "modifiedOrganizationRouters.accessControl.generateXlsxExportByCustomer",
+        "operationId": "modifiedOrganizationRouters.accessControl.exportAccessLogsForCustomer",
         "summary": "Export Access Log Entries by Customer",
         "description": "Generates an XLSX export of access log entries for a specific customer.",
         "tags": [
@@ -244327,7 +244382,7 @@
         },
         "x-tillor-sdk": {
           "resource": "accessLogs",
-          "method": "generateXlsxExportByCustomer"
+          "method": "exportForCustomer"
         }
       }
     },
@@ -244596,7 +244651,7 @@
     },
     "/orgs/{organizationId}/wallet-pass/access-methods/{id}": {
       "get": {
-        "operationId": "modifiedOrganizationRouters.walletPass.downloadAccessMethodWalletPass",
+        "operationId": "modifiedOrganizationRouters.walletPass.getAccessMethodAppleWalletPass",
         "summary": "Download QR Apple Wallet pass",
         "description": "Creates or refreshes a signed .pkpass for a QR_CODE access method. Live updates use the PassKit Web Service routes on this router.",
         "tags": [
@@ -244670,21 +244725,21 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "accessMethods.walletPass",
+          "method": "getApple"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
             "access-control:write"
           ]
-        },
-        "x-tillor-sdk": {
-          "resource": "walletPass",
-          "method": "downloadAccessMethod"
         }
       }
     },
     "/orgs/{organizationId}/wallet-pass/access-methods/{id}/google": {
       "get": {
-        "operationId": "modifiedOrganizationRouters.walletPass.downloadAccessMethodGoogleWalletPass",
+        "operationId": "modifiedOrganizationRouters.walletPass.getAccessMethodGoogleWalletPassUrl",
         "summary": "Save QR pass to Google Wallet (staff)",
         "description": "Creates or refreshes a Google Wallet Generic pass and redirects to the Save to Google Wallet flow.",
         "tags": [
@@ -244758,9 +244813,9 @@
           }
         },
         "x-tillor-sdk": {
-          "redirect": "location",
-          "resource": "walletPass",
-          "method": "downloadAccessMethodGoogle"
+          "resource": "accessMethods.walletPass",
+          "method": "getGoogleUrl",
+          "redirect": "location"
         },
         "x-tillor-access": {
           "access": "member",
@@ -244772,7 +244827,7 @@
     },
     "/orgs/{organizationId}/wallet-pass/access-methods/{id}/sync": {
       "post": {
-        "operationId": "modifiedOrganizationRouters.walletPass.forceSyncAccessMethodWalletPasses",
+        "operationId": "modifiedOrganizationRouters.walletPass.syncAccessMethodWalletPasses",
         "summary": "Force sync QR wallet passes",
         "description": "Bumps every Apple and Google Wallet pass of a QR_CODE access method, even when its content is unchanged, and pushes the update to registered devices.",
         "tags": [
@@ -244936,21 +244991,21 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "accessMethods.walletPass",
+          "method": "sync"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
             "access-control:write"
           ]
-        },
-        "x-tillor-sdk": {
-          "resource": "walletPass",
-          "method": "forceSyncAccessMethod"
         }
       }
     },
     "/orgs/{organizationId}/wallet-pass/access-methods/{id}/personal-url": {
       "post": {
-        "operationId": "modifiedOrganizationRouters.walletPass.generateAccessMethodPersonalUrl",
+        "operationId": "modifiedOrganizationRouters.walletPass.createAccessMethodPersonalUrl",
         "summary": "Generate personal access URL",
         "description": "Returns a customer-facing URL (signed token, no expiry) to preview the QR access method; Apple Wallet download is offered on that page when configured.",
         "tags": [
@@ -245060,15 +245115,15 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "accessMethods",
+          "method": "createPersonalUrl"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
             "access-control:write"
           ]
-        },
-        "x-tillor-sdk": {
-          "resource": "walletPass",
-          "method": "generateAccessMethodPersonalUrl"
         }
       }
     },
@@ -245158,13 +245213,13 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "walletPass.guest",
+          "method": "getAccessMethodInstalled"
+        },
         "x-tillor-access": {
           "access": "public",
           "permissions": []
-        },
-        "x-tillor-sdk": {
-          "resource": "walletPass",
-          "method": "getPublicAccessMethodInstalled"
         }
       }
     },
@@ -245419,7 +245474,7 @@
     },
     "/orgs/{organizationId}/wallet-pass/public/access-methods/{id}": {
       "get": {
-        "operationId": "modifiedOrganizationRouters.walletPass.downloadAccessMethodWalletPassPublic",
+        "operationId": "modifiedOrganizationRouters.walletPass.getPublicAccessMethodWalletPass",
         "summary": "Download Apple Wallet pass (public link)",
         "description": "Issues a signed .pkpass when the query parameter v contains a valid personal-view token.",
         "tags": [
@@ -245496,19 +245551,19 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "walletPass.guest",
+          "method": "getAccessMethod"
+        },
         "x-tillor-access": {
           "access": "public",
           "permissions": []
-        },
-        "x-tillor-sdk": {
-          "resource": "walletPass",
-          "method": "downloadAccessMethodPublic"
         }
       }
     },
     "/orgs/{organizationId}/wallet-pass/public/access-methods/{id}/google": {
       "get": {
-        "operationId": "modifiedOrganizationRouters.walletPass.downloadAccessMethodGoogleWalletPassPublic",
+        "operationId": "modifiedOrganizationRouters.walletPass.getPublicAccessMethodGoogleWalletPassUrl",
         "summary": "Save Google Wallet pass (public link)",
         "description": "Issues a Save to Google Wallet JWT when the query parameter v contains a valid personal-view token, then redirects to Google Wallet.",
         "tags": [
@@ -245585,9 +245640,9 @@
           }
         },
         "x-tillor-sdk": {
-          "redirect": "location",
-          "resource": "walletPass",
-          "method": "downloadAccessMethodGooglePublic"
+          "resource": "walletPass.guest",
+          "method": "getAccessMethodGoogleUrl",
+          "redirect": "location"
         },
         "x-tillor-access": {
           "access": "public",
@@ -245690,6 +245745,10 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "nfcTags.walletPass",
+          "method": "getStatus"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
@@ -245701,16 +245760,12 @@
           {
             "$ref": "#/components/parameters/PathOrganizationId"
           }
-        ],
-        "x-tillor-sdk": {
-          "resource": "walletPass",
-          "method": "getNfcTagStatus"
-        }
+        ]
       }
     },
     "/orgs/{organizationId}/wallet-pass/nfc-tags/{id}/links": {
       "get": {
-        "operationId": "modifiedOrganizationRouters.walletPass.getNfcTagWalletPassLinks",
+        "operationId": "modifiedOrganizationRouters.walletPass.listNfcTagWalletPassLinks",
         "summary": "Share links of a virtual NFC tag",
         "description": "Returns the customer page of a virtual NFC tag (WALLET) and the Add to Apple Wallet / Save to Google Wallet links to share with its customer. A wallet that cannot issue NFC passes here has a null link.",
         "tags": [
@@ -245813,15 +245868,15 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "nfcTags.walletPass",
+          "method": "listLinks"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
             "nfc-tags:write"
           ]
-        },
-        "x-tillor-sdk": {
-          "resource": "walletPass",
-          "method": "getNfcTagLinks"
         }
       }
     },
@@ -246125,22 +246180,22 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "nfcTags.walletPass",
+          "method": "getActivity"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
             "nfc-tags:read",
             "nfc-tags:write"
           ]
-        },
-        "x-tillor-sdk": {
-          "resource": "walletPass",
-          "method": "getNfcTagWalletActivity"
         }
       }
     },
     "/orgs/{organizationId}/wallet-pass/public/nfc-tags/{id}": {
       "get": {
-        "operationId": "modifiedOrganizationRouters.walletPass.downloadNfcTagWalletPassPublic",
+        "operationId": "modifiedOrganizationRouters.walletPass.getPublicNfcTagWalletPass",
         "summary": "Add a virtual NFC tag to Apple Wallet (public link)",
         "description": "Issues the signed .pkpass of a virtual NFC tag when the query parameter v holds the tag's validation code. One pass per tag: adding it again reinstalls the same pass.",
         "tags": [
@@ -246254,19 +246309,19 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "walletPass.guest",
+          "method": "getNfcTag"
+        },
         "x-tillor-access": {
           "access": "public",
           "permissions": []
-        },
-        "x-tillor-sdk": {
-          "resource": "walletPass",
-          "method": "downloadNfcTagPublic"
         }
       }
     },
     "/orgs/{organizationId}/wallet-pass/public/nfc-tags/{id}/google": {
       "get": {
-        "operationId": "modifiedOrganizationRouters.walletPass.saveNfcTagGoogleWalletPassPublic",
+        "operationId": "modifiedOrganizationRouters.walletPass.getPublicNfcTagGoogleWalletPassUrl",
         "summary": "Save a virtual NFC tag to Google Wallet (public link)",
         "description": "Redirects to Save to Google Wallet for a virtual NFC tag's Smart Tap pass when the query parameter v holds the tag's validation code.",
         "tags": [
@@ -246355,9 +246410,9 @@
           }
         },
         "x-tillor-sdk": {
-          "redirect": "location",
-          "resource": "walletPass",
-          "method": "saveNfcTagGooglePublic"
+          "resource": "walletPass.guest",
+          "method": "getNfcTagGoogleUrl",
+          "redirect": "location"
         },
         "x-tillor-access": {
           "access": "public",
@@ -246367,7 +246422,7 @@
     },
     "/orgs/{organizationId}/access-operations": {
       "get": {
-        "operationId": "modifiedOrganizationRouters.accessMethodOperation.listAccessMethodOperations",
+        "operationId": "modifiedOrganizationRouters.accessMethodOperation.listAccessOperations",
         "summary": "List Access Method Operations",
         "tags": [
           "access-control"
@@ -247034,14 +247089,14 @@
         },
         "x-tillor-sdk": {
           "resource": "accessOperations",
-          "method": "listAccessMethodOperations",
+          "method": "list",
           "pagination": "page"
         }
       }
     },
     "/orgs/{organizationId}/access-operations/{id}": {
       "get": {
-        "operationId": "modifiedOrganizationRouters.accessMethodOperation.getAccessMethodOperationById",
+        "operationId": "modifiedOrganizationRouters.accessMethodOperation.getAccessOperation",
         "summary": "Get Access Method Operation",
         "tags": [
           "access-control"
@@ -247161,7 +247216,7 @@
         },
         "x-tillor-sdk": {
           "resource": "accessOperations",
-          "method": "getAccessMethodOperation"
+          "method": "get"
         }
       }
     },
@@ -249214,7 +249269,7 @@
     },
     "/orgs/{organizationId}/audit": {
       "get": {
-        "operationId": "modifiedOrganizationRouters.auditLog.listAuditLogs",
+        "operationId": "modifiedOrganizationRouters.auditLog.list",
         "summary": "List Audit Logs",
         "description": "Lists audit logs with filtering, sorting, and pagination. A list filtered on an entity (customerId, invoiceId, taskId, …) needs read access to that entity's area; any other list, including one filtered only on userId, organizationMembershipId or oauthClientId, needs `audit-logs:read`.",
         "tags": [
@@ -249839,14 +249894,14 @@
         },
         "x-tillor-sdk": {
           "resource": "audit",
-          "method": "listLogs",
+          "method": "list",
           "pagination": "page"
         }
       }
     },
     "/orgs/{organizationId}/audit/export": {
       "get": {
-        "operationId": "modifiedOrganizationRouters.auditLog.exportAuditLogs",
+        "operationId": "modifiedOrganizationRouters.auditLog.export",
         "summary": "Export Audit Logs",
         "description": "Exports every audit log entry in the period as a ZIP archive with the data file (CSV or JSON Lines, UTC timestamps), a manifest with its SHA-256 checksum, row count and exporter, and a sha256sum-compatible checksum file. The export is itself recorded in the audit log with the same checksum.",
         "tags": [
@@ -249964,13 +250019,13 @@
         },
         "x-tillor-sdk": {
           "resource": "audit",
-          "method": "exportLogs"
+          "method": "export"
         }
       }
     },
     "/orgs/{organizationId}/audit/integrity": {
       "get": {
-        "operationId": "modifiedOrganizationRouters.auditLog.getAuditLogIntegrity",
+        "operationId": "modifiedOrganizationRouters.auditLog.getIntegrity",
         "summary": "Get Audit Log Integrity",
         "description": "Returns the state of the audit log hash chain: how many entries are chained, how many still wait for the hourly chain run, the last RFC 3161 timestamped checkpoint and the result of the last full verification, including the first broken entry when one was found.",
         "tags": [
@@ -250158,13 +250213,13 @@
         ],
         "x-tillor-sdk": {
           "resource": "audit",
-          "method": "getLogIntegrity"
+          "method": "getIntegrity"
         }
       }
     },
     "/orgs/{organizationId}/audit/entries/{auditLogId}/integrity": {
       "get": {
-        "operationId": "modifiedOrganizationRouters.auditLog.getAuditLogEntryIntegrity",
+        "operationId": "modifiedOrganizationRouters.auditLog.getEntryIntegrity",
         "summary": "Get Audit Log Entry Integrity",
         "description": "Returns one audit log entry's place in the hash chain: its sequence, content and chain hash, the first RFC 3161 timestamped checkpoint that covers it and how long after the entry that came. An entry sealed more than three hours after it was written is reported as sealed late: its state before the seal is not proven.",
         "tags": [
@@ -250362,13 +250417,13 @@
         },
         "x-tillor-sdk": {
           "resource": "audit",
-          "method": "getLogEntryIntegrity"
+          "method": "getEntryIntegrity"
         }
       }
     },
     "/orgs/{organizationId}/customers/{customerId}/events": {
       "get": {
-        "operationId": "modifiedOrganizationRouters.auditLog.listCustomerAuditLogs",
+        "operationId": "modifiedOrganizationRouters.auditLog.listCustomerEvents",
         "summary": "List Customer Audit Logs",
         "description": "Lists audit logs for a customer with filtering, sorting, and pagination.",
         "tags": [
@@ -250982,22 +251037,22 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "customerEvents",
+          "method": "list",
+          "pagination": "page"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
             "customers:read"
           ]
-        },
-        "x-tillor-sdk": {
-          "resource": "customerEvents",
-          "method": "listAuditLogs",
-          "pagination": "page"
         }
       }
     },
     "/orgs/{organizationId}/audit/{id}": {
       "get": {
-        "operationId": "modifiedOrganizationRouters.auditLog.getAuditLogById",
+        "operationId": "modifiedOrganizationRouters.auditLog.get",
         "summary": "Get Audit Log",
         "description": "Gets a specific audit log by its ID with optional includes. Needs `audit-logs:read`, or read access to an entity the entry belongs to (a customer, invoice, visible task, …).",
         "tags": [
@@ -251116,7 +251171,7 @@
         },
         "x-tillor-sdk": {
           "resource": "audit",
-          "method": "getLog"
+          "method": "get"
         }
       }
     },
@@ -252407,7 +252462,7 @@
     },
     "/orgs/{organizationId}/attachments/link": {
       "post": {
-        "operationId": "modifiedOrganizationRouters.attachment.addLinkAttachment",
+        "operationId": "modifiedOrganizationRouters.attachment.createAttachmentLink",
         "summary": "Add link attachment",
         "description": "Adds an https link (a SharePoint or OneDrive file, any web page) as an orphan attachment, to pass in a task's or comment's attachmentIds. Only the URL is stored: Tillor never fetches it, so download and preview refuse it and readers open `linkUrl`. Purpose `task` needs `tasks:write` and a visible task. Without a name, the file name in the URL or else its host is used.",
         "tags": [
@@ -252588,7 +252643,7 @@
         ],
         "x-tillor-sdk": {
           "resource": "attachments",
-          "method": "addLink"
+          "method": "createLink"
         }
       }
     },
@@ -254501,7 +254556,7 @@
     },
     "/orgs/{organizationId}/comments/pdf": {
       "get": {
-        "operationId": "modifiedOrganizationRouters.comment.exportCommentsPdf",
+        "operationId": "modifiedOrganizationRouters.comment.getCommentsPdf",
         "summary": "Export comments PDF",
         "description": "Generates a PDF with organization header, author avatars, and threaded comments for the given entity. Optionally restrict to a single root comment thread via rootCommentId.",
         "tags": [
@@ -254607,7 +254662,7 @@
         },
         "x-tillor-sdk": {
           "resource": "comments",
-          "method": "exportPdf"
+          "method": "getPdf"
         }
       }
     },
@@ -255742,7 +255797,7 @@
     },
     "/orgs/{organizationId}/payment-reports/{id}/print": {
       "post": {
-        "operationId": "modifiedOrganizationRouters.paymentReport.sendToPrinter",
+        "operationId": "modifiedOrganizationRouters.paymentReport.printPaymentReport",
         "summary": "Print Payment Report",
         "description": "Sends the payment report PDF to a printer.",
         "tags": [
@@ -255831,13 +255886,13 @@
         },
         "x-tillor-sdk": {
           "resource": "paymentReports",
-          "method": "sendToPrinter"
+          "method": "print"
         }
       }
     },
     "/orgs/{organizationId}/payment-reports/{id}/export-to-accounting": {
       "post": {
-        "operationId": "modifiedOrganizationRouters.paymentReport.exportPaymentReport",
+        "operationId": "modifiedOrganizationRouters.paymentReport.exportPaymentReportToAccounting",
         "summary": "Export Payment Report to Accounting",
         "description": "Starts a background run that exports the payment report to the organization's installed accounting integration. Returns the run with a read-only token to follow it over Trigger.dev realtime.",
         "tags": [
@@ -255933,13 +255988,13 @@
         },
         "x-tillor-sdk": {
           "resource": "paymentReports",
-          "method": "export"
+          "method": "exportToAccounting"
         }
       }
     },
     "/orgs/{organizationId}/payment-reports/export/monthly": {
       "get": {
-        "operationId": "modifiedOrganizationRouters.paymentReport.downloadMonthlyPaymentReportsExport",
+        "operationId": "modifiedOrganizationRouters.paymentReport.getMonthlyPaymentReportsExport",
         "summary": "Download Payment Reports Export",
         "description": "Returns one merged export file for payment reports in the selected range. Use year + month (1-12) for the Brussels calendar month of each report's settlement date, or year + period (0-12) for the Admisol book period (period 0 = 1 January book date; 1-12 = remaining calendar months). Format depends on the active accounting integration.",
         "tags": [
@@ -256105,7 +256160,7 @@
         },
         "x-tillor-sdk": {
           "resource": "paymentReports",
-          "method": "downloadMonthlyExport"
+          "method": "getMonthlyExport"
         }
       }
     },
@@ -257251,15 +257306,15 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "paymentGroups.payments",
+          "method": "add"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
             "payments:write"
           ]
-        },
-        "x-tillor-sdk": {
-          "resource": "paymentGroups",
-          "method": "addPaymentsToGroup"
         }
       },
       "delete": {
@@ -257358,21 +257413,21 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "paymentGroups.payments",
+          "method": "remove"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
             "payments:write"
           ]
-        },
-        "x-tillor-sdk": {
-          "resource": "paymentGroups",
-          "method": "removePaymentsFromGroup"
         }
       }
     },
     "/orgs/{organizationId}/payment-groups/{id}/assign-to-invoice": {
       "post": {
-        "operationId": "modifiedOrganizationRouters.paymentGroup.assignGroupToInvoice",
+        "operationId": "modifiedOrganizationRouters.paymentGroup.assignPaymentGroupToInvoice",
         "summary": "Assign Payment Group to Invoice",
         "description": "Bulk-assigns all member payments to a BOOKED invoice in one operation. Each payment receives the invoice's customerId and a description derived from the invoice displayId; PaymentUpdatedEvent is emitted per payment so existing handlers (Mollie metadata sync, invoice payment recalc, payment report sync) run as usual. The group is marked ASSIGNED.",
         "tags": [
@@ -257561,13 +257616,13 @@
         },
         "x-tillor-sdk": {
           "resource": "paymentGroups",
-          "method": "assignGroupToInvoice"
+          "method": "assignToInvoice"
         }
       }
     },
     "/orgs/{organizationId}/payment-groups/{id}/unassign-from-invoice": {
       "post": {
-        "operationId": "modifiedOrganizationRouters.paymentGroup.unassignGroupFromInvoice",
+        "operationId": "modifiedOrganizationRouters.paymentGroup.unassignPaymentGroupFromInvoice",
         "summary": "Unassign Payment Group from Invoice",
         "description": "Reverses an assignment: clears invoiceId/customerId on each member payment that is still pointing at the group's invoice, and flips the group back to OPEN.",
         "tags": [
@@ -257686,7 +257741,7 @@
         },
         "x-tillor-sdk": {
           "resource": "paymentGroups",
-          "method": "unassignGroupFromInvoice"
+          "method": "unassignFromInvoice"
         }
       }
     },
@@ -263982,7 +264037,7 @@
     },
     "/orgs/{organizationId}/automations/test-records": {
       "get": {
-        "operationId": "modifiedOrganizationRouters.automation.searchAutomationTestRecords",
+        "operationId": "modifiedOrganizationRouters.automation.listAutomationTestRecords",
         "summary": "Search Automation Test Records",
         "description": "Finds records of one kind the trigger hands to a flow, to test the flow with. Needs automations:write.",
         "tags": [
@@ -264108,7 +264163,7 @@
         },
         "x-tillor-sdk": {
           "resource": "automations",
-          "method": "searchTestRecords"
+          "method": "listTestRecords"
         }
       }
     },
@@ -265014,7 +265069,7 @@
     },
     "/orgs/{organizationId}/print-queue": {
       "get": {
-        "operationId": "modifiedOrganizationRouters.printQueueJob.listPrintQueueJobs",
+        "operationId": "modifiedOrganizationRouters.printQueueJob.list",
         "summary": "List print queue jobs",
         "description": "Lists print queue jobs with pagination, filtering, and sorting. Use status and type filters to monitor pending, processing, completed, or failed jobs.",
         "tags": [
@@ -265564,7 +265619,7 @@
         },
         "x-tillor-sdk": {
           "resource": "printQueue",
-          "method": "listJobs",
+          "method": "list",
           "pagination": "page"
         }
       }
@@ -265806,7 +265861,7 @@
     },
     "/orgs/{organizationId}/print-queue/{id}": {
       "get": {
-        "operationId": "modifiedOrganizationRouters.printQueueJob.getPrintQueueJobById",
+        "operationId": "modifiedOrganizationRouters.printQueueJob.get",
         "summary": "Get print queue job",
         "description": "Retrieves a print queue job by its ID.",
         "tags": [
@@ -265890,13 +265945,13 @@
         },
         "x-tillor-sdk": {
           "resource": "printQueue",
-          "method": "getJob"
+          "method": "get"
         }
       }
     },
     "/orgs/{organizationId}/print-queue/{id}/retry": {
       "post": {
-        "operationId": "modifiedOrganizationRouters.printQueueJob.retryPrintQueueJob",
+        "operationId": "modifiedOrganizationRouters.printQueueJob.retry",
         "summary": "Retry failed print queue job",
         "description": "Resets a failed print queue job to pending, clears attempt count and last error, and triggers a queue flush.",
         "tags": [
@@ -265916,7 +265971,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PrintQueueJobWithRelationsForCancelPrintQueueJob"
+                  "$ref": "#/components/schemas/PrintQueueJobWithRelationsForCancel"
                 }
               }
             },
@@ -266015,13 +266070,13 @@
         },
         "x-tillor-sdk": {
           "resource": "printQueue",
-          "method": "retryJob"
+          "method": "retry"
         }
       }
     },
     "/orgs/{organizationId}/print-queue/{id}/cancel": {
       "post": {
-        "operationId": "modifiedOrganizationRouters.printQueueJob.cancelPrintQueueJob",
+        "operationId": "modifiedOrganizationRouters.printQueueJob.cancel",
         "summary": "Cancel print queue job",
         "description": "Cancels a pending, scheduled, or failed print queue job so it will not be printed.",
         "tags": [
@@ -266041,7 +266096,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PrintQueueJobWithRelationsForCancelPrintQueueJob"
+                  "$ref": "#/components/schemas/PrintQueueJobWithRelationsForCancel"
                 }
               }
             },
@@ -266140,7 +266195,7 @@
         },
         "x-tillor-sdk": {
           "resource": "printQueue",
-          "method": "cancelJob"
+          "method": "cancel"
         }
       }
     },
@@ -266620,7 +266675,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/GetOrganizationSettings"
+                  "$ref": "#/components/schemas/DeleteWalletPassBackground"
                 }
               }
             },
@@ -267568,7 +267623,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/GetOrganizationSettings"
+                  "$ref": "#/components/schemas/DeleteWalletPassBackground"
                 }
               }
             },
@@ -267640,7 +267695,7 @@
     },
     "/orgs/{organizationId}/organization-settings/feature-flags": {
       "get": {
-        "operationId": "modifiedOrganizationRouters.organizationSettings.getOrganizationFeatureFlags",
+        "operationId": "modifiedOrganizationRouters.organizationSettings.getFeatureFlags",
         "summary": "Get organization feature flags",
         "description": "Returns the feature flags enabled for the current organization. Available to every organization member; flags are managed by Tillor super-admins.",
         "tags": [
@@ -267738,7 +267793,7 @@
         ],
         "x-tillor-sdk": {
           "resource": "organizationSettings",
-          "method": "getOrganizationFeatureFlags"
+          "method": "getFeatureFlags"
         }
       }
     },
@@ -268718,6 +268773,10 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "organizationSettings.walletPassBackground",
+          "method": "get"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
@@ -268729,11 +268788,7 @@
           {
             "$ref": "#/components/parameters/PathOrganizationId"
           }
-        ],
-        "x-tillor-sdk": {
-          "resource": "organizationSettings",
-          "method": "getWalletPassBackgroundStatus"
-        }
+        ]
       },
       "post": {
         "operationId": "modifiedOrganizationRouters.organizationSettings.uploadWalletPassBackground",
@@ -268768,7 +268823,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/GetOrganizationSettings"
+                  "$ref": "#/components/schemas/DeleteWalletPassBackground"
                 }
               }
             },
@@ -268872,6 +268927,10 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "organizationSettings.walletPassBackground",
+          "method": "upload"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
@@ -268882,14 +268941,10 @@
           {
             "$ref": "#/components/parameters/PathOrganizationId"
           }
-        ],
-        "x-tillor-sdk": {
-          "resource": "organizationSettings",
-          "method": "uploadWalletPassBackground"
-        }
+        ]
       },
       "delete": {
-        "operationId": "modifiedOrganizationRouters.organizationSettings.removeWalletPassBackground",
+        "operationId": "modifiedOrganizationRouters.organizationSettings.deleteWalletPassBackground",
         "summary": "Remove wallet pass background",
         "description": "Removes the custom Apple Wallet background and restores the default gradient.",
         "tags": [
@@ -268911,7 +268966,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/GetOrganizationSettings"
+                  "$ref": "#/components/schemas/DeleteWalletPassBackground"
                 }
               }
             },
@@ -268964,6 +269019,10 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "organizationSettings.walletPassBackground",
+          "method": "delete"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
@@ -268974,11 +269033,7 @@
           {
             "$ref": "#/components/parameters/PathOrganizationId"
           }
-        ],
-        "x-tillor-sdk": {
-          "resource": "organizationSettings",
-          "method": "removeWalletPassBackground"
-        }
+        ]
       }
     },
     "/orgs/{organizationId}/organization-settings/wallet-pass-background/preview": {
@@ -269085,6 +269140,10 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "organizationSettings.walletPassBackground",
+          "method": "getPreview"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
@@ -269096,16 +269155,12 @@
           {
             "$ref": "#/components/parameters/PathOrganizationId"
           }
-        ],
-        "x-tillor-sdk": {
-          "resource": "organizationSettings",
-          "method": "getWalletPassBackgroundPreview"
-        }
+        ]
       }
     },
     "/orgs/{organizationId}/admisol/cust-open-docs": {
       "get": {
-        "operationId": "modifiedOrganizationRouters.admisol.custOpenDocs",
+        "operationId": "modifiedOrganizationRouters.admisol.listCustomerOpenDocuments",
         "summary": "Get Customer Open Documents",
         "description": "Retrieves a list of open customer documents (invoices) from Admisol.",
         "tags": [
@@ -269409,13 +269464,13 @@
         ],
         "x-tillor-sdk": {
           "resource": "admisol",
-          "method": "custOpenDocs"
+          "method": "listCustomerOpenDocuments"
         }
       }
     },
     "/orgs/{organizationId}/notifications": {
       "get": {
-        "operationId": "modifiedOrganizationRouters.notificationDelivery.listNotificationDeliveries",
+        "operationId": "modifiedOrganizationRouters.notificationDelivery.listNotifications",
         "summary": "List Notification Deliveries",
         "description": "Lists notification deliveries with pagination, filtering, sorting, and includes. Use overviewAttemptFilter for card-specific status scopes, deliveryChannel to filter by channel (EMAIL, SMS, POST, WHATSAPP, PUSH), and include for relations.",
         "tags": [
@@ -269793,14 +269848,14 @@
         },
         "x-tillor-sdk": {
           "resource": "notifications",
-          "method": "listDeliveries",
+          "method": "list",
           "pagination": "page"
         }
       }
     },
     "/orgs/{organizationId}/notifications/{id}": {
       "get": {
-        "operationId": "modifiedOrganizationRouters.notificationDelivery.getNotificationDeliveryById",
+        "operationId": "modifiedOrganizationRouters.notificationDelivery.getNotification",
         "summary": "Get Notification Delivery",
         "description": "Retrieves a notification delivery by its ID. Use include for relations.",
         "tags": [
@@ -269884,13 +269939,13 @@
         },
         "x-tillor-sdk": {
           "resource": "notifications",
-          "method": "getDelivery"
+          "method": "get"
         }
       }
     },
     "/orgs/{organizationId}/notification-inbox": {
       "get": {
-        "operationId": "modifiedOrganizationRouters.notificationInbox.listNotificationInboxItems",
+        "operationId": "modifiedOrganizationRouters.notificationInbox.list",
         "summary": "List Notification Inbox Items",
         "description": "Lists the notifications sent to the caller, newest first, one item per notification whatever the number of channels. Pass unread=true for unread items only.",
         "tags": [
@@ -270282,7 +270337,7 @@
         },
         "x-tillor-sdk": {
           "resource": "notificationInbox",
-          "method": "listItems",
+          "method": "list",
           "pagination": "page"
         }
       }
@@ -270379,7 +270434,7 @@
     },
     "/orgs/{organizationId}/notification-inbox/{id}": {
       "get": {
-        "operationId": "modifiedOrganizationRouters.notificationInbox.getNotificationInboxItemById",
+        "operationId": "modifiedOrganizationRouters.notificationInbox.get",
         "summary": "Get Notification Inbox Item",
         "description": "Retrieves one notification sent to the caller, with the email that was sent for it when there is one.",
         "tags": [
@@ -270633,13 +270688,13 @@
         },
         "x-tillor-sdk": {
           "resource": "notificationInbox",
-          "method": "getItem"
+          "method": "get"
         }
       }
     },
     "/orgs/{organizationId}/notification-inbox/mark-read": {
       "post": {
-        "operationId": "modifiedOrganizationRouters.notificationInbox.markNotificationInboxItemsRead",
+        "operationId": "modifiedOrganizationRouters.notificationInbox.markRead",
         "summary": "Mark Notification Inbox Items Read",
         "description": "Marks the given notifications of the caller as read, or every unread one when ids is null.",
         "tags": [
@@ -270754,13 +270809,13 @@
         ],
         "x-tillor-sdk": {
           "resource": "notificationInbox",
-          "method": "markItemsRead"
+          "method": "markRead"
         }
       }
     },
     "/orgs/{organizationId}/notification-inbox/mark-unread": {
       "post": {
-        "operationId": "modifiedOrganizationRouters.notificationInbox.markNotificationInboxItemsUnread",
+        "operationId": "modifiedOrganizationRouters.notificationInbox.markUnread",
         "summary": "Mark Notification Inbox Items Unread",
         "description": "Marks the given notifications of the caller as unread again.",
         "tags": [
@@ -270868,7 +270923,7 @@
         ],
         "x-tillor-sdk": {
           "resource": "notificationInbox",
-          "method": "markItemsUnread"
+          "method": "markUnread"
         }
       }
     },
@@ -271808,15 +271863,15 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "resource": "emailNotificationDeliveries",
+          "method": "getAttachmentUrl"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
             "notifications:deliveries:read"
           ]
-        },
-        "x-tillor-sdk": {
-          "resource": "emailNotificationDeliveryAttachments",
-          "method": "getUrl"
         }
       }
     },

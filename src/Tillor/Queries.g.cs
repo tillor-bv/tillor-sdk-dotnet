@@ -59,8 +59,8 @@ public sealed class TranslationsGetQuery : ITillorQuery
     }
 }
 
-/// <summary>Query parameters of <c>members.listMemberships</c>.</summary>
-public sealed class MembersListMembershipsQuery : ITillorQuery
+/// <summary>Query parameters of <c>members.memberships.list</c>.</summary>
+public sealed class MembersMembershipsListQuery : ITillorQuery
 {
     /// <summary>
     /// Accepts: integer.
@@ -758,20 +758,6 @@ public sealed class TerrainTypesGetQuery : ITillorQuery
     IEnumerable<KeyValuePair<string, object?>> ITillorQuery.Parameters()
     {
         yield return new("include", Include);
-    }
-}
-
-/// <summary>Query parameters of <c>tasks.listShares</c>.</summary>
-public sealed class TasksListSharesQuery : ITillorQuery
-{
-    /// <summary>
-    /// Accepts: string.
-    /// </summary>
-    public string? ViewId { get; set; }
-
-    IEnumerable<KeyValuePair<string, object?>> ITillorQuery.Parameters()
-    {
-        yield return new("viewId", ViewId);
     }
 }
 
@@ -1497,8 +1483,8 @@ public sealed class TasksListQuery : ITillorQuery
     }
 }
 
-/// <summary>Query parameters of <c>tasks.listOpenEntity</c>.</summary>
-public sealed class TasksListOpenEntityQuery : ITillorQuery
+/// <summary>Query parameters of <c>tasks.listOpen</c>.</summary>
+public sealed class TasksListOpenQuery : ITillorQuery
 {
     /// <summary>
     /// Accepts: string.
@@ -1592,6 +1578,20 @@ public sealed class TasksGetCardQuery : ITillorQuery
     IEnumerable<KeyValuePair<string, object?>> ITillorQuery.Parameters()
     {
         yield return new("include", Include);
+    }
+}
+
+/// <summary>Query parameters of <c>tasks.shares.list</c>.</summary>
+public sealed class TasksSharesListQuery : ITillorQuery
+{
+    /// <summary>
+    /// Accepts: string.
+    /// </summary>
+    public string? ViewId { get; set; }
+
+    IEnumerable<KeyValuePair<string, object?>> ITillorQuery.Parameters()
+    {
+        yield return new("viewId", ViewId);
     }
 }
 
@@ -1869,8 +1869,8 @@ public sealed class TaskViewsGetQuery : ITillorQuery
     }
 }
 
-/// <summary>Query parameters of <c>taskViews.listTaskGroups</c>.</summary>
-public sealed class TaskViewsListTaskGroupsQuery : ITillorQuery
+/// <summary>Query parameters of <c>taskViews.groups.list</c>.</summary>
+public sealed class TaskViewsGroupsListQuery : ITillorQuery
 {
     /// <summary>
     /// Accepts: string.
@@ -2647,8 +2647,8 @@ public sealed class CustomerTasksListQuery : ITillorQuery
     }
 }
 
-/// <summary>Query parameters of <c>taskLabels.listLabels</c>.</summary>
-public sealed class TaskLabelsListLabelsQuery : ITillorQuery
+/// <summary>Query parameters of <c>taskLabels.list</c>.</summary>
+public sealed class TaskLabelsListQuery : ITillorQuery
 {
     /// <summary>
     /// Accepts: integer.
@@ -2939,8 +2939,28 @@ public sealed class StaffGroupsListQuery : ITillorQuery
     }
 }
 
-/// <summary>Query parameters of <c>customFields.listDefinitions</c>.</summary>
-public sealed class CustomFieldsListDefinitionsQuery : ITillorQuery
+/// <summary>Query parameters of <c>customFields.resolveReferences</c>.</summary>
+public sealed class CustomFieldsResolveReferencesQuery : ITillorQuery
+{
+    /// <summary>
+    /// Accepts: "CUSTOMER" | "TERRAIN" | "OCCUPATION" | "METER" | "TASK" | "INVOICE" | "RESERVATION" | "PAYMENT_REPORT" | "VOIP_CALL" | "CONTACT" | "PRODUCT" | "METER_CABINET" | "PAYMENT" | "DOCUMENT" | "NFC_TAG" | "ACCESS_METHOD".
+    /// </summary>
+    public global::Tillor.Generated.Orgs.Item.CustomFields.References.GetTargetQueryParameterType? Target { get; set; }
+
+    /// <summary>
+    /// Accepts: string[] | string.
+    /// </summary>
+    public Filter? Ids { get; set; }
+
+    IEnumerable<KeyValuePair<string, object?>> ITillorQuery.Parameters()
+    {
+        yield return new("target", Target);
+        yield return new("ids", Ids);
+    }
+}
+
+/// <summary>Query parameters of <c>customFields.definitions.list</c>.</summary>
+public sealed class CustomFieldsDefinitionsListQuery : ITillorQuery
 {
     /// <summary>
     /// Accepts: "CUSTOMER" | "TERRAIN" | "OCCUPATION" | "METER" | "TASK" | "PRODUCT" | "DOCUMENT" | "RESERVATION" | "ACCESS_METHOD".
@@ -2959,8 +2979,8 @@ public sealed class CustomFieldsListDefinitionsQuery : ITillorQuery
     }
 }
 
-/// <summary>Query parameters of <c>customFields.previewDefinitionTypeConversion</c>.</summary>
-public sealed class CustomFieldsPreviewDefinitionTypeConversionQuery : ITillorQuery
+/// <summary>Query parameters of <c>customFields.definitions.previewConversion</c>.</summary>
+public sealed class CustomFieldsDefinitionsPreviewConversionQuery : ITillorQuery
 {
     /// <summary>
     /// Accepts: string.
@@ -2988,26 +3008,6 @@ public sealed class CustomFieldsPreviewDefinitionTypeConversionQuery : ITillorQu
         yield return new("type", Type);
         yield return new("enumId", EnumId);
         yield return new("createEnumFromValues", CreateEnumFromValues);
-    }
-}
-
-/// <summary>Query parameters of <c>customFields.resolveReferences</c>.</summary>
-public sealed class CustomFieldsResolveReferencesQuery : ITillorQuery
-{
-    /// <summary>
-    /// Accepts: "CUSTOMER" | "TERRAIN" | "OCCUPATION" | "METER" | "TASK" | "INVOICE" | "RESERVATION" | "PAYMENT_REPORT" | "VOIP_CALL" | "CONTACT" | "PRODUCT" | "METER_CABINET" | "PAYMENT" | "DOCUMENT" | "NFC_TAG" | "ACCESS_METHOD".
-    /// </summary>
-    public global::Tillor.Generated.Orgs.Item.CustomFields.References.GetTargetQueryParameterType? Target { get; set; }
-
-    /// <summary>
-    /// Accepts: string[] | string.
-    /// </summary>
-    public Filter? Ids { get; set; }
-
-    IEnumerable<KeyValuePair<string, object?>> ITillorQuery.Parameters()
-    {
-        yield return new("target", Target);
-        yield return new("ids", Ids);
     }
 }
 
@@ -3624,7 +3624,7 @@ public sealed class NfcTagTransactionsListQuery : ITillorQuery
     public Filter? Status { get; set; }
 
     /// <summary>
-    /// Accepts: "INSUFFICIENT_BALANCE" | "UNAUTHORIZED" | "CARD_WRITE_FAILED" | "EXPIRED" | ("INSUFFICIENT_BALANCE" | "UNAUTHORIZED" | "CARD_WRITE_FAILED" | "EXPIRED")[] | {in?: ("INSUFFICIENT_BALANCE" | "UNAUTHORIZED" | "CARD_WRITE_FAILED" | "EXPIRED")[], notIn?: ("INSUFFICIENT_BALANCE" | "UNAUTHORIZED" | "CARD_WRITE_FAILED" | "EXPIRED")[]}.
+    /// Accepts: "INSUFFICIENT_BALANCE" | "UNAUTHORIZED" | "CARD_WRITE_FAILED" | "EXPIRED" | "NO_CUSTOMER" | "TAG_BLOCKED" | "TAG_NOT_YET_ACTIVE" | "TAG_EXPIRED" | "TAG_NOT_PROVISIONED" | "WRONG_CREDENTIAL" | "NOT_ALLOWED_HERE" | ("INSUFFICIENT_BALANCE" | "UNAUTHORIZED" | "CARD_WRITE_FAILED" | "EXPIRED" | "NO_CUSTOMER" | "TAG_BLOCKED" | "TAG_NOT_YET_ACTIVE" | "TAG_EXPIRED" | "TAG_NOT_PROVISIONED" | "WRONG_CREDENTIAL" | "NOT_ALLOWED_HERE")[] | {in?: ("INSUFFICIENT_BALANCE" | "UNAUTHORIZED" | "CARD_WRITE_FAILED" | "EXPIRED" | "NO_CUSTOMER" | "TAG_BLOCKED" | "TAG_NOT_YET_ACTIVE" | "TAG_EXPIRED" | "TAG_NOT_PROVISIONED" | "WRONG_CREDENTIAL" | "NOT_ALLOWED_HERE")[], notIn?: ("INSUFFICIENT_BALANCE" | "UNAUTHORIZED" | "CARD_WRITE_FAILED" | "EXPIRED" | "NO_CUSTOMER" | "TAG_BLOCKED" | "TAG_NOT_YET_ACTIVE" | "TAG_EXPIRED" | "TAG_NOT_PROVISIONED" | "WRONG_CREDENTIAL" | "NOT_ALLOWED_HERE")[]}.
     /// </summary>
     public Filter? CancelReason { get; set; }
 
@@ -3793,8 +3793,8 @@ public sealed class RealtimeSubscribeQuery : ITillorQuery
     }
 }
 
-/// <summary>Query parameters of <c>calls.listVoip</c>.</summary>
-public sealed class CallsListVoipQuery : ITillorQuery
+/// <summary>Query parameters of <c>calls.list</c>.</summary>
+public sealed class CallsListQuery : ITillorQuery
 {
     /// <summary>
     /// Accepts: integer.
@@ -4011,8 +4011,8 @@ public sealed class CallsListVoipQuery : ITillorQuery
     }
 }
 
-/// <summary>Query parameters of <c>calls.getVoip</c>.</summary>
-public sealed class CallsGetVoipQuery : ITillorQuery
+/// <summary>Query parameters of <c>calls.get</c>.</summary>
+public sealed class CallsGetQuery : ITillorQuery
 {
     /// <summary>
     /// Accepts: ("customer" | "contact" | "logs" | "tasks" | "currentTranscription" | "transcriptions")[].
@@ -4025,8 +4025,8 @@ public sealed class CallsGetVoipQuery : ITillorQuery
     }
 }
 
-/// <summary>Query parameters of <c>inbox.listThreads</c>.</summary>
-public sealed class InboxListThreadsQuery : ITillorQuery
+/// <summary>Query parameters of <c>inbox.threads.list</c>.</summary>
+public sealed class InboxThreadsListQuery : ITillorQuery
 {
     /// <summary>
     /// Accepts: integer.
@@ -4381,144 +4381,8 @@ public sealed class InboxListThreadsQuery : ITillorQuery
     }
 }
 
-/// <summary>Query parameters of <c>inbox.listTags</c>.</summary>
-public sealed class InboxListTagsQuery : ITillorQuery
-{
-    /// <summary>
-    /// Accepts: integer.
-    /// </summary>
-    public int? Page { get; set; }
-
-    /// <summary>
-    /// Accepts: integer.
-    /// </summary>
-    public int? Limit { get; set; }
-
-    /// <summary>
-    /// Accepts: "id" | "name" | "color" | "aiCanApply" | "createdAt" | "updatedAt".
-    /// </summary>
-    public global::Tillor.Generated.Orgs.Item.Inbox.Tags.GetSortByQueryParameterType? SortBy { get; set; }
-
-    /// <summary>
-    /// Accepts: "asc" | "desc".
-    /// </summary>
-    public global::Tillor.Generated.Orgs.Item.Inbox.Tags.GetSortDirQueryParameterType? SortDir { get; set; }
-
-    /// <summary>
-    /// Accepts: ("threads" | "eventLogs" | "auditLogs")[].
-    /// </summary>
-    public global::Tillor.Generated.Orgs.Item.Inbox.Tags.GetIncludeQueryParameterType[]? Include { get; set; }
-
-    /// <summary>
-    /// Accepts: boolean.
-    /// </summary>
-    public bool? AiCanApply { get; set; }
-
-    /// <summary>
-    /// Accepts: {from?: date-time, to?: date-time} | null.
-    /// </summary>
-    public Filter? CreatedAt { get; set; }
-
-    /// <summary>
-    /// Accepts: {from?: date-time, to?: date-time} | null.
-    /// </summary>
-    public Filter? UpdatedAt { get; set; }
-
-    /// <summary>
-    /// Accepts: string | string[] | {in?: string[], contains?: string, startsWith?: string, endsWith?: string, mode?: "default" | "insensitive"}.
-    /// </summary>
-    public Filter? Name { get; set; }
-
-    /// <summary>
-    /// Accepts: string | string[] | {in?: string[], contains?: string, startsWith?: string, endsWith?: string, mode?: "default" | "insensitive"}.
-    /// </summary>
-    public Filter? Color { get; set; }
-
-    /// <summary>
-    /// Accepts: boolean.
-    /// </summary>
-    public bool? HasThreads { get; set; }
-
-    /// <summary>
-    /// Accepts: boolean.
-    /// </summary>
-    public bool? HasNoThreads { get; set; }
-
-    /// <summary>
-    /// Accepts: boolean.
-    /// </summary>
-    public bool? HasEventLogs { get; set; }
-
-    /// <summary>
-    /// Accepts: boolean.
-    /// </summary>
-    public bool? HasNoEventLogs { get; set; }
-
-    /// <summary>
-    /// Accepts: boolean.
-    /// </summary>
-    public bool? HasAuditLogs { get; set; }
-
-    /// <summary>
-    /// Accepts: boolean.
-    /// </summary>
-    public bool? HasNoAuditLogs { get; set; }
-
-    /// <summary>
-    /// Accepts: string | string[] | {in?: string[], contains?: string, startsWith?: string, endsWith?: string, mode?: "default" | "insensitive"}.
-    /// </summary>
-    public Filter? ThreadId { get; set; }
-
-    /// <summary>
-    /// Accepts: string | string[] | {in?: string[], contains?: string, startsWith?: string, endsWith?: string, mode?: "default" | "insensitive"}.
-    /// </summary>
-    public Filter? EventLogId { get; set; }
-
-    /// <summary>
-    /// Accepts: string | string[] | {in?: string[], contains?: string, startsWith?: string, endsWith?: string, mode?: "default" | "insensitive"}.
-    /// </summary>
-    public Filter? AuditLogId { get; set; }
-
-    IEnumerable<KeyValuePair<string, object?>> ITillorQuery.Parameters()
-    {
-        yield return new("page", Page);
-        yield return new("limit", Limit);
-        yield return new("sortBy", SortBy);
-        yield return new("sortDir", SortDir);
-        yield return new("include", Include);
-        yield return new("aiCanApply", AiCanApply);
-        yield return new("createdAt", CreatedAt);
-        yield return new("updatedAt", UpdatedAt);
-        yield return new("name", Name);
-        yield return new("color", Color);
-        yield return new("hasThreads", HasThreads);
-        yield return new("hasNoThreads", HasNoThreads);
-        yield return new("hasEventLogs", HasEventLogs);
-        yield return new("hasNoEventLogs", HasNoEventLogs);
-        yield return new("hasAuditLogs", HasAuditLogs);
-        yield return new("hasNoAuditLogs", HasNoAuditLogs);
-        yield return new("threadId", ThreadId);
-        yield return new("eventLogId", EventLogId);
-        yield return new("auditLogId", AuditLogId);
-    }
-}
-
-/// <summary>Query parameters of <c>inbox.getTag</c>.</summary>
-public sealed class InboxGetTagQuery : ITillorQuery
-{
-    /// <summary>
-    /// Accepts: ("threads" | "eventLogs" | "auditLogs")[].
-    /// </summary>
-    public global::Tillor.Generated.Orgs.Item.Inbox.Tags.Item.GetIncludeQueryParameterType[]? Include { get; set; }
-
-    IEnumerable<KeyValuePair<string, object?>> ITillorQuery.Parameters()
-    {
-        yield return new("include", Include);
-    }
-}
-
-/// <summary>Query parameters of <c>inbox.getThread</c>.</summary>
-public sealed class InboxGetThreadQuery : ITillorQuery
+/// <summary>Query parameters of <c>inbox.threads.get</c>.</summary>
+public sealed class InboxThreadsGetQuery : ITillorQuery
 {
     /// <summary>
     /// Accepts: ("emailReplyTokens" | "customer" | "contact" | "messages" | "events" | "aiHandoffs" | "tags" | "tasks")[].
@@ -4531,8 +4395,8 @@ public sealed class InboxGetThreadQuery : ITillorQuery
     }
 }
 
-/// <summary>Query parameters of <c>inbox.getThreadParticipantProfile</c>.</summary>
-public sealed class InboxGetThreadParticipantProfileQuery : ITillorQuery
+/// <summary>Query parameters of <c>inbox.threads.getParticipantProfile</c>.</summary>
+public sealed class InboxThreadsGetParticipantProfileQuery : ITillorQuery
 {
     /// <summary>
     /// Accepts: ("emailReplyTokens" | "customer" | "contact" | "messages" | "events" | "aiHandoffs" | "tags" | "tasks")[].
@@ -4545,8 +4409,36 @@ public sealed class InboxGetThreadParticipantProfileQuery : ITillorQuery
     }
 }
 
-/// <summary>Query parameters of <c>inbox.listThreadMessages</c>.</summary>
-public sealed class InboxListThreadMessagesQuery : ITillorQuery
+/// <summary>Query parameters of <c>inbox.threads.getParticipantAvatar</c>.</summary>
+public sealed class InboxThreadsGetParticipantAvatarQuery : ITillorQuery
+{
+    /// <summary>
+    /// Accepts: ("emailReplyTokens" | "customer" | "contact" | "messages" | "events" | "aiHandoffs" | "tags" | "tasks")[].
+    /// </summary>
+    public global::Tillor.Generated.Orgs.Item.Inbox.Threads.Item.ParticipantAvatar.GetIncludeQueryParameterType[]? Include { get; set; }
+
+    IEnumerable<KeyValuePair<string, object?>> ITillorQuery.Parameters()
+    {
+        yield return new("include", Include);
+    }
+}
+
+/// <summary>Query parameters of <c>inbox.threads.getTyping</c>.</summary>
+public sealed class InboxThreadsGetTypingQuery : ITillorQuery
+{
+    /// <summary>
+    /// Accepts: ("emailReplyTokens" | "customer" | "contact" | "messages" | "events" | "aiHandoffs" | "tags" | "tasks")[].
+    /// </summary>
+    public global::Tillor.Generated.Orgs.Item.Inbox.Threads.Item.Typing.GetIncludeQueryParameterType[]? Include { get; set; }
+
+    IEnumerable<KeyValuePair<string, object?>> ITillorQuery.Parameters()
+    {
+        yield return new("include", Include);
+    }
+}
+
+/// <summary>Query parameters of <c>inbox.threads.messages.list</c>.</summary>
+public sealed class InboxThreadsMessagesListQuery : ITillorQuery
 {
     /// <summary>
     /// Accepts: integer.
@@ -4739,27 +4631,135 @@ public sealed class InboxListThreadMessagesQuery : ITillorQuery
     }
 }
 
-/// <summary>Query parameters of <c>inbox.downloadThreadParticipantAvatar</c>.</summary>
-public sealed class InboxDownloadThreadParticipantAvatarQuery : ITillorQuery
+/// <summary>Query parameters of <c>inbox.tags.list</c>.</summary>
+public sealed class InboxTagsListQuery : ITillorQuery
 {
     /// <summary>
-    /// Accepts: ("emailReplyTokens" | "customer" | "contact" | "messages" | "events" | "aiHandoffs" | "tags" | "tasks")[].
+    /// Accepts: integer.
     /// </summary>
-    public global::Tillor.Generated.Orgs.Item.Inbox.Threads.Item.ParticipantAvatar.GetIncludeQueryParameterType[]? Include { get; set; }
+    public int? Page { get; set; }
+
+    /// <summary>
+    /// Accepts: integer.
+    /// </summary>
+    public int? Limit { get; set; }
+
+    /// <summary>
+    /// Accepts: "id" | "name" | "color" | "aiCanApply" | "createdAt" | "updatedAt".
+    /// </summary>
+    public global::Tillor.Generated.Orgs.Item.Inbox.Tags.GetSortByQueryParameterType? SortBy { get; set; }
+
+    /// <summary>
+    /// Accepts: "asc" | "desc".
+    /// </summary>
+    public global::Tillor.Generated.Orgs.Item.Inbox.Tags.GetSortDirQueryParameterType? SortDir { get; set; }
+
+    /// <summary>
+    /// Accepts: ("threads" | "eventLogs" | "auditLogs")[].
+    /// </summary>
+    public global::Tillor.Generated.Orgs.Item.Inbox.Tags.GetIncludeQueryParameterType[]? Include { get; set; }
+
+    /// <summary>
+    /// Accepts: boolean.
+    /// </summary>
+    public bool? AiCanApply { get; set; }
+
+    /// <summary>
+    /// Accepts: {from?: date-time, to?: date-time} | null.
+    /// </summary>
+    public Filter? CreatedAt { get; set; }
+
+    /// <summary>
+    /// Accepts: {from?: date-time, to?: date-time} | null.
+    /// </summary>
+    public Filter? UpdatedAt { get; set; }
+
+    /// <summary>
+    /// Accepts: string | string[] | {in?: string[], contains?: string, startsWith?: string, endsWith?: string, mode?: "default" | "insensitive"}.
+    /// </summary>
+    public Filter? Name { get; set; }
+
+    /// <summary>
+    /// Accepts: string | string[] | {in?: string[], contains?: string, startsWith?: string, endsWith?: string, mode?: "default" | "insensitive"}.
+    /// </summary>
+    public Filter? Color { get; set; }
+
+    /// <summary>
+    /// Accepts: boolean.
+    /// </summary>
+    public bool? HasThreads { get; set; }
+
+    /// <summary>
+    /// Accepts: boolean.
+    /// </summary>
+    public bool? HasNoThreads { get; set; }
+
+    /// <summary>
+    /// Accepts: boolean.
+    /// </summary>
+    public bool? HasEventLogs { get; set; }
+
+    /// <summary>
+    /// Accepts: boolean.
+    /// </summary>
+    public bool? HasNoEventLogs { get; set; }
+
+    /// <summary>
+    /// Accepts: boolean.
+    /// </summary>
+    public bool? HasAuditLogs { get; set; }
+
+    /// <summary>
+    /// Accepts: boolean.
+    /// </summary>
+    public bool? HasNoAuditLogs { get; set; }
+
+    /// <summary>
+    /// Accepts: string | string[] | {in?: string[], contains?: string, startsWith?: string, endsWith?: string, mode?: "default" | "insensitive"}.
+    /// </summary>
+    public Filter? ThreadId { get; set; }
+
+    /// <summary>
+    /// Accepts: string | string[] | {in?: string[], contains?: string, startsWith?: string, endsWith?: string, mode?: "default" | "insensitive"}.
+    /// </summary>
+    public Filter? EventLogId { get; set; }
+
+    /// <summary>
+    /// Accepts: string | string[] | {in?: string[], contains?: string, startsWith?: string, endsWith?: string, mode?: "default" | "insensitive"}.
+    /// </summary>
+    public Filter? AuditLogId { get; set; }
 
     IEnumerable<KeyValuePair<string, object?>> ITillorQuery.Parameters()
     {
+        yield return new("page", Page);
+        yield return new("limit", Limit);
+        yield return new("sortBy", SortBy);
+        yield return new("sortDir", SortDir);
         yield return new("include", Include);
+        yield return new("aiCanApply", AiCanApply);
+        yield return new("createdAt", CreatedAt);
+        yield return new("updatedAt", UpdatedAt);
+        yield return new("name", Name);
+        yield return new("color", Color);
+        yield return new("hasThreads", HasThreads);
+        yield return new("hasNoThreads", HasNoThreads);
+        yield return new("hasEventLogs", HasEventLogs);
+        yield return new("hasNoEventLogs", HasNoEventLogs);
+        yield return new("hasAuditLogs", HasAuditLogs);
+        yield return new("hasNoAuditLogs", HasNoAuditLogs);
+        yield return new("threadId", ThreadId);
+        yield return new("eventLogId", EventLogId);
+        yield return new("auditLogId", AuditLogId);
     }
 }
 
-/// <summary>Query parameters of <c>inbox.getThreadTyping</c>.</summary>
-public sealed class InboxGetThreadTypingQuery : ITillorQuery
+/// <summary>Query parameters of <c>inbox.tags.get</c>.</summary>
+public sealed class InboxTagsGetQuery : ITillorQuery
 {
     /// <summary>
-    /// Accepts: ("emailReplyTokens" | "customer" | "contact" | "messages" | "events" | "aiHandoffs" | "tags" | "tasks")[].
+    /// Accepts: ("threads" | "eventLogs" | "auditLogs")[].
     /// </summary>
-    public global::Tillor.Generated.Orgs.Item.Inbox.Threads.Item.Typing.GetIncludeQueryParameterType[]? Include { get; set; }
+    public global::Tillor.Generated.Orgs.Item.Inbox.Tags.Item.GetIncludeQueryParameterType[]? Include { get; set; }
 
     IEnumerable<KeyValuePair<string, object?>> ITillorQuery.Parameters()
     {
@@ -6751,44 +6751,6 @@ public sealed class MetersListExternalQuery : ITillorQuery
     }
 }
 
-/// <summary>Query parameters of <c>meters.getReadings</c>.</summary>
-public sealed class MetersGetReadingsQuery : ITillorQuery
-{
-    /// <summary>
-    /// Accepts: date-time.
-    /// </summary>
-    public DateTimeOffset? Start { get; set; }
-
-    /// <summary>
-    /// Accepts: date-time.
-    /// </summary>
-    public DateTimeOffset? End { get; set; }
-
-    /// <summary>
-    /// Accepts: date-time.
-    /// </summary>
-    public DateTimeOffset? TargetDate { get; set; }
-
-    /// <summary>
-    /// Accepts: boolean.
-    /// </summary>
-    public bool? IncludeClosestFallback { get; set; }
-
-    /// <summary>
-    /// Accepts: boolean.
-    /// </summary>
-    public bool? Raw { get; set; }
-
-    IEnumerable<KeyValuePair<string, object?>> ITillorQuery.Parameters()
-    {
-        yield return new("start", Start);
-        yield return new("end", End);
-        yield return new("targetDate", TargetDate);
-        yield return new("includeClosestFallback", IncludeClosestFallback);
-        yield return new("raw", Raw);
-    }
-}
-
 /// <summary>Query parameters of <c>meters.getConsumptionTrends</c>.</summary>
 public sealed class MetersGetConsumptionTrendsQuery : ITillorQuery
 {
@@ -6850,6 +6812,44 @@ public sealed class MetersGetParkConsumptionTrendsQuery : ITillorQuery
         yield return new("types", Types);
         yield return new("providers", Providers);
         yield return new("granularity", Granularity);
+    }
+}
+
+/// <summary>Query parameters of <c>meters.readings.list</c>.</summary>
+public sealed class MetersReadingsListQuery : ITillorQuery
+{
+    /// <summary>
+    /// Accepts: date-time.
+    /// </summary>
+    public DateTimeOffset? Start { get; set; }
+
+    /// <summary>
+    /// Accepts: date-time.
+    /// </summary>
+    public DateTimeOffset? End { get; set; }
+
+    /// <summary>
+    /// Accepts: date-time.
+    /// </summary>
+    public DateTimeOffset? TargetDate { get; set; }
+
+    /// <summary>
+    /// Accepts: boolean.
+    /// </summary>
+    public bool? IncludeClosestFallback { get; set; }
+
+    /// <summary>
+    /// Accepts: boolean.
+    /// </summary>
+    public bool? Raw { get; set; }
+
+    IEnumerable<KeyValuePair<string, object?>> ITillorQuery.Parameters()
+    {
+        yield return new("start", Start);
+        yield return new("end", End);
+        yield return new("targetDate", TargetDate);
+        yield return new("includeClosestFallback", IncludeClosestFallback);
+        yield return new("raw", Raw);
     }
 }
 
@@ -9753,8 +9753,8 @@ public sealed class HolidaysListQuery : ITillorQuery
     }
 }
 
-/// <summary>Query parameters of <c>booking.listRequests</c>.</summary>
-public sealed class BookingListRequestsQuery : ITillorQuery
+/// <summary>Query parameters of <c>booking.requests.list</c>.</summary>
+public sealed class BookingRequestsListQuery : ITillorQuery
 {
     /// <summary>
     /// Accepts: "REQUESTED" | "PENDING_PAYMENT" | "BOOKED" | "CHECKED_IN" | "CHECKED_OUT" | "CANCELED".
@@ -11521,8 +11521,8 @@ public sealed class MandateAgreementsGetQuery : ITillorQuery
     }
 }
 
-/// <summary>Query parameters of <c>bankTransactions.listBankAccountTransactions</c>.</summary>
-public sealed class BankTransactionsListBankAccountTransactionsQuery : ITillorQuery
+/// <summary>Query parameters of <c>bankTransactions.list</c>.</summary>
+public sealed class BankTransactionsListQuery : ITillorQuery
 {
     /// <summary>
     /// Accepts: integer.
@@ -11685,8 +11685,8 @@ public sealed class BankTransactionsListBankAccountTransactionsQuery : ITillorQu
     }
 }
 
-/// <summary>Query parameters of <c>bankTransactions.getBankAccountTransaction</c>.</summary>
-public sealed class BankTransactionsGetBankAccountTransactionQuery : ITillorQuery
+/// <summary>Query parameters of <c>bankTransactions.get</c>.</summary>
+public sealed class BankTransactionsGetQuery : ITillorQuery
 {
     /// <summary>
     /// Accepts: ("paymentReport" | "payment" | "tasks")[].
@@ -11903,8 +11903,8 @@ public sealed class IdentityDocumentScansGetQuery : ITillorQuery
     }
 }
 
-/// <summary>Query parameters of <c>identityDocumentScans.downloadFiles</c>.</summary>
-public sealed class IdentityDocumentScansDownloadFilesQuery : ITillorQuery
+/// <summary>Query parameters of <c>identityDocumentScans.download</c>.</summary>
+public sealed class IdentityDocumentScansDownloadQuery : ITillorQuery
 {
     /// <summary>
     /// Accepts: ("customer" | "contact" | "matchingCustomer" | "printQueueJobs" | "eventLogs" | "auditLogs")[].
@@ -11917,8 +11917,8 @@ public sealed class IdentityDocumentScansDownloadFilesQuery : ITillorQuery
     }
 }
 
-/// <summary>Query parameters of <c>identityDocumentScans.downloadPdf</c>.</summary>
-public sealed class IdentityDocumentScansDownloadPdfQuery : ITillorQuery
+/// <summary>Query parameters of <c>identityDocumentScans.getPdf</c>.</summary>
+public sealed class IdentityDocumentScansGetPdfQuery : ITillorQuery
 {
     /// <summary>
     /// Accepts: ("customer" | "contact" | "matchingCustomer" | "printQueueJobs" | "eventLogs" | "auditLogs")[].
@@ -11931,8 +11931,8 @@ public sealed class IdentityDocumentScansDownloadPdfQuery : ITillorQuery
     }
 }
 
-/// <summary>Query parameters of <c>accessLogs.listEntries</c>.</summary>
-public sealed class AccessLogsListEntriesQuery : ITillorQuery
+/// <summary>Query parameters of <c>accessLogs.list</c>.</summary>
+public sealed class AccessLogsListQuery : ITillorQuery
 {
     /// <summary>
     /// Accepts: integer.
@@ -12137,8 +12137,8 @@ public sealed class AccessLogsListEntriesQuery : ITillorQuery
     }
 }
 
-/// <summary>Query parameters of <c>accessLogs.getEntry</c>.</summary>
-public sealed class AccessLogsGetEntryQuery : ITillorQuery
+/// <summary>Query parameters of <c>accessLogs.get</c>.</summary>
+public sealed class AccessLogsGetQuery : ITillorQuery
 {
     /// <summary>
     /// Accepts: ("customer" | "accessMethod" | "lastForAccessMethod" | "accessPoint" | "matchedLprEntry" | "matchedByEntries")[].
@@ -12151,8 +12151,8 @@ public sealed class AccessLogsGetEntryQuery : ITillorQuery
     }
 }
 
-/// <summary>Query parameters of <c>accessLogs.getEntryCameraSnapshot</c>.</summary>
-public sealed class AccessLogsGetEntryCameraSnapshotQuery : ITillorQuery
+/// <summary>Query parameters of <c>accessLogs.getCameraSnapshot</c>.</summary>
+public sealed class AccessLogsGetCameraSnapshotQuery : ITillorQuery
 {
     /// <summary>
     /// Accepts: integer.
@@ -12955,8 +12955,8 @@ public sealed class AccessPointStateEventsListQuery : ITillorQuery
     }
 }
 
-/// <summary>Query parameters of <c>walletPass.getPublicAccessMethodInstalled</c>.</summary>
-public sealed class WalletPassGetPublicAccessMethodInstalledQuery : ITillorQuery
+/// <summary>Query parameters of <c>walletPass.guest.getAccessMethodInstalled</c>.</summary>
+public sealed class WalletPassGuestGetAccessMethodInstalledQuery : ITillorQuery
 {
     /// <summary>
     /// Accepts: string.
@@ -12969,8 +12969,8 @@ public sealed class WalletPassGetPublicAccessMethodInstalledQuery : ITillorQuery
     }
 }
 
-/// <summary>Query parameters of <c>walletPass.downloadAccessMethodPublic</c>.</summary>
-public sealed class WalletPassDownloadAccessMethodPublicQuery : ITillorQuery
+/// <summary>Query parameters of <c>walletPass.guest.getAccessMethod</c>.</summary>
+public sealed class WalletPassGuestGetAccessMethodQuery : ITillorQuery
 {
     /// <summary>
     /// Accepts: string.
@@ -12983,8 +12983,8 @@ public sealed class WalletPassDownloadAccessMethodPublicQuery : ITillorQuery
     }
 }
 
-/// <summary>Query parameters of <c>walletPass.downloadAccessMethodGooglePublic</c>.</summary>
-public sealed class WalletPassDownloadAccessMethodGooglePublicQuery : ITillorQuery
+/// <summary>Query parameters of <c>walletPass.guest.getAccessMethodGoogleUrl</c>.</summary>
+public sealed class WalletPassGuestGetAccessMethodGoogleUrlQuery : ITillorQuery
 {
     /// <summary>
     /// Accepts: string.
@@ -12997,8 +12997,8 @@ public sealed class WalletPassDownloadAccessMethodGooglePublicQuery : ITillorQue
     }
 }
 
-/// <summary>Query parameters of <c>walletPass.downloadNfcTagPublic</c>.</summary>
-public sealed class WalletPassDownloadNfcTagPublicQuery : ITillorQuery
+/// <summary>Query parameters of <c>walletPass.guest.getNfcTag</c>.</summary>
+public sealed class WalletPassGuestGetNfcTagQuery : ITillorQuery
 {
     /// <summary>
     /// Accepts: string.
@@ -13011,8 +13011,8 @@ public sealed class WalletPassDownloadNfcTagPublicQuery : ITillorQuery
     }
 }
 
-/// <summary>Query parameters of <c>walletPass.saveNfcTagGooglePublic</c>.</summary>
-public sealed class WalletPassSaveNfcTagGooglePublicQuery : ITillorQuery
+/// <summary>Query parameters of <c>walletPass.guest.getNfcTagGoogleUrl</c>.</summary>
+public sealed class WalletPassGuestGetNfcTagGoogleUrlQuery : ITillorQuery
 {
     /// <summary>
     /// Accepts: string.
@@ -13025,8 +13025,8 @@ public sealed class WalletPassSaveNfcTagGooglePublicQuery : ITillorQuery
     }
 }
 
-/// <summary>Query parameters of <c>accessOperations.listAccessMethodOperations</c>.</summary>
-public sealed class AccessOperationsListAccessMethodOperationsQuery : ITillorQuery
+/// <summary>Query parameters of <c>accessOperations.list</c>.</summary>
+public sealed class AccessOperationsListQuery : ITillorQuery
 {
     /// <summary>
     /// Accepts: integer.
@@ -13213,8 +13213,8 @@ public sealed class AccessOperationsListAccessMethodOperationsQuery : ITillorQue
     }
 }
 
-/// <summary>Query parameters of <c>accessOperations.getAccessMethodOperation</c>.</summary>
-public sealed class AccessOperationsGetAccessMethodOperationQuery : ITillorQuery
+/// <summary>Query parameters of <c>accessOperations.get</c>.</summary>
+public sealed class AccessOperationsGetQuery : ITillorQuery
 {
     /// <summary>
     /// Accepts: ("accessController" | "accessMethod" | "targetCustomer" | "triggeredBy")[].
@@ -13393,8 +13393,8 @@ public sealed class VehiclePresencesGetTrendsQuery : ITillorQuery
     }
 }
 
-/// <summary>Query parameters of <c>audit.listLogs</c>.</summary>
-public sealed class AuditListLogsQuery : ITillorQuery
+/// <summary>Query parameters of <c>audit.list</c>.</summary>
+public sealed class AuditListQuery : ITillorQuery
 {
     /// <summary>
     /// Accepts: integer.
@@ -14499,8 +14499,8 @@ public sealed class AuditListLogsQuery : ITillorQuery
     }
 }
 
-/// <summary>Query parameters of <c>audit.exportLogs</c>.</summary>
-public sealed class AuditExportLogsQuery : ITillorQuery
+/// <summary>Query parameters of <c>audit.export</c>.</summary>
+public sealed class AuditExportQuery : ITillorQuery
 {
     /// <summary>
     /// Accepts: date-time.
@@ -14525,8 +14525,8 @@ public sealed class AuditExportLogsQuery : ITillorQuery
     }
 }
 
-/// <summary>Query parameters of <c>audit.getLog</c>.</summary>
-public sealed class AuditGetLogQuery : ITillorQuery
+/// <summary>Query parameters of <c>audit.get</c>.</summary>
+public sealed class AuditGetQuery : ITillorQuery
 {
     /// <summary>
     /// Accepts: ("invoice" | "payment" | "paymentReport" | "triggeredBy" | "user" | "customer" | "occupation" | "terrain" | "meter" | "meterReading" | "reservation" | "product" | "task" | "comment" | "accessMethod" | "contact" | "customerInvoicingSettings" | "nfcTag" | "identityDocumentScan" | "document" | "mandate" | "signatureRequest" | "paymentGroup" | "controller" | "accessPoint" | "accessController" | "webhook" | "automation" | "staffGroup" | "terrainType" | "meterCabinet" | "thermostat" | "controllerGroup" | "controllerTariffPlan" | "controllerPaymentPoint" | "customFieldDefinition" | "customEnum" | "customerCommunicationSettings" | "taskLabel" | "inboxTag" | "taskView" | "customerLedgerOpeningBalance" | "bookingRate" | "bookingExtra" | "bookingPromoCode" | "bookingClosure" | "tillieKnowledgeSource" | "tillieInstruction" | "tillieMcpServer" | "nfcTagDisplayName" | "attachments" | "auditLog")[].
@@ -14539,8 +14539,8 @@ public sealed class AuditGetLogQuery : ITillorQuery
     }
 }
 
-/// <summary>Query parameters of <c>customerEvents.listAuditLogs</c>.</summary>
-public sealed class CustomerEventsListAuditLogsQuery : ITillorQuery
+/// <summary>Query parameters of <c>customerEvents.list</c>.</summary>
+public sealed class CustomerEventsListQuery : ITillorQuery
 {
     /// <summary>
     /// Accepts: integer.
@@ -16699,8 +16699,8 @@ public sealed class CommentsListAsTreeQuery : ITillorQuery
     }
 }
 
-/// <summary>Query parameters of <c>comments.exportPdf</c>.</summary>
-public sealed class CommentsExportPdfQuery : ITillorQuery
+/// <summary>Query parameters of <c>comments.getPdf</c>.</summary>
+public sealed class CommentsGetPdfQuery : ITillorQuery
 {
     /// <summary>
     /// Accepts: string | string[] | null.
@@ -17031,8 +17031,8 @@ public sealed class PaymentReportsGetQuery : ITillorQuery
     }
 }
 
-/// <summary>Query parameters of <c>paymentReports.downloadMonthlyExport</c>.</summary>
-public sealed class PaymentReportsDownloadMonthlyExportQuery : ITillorQuery
+/// <summary>Query parameters of <c>paymentReports.getMonthlyExport</c>.</summary>
+public sealed class PaymentReportsGetMonthlyExportQuery : ITillorQuery
 {
     /// <summary>
     /// Accepts: integer.
@@ -17587,8 +17587,8 @@ public sealed class AutomationsGetWebhookUrlQuery : ITillorQuery
     }
 }
 
-/// <summary>Query parameters of <c>automations.searchTestRecords</c>.</summary>
-public sealed class AutomationsSearchTestRecordsQuery : ITillorQuery
+/// <summary>Query parameters of <c>automations.listTestRecords</c>.</summary>
+public sealed class AutomationsListTestRecordsQuery : ITillorQuery
 {
     /// <summary>
     /// Accepts: string.
@@ -17759,8 +17759,8 @@ public sealed class AutomationRunsListQuery : ITillorQuery
     }
 }
 
-/// <summary>Query parameters of <c>printQueue.listJobs</c>.</summary>
-public sealed class PrintQueueListJobsQuery : ITillorQuery
+/// <summary>Query parameters of <c>printQueue.list</c>.</summary>
+public sealed class PrintQueueListQuery : ITillorQuery
 {
     /// <summary>
     /// Accepts: integer.
@@ -17971,8 +17971,8 @@ public sealed class PrintQueueListJobsQuery : ITillorQuery
     }
 }
 
-/// <summary>Query parameters of <c>printQueue.getJob</c>.</summary>
-public sealed class PrintQueueGetJobQuery : ITillorQuery
+/// <summary>Query parameters of <c>printQueue.get</c>.</summary>
+public sealed class PrintQueueGetQuery : ITillorQuery
 {
     /// <summary>
     /// Accepts: ("invoice" | "paymentReport" | "accessMethod" | "identityDocumentScan" | "task" | "document")[].
@@ -18031,8 +18031,8 @@ public sealed class OrganizationSettingsGetOpeningHoursOverviewQuery : ITillorQu
     }
 }
 
-/// <summary>Query parameters of <c>notifications.listDeliveries</c>.</summary>
-public sealed class NotificationsListDeliveriesQuery : ITillorQuery
+/// <summary>Query parameters of <c>notifications.list</c>.</summary>
+public sealed class NotificationsListQuery : ITillorQuery
 {
     /// <summary>
     /// Accepts: integer.
@@ -18339,8 +18339,8 @@ public sealed class NotificationsListDeliveriesQuery : ITillorQuery
     }
 }
 
-/// <summary>Query parameters of <c>notifications.getDelivery</c>.</summary>
-public sealed class NotificationsGetDeliveryQuery : ITillorQuery
+/// <summary>Query parameters of <c>notifications.get</c>.</summary>
+public sealed class NotificationsGetQuery : ITillorQuery
 {
     /// <summary>
     /// Accepts: ("customer" | "invoice" | "payment" | "triggeredByUser" | "emailDeliveries" | "smsDeliveries" | "postDeliveries" | "whatsappDeliveries" | "pushDeliveries" | "voiceDeliveries")[].
@@ -18353,8 +18353,8 @@ public sealed class NotificationsGetDeliveryQuery : ITillorQuery
     }
 }
 
-/// <summary>Query parameters of <c>notificationInbox.listItems</c>.</summary>
-public sealed class NotificationInboxListItemsQuery : ITillorQuery
+/// <summary>Query parameters of <c>notificationInbox.list</c>.</summary>
+public sealed class NotificationInboxListQuery : ITillorQuery
 {
     /// <summary>
     /// Accepts: integer.

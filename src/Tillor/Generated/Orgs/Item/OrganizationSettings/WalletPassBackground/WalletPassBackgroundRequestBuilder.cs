@@ -42,7 +42,7 @@ namespace Tillor.Generated.Orgs.Item.OrganizationSettings.WalletPassBackground
         /// <summary>
         /// Removes the custom Apple Wallet background and restores the default gradient.
         /// </summary>
-        /// <returns>A <see cref="global::Tillor.Generated.Models.GetOrganizationSettings"/></returns>
+        /// <returns>A <see cref="global::Tillor.Generated.Models.DeleteWalletPassBackground"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -59,11 +59,11 @@ namespace Tillor.Generated.Orgs.Item.OrganizationSettings.WalletPassBackground
         /// <exception cref="global::Tillor.Generated.Models.TillorError">When receiving a 503 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Tillor.Generated.Models.GetOrganizationSettings?> DeleteAsync(global::Tillor.Generated.Orgs.Item.OrganizationSettings.WalletPassBackground.WalletPassBackgroundDeleteRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Tillor.Generated.Models.DeleteWalletPassBackground?> DeleteAsync(global::Tillor.Generated.Orgs.Item.OrganizationSettings.WalletPassBackground.WalletPassBackgroundDeleteRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Tillor.Generated.Models.GetOrganizationSettings> DeleteAsync(global::Tillor.Generated.Orgs.Item.OrganizationSettings.WalletPassBackground.WalletPassBackgroundDeleteRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Tillor.Generated.Models.DeleteWalletPassBackground> DeleteAsync(global::Tillor.Generated.Orgs.Item.OrganizationSettings.WalletPassBackground.WalletPassBackgroundDeleteRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
@@ -82,7 +82,7 @@ namespace Tillor.Generated.Orgs.Item.OrganizationSettings.WalletPassBackground
                 { "500", global::Tillor.Generated.Models.TillorError.CreateFromDiscriminatorValue },
                 { "503", global::Tillor.Generated.Models.TillorError.CreateFromDiscriminatorValue },
             };
-            return await RequestAdapter.SendAsync<global::Tillor.Generated.Models.GetOrganizationSettings>(requestInfo, global::Tillor.Generated.Models.GetOrganizationSettings.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+            return await RequestAdapter.SendAsync<global::Tillor.Generated.Models.DeleteWalletPassBackground>(requestInfo, global::Tillor.Generated.Models.DeleteWalletPassBackground.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// Returns whether a custom Apple Wallet Poster Generic background is configured.
@@ -130,7 +130,7 @@ namespace Tillor.Generated.Orgs.Item.OrganizationSettings.WalletPassBackground
         /// <summary>
         /// Uploads a custom background image for Apple Wallet Poster Generic passes (JPEG, PNG, or WebP). Large images are downscaled server-side to a 4× @3x master before storage.
         /// </summary>
-        /// <returns>A <see cref="global::Tillor.Generated.Models.GetOrganizationSettings"/></returns>
+        /// <returns>A <see cref="global::Tillor.Generated.Models.DeleteWalletPassBackground"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -147,11 +147,11 @@ namespace Tillor.Generated.Orgs.Item.OrganizationSettings.WalletPassBackground
         /// <exception cref="global::Tillor.Generated.Models.TillorError">When receiving a 503 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Tillor.Generated.Models.GetOrganizationSettings?> PostAsync(MultipartBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Tillor.Generated.Models.DeleteWalletPassBackground?> PostAsync(MultipartBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Tillor.Generated.Models.GetOrganizationSettings> PostAsync(MultipartBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Tillor.Generated.Models.DeleteWalletPassBackground> PostAsync(MultipartBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
@@ -170,7 +170,7 @@ namespace Tillor.Generated.Orgs.Item.OrganizationSettings.WalletPassBackground
                 { "500", global::Tillor.Generated.Models.TillorError.CreateFromDiscriminatorValue },
                 { "503", global::Tillor.Generated.Models.TillorError.CreateFromDiscriminatorValue },
             };
-            return await RequestAdapter.SendAsync<global::Tillor.Generated.Models.GetOrganizationSettings>(requestInfo, global::Tillor.Generated.Models.GetOrganizationSettings.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+            return await RequestAdapter.SendAsync<global::Tillor.Generated.Models.DeleteWalletPassBackground>(requestInfo, global::Tillor.Generated.Models.DeleteWalletPassBackground.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// Removes the custom Apple Wallet background and restores the default gradient.

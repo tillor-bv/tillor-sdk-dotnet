@@ -66,7 +66,7 @@ namespace Tillor.Generated.Orgs.Item.OrganizationSettings
         /// <summary>
         /// Returns organization settings for the current organization. Requires organization:settings:read or organization:settings:write.
         /// </summary>
-        /// <returns>A <see cref="global::Tillor.Generated.Models.GetOrganizationSettings"/></returns>
+        /// <returns>A <see cref="global::Tillor.Generated.Models.DeleteWalletPassBackground"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::Tillor.Generated.Models.TillorError">When receiving a 400 status code</exception>
@@ -82,11 +82,11 @@ namespace Tillor.Generated.Orgs.Item.OrganizationSettings
         /// <exception cref="global::Tillor.Generated.Models.TillorError">When receiving a 503 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Tillor.Generated.Models.GetOrganizationSettings?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Tillor.Generated.Models.DeleteWalletPassBackground?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Tillor.Generated.Models.GetOrganizationSettings> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Tillor.Generated.Models.DeleteWalletPassBackground> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
@@ -104,12 +104,12 @@ namespace Tillor.Generated.Orgs.Item.OrganizationSettings
                 { "500", global::Tillor.Generated.Models.TillorError.CreateFromDiscriminatorValue },
                 { "503", global::Tillor.Generated.Models.TillorError.CreateFromDiscriminatorValue },
             };
-            return await RequestAdapter.SendAsync<global::Tillor.Generated.Models.GetOrganizationSettings>(requestInfo, global::Tillor.Generated.Models.GetOrganizationSettings.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+            return await RequestAdapter.SendAsync<global::Tillor.Generated.Models.DeleteWalletPassBackground>(requestInfo, global::Tillor.Generated.Models.DeleteWalletPassBackground.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// Partially updates organization settings. Requires organization:settings:write; `terrainTariffFormula` also requires terrain-tariff:write.
         /// </summary>
-        /// <returns>A <see cref="global::Tillor.Generated.Models.GetOrganizationSettings"/></returns>
+        /// <returns>A <see cref="global::Tillor.Generated.Models.DeleteWalletPassBackground"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -126,11 +126,11 @@ namespace Tillor.Generated.Orgs.Item.OrganizationSettings
         /// <exception cref="global::Tillor.Generated.Models.TillorError">When receiving a 503 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Tillor.Generated.Models.GetOrganizationSettings?> PatchAsync(global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Tillor.Generated.Models.DeleteWalletPassBackground?> PatchAsync(global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Tillor.Generated.Models.GetOrganizationSettings> PatchAsync(global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Tillor.Generated.Models.DeleteWalletPassBackground> PatchAsync(global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
@@ -149,7 +149,7 @@ namespace Tillor.Generated.Orgs.Item.OrganizationSettings
                 { "500", global::Tillor.Generated.Models.TillorError.CreateFromDiscriminatorValue },
                 { "503", global::Tillor.Generated.Models.TillorError.CreateFromDiscriminatorValue },
             };
-            return await RequestAdapter.SendAsync<global::Tillor.Generated.Models.GetOrganizationSettings>(requestInfo, global::Tillor.Generated.Models.GetOrganizationSettings.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+            return await RequestAdapter.SendAsync<global::Tillor.Generated.Models.DeleteWalletPassBackground>(requestInfo, global::Tillor.Generated.Models.DeleteWalletPassBackground.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// Returns organization settings for the current organization. Requires organization:settings:read or organization:settings:write.
