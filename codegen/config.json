@@ -30,5 +30,10 @@
       "clientClass": "TillorApiClient",
       "namespace": "Tillor\\Generated"
     }
+  },
+  "oasdiff": {
+    "version": "1.45.0",
+    "url": "https://github.com/oasdiff/oasdiff/releases/download/v1.45.0/oasdiff_1.45.0_linux_amd64.tar.gz",
+    "sha256": "faf630348c2618d855cefa27ecb3b35dd72e3cc4b8d938b9bc3a6cc2689c7d38"
   }
 }

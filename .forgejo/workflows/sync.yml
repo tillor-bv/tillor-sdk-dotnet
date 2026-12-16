@@ -1,0 +1,134 @@
+name: 🔄 Sync with the API spec and release
+
+# Hourly and on demand. Compares https://tillor.eu/api/openapi.json with openapi/openapi.json:
+#   - unchanged and the current version is released: stop;
+#   - changed: regenerate with the pinned Kiota, bump the version (0.x: minor when oasdiff finds a
+#     breaking change, else patch), add a CHANGELOG entry, build and test, commit
+#     "sync with API spec <hash>", tag vX.Y.Z, push, publish;
+#   - the current version has no tag yet (first release): build, test, tag, push, publish;
+#   - tagged but its publish did not finish (no Forgejo release for the tag): publish that tag again.
+# Missing secrets fail the job before anything is committed, tagged or published; a failing build
+# or test leaves no tag. A Forgejo release on the tag marks a finished publish.
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: sync-${{ github.repository }}
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    name: "🔄 Sync and release"
+    runs-on: [tillor-runner-set]
+    timeout-minutes: 120
+    env:
+      FORGEJO_API: ${{ github.server_url }}/api/v1
+      FORGEJO_TOKEN: ${{ github.token }}
+    steps:
+      - name: Checkout main with tags
+        uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Install .NET 9 SDK (dotnet-install.sh, no root needed)
+        run: |
+          curl -fsSL https://dot.net/v1/dotnet-install.sh -o "$RUNNER_TEMP/dotnet-install.sh"
+          bash "$RUNNER_TEMP/dotnet-install.sh" --channel 9.0 --install-dir "$RUNNER_TEMP/dotnet"
+          echo "DOTNET_ROOT=$RUNNER_TEMP/dotnet" >> "$GITHUB_ENV"
+          echo "$RUNNER_TEMP/dotnet" >> "$GITHUB_PATH"
+          echo "DOTNET_CLI_TELEMETRY_OPTOUT=1" >> "$GITHUB_ENV"
+          echo "DOTNET_NOLOGO=1" >> "$GITHUB_ENV"
+          echo "DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1" >> "$GITHUB_ENV"
+      - name: Compare the live spec with the committed one
+        id: plan
+        run: node codegen/sync.mjs plan --lang csharp
+
+      - name: Decide
+        id: decide
+        env:
+          CHANGED: ${{ steps.plan.outputs.changed }}
+          TAGGED: ${{ steps.plan.outputs.tagged }}
+          VERSION: ${{ steps.plan.outputs.version }}
+        run: |
+          if [ "$CHANGED" = "true" ]; then
+            mode=sync
+          elif [ "$TAGGED" = "false" ]; then
+            mode=first
+          elif ! curl -fsS -o /dev/null -H "Authorization: token ${FORGEJO_TOKEN}" "${FORGEJO_API}/repos/${GITHUB_REPOSITORY}/releases/tags/v${VERSION}"; then
+            mode=retry
+          else
+            mode=none
+          fi
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
+          echo "Mode: $mode (spec changed: $CHANGED, v$VERSION tagged: $TAGGED)"
+
+      - name: Check the publish secrets before changing anything
+        if: steps.decide.outputs.mode != 'none'
+        env:
+          NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
+        run: |
+          missing=""
+          for name in NUGET_API_KEY; do
+            [ -n "${!name}" ] || missing="$missing $name"
+          done
+          if [ -n "$missing" ]; then
+            echo "::error::Repo secret(s) not set:$missing. Nothing was committed, tagged or published."
+            exit 1
+          fi
+
+      - name: Check out the tag to publish again
+        if: steps.decide.outputs.mode == 'retry'
+        run: git checkout -q "v${{ steps.plan.outputs.version }}"
+
+      - name: Regenerate, bump the version and add a changelog entry
+        id: apply
+        if: steps.decide.outputs.mode == 'sync'
+        run: node codegen/sync.mjs apply --lang csharp
+
+      - name: Build and test
+        if: steps.decide.outputs.mode != 'none'
+        run: dotnet build src/Tillor -c Release && dotnet test tests/Tillor.Tests -c Release
+
+      - name: Commit, tag and push
+        if: steps.decide.outputs.mode == 'sync' || steps.decide.outputs.mode == 'first'
+        env:
+          MODE: ${{ steps.decide.outputs.mode }}
+          SPEC_HASH: ${{ steps.plan.outputs.spec_hash }}
+          VERSION: ${{ steps.apply.outputs.version || steps.plan.outputs.version }}
+        run: |
+          git config user.name "Tillor SDK bot"
+          git config user.email "sdk-bot@tillor.eu"
+          if [ "$MODE" = "sync" ]; then
+            git add -A
+            git commit -q -m "✨ feat: sync with API spec ${SPEC_HASH}"
+          fi
+          git tag -a "v${VERSION}" -m "v${VERSION} (API spec ${SPEC_HASH})"
+          git push --atomic origin HEAD:refs/heads/main "refs/tags/v${VERSION}"
+
+      - name: Publish
+        if: steps.decide.outputs.mode != 'none'
+        env:
+          VERSION: ${{ steps.apply.outputs.version || steps.plan.outputs.version }}
+          NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
+        run: |
+          dotnet pack src/Tillor -c Release -o out
+          set -o pipefail
+          if ! dotnet nuget push "out/*.nupkg" --api-key "${NUGET_API_KEY}" --source https://api.nuget.org/v3/index.json --skip-duplicate 2>&1 | tee "$RUNNER_TEMP/nuget.log"; then
+            if grep -qiE '(401|403)|unauthorized|forbidden|api key' "$RUNNER_TEMP/nuget.log"; then
+              echo "::error::NUGET_API_KEY expired/invalid: create a new nuget.org key with push rights for the package Tillor and update the repo secret."
+            fi
+            exit 1
+          fi
+
+      - name: Mark the release as published
+        if: steps.decide.outputs.mode != 'none'
+        env:
+          VERSION: ${{ steps.apply.outputs.version || steps.plan.outputs.version }}
+        run: |
+          body="$(awk -v v="## ${VERSION}" '$0 == v || index($0, v " ") == 1 { on = 1; next } /^## / { on = 0 } on' CHANGELOG.md)"
+          jq -n --arg tag "v${VERSION}" --arg body "$body" '{tag_name: $tag, name: $tag, body: $body}' \
+            | curl -fsS -X POST -H "Authorization: token ${FORGEJO_TOKEN}" -H "Content-Type: application/json" -d @- \
+              "${FORGEJO_API}/repos/${GITHUB_REPOSITORY}/releases" >/dev/null
+          echo "::notice::Released v${VERSION}."
