@@ -116,7 +116,7 @@ jobs:
           dotnet pack src/Tillor -c Release -o out
           set -o pipefail
           if ! dotnet nuget push "out/*.nupkg" --api-key "${NUGET_API_KEY}" --source https://api.nuget.org/v3/index.json --skip-duplicate 2>&1 | tee "$RUNNER_TEMP/nuget.log"; then
-            if grep -qiE '(401|403)|unauthorized|forbidden|api key' "$RUNNER_TEMP/nuget.log"; then
+            if grep -qiE '40[13]|unauthorized|forbidden|api key' "$RUNNER_TEMP/nuget.log"; then
               echo "::error::NUGET_API_KEY expired/invalid: create a new nuget.org key with push rights for the package Tillor and update the repo secret."
             fi
             exit 1
