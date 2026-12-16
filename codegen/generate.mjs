@@ -2,6 +2,7 @@
 // Regenerates one SDK: fetch the spec, check it, run the pinned Kiota, emit the facade.
 //   node codegen/generate.mjs --lang typescript|csharp|java|php [--spec <url|file>] [--out <repo root>]
 import { execFileSync } from "node:child_process";
+import { inflateRawSync } from "node:zlib";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync, chmodSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -20,6 +21,36 @@ if (!target) throw new Error(`--lang must be one of ${Object.keys(config.languag
 const root = resolve(args.out ?? join(here, ".."));
 const specSource = args.spec ?? process.env.TILLOR_OPENAPI_URL ?? config.specUrl;
 
+/** Extracts a zip (stored or deflated entries) without unzip or python on the machine. */
+function extractZip(zip, dir) {
+  let eocd = zip.length - 22;
+  while (eocd >= 0 && zip.readUInt32LE(eocd) !== 0x06054b50) eocd--;
+  if (eocd < 0) throw new Error("kiota zip: no end of central directory");
+  let entry = zip.readUInt32LE(eocd + 16);
+  for (let i = 0, count = zip.readUInt16LE(eocd + 10); i < count; i++) {
+    const method = zip.readUInt16LE(entry + 10);
+    const size = zip.readUInt32LE(entry + 20);
+    const nameLength = zip.readUInt16LE(entry + 28);
+    const extraLength = zip.readUInt16LE(entry + 30);
+    const commentLength = zip.readUInt16LE(entry + 32);
+    const local = zip.readUInt32LE(entry + 42);
+    const name = zip.toString("utf8", entry + 46, entry + 46 + nameLength);
+    entry += 46 + nameLength + extraLength + commentLength;
+    const target = resolve(dir, name);
+    if (!target.startsWith(resolve(dir) + "/")) throw new Error(`kiota zip: unsafe path ${name}`);
+    if (name.endsWith("/")) {
+      mkdirSync(target, { recursive: true });
+      continue;
+    }
+    const start = local + 30 + zip.readUInt16LE(local + 26) + zip.readUInt16LE(local + 28);
+    const data = zip.subarray(start, start + size);
+    mkdirSync(dirname(target), { recursive: true });
+    if (method === 0) writeFileSync(target, data);
+    else if (method === 8) writeFileSync(target, inflateRawSync(data));
+    else throw new Error(`kiota zip: unsupported compression ${method} for ${name}`);
+  }
+}
+
 async function kiotaBinary() {
   if (process.env.KIOTA_BIN) return process.env.KIOTA_BIN;
   const { version, url, sha256 } = config.kiota;
@@ -32,15 +63,8 @@ async function kiotaBinary() {
   const zip = Buffer.from(await res.arrayBuffer());
   const actual = createHash("sha256").update(zip).digest("hex");
   if (actual !== sha256) throw new Error(`kiota ${version}: sha256 ${actual}, expected ${sha256}`);
-  const zipPath = join(dir, "kiota.zip");
-  writeFileSync(zipPath, zip);
-  try {
-    execFileSync("unzip", ["-oq", zipPath, "-d", dir]);
-  } catch {
-    execFileSync("python3", ["-m", "zipfile", "-e", zipPath, dir]);
-  }
+  extractZip(zip, dir);
   chmodSync(bin, 0o755);
-  rmSync(zipPath);
   return bin;
 }
 

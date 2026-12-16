@@ -20,16 +20,17 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
-      - name: Setup Node.js (codegen)
-        uses: actions/setup-node@v7
-        with:
-          node-version: "22"
-      - name: Setup .NET
-        uses: actions/setup-dotnet@v5
-        with:
-          dotnet-version: |
-            8.0.x
-            9.0.x
+      - name: Node.js from the job image
+        run: node --version && npm --version
+      - name: Install .NET 9 SDK (dotnet-install.sh, no root needed)
+        run: |
+          curl -fsSL https://dot.net/v1/dotnet-install.sh -o "$RUNNER_TEMP/dotnet-install.sh"
+          bash "$RUNNER_TEMP/dotnet-install.sh" --channel 9.0 --install-dir "$RUNNER_TEMP/dotnet"
+          echo "DOTNET_ROOT=$RUNNER_TEMP/dotnet" >> "$GITHUB_ENV"
+          echo "$RUNNER_TEMP/dotnet" >> "$GITHUB_PATH"
+          echo "DOTNET_CLI_TELEMETRY_OPTOUT=1" >> "$GITHUB_ENV"
+          echo "DOTNET_NOLOGO=1" >> "$GITHUB_ENV"
+          echo "DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1" >> "$GITHUB_ENV"
       - name: Build
         run: dotnet build src/Tillor -c Release
       - name: Smoke tests
@@ -37,5 +38,8 @@ jobs:
       - name: Generated code matches the committed spec
         run: |
           node codegen/generate.mjs --lang csharp --spec openapi/openapi.json
-          git status --porcelain -- src openapi
-          git diff --quiet -- src openapi || { echo "::error::Generated code is out of date: run node codegen/generate.mjs --lang csharp --spec openapi/openapi.json and commit."; exit 1; }
+          if [ -n "$(git status --porcelain -- src openapi)" ]; then
+            git status --short -- src openapi | head -20
+            echo "::error::Generated code is out of date: run node codegen/generate.mjs --lang csharp --spec openapi/openapi.json and commit."
+            exit 1
+          fi
