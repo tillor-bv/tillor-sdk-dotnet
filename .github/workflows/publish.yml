@@ -39,6 +39,14 @@ jobs:
         with:
           dotnet-version: 9.0.x
 
+      # The runner also has a newer SDK, which dotnet would pick otherwise. Tags from before the repo
+      # had a global.json (v0.4.0 and older) get the same pin the repo uses: any 9.0 SDK.
+      - name: Pin the .NET 9 SDK
+        run: |
+          [ -f global.json ] || printf '{\n  "sdk": {\n    "version": "9.0.100",\n    "rollForward": "latestFeature"\n  }\n}\n' > global.json
+          cat global.json
+          dotnet --version
+
       - name: The tag matches the package version
         run: node codegen/version.mjs --lang csharp --check "$TAG"
 
