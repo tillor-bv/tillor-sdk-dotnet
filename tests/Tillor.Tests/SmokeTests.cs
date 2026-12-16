@@ -1,0 +1,259 @@
+using System.Collections.Concurrent;
+using System.Net;
+using System.Net.Sockets;
+using System.Text;
+using Microsoft.Extensions.DependencyInjection;
+using Tillor;
+using Tillor.Generated.Orgs.Item.PaymentGroups;
+using Xunit;
+
+namespace Tillor.Tests;
+
+/// <summary>A local HTTP server that records requests and answers with a handler.</summary>
+public sealed class MockServer : IDisposable
+{
+    public sealed record Seen(string Method, string Path, System.Collections.Specialized.NameValueCollection Query, WebHeaderCollection Headers, string Body);
+
+    private readonly HttpListener _listener = new();
+    public ConcurrentQueue<Seen> Requests { get; } = new();
+    public Func<Seen, (int Status, string Body, Dictionary<string, string>? Headers)?> Handler { get; set; } = _ => (200, "{}", null);
+    public string BaseUrl { get; }
+
+    public MockServer()
+    {
+        var port = FreePort();
+        BaseUrl = $"http://127.0.0.1:{port}";
+        _listener.Prefixes.Add(BaseUrl + "/");
+        _listener.Start();
+        _ = Task.Run(Loop);
+    }
+
+    private static int FreePort()
+    {
+        var l = new TcpListener(IPAddress.Loopback, 0);
+        l.Start();
+        var port = ((IPEndPoint)l.LocalEndpoint).Port;
+        l.Stop();
+        return port;
+    }
+
+    private async Task Loop()
+    {
+        while (_listener.IsListening)
+        {
+            HttpListenerContext ctx;
+            try { ctx = await _listener.GetContextAsync(); } catch { return; }
+            using var reader = new StreamReader(ctx.Request.InputStream, Encoding.UTF8);
+            var seen = new Seen(ctx.Request.HttpMethod, ctx.Request.Url!.AbsolutePath, ctx.Request.QueryString, (WebHeaderCollection)ctx.Request.Headers, await reader.ReadToEndAsync());
+            Requests.Enqueue(seen);
+            var answer = Handler(seen);
+            if (answer is null) continue; // never answer: lets a timeout happen
+            var (status, body, headers) = answer.Value;
+            ctx.Response.StatusCode = status;
+            ctx.Response.ContentType = "application/json";
+            foreach (var (k, v) in headers ?? new()) ctx.Response.Headers[k] = v;
+            var bytes = Encoding.UTF8.GetBytes(body);
+            await ctx.Response.OutputStream.WriteAsync(bytes);
+            ctx.Response.Close();
+        }
+    }
+
+    public void Dispose() => _listener.Close();
+}
+
+public sealed class SmokeTests : IDisposable
+{
+    private readonly MockServer _server = new();
+    private static readonly TillorRetryOptions Fast = new() { MaxRetries = 3, BaseDelay = TimeSpan.FromMilliseconds(1), MaxDelay = TimeSpan.FromMilliseconds(5) };
+
+    private static string Meta(int page, int pageCount) =>
+        $"{{\"page\":{page},\"limit\":2,\"total\":{pageCount * 2},\"pageCount\":{pageCount},\"from\":0,\"to\":0,\"durationMs\":1,\"hasNextPage\":{(page < pageCount ? "true" : "false")},\"hasPreviousPage\":{(page > 1 ? "true" : "false")},\"nextPage\":{(page < pageCount ? (page + 1).ToString() : "null")},\"previousPage\":{(page > 1 ? (page - 1).ToString() : "null")}}}";
+
+    private static string Error(int status, string code, string message, string? domainCode = null, string extra = "") =>
+        $"{{\"defined\":true,\"code\":\"{code}\",\"status\":{status},\"message\":\"{message}\",\"data\":{{\"traceId\":\"t-1\",\"spanId\":\"s-1\"{(domainCode is null ? "" : $",\"domainCode\":\"{domainCode}\"")}{extra}}}}}";
+
+    private TillorClient Client(string? organization = "org_1", TillorRetryOptions? retry = null, TimeSpan? timeout = null, TillorHooks? hooks = null) =>
+        new(new TillorOptions { ApiKey = "key_test", Organization = organization, BaseUrl = new Uri(_server.BaseUrl), Retry = retry ?? Fast, Timeout = timeout ?? TimeSpan.FromSeconds(10), Hooks = hooks ?? new() });
+
+    public void Dispose() => _server.Dispose();
+
+    [Fact]
+    public async Task Lists_payment_groups_with_include_and_withStats_on_a_slug()
+    {
+        _server.Handler = _ => (200, $"{{\"items\":[{{\"id\":\"pg_1\",\"status\":\"OPEN\"}}],\"meta\":{Meta(1, 1)}}}", null);
+        var tillor = Client("camping-de-vlasaard");
+        var page = await tillor.PaymentGroups.PageAsync(new() { Include = [GetIncludeQueryParameterType.Invoice, GetIncludeQueryParameterType.Payments], WithStats = true, Limit = 2 });
+        Assert.Equal("pg_1", Assert.Single(page).Id);
+        var seen = Assert.Single(_server.Requests);
+        Assert.Equal("/orgs/camping-de-vlasaard/payment-groups", seen.Path);
+        Assert.Equal(new[] { "invoice", "payments" }, seen.Query.GetValues("include"));
+        Assert.Equal("true", seen.Query["withStats"]);
+        Assert.Equal("key_test", seen.Headers["x-api-key"]);
+        Assert.StartsWith("tillor-sdk-dotnet/", seen.Headers["User-Agent"]);
+    }
+
+    [Fact]
+    public async Task Iterates_every_page()
+    {
+        _server.Handler = s =>
+        {
+            var page = int.Parse(s.Query["page"] ?? "1");
+            return (200, $"{{\"items\":[{{\"id\":\"c{page}a\"}},{{\"id\":\"c{page}b\"}}],\"meta\":{Meta(page, 3)}}}", null);
+        };
+        var ids = new List<string?>();
+        await foreach (var c in Client().Customers.IterateAsync(new() { Search = "jan", Limit = 2 })) ids.Add(c.Id);
+        Assert.Equal(new[] { "c1a", "c1b", "c2a", "c2b", "c3a", "c3b" }, ids);
+        Assert.Equal(new[] { null, "2", "3" }, _server.Requests.Select(r => r.Query["page"]));
+        Assert.All(_server.Requests, r => Assert.Equal("jan", r.Query["search"]));
+    }
+
+    [Fact]
+    public async Task Throws_TillorApiException_with_domainCode_and_organization()
+    {
+        _server.Handler = _ => (409, Error(409, "CONFLICT", "Group is assigned", "PAYMENT_GROUP_ASSIGNED"), null);
+        var tillor = Client(organization: null);
+        var e = await Assert.ThrowsAsync<TillorApiException>(() => tillor.Organization("org_7").PaymentGroups.DeleteAsync("pg_1"));
+        Assert.Equal(409, e.StatusCode);
+        Assert.Equal("CONFLICT", e.Code);
+        Assert.Equal("Group is assigned", e.Title);
+        Assert.Equal("PAYMENT_GROUP_ASSIGNED", e.DomainCode);
+        Assert.Equal("t-1", e.TraceId);
+        Assert.Equal("org_7", e.OrganizationId);
+    }
+
+    [Fact]
+    public async Task Exposes_validation_issues_and_the_first_field()
+    {
+        _server.Handler = _ => (400, Error(400, "BAD_REQUEST", "Input validation failed", extra: ",\"issues\":[{\"path\":[\"email\"],\"message\":\"Invalid email\"}]"), null);
+        var e = await Assert.ThrowsAsync<TillorApiException>(() => Client().Customers.CreateAsync(new() { FirstName = "A" }));
+        Assert.Equal("email", e.Field);
+    }
+
+    [Fact]
+    public async Task Retries_a_GET_on_429_honouring_RetryAfter()
+    {
+        var calls = 0;
+        var delays = new List<TimeSpan>();
+        _server.Handler = _ => ++calls == 1 ? (429, Error(429, "TOO_MANY_REQUESTS", "slow down"), new() { ["Retry-After"] = "0" }) : (200, "{\"id\":\"pg_1\"}", null);
+        var group = await Client(hooks: new() { OnRetry = e => delays.Add(e.Delay) }).PaymentGroups.GetAsync("pg_1");
+        Assert.Equal("pg_1", group.Id);
+        Assert.Equal(2, calls);
+        Assert.Equal(new[] { TimeSpan.Zero }, delays);
+    }
+
+    [Fact]
+    public async Task Does_not_retry_a_POST_without_an_IdempotencyKey_and_does_with_one()
+    {
+        _server.Handler = _ => (503, Error(503, "SERVICE_UNAVAILABLE", "down"), null);
+        var tillor = Client();
+        await Assert.ThrowsAsync<TillorApiException>(() => tillor.PaymentGroups.CreateAsync(new PaymentGroupsPostRequestBody()));
+        Assert.Single(_server.Requests);
+        _server.Requests.Clear();
+        await Assert.ThrowsAsync<TillorApiException>(() => tillor.PaymentGroups.CreateAsync(new PaymentGroupsPostRequestBody(), new RequestOptions { IdempotencyKey = "abc" }));
+        Assert.Equal(4, _server.Requests.Count);
+        Assert.Equal("abc", _server.Requests.First().Headers["Idempotency-Key"]);
+    }
+
+    [Fact]
+    public async Task Fails_fast_without_an_organization()
+    {
+        await Assert.ThrowsAsync<TillorConfigurationException>(() => Client(organization: null).Customers.PageAsync());
+        Assert.Empty(_server.Requests);
+    }
+
+    [Fact]
+    public async Task Scoped_clients_carry_their_own_organization_and_credentials()
+    {
+        _server.Handler = _ => (200, $"{{\"items\":[],\"meta\":{Meta(1, 1)}}}", null);
+        var tillor = Client("org_a");
+        var tenant = tillor.Organization("org_b", new TillorCredentials { AccessToken = "tok_b" });
+        await Task.WhenAll(tillor.Customers.PageAsync(), tenant.Customers.PageAsync());
+        var byPath = _server.Requests.ToDictionary(r => r.Path);
+        Assert.Equal("key_test", byPath["/orgs/org_a/customers"].Headers["x-api-key"]);
+        Assert.Equal("Bearer tok_b", byPath["/orgs/org_b/customers"].Headers["Authorization"]);
+        Assert.Null(byPath["/orgs/org_b/customers"].Headers["x-api-key"]);
+        Assert.Equal("org_a", tillor.OrganizationId);
+    }
+
+    [Fact]
+    public async Task Credential_provider_is_cached_per_organization_and_refreshed_once_on_401()
+    {
+        var asked = new ConcurrentQueue<string>();
+        var generation = 0;
+        var tillor = new TillorClient(new TillorOptions
+        {
+            BaseUrl = new Uri(_server.BaseUrl),
+            Credentials = (org, force, _) =>
+            {
+                asked.Enqueue($"{org}:{force}");
+                return ValueTask.FromResult(new AccessToken($"{org}-{(force ? ++generation : 0)}", DateTimeOffset.UtcNow.AddHours(1)));
+            },
+        });
+        _server.Handler = s => s.Headers["Authorization"] == "Bearer org_x-0" ? (401, Error(401, "UNAUTHORIZED", "expired"), null) : (200, $"{{\"items\":[],\"meta\":{Meta(1, 1)}}}", null);
+        await tillor.Organization("org_y").Customers.PageAsync();
+        await tillor.Organization("org_y").Customers.PageAsync();
+        await tillor.Organization("org_x").PaymentGroups.PageAsync();
+        Assert.Equal(new[] { "org_y:False", "org_x:False", "org_x:True" }, asked);
+        Assert.Equal("Bearer org_x-1", _server.Requests.Last().Headers["Authorization"]);
+    }
+
+    [Fact]
+    public async Task Times_out_retries_and_throws_TillorConnectionException()
+    {
+        _server.Handler = _ => null;
+        var tillor = Client(retry: Fast with { MaxRetries = 1 }, timeout: TimeSpan.FromMilliseconds(100));
+        var e = await Assert.ThrowsAsync<TillorConnectionException>(() => tillor.PaymentGroups.GetAsync("pg_1"));
+        Assert.True(e.TimedOut);
+        Assert.Equal(2, _server.Requests.Count);
+    }
+
+    [Fact]
+    public async Task Cancels_with_a_CancellationToken()
+    {
+        _server.Handler = _ => null;
+        using var cts = new CancellationTokenSource(TimeSpan.FromMilliseconds(50));
+        await Assert.ThrowsAnyAsync<OperationCanceledException>(() => Client().PaymentGroups.GetAsync("pg_1", cancellationToken: cts.Token));
+    }
+
+    [Fact]
+    public async Task Uploads_a_document_as_multipart()
+    {
+        _server.Handler = _ => (200, "{\"id\":\"doc_1\"}", null);
+        await Client().Documents.UploadAsync(new MultipartInput
+        {
+            ["file"] = new FileInput(Encoding.UTF8.GetBytes("%PDF-1.7"), "contract.pdf", "application/pdf"),
+            ["customerId"] = "cus_1",
+        });
+        var seen = Assert.Single(_server.Requests);
+        Assert.Equal("/orgs/org_1/documents/upload", seen.Path);
+        Assert.StartsWith("multipart/form-data", seen.Headers["Content-Type"]);
+        Assert.Contains("filename=\"contract.pdf\"", seen.Body);
+        Assert.Contains("%PDF-1.7", seen.Body);
+        Assert.Contains("cus_1", seen.Body);
+    }
+
+    [Fact]
+    public async Task AddTillor_registers_one_shared_client()
+    {
+        _server.Handler = _ => (200, "{\"id\":\"pg_1\"}", null);
+        var services = new ServiceCollection().AddTillor(new TillorOptions { ApiKey = "k", BaseUrl = new Uri(_server.BaseUrl) }).BuildServiceProvider();
+        var tillor = services.GetRequiredService<TillorClient>();
+        Assert.Same(tillor, services.GetRequiredService<TillorClient>());
+        await tillor.Organization("org_di").PaymentGroups.GetAsync("pg_1");
+        Assert.Equal("/orgs/org_di/payment-groups/pg_1", _server.Requests.Single().Path);
+    }
+
+    [Fact]
+    public async Task Never_sends_credentials_to_the_host_a_redirect_points_at()
+    {
+        using var storage = new MockServer();
+        storage.Handler = _ => (200, "\"ok\"", null);
+        _server.Handler = _ => (307, "", new() { ["Location"] = storage.BaseUrl + "/doc_1.pdf?sig=abc" });
+        var tillor = new TillorClient(new TillorOptions { AccessToken = "secret_token", Organization = "o", BaseUrl = new Uri(_server.BaseUrl), Retry = Fast });
+        try { await tillor.Documents.GetPdfAsync("doc_1"); } catch (TillorException) { }
+        Assert.Equal("Bearer secret_token", Assert.Single(_server.Requests).Headers["Authorization"]);
+        var hop = Assert.Single(storage.Requests);
+        Assert.Null(hop.Headers["Authorization"]);
+        Assert.Null(hop.Headers["x-api-key"]);
+    }
+}

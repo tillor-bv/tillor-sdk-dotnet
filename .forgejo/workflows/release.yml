@@ -1,0 +1,45 @@
+name: 🚀 Release to NuGet
+
+# A v* tag on Forgejo releases; nothing else does. The tag must match the version in the repo
+# (codegen/version.mjs). Secrets: see README § Releasing.
+on:
+  push:
+    tags: ["v*"]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: "🚀 Release to NuGet"
+    runs-on: [tillor-runner-set]
+    timeout-minutes: 40
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: |
+            8.0.x
+            9.0.x
+      - name: Setup Node.js (version check)
+        uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+      - name: Tag matches the package version
+        run: node codegen/version.mjs --lang csharp --check "$GITHUB_REF_NAME"
+      - name: Test
+        run: dotnet test tests/Tillor.Tests -c Release
+      - name: Pack
+        run: dotnet pack src/Tillor -c Release -o out
+      - name: Push to nuget.org
+        env:
+          NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
+        run: |
+          if [ -z "${NUGET_API_KEY}" ]; then
+            echo "::error::Repo secret NUGET_API_KEY is not set (nuget.org API key scoped to the package Tillor)."
+            exit 1
+          fi
+          dotnet nuget push "out/*.nupkg" --api-key "${NUGET_API_KEY}" --source https://api.nuget.org/v3/index.json --skip-duplicate

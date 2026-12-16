@@ -1,0 +1,34 @@
+{
+  "specUrl": "https://tillor.eu/api/openapi.json",
+  "kiota": {
+    "version": "1.39.0",
+    "url": "https://github.com/microsoft/kiota/releases/download/v1.39.0/linux-x64.zip",
+    "sha256": "1b8fd9de072113772788328bff9f60a2b4a736e799b88dcda6f0b52fc9c5f07a"
+  },
+  "languages": {
+    "typescript": {
+      "kiotaLanguage": "typescript",
+      "generatedDir": "src/generated",
+      "clientClass": "TillorApiClient",
+      "namespace": "Tillor.Generated"
+    },
+    "csharp": {
+      "kiotaLanguage": "csharp",
+      "generatedDir": "src/Tillor/Generated",
+      "clientClass": "TillorApiClient",
+      "namespace": "Tillor.Generated"
+    },
+    "java": {
+      "kiotaLanguage": "java",
+      "generatedDir": "src/main/java/eu/tillor/sdk/generated",
+      "clientClass": "TillorApiClient",
+      "namespace": "eu.tillor.sdk.generated"
+    },
+    "php": {
+      "kiotaLanguage": "php",
+      "generatedDir": "src/Generated",
+      "clientClass": "TillorApiClient",
+      "namespace": "Tillor\\Generated"
+    }
+  }
+}
