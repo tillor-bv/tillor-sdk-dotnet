@@ -86,6 +86,9 @@ namespace Tillor
         /// <summary>The customerNfcTags resource.</summary>
         public CustomerNfcTagsResource CustomerNfcTags => _ctx.Resource("CustomerNfcTagsResource", c => new CustomerNfcTagsResource(c));
 
+        /// <summary>The nfcTagTopUp resource.</summary>
+        public NfcTagTopUpResource NfcTagTopUp => _ctx.Resource("NfcTagTopUpResource", c => new NfcTagTopUpResource(c));
+
         /// <summary>The nfcTagTransactions resource.</summary>
         public NfcTagTransactionsResource NfcTagTransactions => _ctx.Resource("NfcTagTransactionsResource", c => new NfcTagTransactionsResource(c));
 
@@ -493,535 +496,536 @@ internal static class Ops
     internal static readonly OperationMeta O140 = new("nfcTags.setBalance", "PUT", true, true, new string[] { "%2Did" }, "organizationId");
     internal static readonly OperationMeta O141 = new("nfcTags.updateAuthorizedGroups", "PUT", true, true, new string[] { "%2Did" }, "organizationId");
     internal static readonly OperationMeta O142 = new("nfcTags.setBlocked", "PUT", true, true, new string[] { "%2Did" }, "organizationId");
-    internal static readonly OperationMeta O143 = new("nfcTags.createTopUpInvoice", "POST", true, false, new string[] { "%2Did" }, "organizationId");
-    internal static readonly OperationMeta O144 = new("nfcTags.setSelfServiceBlocked", "PUT", true, true, new string[] { "%2Did" }, "organizationId");
-    internal static readonly OperationMeta O145 = new("nfcTags.posTopUps.create", "POST", true, false, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O146 = new("nfcTags.posTopUps.get", "GET", true, true, new string[] { "topupId" }, "organizationId");
-    internal static readonly OperationMeta O147 = new("nfcTags.posTopUps.cancel", "DELETE", true, true, new string[] { "topupId" }, "organizationId");
-    internal static readonly OperationMeta O148 = new("nfcTags.walletPass.getStatus", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O149 = new("nfcTags.walletPass.listLinks", "GET", true, true, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O150 = new("nfcTags.walletPass.getActivity", "GET", true, true, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O151 = new("customerNfcTags.list", "GET", true, true, new string[] { "customer%2Did" }, "organizationId");
-    internal static readonly OperationMeta O152 = new("nfcTagTransactions.list", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O153 = new("nfcTagTransactions.get", "GET", true, true, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O154 = new("nativeDevices.list", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O155 = new("nativeDevices.get", "GET", true, true, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O156 = new("nativeDevices.delete", "DELETE", true, true, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O157 = new("nativeDevices.update", "PATCH", true, false, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O158 = new("nativeDevices.getScreenshot", "GET", true, true, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O159 = new("nativeDevices.applyConfigToSameKind", "POST", true, false, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O160 = new("nativeDevices.sendCommand", "POST", true, false, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O161 = new("nativeDevices.slides.upload", "POST", true, false, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O162 = new("nativeDeviceSounds.get", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O163 = new("nativeDeviceSounds.update", "PUT", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O164 = new("nativeDeviceSounds.upload", "POST", true, false, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O165 = new("nativeDeviceSounds.files.get", "GET", true, true, new string[] { "file" }, "organizationId");
-    internal static readonly OperationMeta O166 = new("realtime.subscribe", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O167 = new("calls.list", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O168 = new("calls.create", "POST", true, false, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O169 = new("calls.get", "GET", true, true, new string[] { "call%2Did" }, "organizationId");
-    internal static readonly OperationMeta O170 = new("calls.retranscribe", "POST", true, false, new string[] { "call%2Did" }, "organizationId");
-    internal static readonly OperationMeta O171 = new("calls.resummarize", "POST", true, false, new string[] { "call%2Did" }, "organizationId");
-    internal static readonly OperationMeta O172 = new("calls.getRecording", "GET", true, true, new string[] { "call%2Did" }, "organizationId");
-    internal static readonly OperationMeta O173 = new("calls.sendOrganizationDetails", "POST", true, false, new string[] { "call%2Did" }, "organizationId");
-    internal static readonly OperationMeta O174 = new("integrations.listAccounts", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O175 = new("integrations.getPhonebook", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O176 = new("inbox.getWebsiteEmbed", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O177 = new("inbox.getChannelAvailability", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O178 = new("inbox.getUnreadCount", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O179 = new("inbox.syncMessengerConversations", "POST", true, false, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O180 = new("inbox.getTranslationSettings", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O181 = new("inbox.threads.list", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O182 = new("inbox.threads.get", "GET", true, true, new string[] { "%2Did" }, "organizationId");
-    internal static readonly OperationMeta O183 = new("inbox.threads.update", "PATCH", true, false, new string[] { "%2Did" }, "organizationId");
-    internal static readonly OperationMeta O184 = new("inbox.threads.getParticipantProfile", "GET", true, true, new string[] { "%2Did" }, "organizationId");
-    internal static readonly OperationMeta O185 = new("inbox.threads.getParticipantAvatar", "GET", true, true, new string[] { "%2Did" }, "organizationId");
-    internal static readonly OperationMeta O186 = new("inbox.threads.markAllRead", "POST", true, false, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O187 = new("inbox.threads.signalTyping", "POST", true, false, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O188 = new("inbox.threads.getTyping", "GET", true, true, new string[] { "%2Did" }, "organizationId");
-    internal static readonly OperationMeta O189 = new("inbox.threads.sync", "POST", true, false, new string[] { "%2Did" }, "organizationId");
-    internal static readonly OperationMeta O190 = new("inbox.threads.export", "POST", true, false, new string[] { "%2Did" }, "organizationId");
-    internal static readonly OperationMeta O191 = new("inbox.threads.archive", "POST", true, false, new string[] { "%2Did" }, "organizationId");
-    internal static readonly OperationMeta O192 = new("inbox.threads.unarchive", "POST", true, false, new string[] { "%2Did" }, "organizationId");
-    internal static readonly OperationMeta O193 = new("inbox.threads.archiveMany", "POST", true, false, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O194 = new("inbox.threads.unarchiveMany", "POST", true, false, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O195 = new("inbox.threads.generateAiDraftReply", "POST", true, false, new string[] { "%2Did" }, "organizationId");
-    internal static readonly OperationMeta O196 = new("inbox.threads.previewOutboundTranslation", "POST", true, false, new string[] { "%2Did" }, "organizationId");
-    internal static readonly OperationMeta O197 = new("inbox.threads.ensureTranslations", "POST", true, false, new string[] { "%2Did" }, "organizationId");
-    internal static readonly OperationMeta O198 = new("inbox.threads.detectLanguage", "POST", true, false, new string[] { "%2Did" }, "organizationId");
-    internal static readonly OperationMeta O199 = new("inbox.threads.markInboundDelivered", "POST", true, false, new string[] { "%2Did" }, "organizationId");
-    internal static readonly OperationMeta O200 = new("inbox.threads.pin", "POST", true, false, new string[] { "%2Did" }, "organizationId");
-    internal static readonly OperationMeta O201 = new("inbox.threads.unpin", "POST", true, false, new string[] { "%2Did" }, "organizationId");
-    internal static readonly OperationMeta O202 = new("inbox.threads.messages.list", "GET", true, true, new string[] { "%2Did" }, "organizationId");
-    internal static readonly OperationMeta O203 = new("inbox.tags.list", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O204 = new("inbox.tags.create", "POST", true, false, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O205 = new("inbox.tags.get", "GET", true, true, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O206 = new("inbox.tags.delete", "DELETE", true, true, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O207 = new("inbox.tags.update", "PATCH", true, false, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O208 = new("inbox.messages.send", "POST", true, false, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O209 = new("inbox.messages.delete", "POST", true, false, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O210 = new("inbox.messages.update", "PATCH", true, false, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O211 = new("search.search", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O212 = new("customers.list", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O213 = new("customers.create", "POST", true, false, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O214 = new("customers.get", "GET", true, true, new string[] { "customer%2Did" }, "organizationId");
-    internal static readonly OperationMeta O215 = new("customers.delete", "DELETE", true, true, new string[] { "customer%2Did" }, "organizationId");
-    internal static readonly OperationMeta O216 = new("customers.update", "PATCH", true, false, new string[] { "customer%2Did" }, "organizationId");
-    internal static readonly OperationMeta O217 = new("customers.checkExists", "POST", true, false, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O218 = new("customers.getInvoicingSettings", "GET", true, true, new string[] { "customer%2Did" }, "organizationId");
-    internal static readonly OperationMeta O219 = new("customers.updateInvoicingSettings", "PATCH", true, false, new string[] { "customer%2Did" }, "organizationId");
-    internal static readonly OperationMeta O220 = new("customers.getCommunicationSettings", "GET", true, true, new string[] { "customer%2Did" }, "organizationId");
-    internal static readonly OperationMeta O221 = new("customers.updateCommunicationSettings", "PATCH", true, false, new string[] { "customer%2Did" }, "organizationId");
-    internal static readonly OperationMeta O222 = new("customers.getCommunication", "GET", true, true, new string[] { "customer%2Did" }, "organizationId");
-    internal static readonly OperationMeta O223 = new("customers.getCallCard", "GET", true, true, new string[] { "customer%2Did" }, "organizationId");
-    internal static readonly OperationMeta O224 = new("customers.getKeyInfo", "GET", true, true, new string[] { "customer%2Did" }, "organizationId");
-    internal static readonly OperationMeta O225 = new("customers.getFacePortrait", "GET", true, true, new string[] { "customer%2Did" }, "organizationId");
-    internal static readonly OperationMeta O226 = new("customers.export", "POST", true, false, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O227 = new("customers.getInvoiceOverviewPdf", "GET", true, true, new string[] { "customer%2Did" }, "organizationId");
-    internal static readonly OperationMeta O228 = new("customers.getInvoiceOverviewXlsx", "GET", true, true, new string[] { "customer%2Did" }, "organizationId");
-    internal static readonly OperationMeta O229 = new("customers.sendInvoiceOverviewPdfToIpad", "POST", true, false, new string[] { "customer%2Did" }, "organizationId");
-    internal static readonly OperationMeta O230 = new("customers.exportToAccounting", "POST", true, false, new string[] { "customer%2Did" }, "organizationId");
-    internal static readonly OperationMeta O231 = new("customers.listGuardedLedgerBalances", "GET", true, true, new string[] { "customer%2Did" }, "organizationId");
-    internal static readonly OperationMeta O232 = new("customers.listLedgerAccounts", "GET", true, true, new string[] { "customer%2Did" }, "organizationId");
-    internal static readonly OperationMeta O233 = new("customers.listLedgerAccountEntries", "GET", true, true, new string[] { "customer%2Did", "ledger" }, "organizationId");
-    internal static readonly OperationMeta O234 = new("customers.getOutstandingBalance", "GET", true, true, new string[] { "customer%2Did" }, "organizationId");
-    internal static readonly OperationMeta O235 = new("customers.getProducts", "GET", true, true, new string[] { "customer%2Did" }, "organizationId");
-    internal static readonly OperationMeta O236 = new("customers.listExtendOccupationCreditSources", "GET", true, true, new string[] { "customer%2Did" }, "organizationId");
-    internal static readonly OperationMeta O237 = new("customers.listOutstandingConsumption", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O238 = new("customers.getConsumptionSummary", "GET", true, true, new string[] { "customer%2Did" }, "organizationId");
-    internal static readonly OperationMeta O239 = new("customers.invoiceAllConsumption", "POST", true, false, new string[] { "customer%2Did" }, "organizationId");
-    internal static readonly OperationMeta O240 = new("customers.invoiceBookSendAndPrint", "POST", true, false, new string[] { "customer%2Did" }, "organizationId");
-    internal static readonly OperationMeta O241 = new("customers.contacts.list", "GET", true, true, new string[] { "customer%2Did" }, "organizationId");
-    internal static readonly OperationMeta O242 = new("customers.ledgerOpeningBalances.list", "GET", true, true, new string[] { "customer%2Did" }, "organizationId");
-    internal static readonly OperationMeta O243 = new("customers.ledgerOpeningBalances.create", "POST", true, false, new string[] { "customer%2Did" }, "organizationId");
-    internal static readonly OperationMeta O244 = new("customers.meters.getOpenBatch", "GET", true, true, new string[] { "customer%2Did", "meterId" }, "organizationId");
-    internal static readonly OperationMeta O245 = new("contacts.list", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O246 = new("contacts.create", "POST", true, false, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O247 = new("contacts.get", "GET", true, true, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O248 = new("contacts.delete", "DELETE", true, true, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O249 = new("contacts.update", "PATCH", true, false, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O250 = new("invoices.list", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O251 = new("invoices.create", "POST", true, false, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O252 = new("invoices.getDashboardStats", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O253 = new("invoices.get", "GET", true, true, new string[] { "%2Did" }, "organizationId");
-    internal static readonly OperationMeta O254 = new("invoices.update", "PUT", true, true, new string[] { "%2Did" }, "organizationId");
-    internal static readonly OperationMeta O255 = new("invoices.delete", "DELETE", true, true, new string[] { "%2Did" }, "organizationId");
-    internal static readonly OperationMeta O256 = new("invoices.getPdf", "GET", true, true, new string[] { "%2Did" }, "organizationId");
-    internal static readonly OperationMeta O257 = new("invoices.createPersonalUrl", "POST", true, false, new string[] { "%2Did" }, "organizationId");
-    internal static readonly OperationMeta O258 = new("invoices.updateMandate", "POST", true, false, new string[] { "%2Did" }, "organizationId");
-    internal static readonly OperationMeta O259 = new("invoices.updateAutomatedReminders", "POST", true, false, new string[] { "%2Did" }, "organizationId");
-    internal static readonly OperationMeta O260 = new("invoices.previewBundleLines", "POST", true, false, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O261 = new("invoices.book", "POST", true, false, new string[] { "%2Did" }, "organizationId");
-    internal static readonly OperationMeta O262 = new("invoices.getNavigation", "GET", true, true, new string[] { "%2Did" }, "organizationId");
-    internal static readonly OperationMeta O263 = new("invoices.printPdf", "POST", true, false, new string[] { "%2Did" }, "organizationId");
-    internal static readonly OperationMeta O264 = new("invoices.getPaymentInformation", "GET", true, true, new string[] { "%2Did" }, "organizationId");
-    internal static readonly OperationMeta O265 = new("invoices.sendNotification", "POST", true, false, new string[] { "%2Did" }, "organizationId");
-    internal static readonly OperationMeta O266 = new("invoices.sendReminder", "POST", true, false, new string[] { "%2Did" }, "organizationId");
-    internal static readonly OperationMeta O267 = new("invoices.copy", "POST", true, false, new string[] { "%2Did" }, "organizationId");
-    internal static readonly OperationMeta O268 = new("invoices.reverse", "POST", true, false, new string[] { "%2Did" }, "organizationId");
-    internal static readonly OperationMeta O269 = new("invoices.recalculate", "POST", true, false, new string[] { "%2Did" }, "organizationId");
-    internal static readonly OperationMeta O270 = new("invoices.revertToDraft", "POST", true, false, new string[] { "%2Did" }, "organizationId");
-    internal static readonly OperationMeta O271 = new("invoices.restoreVersion", "POST", true, false, new string[] { "%2Did" }, "organizationId");
-    internal static readonly OperationMeta O272 = new("invoices.moveToCustomer", "POST", true, false, new string[] { "%2Did" }, "organizationId");
-    internal static readonly OperationMeta O273 = new("invoices.exportToAccounting", "POST", true, false, new string[] { "%2Did" }, "organizationId");
-    internal static readonly OperationMeta O274 = new("invoices.sendPdfToIpad", "POST", true, false, new string[] { "%2Did" }, "organizationId");
-    internal static readonly OperationMeta O275 = new("invoices.sendOverPeppol", "POST", true, false, new string[] { "%2Did" }, "organizationId");
-    internal static readonly OperationMeta O276 = new("invoices.listPayments", "GET", true, true, new string[] { "%2Did" }, "organizationId");
-    internal static readonly OperationMeta O277 = new("invoices.createPaymentLink", "POST", true, false, new string[] { "%2Did" }, "organizationId");
-    internal static readonly OperationMeta O278 = new("invoiceItems.list", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O279 = new("invoiceItems.get", "GET", true, true, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O280 = new("ledgerOpeningBalances.delete", "DELETE", true, true, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O281 = new("ledgerOpeningBalances.update", "PATCH", true, false, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O282 = new("ledgerOpeningBalances.previewImport", "POST", true, false, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O283 = new("ledgerOpeningBalances.import", "POST", true, false, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O284 = new("peppol.lookupDirectory", "POST", true, false, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O285 = new("peppol.lookupDirectoryByCustomer", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O286 = new("meters.list", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O287 = new("meters.create", "POST", true, false, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O288 = new("meters.get", "GET", true, true, new string[] { "meterId" }, "organizationId");
-    internal static readonly OperationMeta O289 = new("meters.delete", "DELETE", true, true, new string[] { "meterId" }, "organizationId");
-    internal static readonly OperationMeta O290 = new("meters.update", "PATCH", true, false, new string[] { "meterId" }, "organizationId");
-    internal static readonly OperationMeta O291 = new("meters.getCapabilities", "GET", true, true, new string[] { "meterId" }, "organizationId");
-    internal static readonly OperationMeta O292 = new("meters.listExternal", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O293 = new("meters.getExternalName", "GET", true, true, new string[] { "meterId" }, "organizationId");
-    internal static readonly OperationMeta O294 = new("meters.sync", "POST", true, false, new string[] { "meterId" }, "organizationId");
-    internal static readonly OperationMeta O295 = new("meters.export", "POST", true, false, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O296 = new("meters.import", "POST", true, false, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O297 = new("meters.setSwitchState", "PUT", true, true, new string[] { "meterId" }, "organizationId");
-    internal static readonly OperationMeta O298 = new("meters.listAmperageOptions", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O299 = new("meters.setCurrentAmperage", "PUT", true, true, new string[] { "meterId" }, "organizationId");
-    internal static readonly OperationMeta O300 = new("meters.assignToTerrain", "PUT", true, true, new string[] { "meterId", "terrainId" }, "organizationId");
-    internal static readonly OperationMeta O301 = new("meters.unassign", "PUT", true, true, new string[] { "meterId" }, "organizationId");
-    internal static readonly OperationMeta O302 = new("meters.clearAlarms", "POST", true, false, new string[] { "meterId" }, "organizationId");
-    internal static readonly OperationMeta O303 = new("meters.resetAmperageWarnings", "POST", true, false, new string[] { "meterId" }, "organizationId");
-    internal static readonly OperationMeta O304 = new("meters.getConsumptionTrends", "GET", true, true, new string[] { "meterId" }, "organizationId");
-    internal static readonly OperationMeta O305 = new("meters.getParkConsumptionTrends", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O306 = new("meters.listBatches", "GET", true, true, new string[] { "meterId" }, "organizationId");
-    internal static readonly OperationMeta O307 = new("meters.readings.list", "GET", true, true, new string[] { "meterId" }, "organizationId");
-    internal static readonly OperationMeta O308 = new("meters.readings.create", "POST", true, false, new string[] { "meterId" }, "organizationId");
-    internal static readonly OperationMeta O309 = new("meters.readings.delete", "DELETE", true, true, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O310 = new("meters.readings.getLast", "GET", true, true, new string[] { "meterId" }, "organizationId");
-    internal static readonly OperationMeta O311 = new("integrationAlarms.list", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O312 = new("integrationAlarms.get", "GET", true, true, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O313 = new("consumption.batches.markInvoiced", "POST", true, false, new string[] { "batchId" }, "organizationId");
-    internal static readonly OperationMeta O314 = new("consumption.batches.markNotInvoiced", "POST", true, false, new string[] { "batchId" }, "organizationId");
-    internal static readonly OperationMeta O315 = new("occupations.list", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O316 = new("occupations.create", "POST", true, false, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O317 = new("occupations.get", "GET", true, true, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O318 = new("occupations.delete", "DELETE", true, true, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O319 = new("occupations.update", "PATCH", true, false, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O320 = new("occupations.getByTerrain", "GET", true, true, new string[] { "terrainId" }, "organizationId");
-    internal static readonly OperationMeta O321 = new("occupations.createExtendDraftInvoices", "POST", true, false, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O322 = new("controllers.list", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O323 = new("controllers.get", "GET", true, true, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O324 = new("controllers.update", "PUT", true, true, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O325 = new("controllers.delete", "DELETE", true, true, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O326 = new("controllerGroups.list", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O327 = new("controllerGroups.create", "POST", true, false, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O328 = new("controllerGroups.get", "GET", true, true, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O329 = new("controllerGroups.delete", "DELETE", true, true, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O330 = new("controllerGroups.update", "PATCH", true, false, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O331 = new("controllerTariffPlans.list", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O332 = new("controllerTariffPlans.create", "POST", true, false, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O333 = new("controllerTariffPlans.get", "GET", true, true, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O334 = new("controllerTariffPlans.delete", "DELETE", true, true, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O335 = new("controllerTariffPlans.update", "PATCH", true, false, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O336 = new("controllerPaymentPoints.list", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O337 = new("controllerPaymentPoints.create", "POST", true, false, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O338 = new("controllerPaymentPoints.get", "GET", true, true, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O339 = new("controllerPaymentPoints.delete", "DELETE", true, true, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O340 = new("controllerPaymentPoints.update", "PATCH", true, false, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O341 = new("controllerStarts.list", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O342 = new("controllerShortLinks.get", "GET", true, true, new string[] { "targetType", "targetId" }, "organizationId");
-    internal static readonly OperationMeta O343 = new("products.list", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O344 = new("products.create", "POST", true, false, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O345 = new("products.get", "GET", true, true, new string[] { "%2Did" }, "organizationId");
-    internal static readonly OperationMeta O346 = new("products.update", "PUT", true, true, new string[] { "%2Did" }, "organizationId");
-    internal static readonly OperationMeta O347 = new("products.delete", "DELETE", true, true, new string[] { "%2Did" }, "organizationId");
-    internal static readonly OperationMeta O348 = new("productPriceChanges.list", "GET", true, true, new string[] { "%2Did" }, "organizationId");
-    internal static readonly OperationMeta O349 = new("productPriceChanges.create", "POST", true, false, new string[] { "%2Did" }, "organizationId");
-    internal static readonly OperationMeta O350 = new("productPriceChanges.delete", "DELETE", true, true, new string[] { "%2Did", "id" }, "organizationId");
-    internal static readonly OperationMeta O351 = new("thermostats.list", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O352 = new("thermostats.create", "POST", true, false, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O353 = new("thermostats.get", "GET", true, true, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O354 = new("thermostats.delete", "DELETE", true, true, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O355 = new("thermostats.update", "PATCH", true, false, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O356 = new("thermostats.sendCommand", "POST", true, false, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O357 = new("thermostats.cancelCommand", "POST", true, false, new string[] { "id", "commandId" }, "organizationId");
-    internal static readonly OperationMeta O358 = new("thermostatCommands.list", "GET", true, true, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O359 = new("meterCabinets.list", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O360 = new("meterCabinets.create", "POST", true, false, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O361 = new("meterCabinets.get", "GET", true, true, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O362 = new("meterCabinets.update", "PUT", true, true, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O363 = new("meterCabinets.delete", "DELETE", true, true, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O364 = new("reservations.list", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O365 = new("reservations.create", "POST", true, false, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O366 = new("reservations.get", "GET", true, true, new string[] { "%2Did" }, "organizationId");
-    internal static readonly OperationMeta O367 = new("reservations.update", "PUT", true, true, new string[] { "%2Did" }, "organizationId");
-    internal static readonly OperationMeta O368 = new("reservations.checkIn", "POST", true, false, new string[] { "%2Did" }, "organizationId");
-    internal static readonly OperationMeta O369 = new("reservations.checkOut", "POST", true, false, new string[] { "%2Did" }, "organizationId");
-    internal static readonly OperationMeta O370 = new("reservations.revertCheckOut", "POST", true, false, new string[] { "%2Did" }, "organizationId");
-    internal static readonly OperationMeta O371 = new("reservations.revertCheckIn", "POST", true, false, new string[] { "%2Did" }, "organizationId");
-    internal static readonly OperationMeta O372 = new("reservations.cancel", "POST", true, false, new string[] { "%2Did" }, "organizationId");
-    internal static readonly OperationMeta O373 = new("reservations.revertCancel", "POST", true, false, new string[] { "%2Did" }, "organizationId");
-    internal static readonly OperationMeta O374 = new("reservations.getGroup", "GET", true, true, new string[] { "%2Did" }, "organizationId");
-    internal static readonly OperationMeta O375 = new("customerReservations.list", "GET", true, true, new string[] { "customer%2Did" }, "organizationId");
-    internal static readonly OperationMeta O376 = new("reservationGuestSegments.list", "GET", true, true, new string[] { "%2Did" }, "organizationId");
-    internal static readonly OperationMeta O377 = new("reservationGuestSegments.upsert", "POST", true, false, new string[] { "%2Did" }, "organizationId");
-    internal static readonly OperationMeta O378 = new("reservationGuestSegments.delete", "DELETE", true, true, new string[] { "%2Did", "id" }, "organizationId");
-    internal static readonly OperationMeta O379 = new("reservationExtras.list", "GET", true, true, new string[] { "%2Did" }, "organizationId");
-    internal static readonly OperationMeta O380 = new("reservationExtras.upsert", "POST", true, false, new string[] { "%2Did" }, "organizationId");
-    internal static readonly OperationMeta O381 = new("reservationExtras.delete", "DELETE", true, true, new string[] { "%2Did", "id" }, "organizationId");
-    internal static readonly OperationMeta O382 = new("reservationGroups.get", "GET", true, true, new string[] { "reservationGroupId" }, "organizationId");
-    internal static readonly OperationMeta O383 = new("reservationGroups.update", "PATCH", true, false, new string[] { "reservationGroupId" }, "organizationId");
-    internal static readonly OperationMeta O384 = new("reservationGroups.create", "POST", true, false, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O385 = new("reservationGroups.listCandidates", "GET", true, true, new string[] { "reservationGroupId" }, "organizationId");
-    internal static readonly OperationMeta O386 = new("reservationGroups.stays.add", "POST", true, false, new string[] { "reservationGroupId" }, "organizationId");
-    internal static readonly OperationMeta O387 = new("reservationGroups.stays.link", "POST", true, false, new string[] { "reservationGroupId", "reservationId" }, "organizationId");
-    internal static readonly OperationMeta O388 = new("reservationGroups.stays.remove", "DELETE", true, true, new string[] { "reservationGroupId", "reservationId" }, "organizationId");
-    internal static readonly OperationMeta O389 = new("holidays.list", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O390 = new("booking.getEmbed", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O391 = new("booking.getCatalog", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O392 = new("booking.accommodations.update", "PUT", true, true, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O393 = new("booking.rates.create", "POST", true, false, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O394 = new("booking.rates.update", "PUT", true, true, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O395 = new("booking.rates.delete", "DELETE", true, true, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O396 = new("booking.extras.create", "POST", true, false, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O397 = new("booking.extras.update", "PUT", true, true, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O398 = new("booking.extras.delete", "DELETE", true, true, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O399 = new("booking.promoCodes.create", "POST", true, false, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O400 = new("booking.promoCodes.update", "PUT", true, true, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O401 = new("booking.promoCodes.delete", "DELETE", true, true, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O402 = new("booking.promoCodes.redemptions.list", "GET", true, true, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O403 = new("booking.closures.create", "POST", true, false, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O404 = new("booking.closures.update", "PUT", true, true, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O405 = new("booking.closures.delete", "DELETE", true, true, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O406 = new("booking.requests.list", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O407 = new("booking.requests.confirm", "POST", true, false, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O408 = new("booking.requests.decline", "POST", true, false, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O409 = new("booking.requests.declineCancellation", "POST", true, false, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O410 = new("booking.reservations.getQuote", "GET", true, true, new string[] { "reservationId" }, "organizationId");
-    internal static readonly OperationMeta O411 = new("booking.reservations.applyPromoCode", "POST", true, false, new string[] { "reservationId" }, "organizationId");
-    internal static readonly OperationMeta O412 = new("booking.reservations.removePromoCode", "DELETE", true, true, new string[] { "reservationId" }, "organizationId");
-    internal static readonly OperationMeta O413 = new("booking.reservations.createInvoice", "POST", true, false, new string[] { "reservationId" }, "organizationId");
-    internal static readonly OperationMeta O414 = new("booking.reservations.createInvoiceAdjustment", "POST", true, false, new string[] { "reservationId" }, "organizationId");
-    internal static readonly OperationMeta O415 = new("weather.listDaily", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O416 = new("addresses.listSuggestions", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O417 = new("documents.list", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O418 = new("documents.get", "GET", true, true, new string[] { "document%2Did" }, "organizationId");
-    internal static readonly OperationMeta O419 = new("documents.update", "PUT", true, true, new string[] { "document%2Did" }, "organizationId");
-    internal static readonly OperationMeta O420 = new("documents.delete", "DELETE", true, true, new string[] { "document%2Did" }, "organizationId");
-    internal static readonly OperationMeta O421 = new("documents.getPdf", "GET", true, true, new string[] { "document%2Did" }, "organizationId");
-    internal static readonly OperationMeta O422 = new("documents.download", "GET", true, true, new string[] { "document%2Did" }, "organizationId");
-    internal static readonly OperationMeta O423 = new("documents.ensurePreview", "POST", true, false, new string[] { "document%2Did" }, "organizationId");
-    internal static readonly OperationMeta O424 = new("documents.archive", "POST", true, false, new string[] { "document%2Did" }, "organizationId");
-    internal static readonly OperationMeta O425 = new("documents.unarchive", "POST", true, false, new string[] { "document%2Did" }, "organizationId");
-    internal static readonly OperationMeta O426 = new("documents.upload", "POST", true, false, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O427 = new("documents.restoreFromTemp", "POST", true, false, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O428 = new("customerDocuments.list", "GET", true, true, new string[] { "customer%2Did" }, "organizationId");
-    internal static readonly OperationMeta O429 = new("signatureRequests.list", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O430 = new("signatureRequests.create", "POST", true, false, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O431 = new("signatureRequests.get", "GET", true, true, new string[] { "requestId" }, "organizationId");
-    internal static readonly OperationMeta O432 = new("signatureRequests.delete", "DELETE", true, true, new string[] { "requestId" }, "organizationId");
-    internal static readonly OperationMeta O433 = new("signatureRequests.update", "PATCH", true, false, new string[] { "requestId" }, "organizationId");
-    internal static readonly OperationMeta O434 = new("signatureRequests.send", "POST", true, false, new string[] { "requestId" }, "organizationId");
-    internal static readonly OperationMeta O435 = new("signatureRequests.revertToDraft", "POST", true, false, new string[] { "requestId" }, "organizationId");
-    internal static readonly OperationMeta O436 = new("signatureRequests.cancel", "POST", true, false, new string[] { "requestId" }, "organizationId");
-    internal static readonly OperationMeta O437 = new("signatureRequests.signers.remind", "POST", true, false, new string[] { "signerId" }, "organizationId");
-    internal static readonly OperationMeta O438 = new("signatureRequests.signers.sendToTablet", "POST", true, false, new string[] { "signerId" }, "organizationId");
-    internal static readonly OperationMeta O439 = new("signatureRequests.signers.startTabletSession", "POST", true, false, new string[] { "signerId" }, "organizationId");
-    internal static readonly OperationMeta O440 = new("vies.validateVatNumber", "POST", true, false, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O441 = new("payments.listMethodStatuses", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O442 = new("payments.getPdf", "GET", true, true, new string[] { "%2Did" }, "organizationId");
-    internal static readonly OperationMeta O443 = new("payments.sendPdfToIpad", "POST", true, false, new string[] { "%2Did" }, "organizationId");
-    internal static readonly OperationMeta O444 = new("payments.sendManualBankTransferReminder", "POST", true, false, new string[] { "%2Did" }, "organizationId");
-    internal static readonly OperationMeta O445 = new("payments.list", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O446 = new("payments.get", "GET", true, true, new string[] { "%2Did" }, "organizationId");
-    internal static readonly OperationMeta O447 = new("payments.getCreditRefundEpcQr", "GET", true, true, new string[] { "%2Did" }, "organizationId");
-    internal static readonly OperationMeta O448 = new("payments.sync", "POST", true, false, new string[] { "%2Did" }, "organizationId");
-    internal static readonly OperationMeta O449 = new("payments.ingestExternal", "POST", true, false, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O450 = new("payments.deleteExternal", "DELETE", true, true, new string[] { "externalId" }, "organizationId");
-    internal static readonly OperationMeta O451 = new("payments.listUnassigned", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O452 = new("payments.updateInvoiceAssignment", "PATCH", true, false, new string[] { "%2Did" }, "organizationId");
-    internal static readonly OperationMeta O453 = new("payments.create", "POST", true, false, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O454 = new("payments.delete", "DELETE", true, true, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O455 = new("payments.skipDelay", "POST", true, false, new string[] { "%2Did" }, "organizationId");
-    internal static readonly OperationMeta O456 = new("terminals.list", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O457 = new("terminals.executePayment", "POST", true, false, new string[] { "terminalId" }, "organizationId");
-    internal static readonly OperationMeta O458 = new("terminals.setPaymentFollowUps", "PUT", true, true, new string[] { "paymentId" }, "organizationId");
-    internal static readonly OperationMeta O459 = new("terminals.payments.cancel", "DELETE", true, true, new string[] { "paymentId" }, "organizationId");
-    internal static readonly OperationMeta O460 = new("customerMandates.list", "GET", true, true, new string[] { "customer%2Did" }, "organizationId");
-    internal static readonly OperationMeta O461 = new("customerMandates.create", "POST", true, false, new string[] { "customer%2Did" }, "organizationId");
-    internal static readonly OperationMeta O462 = new("mandates.listSupportedMethods", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O463 = new("mandates.get", "GET", true, true, new string[] { "mandateId" }, "organizationId");
-    internal static readonly OperationMeta O464 = new("mandates.delete", "DELETE", true, true, new string[] { "mandateId" }, "organizationId");
-    internal static readonly OperationMeta O465 = new("mandates.executePayment", "POST", true, false, new string[] { "mandateId" }, "organizationId");
-    internal static readonly OperationMeta O466 = new("mandateAgreements.list", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O467 = new("mandateAgreements.create", "POST", true, false, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O468 = new("mandateAgreements.get", "GET", true, true, new string[] { "agreement%2Did" }, "organizationId");
-    internal static readonly OperationMeta O469 = new("mandateAgreements.resend", "POST", true, false, new string[] { "agreement%2Did" }, "organizationId");
-    internal static readonly OperationMeta O470 = new("mandateAgreements.sendReminder", "POST", true, false, new string[] { "agreement%2Did" }, "organizationId");
-    internal static readonly OperationMeta O471 = new("mandateAgreements.cancel", "POST", true, false, new string[] { "agreement%2Did" }, "organizationId");
-    internal static readonly OperationMeta O472 = new("mandateAgreements.revoke", "POST", true, false, new string[] { "agreement%2Did" }, "organizationId");
-    internal static readonly OperationMeta O473 = new("mandateAgreements.getSignedDocumentUrl", "GET", true, true, new string[] { "agreement%2Did" }, "organizationId");
-    internal static readonly OperationMeta O474 = new("mandateAgreements.getSigningDeviceAvailability", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O475 = new("mandateAgreements.sendToDevice", "POST", true, false, new string[] { "agreement%2Did" }, "organizationId");
-    internal static readonly OperationMeta O476 = new("mandateAgreements.getForDevice", "GET", true, true, new string[] { "agreement%2Did" }, "organizationId");
-    internal static readonly OperationMeta O477 = new("mandateAgreements.sendDeviceVerificationCode", "POST", true, false, new string[] { "agreement%2Did" }, "organizationId");
-    internal static readonly OperationMeta O478 = new("mandateAgreements.signOnDevice", "POST", true, false, new string[] { "agreement%2Did" }, "organizationId");
-    internal static readonly OperationMeta O479 = new("mandateAgreements.startDeviceCheckout", "POST", true, false, new string[] { "agreement%2Did" }, "organizationId");
-    internal static readonly OperationMeta O480 = new("mandateAgreements.getDeviceCheckoutState", "GET", true, true, new string[] { "agreement%2Did", "paymentId" }, "organizationId");
-    internal static readonly OperationMeta O481 = new("bankTransactions.list", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O482 = new("bankTransactions.get", "GET", true, true, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O483 = new("bankTransactions.sync", "POST", true, false, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O484 = new("bankTransactions.assignToInvoice", "POST", true, false, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O485 = new("bankAccounts.list", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O486 = new("mqtt.createCredentials", "POST", true, false, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O487 = new("mqtt.staticCredentials.list", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O488 = new("mqtt.staticCredentials.create", "POST", true, false, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O489 = new("mqtt.staticCredentials.delete", "DELETE", true, true, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O490 = new("connectors.list", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O491 = new("connector.getCredentials", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O492 = new("connector.requestPendingPush", "POST", true, false, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O493 = new("connector.resetCache", "POST", true, false, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O494 = new("identityDocumentScans.list", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O495 = new("identityDocumentScans.get", "GET", true, true, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O496 = new("identityDocumentScans.delete", "DELETE", true, true, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O497 = new("identityDocumentScans.download", "GET", true, true, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O498 = new("identityDocumentScans.getRaster", "GET", true, true, new string[] { "id", "kind" }, "organizationId");
-    internal static readonly OperationMeta O499 = new("identityDocumentScans.getPdf", "GET", true, true, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O500 = new("identityDocumentScans.printPdf", "POST", true, false, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O501 = new("identityDocumentScans.getNameMatchSuggestions", "GET", true, true, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O502 = new("identityDocumentScans.assignToCustomer", "POST", true, false, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O503 = new("identityDocumentScans.assignToContact", "POST", true, false, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O504 = new("identityDocumentScans.createCustomer", "POST", true, false, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O505 = new("identityDocumentScans.createContact", "POST", true, false, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O506 = new("identityDocumentScans.unlink", "POST", true, false, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O507 = new("identityDocumentReader.getConnection", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O508 = new("identityDocumentReader.replaceAuthority", "POST", true, false, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O509 = new("identityDocumentReader.certificates.create", "POST", true, false, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O510 = new("identityDocumentReader.webCertificates.create", "POST", true, false, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O511 = new("accessLogs.list", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O512 = new("accessLogs.get", "GET", true, true, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O513 = new("accessLogs.getCameraSnapshot", "GET", true, true, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O514 = new("accessLogs.readPlateFromRecording", "POST", true, false, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O515 = new("accessLogs.getSecondReading", "GET", true, true, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O516 = new("accessLogs.export", "POST", true, false, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O517 = new("accessLogs.exportForCustomer", "POST", true, false, new string[] { "customerId" }, "organizationId");
-    internal static readonly OperationMeta O518 = new("accessPoints.open", "POST", true, false, new string[] { "accessPoint%2Did" }, "organizationId");
-    internal static readonly OperationMeta O519 = new("accessPoints.close", "POST", true, false, new string[] { "accessPoint%2Did" }, "organizationId");
-    internal static readonly OperationMeta O520 = new("accessPoints.list", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O521 = new("accessPoints.create", "POST", true, false, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O522 = new("accessPoints.getUnifiProtectPlaybackContext", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O523 = new("accessPoints.get", "GET", true, true, new string[] { "accessPoint%2Did" }, "organizationId");
-    internal static readonly OperationMeta O524 = new("accessPoints.update", "PUT", true, true, new string[] { "accessPoint%2Did" }, "organizationId");
-    internal static readonly OperationMeta O525 = new("accessPoints.delete", "DELETE", true, true, new string[] { "accessPoint%2Did" }, "organizationId");
-    internal static readonly OperationMeta O526 = new("accessControllers.clearApbList", "POST", true, false, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O527 = new("accessControllers.list", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O528 = new("accessControllers.create", "POST", true, false, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O529 = new("accessControllers.get", "GET", true, true, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O530 = new("accessControllers.delete", "DELETE", true, true, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O531 = new("accessControllers.update", "PATCH", true, false, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O532 = new("accessMethods.list", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O533 = new("accessMethods.create", "POST", true, false, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O534 = new("accessMethods.get", "GET", true, true, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O535 = new("accessMethods.update", "PUT", true, true, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O536 = new("accessMethods.delete", "DELETE", true, true, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O537 = new("accessMethods.listUnusedNfcTags", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O538 = new("accessMethods.deleteMany", "POST", true, false, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O539 = new("accessMethods.getQrCodeImage", "GET", true, true, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O540 = new("accessMethods.sendNotification", "POST", true, false, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O541 = new("accessMethods.printQrCodeLabel", "POST", true, false, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O542 = new("accessMethods.sync", "POST", true, false, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O543 = new("accessMethods.importFromAccessExport", "POST", true, false, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O544 = new("accessMethods.createPersonalUrl", "POST", true, false, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O545 = new("accessMethods.walletPass.getApple", "GET", true, true, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O546 = new("accessMethods.walletPass.getGoogleUrl", "GET", true, true, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O547 = new("accessMethods.walletPass.sync", "POST", true, false, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O548 = new("accessPointStateEvents.list", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O549 = new("walletPass.getStatus", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O550 = new("walletPass.getGoogleBrandingLogo", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O551 = new("walletPass.getGoogleBrandingHero", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O552 = new("walletPass.getGoogleWalletNfcTagPassBrandingHero", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O553 = new("walletPass.guest.getAccessMethodInstalled", "GET", true, true, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O554 = new("walletPass.guest.getAccessMethod", "GET", true, true, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O555 = new("walletPass.guest.getAccessMethodGoogleUrl", "GET", true, true, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O556 = new("walletPass.guest.getNfcTag", "GET", true, true, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O557 = new("walletPass.guest.getNfcTagGoogleUrl", "GET", true, true, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O558 = new("accessOperations.list", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O559 = new("accessOperations.get", "GET", true, true, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O560 = new("vehiclePresences.list", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O561 = new("vehiclePresences.getTrends", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O562 = new("audit.list", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O563 = new("audit.export", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O564 = new("audit.getIntegrity", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O565 = new("audit.getEntryIntegrity", "GET", true, true, new string[] { "auditLogId" }, "organizationId");
-    internal static readonly OperationMeta O566 = new("audit.get", "GET", true, true, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O567 = new("customerEvents.list", "GET", true, true, new string[] { "customer%2Did" }, "organizationId");
-    internal static readonly OperationMeta O568 = new("attachments.list", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O569 = new("attachments.get", "GET", true, true, new string[] { "attachment%2Did" }, "organizationId");
-    internal static readonly OperationMeta O570 = new("attachments.delete", "DELETE", true, true, new string[] { "attachment%2Did" }, "organizationId");
-    internal static readonly OperationMeta O571 = new("attachments.update", "PATCH", true, false, new string[] { "attachment%2Did" }, "organizationId");
-    internal static readonly OperationMeta O572 = new("attachments.upload", "POST", true, false, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O573 = new("attachments.createLink", "POST", true, false, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O574 = new("attachments.download", "GET", true, true, new string[] { "attachment%2Did" }, "organizationId");
-    internal static readonly OperationMeta O575 = new("attachments.preview", "GET", true, true, new string[] { "attachment%2Did" }, "organizationId");
-    internal static readonly OperationMeta O576 = new("attachments.ensurePreview", "POST", true, false, new string[] { "attachment%2Did" }, "organizationId");
-    internal static readonly OperationMeta O577 = new("comments.get", "GET", true, true, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O578 = new("comments.delete", "DELETE", true, true, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O579 = new("comments.update", "PATCH", true, false, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O580 = new("comments.list", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O581 = new("comments.create", "POST", true, false, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O582 = new("comments.listAsTree", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O583 = new("comments.getPdf", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O584 = new("comments.previewPdf", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O585 = new("comments.pin", "PATCH", true, false, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O586 = new("comments.resolve", "PATCH", true, false, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O587 = new("paymentReports.list", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O588 = new("paymentReports.get", "GET", true, true, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O589 = new("paymentReports.getNavigation", "GET", true, true, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O590 = new("paymentReports.getPdf", "POST", true, false, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O591 = new("paymentReports.print", "POST", true, false, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O592 = new("paymentReports.exportToAccounting", "POST", true, false, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O593 = new("paymentReports.getMonthlyExport", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O594 = new("paymentReports.recalculate", "POST", true, false, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O595 = new("paymentGroups.list", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O596 = new("paymentGroups.create", "POST", true, false, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O597 = new("paymentGroups.get", "GET", true, true, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O598 = new("paymentGroups.delete", "DELETE", true, true, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O599 = new("paymentGroups.update", "PATCH", true, false, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O600 = new("paymentGroups.assignToInvoice", "POST", true, false, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O601 = new("paymentGroups.unassignFromInvoice", "POST", true, false, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O602 = new("paymentGroups.syncPayments", "POST", true, false, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O603 = new("paymentGroups.payments.add", "POST", true, false, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O604 = new("paymentGroups.payments.remove", "DELETE", true, true, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O605 = new("webhooks.list", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O606 = new("webhooks.create", "POST", true, false, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O607 = new("webhooks.getDeliveryStats", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O608 = new("webhooks.retryDeliveries", "POST", true, false, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O609 = new("webhooks.get", "GET", true, true, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O610 = new("webhooks.delete", "DELETE", true, true, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O611 = new("webhooks.update", "PATCH", true, false, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O612 = new("automations.list", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O613 = new("automations.create", "POST", true, false, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O614 = new("automations.get", "GET", true, true, new string[] { "automation%2Did" }, "organizationId");
-    internal static readonly OperationMeta O615 = new("automations.delete", "DELETE", true, true, new string[] { "automation%2Did" }, "organizationId");
-    internal static readonly OperationMeta O616 = new("automations.update", "PATCH", true, false, new string[] { "automation%2Did" }, "organizationId");
-    internal static readonly OperationMeta O617 = new("automations.listApiOperations", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O618 = new("automations.getWebhookUrl", "GET", true, true, new string[] { "automation%2Did" }, "organizationId");
-    internal static readonly OperationMeta O619 = new("automations.requestStep", "POST", true, false, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O620 = new("automations.listTestRecords", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O621 = new("automations.fetchRequestSample", "POST", true, false, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O622 = new("automations.loadTestContext", "POST", true, false, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O623 = new("automationHooks.receiveAutomationWebhook", "POST", true, false, new string[] { "id", "token" }, "organizationId");
-    internal static readonly OperationMeta O624 = new("automationRuns.list", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O625 = new("automationVersions.list", "GET", true, true, new string[] { "automation%2Did" }, "organizationId");
-    internal static readonly OperationMeta O626 = new("automationVersions.get", "GET", true, true, new string[] { "automation%2Did", "versionId" }, "organizationId");
-    internal static readonly OperationMeta O627 = new("printer.printPdf", "POST", true, false, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O628 = new("printQueue.list", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O629 = new("printQueue.getControl", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O630 = new("printQueue.setPaused", "POST", true, false, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O631 = new("printQueue.get", "GET", true, true, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O632 = new("printQueue.retry", "POST", true, false, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O633 = new("printQueue.cancel", "POST", true, false, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O634 = new("printQueue.flush", "POST", true, false, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O635 = new("misc.sendImage", "POST", true, false, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O636 = new("misc.sendPdf", "POST", true, false, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O637 = new("misc.getCurrentDisplay", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O638 = new("organizationSettings.get", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O639 = new("organizationSettings.update", "PATCH", true, false, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O640 = new("organizationSettings.getFeatureFlags", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O641 = new("organizationSettings.getValidTaxPercentages", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O642 = new("organizationSettings.getTerrainTariffFormula", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O643 = new("organizationSettings.listOpeningHours", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O644 = new("organizationSettings.getOpeningHoursOverview", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O645 = new("organizationSettings.walletPassBackground.get", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O646 = new("organizationSettings.walletPassBackground.upload", "POST", true, false, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O647 = new("organizationSettings.walletPassBackground.delete", "DELETE", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O648 = new("organizationSettings.walletPassBackground.getPreview", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O649 = new("admisol.listCustomerOpenDocuments", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O650 = new("notifications.list", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O651 = new("notifications.get", "GET", true, true, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O652 = new("notifications.createExternal", "POST", true, false, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O653 = new("notifications.deleteExternal", "DELETE", true, true, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O654 = new("notifications.updateExternal", "PATCH", true, false, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O655 = new("notificationInbox.list", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O656 = new("notificationInbox.getUnreadCount", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O657 = new("notificationInbox.get", "GET", true, true, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O658 = new("notificationInbox.markRead", "POST", true, false, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O659 = new("notificationInbox.markUnread", "POST", true, false, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O660 = new("emailNotificationDeliveries.list", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O661 = new("emailNotificationDeliveries.get", "GET", true, true, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O662 = new("emailNotificationDeliveries.getAttachmentUrl", "GET", true, true, new string[] { "id", "index" }, "organizationId");
-    internal static readonly OperationMeta O663 = new("smsNotificationDeliveries.list", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O664 = new("smsNotificationDeliveries.get", "GET", true, true, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O665 = new("whatsappNotificationDeliveries.list", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O666 = new("whatsappNotificationDeliveries.get", "GET", true, true, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O667 = new("pushNotificationDeliveries.list", "GET", true, true, new string[] {  }, "organizationId");
-    internal static readonly OperationMeta O668 = new("pushNotificationDeliveries.get", "GET", true, true, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O669 = new("pushNotificationDeliveries.resend", "POST", true, false, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O670 = new("postNotificationDeliveries.getPdfPreview", "GET", true, true, new string[] { "id" }, "organizationId");
-    internal static readonly OperationMeta O671 = new("post.getRegisteredQuote", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O143 = new("nfcTags.setSelfServiceBlocked", "PUT", true, true, new string[] { "%2Did" }, "organizationId");
+    internal static readonly OperationMeta O144 = new("nfcTags.posTopUps.create", "POST", true, false, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O145 = new("nfcTags.posTopUps.get", "GET", true, true, new string[] { "topupId" }, "organizationId");
+    internal static readonly OperationMeta O146 = new("nfcTags.posTopUps.cancel", "DELETE", true, true, new string[] { "topupId" }, "organizationId");
+    internal static readonly OperationMeta O147 = new("nfcTags.walletPass.getStatus", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O148 = new("nfcTags.walletPass.listLinks", "GET", true, true, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O149 = new("nfcTags.walletPass.getActivity", "GET", true, true, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O150 = new("customerNfcTags.list", "GET", true, true, new string[] { "customer%2Did" }, "organizationId");
+    internal static readonly OperationMeta O151 = new("nfcTagTopUp.startCheckout", "POST", true, false, new string[] { "%2Did" }, "organizationId");
+    internal static readonly OperationMeta O152 = new("nfcTagTopUp.getCheckoutState", "GET", true, true, new string[] { "%2Did", "paymentId" }, "organizationId");
+    internal static readonly OperationMeta O153 = new("nfcTagTransactions.list", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O154 = new("nfcTagTransactions.get", "GET", true, true, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O155 = new("nativeDevices.list", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O156 = new("nativeDevices.get", "GET", true, true, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O157 = new("nativeDevices.delete", "DELETE", true, true, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O158 = new("nativeDevices.update", "PATCH", true, false, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O159 = new("nativeDevices.getScreenshot", "GET", true, true, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O160 = new("nativeDevices.applyConfigToSameKind", "POST", true, false, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O161 = new("nativeDevices.sendCommand", "POST", true, false, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O162 = new("nativeDevices.slides.upload", "POST", true, false, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O163 = new("nativeDeviceSounds.get", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O164 = new("nativeDeviceSounds.update", "PUT", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O165 = new("nativeDeviceSounds.upload", "POST", true, false, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O166 = new("nativeDeviceSounds.files.get", "GET", true, true, new string[] { "file" }, "organizationId");
+    internal static readonly OperationMeta O167 = new("realtime.subscribe", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O168 = new("calls.list", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O169 = new("calls.create", "POST", true, false, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O170 = new("calls.get", "GET", true, true, new string[] { "call%2Did" }, "organizationId");
+    internal static readonly OperationMeta O171 = new("calls.retranscribe", "POST", true, false, new string[] { "call%2Did" }, "organizationId");
+    internal static readonly OperationMeta O172 = new("calls.resummarize", "POST", true, false, new string[] { "call%2Did" }, "organizationId");
+    internal static readonly OperationMeta O173 = new("calls.getRecording", "GET", true, true, new string[] { "call%2Did" }, "organizationId");
+    internal static readonly OperationMeta O174 = new("calls.sendOrganizationDetails", "POST", true, false, new string[] { "call%2Did" }, "organizationId");
+    internal static readonly OperationMeta O175 = new("integrations.listAccounts", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O176 = new("integrations.getPhonebook", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O177 = new("inbox.getWebsiteEmbed", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O178 = new("inbox.getChannelAvailability", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O179 = new("inbox.getUnreadCount", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O180 = new("inbox.syncMessengerConversations", "POST", true, false, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O181 = new("inbox.getTranslationSettings", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O182 = new("inbox.threads.list", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O183 = new("inbox.threads.get", "GET", true, true, new string[] { "%2Did" }, "organizationId");
+    internal static readonly OperationMeta O184 = new("inbox.threads.update", "PATCH", true, false, new string[] { "%2Did" }, "organizationId");
+    internal static readonly OperationMeta O185 = new("inbox.threads.getParticipantProfile", "GET", true, true, new string[] { "%2Did" }, "organizationId");
+    internal static readonly OperationMeta O186 = new("inbox.threads.getParticipantAvatar", "GET", true, true, new string[] { "%2Did" }, "organizationId");
+    internal static readonly OperationMeta O187 = new("inbox.threads.markAllRead", "POST", true, false, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O188 = new("inbox.threads.signalTyping", "POST", true, false, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O189 = new("inbox.threads.getTyping", "GET", true, true, new string[] { "%2Did" }, "organizationId");
+    internal static readonly OperationMeta O190 = new("inbox.threads.sync", "POST", true, false, new string[] { "%2Did" }, "organizationId");
+    internal static readonly OperationMeta O191 = new("inbox.threads.export", "POST", true, false, new string[] { "%2Did" }, "organizationId");
+    internal static readonly OperationMeta O192 = new("inbox.threads.archive", "POST", true, false, new string[] { "%2Did" }, "organizationId");
+    internal static readonly OperationMeta O193 = new("inbox.threads.unarchive", "POST", true, false, new string[] { "%2Did" }, "organizationId");
+    internal static readonly OperationMeta O194 = new("inbox.threads.archiveMany", "POST", true, false, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O195 = new("inbox.threads.unarchiveMany", "POST", true, false, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O196 = new("inbox.threads.generateAiDraftReply", "POST", true, false, new string[] { "%2Did" }, "organizationId");
+    internal static readonly OperationMeta O197 = new("inbox.threads.previewOutboundTranslation", "POST", true, false, new string[] { "%2Did" }, "organizationId");
+    internal static readonly OperationMeta O198 = new("inbox.threads.ensureTranslations", "POST", true, false, new string[] { "%2Did" }, "organizationId");
+    internal static readonly OperationMeta O199 = new("inbox.threads.detectLanguage", "POST", true, false, new string[] { "%2Did" }, "organizationId");
+    internal static readonly OperationMeta O200 = new("inbox.threads.markInboundDelivered", "POST", true, false, new string[] { "%2Did" }, "organizationId");
+    internal static readonly OperationMeta O201 = new("inbox.threads.pin", "POST", true, false, new string[] { "%2Did" }, "organizationId");
+    internal static readonly OperationMeta O202 = new("inbox.threads.unpin", "POST", true, false, new string[] { "%2Did" }, "organizationId");
+    internal static readonly OperationMeta O203 = new("inbox.threads.messages.list", "GET", true, true, new string[] { "%2Did" }, "organizationId");
+    internal static readonly OperationMeta O204 = new("inbox.tags.list", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O205 = new("inbox.tags.create", "POST", true, false, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O206 = new("inbox.tags.get", "GET", true, true, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O207 = new("inbox.tags.delete", "DELETE", true, true, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O208 = new("inbox.tags.update", "PATCH", true, false, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O209 = new("inbox.messages.send", "POST", true, false, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O210 = new("inbox.messages.delete", "POST", true, false, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O211 = new("inbox.messages.update", "PATCH", true, false, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O212 = new("search.search", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O213 = new("customers.list", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O214 = new("customers.create", "POST", true, false, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O215 = new("customers.get", "GET", true, true, new string[] { "customer%2Did" }, "organizationId");
+    internal static readonly OperationMeta O216 = new("customers.delete", "DELETE", true, true, new string[] { "customer%2Did" }, "organizationId");
+    internal static readonly OperationMeta O217 = new("customers.update", "PATCH", true, false, new string[] { "customer%2Did" }, "organizationId");
+    internal static readonly OperationMeta O218 = new("customers.checkExists", "POST", true, false, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O219 = new("customers.getInvoicingSettings", "GET", true, true, new string[] { "customer%2Did" }, "organizationId");
+    internal static readonly OperationMeta O220 = new("customers.updateInvoicingSettings", "PATCH", true, false, new string[] { "customer%2Did" }, "organizationId");
+    internal static readonly OperationMeta O221 = new("customers.getCommunicationSettings", "GET", true, true, new string[] { "customer%2Did" }, "organizationId");
+    internal static readonly OperationMeta O222 = new("customers.updateCommunicationSettings", "PATCH", true, false, new string[] { "customer%2Did" }, "organizationId");
+    internal static readonly OperationMeta O223 = new("customers.getCommunication", "GET", true, true, new string[] { "customer%2Did" }, "organizationId");
+    internal static readonly OperationMeta O224 = new("customers.getCallCard", "GET", true, true, new string[] { "customer%2Did" }, "organizationId");
+    internal static readonly OperationMeta O225 = new("customers.getKeyInfo", "GET", true, true, new string[] { "customer%2Did" }, "organizationId");
+    internal static readonly OperationMeta O226 = new("customers.getFacePortrait", "GET", true, true, new string[] { "customer%2Did" }, "organizationId");
+    internal static readonly OperationMeta O227 = new("customers.export", "POST", true, false, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O228 = new("customers.getInvoiceOverviewPdf", "GET", true, true, new string[] { "customer%2Did" }, "organizationId");
+    internal static readonly OperationMeta O229 = new("customers.getInvoiceOverviewXlsx", "GET", true, true, new string[] { "customer%2Did" }, "organizationId");
+    internal static readonly OperationMeta O230 = new("customers.sendInvoiceOverviewPdfToIpad", "POST", true, false, new string[] { "customer%2Did" }, "organizationId");
+    internal static readonly OperationMeta O231 = new("customers.exportToAccounting", "POST", true, false, new string[] { "customer%2Did" }, "organizationId");
+    internal static readonly OperationMeta O232 = new("customers.listGuardedLedgerBalances", "GET", true, true, new string[] { "customer%2Did" }, "organizationId");
+    internal static readonly OperationMeta O233 = new("customers.listLedgerAccounts", "GET", true, true, new string[] { "customer%2Did" }, "organizationId");
+    internal static readonly OperationMeta O234 = new("customers.listLedgerAccountEntries", "GET", true, true, new string[] { "customer%2Did", "ledger" }, "organizationId");
+    internal static readonly OperationMeta O235 = new("customers.getOutstandingBalance", "GET", true, true, new string[] { "customer%2Did" }, "organizationId");
+    internal static readonly OperationMeta O236 = new("customers.getProducts", "GET", true, true, new string[] { "customer%2Did" }, "organizationId");
+    internal static readonly OperationMeta O237 = new("customers.listExtendOccupationCreditSources", "GET", true, true, new string[] { "customer%2Did" }, "organizationId");
+    internal static readonly OperationMeta O238 = new("customers.listOutstandingConsumption", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O239 = new("customers.getConsumptionSummary", "GET", true, true, new string[] { "customer%2Did" }, "organizationId");
+    internal static readonly OperationMeta O240 = new("customers.invoiceAllConsumption", "POST", true, false, new string[] { "customer%2Did" }, "organizationId");
+    internal static readonly OperationMeta O241 = new("customers.invoiceBookSendAndPrint", "POST", true, false, new string[] { "customer%2Did" }, "organizationId");
+    internal static readonly OperationMeta O242 = new("customers.contacts.list", "GET", true, true, new string[] { "customer%2Did" }, "organizationId");
+    internal static readonly OperationMeta O243 = new("customers.ledgerOpeningBalances.list", "GET", true, true, new string[] { "customer%2Did" }, "organizationId");
+    internal static readonly OperationMeta O244 = new("customers.ledgerOpeningBalances.create", "POST", true, false, new string[] { "customer%2Did" }, "organizationId");
+    internal static readonly OperationMeta O245 = new("customers.meters.getOpenBatch", "GET", true, true, new string[] { "customer%2Did", "meterId" }, "organizationId");
+    internal static readonly OperationMeta O246 = new("contacts.list", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O247 = new("contacts.create", "POST", true, false, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O248 = new("contacts.get", "GET", true, true, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O249 = new("contacts.delete", "DELETE", true, true, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O250 = new("contacts.update", "PATCH", true, false, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O251 = new("invoices.list", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O252 = new("invoices.create", "POST", true, false, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O253 = new("invoices.getDashboardStats", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O254 = new("invoices.get", "GET", true, true, new string[] { "%2Did" }, "organizationId");
+    internal static readonly OperationMeta O255 = new("invoices.update", "PUT", true, true, new string[] { "%2Did" }, "organizationId");
+    internal static readonly OperationMeta O256 = new("invoices.delete", "DELETE", true, true, new string[] { "%2Did" }, "organizationId");
+    internal static readonly OperationMeta O257 = new("invoices.getPdf", "GET", true, true, new string[] { "%2Did" }, "organizationId");
+    internal static readonly OperationMeta O258 = new("invoices.createPersonalUrl", "POST", true, false, new string[] { "%2Did" }, "organizationId");
+    internal static readonly OperationMeta O259 = new("invoices.updateMandate", "POST", true, false, new string[] { "%2Did" }, "organizationId");
+    internal static readonly OperationMeta O260 = new("invoices.updateAutomatedReminders", "POST", true, false, new string[] { "%2Did" }, "organizationId");
+    internal static readonly OperationMeta O261 = new("invoices.previewBundleLines", "POST", true, false, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O262 = new("invoices.book", "POST", true, false, new string[] { "%2Did" }, "organizationId");
+    internal static readonly OperationMeta O263 = new("invoices.getNavigation", "GET", true, true, new string[] { "%2Did" }, "organizationId");
+    internal static readonly OperationMeta O264 = new("invoices.printPdf", "POST", true, false, new string[] { "%2Did" }, "organizationId");
+    internal static readonly OperationMeta O265 = new("invoices.getPaymentInformation", "GET", true, true, new string[] { "%2Did" }, "organizationId");
+    internal static readonly OperationMeta O266 = new("invoices.sendNotification", "POST", true, false, new string[] { "%2Did" }, "organizationId");
+    internal static readonly OperationMeta O267 = new("invoices.sendReminder", "POST", true, false, new string[] { "%2Did" }, "organizationId");
+    internal static readonly OperationMeta O268 = new("invoices.copy", "POST", true, false, new string[] { "%2Did" }, "organizationId");
+    internal static readonly OperationMeta O269 = new("invoices.reverse", "POST", true, false, new string[] { "%2Did" }, "organizationId");
+    internal static readonly OperationMeta O270 = new("invoices.recalculate", "POST", true, false, new string[] { "%2Did" }, "organizationId");
+    internal static readonly OperationMeta O271 = new("invoices.revertToDraft", "POST", true, false, new string[] { "%2Did" }, "organizationId");
+    internal static readonly OperationMeta O272 = new("invoices.restoreVersion", "POST", true, false, new string[] { "%2Did" }, "organizationId");
+    internal static readonly OperationMeta O273 = new("invoices.moveToCustomer", "POST", true, false, new string[] { "%2Did" }, "organizationId");
+    internal static readonly OperationMeta O274 = new("invoices.exportToAccounting", "POST", true, false, new string[] { "%2Did" }, "organizationId");
+    internal static readonly OperationMeta O275 = new("invoices.sendPdfToIpad", "POST", true, false, new string[] { "%2Did" }, "organizationId");
+    internal static readonly OperationMeta O276 = new("invoices.sendOverPeppol", "POST", true, false, new string[] { "%2Did" }, "organizationId");
+    internal static readonly OperationMeta O277 = new("invoices.listPayments", "GET", true, true, new string[] { "%2Did" }, "organizationId");
+    internal static readonly OperationMeta O278 = new("invoices.createPaymentLink", "POST", true, false, new string[] { "%2Did" }, "organizationId");
+    internal static readonly OperationMeta O279 = new("invoiceItems.list", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O280 = new("invoiceItems.get", "GET", true, true, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O281 = new("ledgerOpeningBalances.delete", "DELETE", true, true, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O282 = new("ledgerOpeningBalances.update", "PATCH", true, false, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O283 = new("ledgerOpeningBalances.previewImport", "POST", true, false, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O284 = new("ledgerOpeningBalances.import", "POST", true, false, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O285 = new("peppol.lookupDirectory", "POST", true, false, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O286 = new("peppol.lookupDirectoryByCustomer", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O287 = new("meters.list", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O288 = new("meters.create", "POST", true, false, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O289 = new("meters.get", "GET", true, true, new string[] { "meterId" }, "organizationId");
+    internal static readonly OperationMeta O290 = new("meters.delete", "DELETE", true, true, new string[] { "meterId" }, "organizationId");
+    internal static readonly OperationMeta O291 = new("meters.update", "PATCH", true, false, new string[] { "meterId" }, "organizationId");
+    internal static readonly OperationMeta O292 = new("meters.getCapabilities", "GET", true, true, new string[] { "meterId" }, "organizationId");
+    internal static readonly OperationMeta O293 = new("meters.listExternal", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O294 = new("meters.getExternalName", "GET", true, true, new string[] { "meterId" }, "organizationId");
+    internal static readonly OperationMeta O295 = new("meters.sync", "POST", true, false, new string[] { "meterId" }, "organizationId");
+    internal static readonly OperationMeta O296 = new("meters.export", "POST", true, false, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O297 = new("meters.import", "POST", true, false, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O298 = new("meters.setSwitchState", "PUT", true, true, new string[] { "meterId" }, "organizationId");
+    internal static readonly OperationMeta O299 = new("meters.listAmperageOptions", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O300 = new("meters.setCurrentAmperage", "PUT", true, true, new string[] { "meterId" }, "organizationId");
+    internal static readonly OperationMeta O301 = new("meters.assignToTerrain", "PUT", true, true, new string[] { "meterId", "terrainId" }, "organizationId");
+    internal static readonly OperationMeta O302 = new("meters.unassign", "PUT", true, true, new string[] { "meterId" }, "organizationId");
+    internal static readonly OperationMeta O303 = new("meters.clearAlarms", "POST", true, false, new string[] { "meterId" }, "organizationId");
+    internal static readonly OperationMeta O304 = new("meters.resetAmperageWarnings", "POST", true, false, new string[] { "meterId" }, "organizationId");
+    internal static readonly OperationMeta O305 = new("meters.getConsumptionTrends", "GET", true, true, new string[] { "meterId" }, "organizationId");
+    internal static readonly OperationMeta O306 = new("meters.getParkConsumptionTrends", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O307 = new("meters.listBatches", "GET", true, true, new string[] { "meterId" }, "organizationId");
+    internal static readonly OperationMeta O308 = new("meters.readings.list", "GET", true, true, new string[] { "meterId" }, "organizationId");
+    internal static readonly OperationMeta O309 = new("meters.readings.create", "POST", true, false, new string[] { "meterId" }, "organizationId");
+    internal static readonly OperationMeta O310 = new("meters.readings.delete", "DELETE", true, true, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O311 = new("meters.readings.getLast", "GET", true, true, new string[] { "meterId" }, "organizationId");
+    internal static readonly OperationMeta O312 = new("integrationAlarms.list", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O313 = new("integrationAlarms.get", "GET", true, true, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O314 = new("consumption.batches.markInvoiced", "POST", true, false, new string[] { "batchId" }, "organizationId");
+    internal static readonly OperationMeta O315 = new("consumption.batches.markNotInvoiced", "POST", true, false, new string[] { "batchId" }, "organizationId");
+    internal static readonly OperationMeta O316 = new("occupations.list", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O317 = new("occupations.create", "POST", true, false, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O318 = new("occupations.get", "GET", true, true, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O319 = new("occupations.delete", "DELETE", true, true, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O320 = new("occupations.update", "PATCH", true, false, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O321 = new("occupations.getByTerrain", "GET", true, true, new string[] { "terrainId" }, "organizationId");
+    internal static readonly OperationMeta O322 = new("occupations.createExtendDraftInvoices", "POST", true, false, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O323 = new("controllers.list", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O324 = new("controllers.get", "GET", true, true, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O325 = new("controllers.update", "PUT", true, true, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O326 = new("controllers.delete", "DELETE", true, true, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O327 = new("controllerGroups.list", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O328 = new("controllerGroups.create", "POST", true, false, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O329 = new("controllerGroups.get", "GET", true, true, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O330 = new("controllerGroups.delete", "DELETE", true, true, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O331 = new("controllerGroups.update", "PATCH", true, false, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O332 = new("controllerTariffPlans.list", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O333 = new("controllerTariffPlans.create", "POST", true, false, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O334 = new("controllerTariffPlans.get", "GET", true, true, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O335 = new("controllerTariffPlans.delete", "DELETE", true, true, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O336 = new("controllerTariffPlans.update", "PATCH", true, false, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O337 = new("controllerPaymentPoints.list", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O338 = new("controllerPaymentPoints.create", "POST", true, false, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O339 = new("controllerPaymentPoints.get", "GET", true, true, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O340 = new("controllerPaymentPoints.delete", "DELETE", true, true, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O341 = new("controllerPaymentPoints.update", "PATCH", true, false, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O342 = new("controllerStarts.list", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O343 = new("controllerShortLinks.get", "GET", true, true, new string[] { "targetType", "targetId" }, "organizationId");
+    internal static readonly OperationMeta O344 = new("products.list", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O345 = new("products.create", "POST", true, false, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O346 = new("products.get", "GET", true, true, new string[] { "%2Did" }, "organizationId");
+    internal static readonly OperationMeta O347 = new("products.update", "PUT", true, true, new string[] { "%2Did" }, "organizationId");
+    internal static readonly OperationMeta O348 = new("products.delete", "DELETE", true, true, new string[] { "%2Did" }, "organizationId");
+    internal static readonly OperationMeta O349 = new("productPriceChanges.list", "GET", true, true, new string[] { "%2Did" }, "organizationId");
+    internal static readonly OperationMeta O350 = new("productPriceChanges.create", "POST", true, false, new string[] { "%2Did" }, "organizationId");
+    internal static readonly OperationMeta O351 = new("productPriceChanges.delete", "DELETE", true, true, new string[] { "%2Did", "id" }, "organizationId");
+    internal static readonly OperationMeta O352 = new("thermostats.list", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O353 = new("thermostats.create", "POST", true, false, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O354 = new("thermostats.get", "GET", true, true, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O355 = new("thermostats.delete", "DELETE", true, true, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O356 = new("thermostats.update", "PATCH", true, false, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O357 = new("thermostats.sendCommand", "POST", true, false, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O358 = new("thermostats.cancelCommand", "POST", true, false, new string[] { "id", "commandId" }, "organizationId");
+    internal static readonly OperationMeta O359 = new("thermostatCommands.list", "GET", true, true, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O360 = new("meterCabinets.list", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O361 = new("meterCabinets.create", "POST", true, false, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O362 = new("meterCabinets.get", "GET", true, true, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O363 = new("meterCabinets.update", "PUT", true, true, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O364 = new("meterCabinets.delete", "DELETE", true, true, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O365 = new("reservations.list", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O366 = new("reservations.create", "POST", true, false, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O367 = new("reservations.get", "GET", true, true, new string[] { "%2Did" }, "organizationId");
+    internal static readonly OperationMeta O368 = new("reservations.update", "PUT", true, true, new string[] { "%2Did" }, "organizationId");
+    internal static readonly OperationMeta O369 = new("reservations.checkIn", "POST", true, false, new string[] { "%2Did" }, "organizationId");
+    internal static readonly OperationMeta O370 = new("reservations.checkOut", "POST", true, false, new string[] { "%2Did" }, "organizationId");
+    internal static readonly OperationMeta O371 = new("reservations.revertCheckOut", "POST", true, false, new string[] { "%2Did" }, "organizationId");
+    internal static readonly OperationMeta O372 = new("reservations.revertCheckIn", "POST", true, false, new string[] { "%2Did" }, "organizationId");
+    internal static readonly OperationMeta O373 = new("reservations.cancel", "POST", true, false, new string[] { "%2Did" }, "organizationId");
+    internal static readonly OperationMeta O374 = new("reservations.revertCancel", "POST", true, false, new string[] { "%2Did" }, "organizationId");
+    internal static readonly OperationMeta O375 = new("reservations.getGroup", "GET", true, true, new string[] { "%2Did" }, "organizationId");
+    internal static readonly OperationMeta O376 = new("customerReservations.list", "GET", true, true, new string[] { "customer%2Did" }, "organizationId");
+    internal static readonly OperationMeta O377 = new("reservationGuestSegments.list", "GET", true, true, new string[] { "%2Did" }, "organizationId");
+    internal static readonly OperationMeta O378 = new("reservationGuestSegments.upsert", "POST", true, false, new string[] { "%2Did" }, "organizationId");
+    internal static readonly OperationMeta O379 = new("reservationGuestSegments.delete", "DELETE", true, true, new string[] { "%2Did", "id" }, "organizationId");
+    internal static readonly OperationMeta O380 = new("reservationExtras.list", "GET", true, true, new string[] { "%2Did" }, "organizationId");
+    internal static readonly OperationMeta O381 = new("reservationExtras.upsert", "POST", true, false, new string[] { "%2Did" }, "organizationId");
+    internal static readonly OperationMeta O382 = new("reservationExtras.delete", "DELETE", true, true, new string[] { "%2Did", "id" }, "organizationId");
+    internal static readonly OperationMeta O383 = new("reservationGroups.get", "GET", true, true, new string[] { "reservationGroupId" }, "organizationId");
+    internal static readonly OperationMeta O384 = new("reservationGroups.update", "PATCH", true, false, new string[] { "reservationGroupId" }, "organizationId");
+    internal static readonly OperationMeta O385 = new("reservationGroups.create", "POST", true, false, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O386 = new("reservationGroups.listCandidates", "GET", true, true, new string[] { "reservationGroupId" }, "organizationId");
+    internal static readonly OperationMeta O387 = new("reservationGroups.stays.add", "POST", true, false, new string[] { "reservationGroupId" }, "organizationId");
+    internal static readonly OperationMeta O388 = new("reservationGroups.stays.link", "POST", true, false, new string[] { "reservationGroupId", "reservationId" }, "organizationId");
+    internal static readonly OperationMeta O389 = new("reservationGroups.stays.remove", "DELETE", true, true, new string[] { "reservationGroupId", "reservationId" }, "organizationId");
+    internal static readonly OperationMeta O390 = new("holidays.list", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O391 = new("booking.getEmbed", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O392 = new("booking.getCatalog", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O393 = new("booking.accommodations.update", "PUT", true, true, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O394 = new("booking.rates.create", "POST", true, false, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O395 = new("booking.rates.update", "PUT", true, true, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O396 = new("booking.rates.delete", "DELETE", true, true, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O397 = new("booking.extras.create", "POST", true, false, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O398 = new("booking.extras.update", "PUT", true, true, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O399 = new("booking.extras.delete", "DELETE", true, true, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O400 = new("booking.promoCodes.create", "POST", true, false, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O401 = new("booking.promoCodes.update", "PUT", true, true, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O402 = new("booking.promoCodes.delete", "DELETE", true, true, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O403 = new("booking.promoCodes.redemptions.list", "GET", true, true, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O404 = new("booking.closures.create", "POST", true, false, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O405 = new("booking.closures.update", "PUT", true, true, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O406 = new("booking.closures.delete", "DELETE", true, true, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O407 = new("booking.requests.list", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O408 = new("booking.requests.confirm", "POST", true, false, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O409 = new("booking.requests.decline", "POST", true, false, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O410 = new("booking.requests.declineCancellation", "POST", true, false, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O411 = new("booking.reservations.getQuote", "GET", true, true, new string[] { "reservationId" }, "organizationId");
+    internal static readonly OperationMeta O412 = new("booking.reservations.applyPromoCode", "POST", true, false, new string[] { "reservationId" }, "organizationId");
+    internal static readonly OperationMeta O413 = new("booking.reservations.removePromoCode", "DELETE", true, true, new string[] { "reservationId" }, "organizationId");
+    internal static readonly OperationMeta O414 = new("booking.reservations.createInvoice", "POST", true, false, new string[] { "reservationId" }, "organizationId");
+    internal static readonly OperationMeta O415 = new("booking.reservations.createInvoiceAdjustment", "POST", true, false, new string[] { "reservationId" }, "organizationId");
+    internal static readonly OperationMeta O416 = new("weather.listDaily", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O417 = new("addresses.listSuggestions", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O418 = new("documents.list", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O419 = new("documents.get", "GET", true, true, new string[] { "document%2Did" }, "organizationId");
+    internal static readonly OperationMeta O420 = new("documents.update", "PUT", true, true, new string[] { "document%2Did" }, "organizationId");
+    internal static readonly OperationMeta O421 = new("documents.delete", "DELETE", true, true, new string[] { "document%2Did" }, "organizationId");
+    internal static readonly OperationMeta O422 = new("documents.getPdf", "GET", true, true, new string[] { "document%2Did" }, "organizationId");
+    internal static readonly OperationMeta O423 = new("documents.download", "GET", true, true, new string[] { "document%2Did" }, "organizationId");
+    internal static readonly OperationMeta O424 = new("documents.ensurePreview", "POST", true, false, new string[] { "document%2Did" }, "organizationId");
+    internal static readonly OperationMeta O425 = new("documents.archive", "POST", true, false, new string[] { "document%2Did" }, "organizationId");
+    internal static readonly OperationMeta O426 = new("documents.unarchive", "POST", true, false, new string[] { "document%2Did" }, "organizationId");
+    internal static readonly OperationMeta O427 = new("documents.upload", "POST", true, false, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O428 = new("documents.restoreFromTemp", "POST", true, false, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O429 = new("customerDocuments.list", "GET", true, true, new string[] { "customer%2Did" }, "organizationId");
+    internal static readonly OperationMeta O430 = new("signatureRequests.list", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O431 = new("signatureRequests.create", "POST", true, false, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O432 = new("signatureRequests.get", "GET", true, true, new string[] { "requestId" }, "organizationId");
+    internal static readonly OperationMeta O433 = new("signatureRequests.delete", "DELETE", true, true, new string[] { "requestId" }, "organizationId");
+    internal static readonly OperationMeta O434 = new("signatureRequests.update", "PATCH", true, false, new string[] { "requestId" }, "organizationId");
+    internal static readonly OperationMeta O435 = new("signatureRequests.send", "POST", true, false, new string[] { "requestId" }, "organizationId");
+    internal static readonly OperationMeta O436 = new("signatureRequests.revertToDraft", "POST", true, false, new string[] { "requestId" }, "organizationId");
+    internal static readonly OperationMeta O437 = new("signatureRequests.cancel", "POST", true, false, new string[] { "requestId" }, "organizationId");
+    internal static readonly OperationMeta O438 = new("signatureRequests.signers.remind", "POST", true, false, new string[] { "signerId" }, "organizationId");
+    internal static readonly OperationMeta O439 = new("signatureRequests.signers.sendToTablet", "POST", true, false, new string[] { "signerId" }, "organizationId");
+    internal static readonly OperationMeta O440 = new("signatureRequests.signers.startTabletSession", "POST", true, false, new string[] { "signerId" }, "organizationId");
+    internal static readonly OperationMeta O441 = new("vies.validateVatNumber", "POST", true, false, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O442 = new("payments.listMethodStatuses", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O443 = new("payments.getPdf", "GET", true, true, new string[] { "%2Did" }, "organizationId");
+    internal static readonly OperationMeta O444 = new("payments.sendPdfToIpad", "POST", true, false, new string[] { "%2Did" }, "organizationId");
+    internal static readonly OperationMeta O445 = new("payments.sendManualBankTransferReminder", "POST", true, false, new string[] { "%2Did" }, "organizationId");
+    internal static readonly OperationMeta O446 = new("payments.list", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O447 = new("payments.get", "GET", true, true, new string[] { "%2Did" }, "organizationId");
+    internal static readonly OperationMeta O448 = new("payments.getCreditRefundEpcQr", "GET", true, true, new string[] { "%2Did" }, "organizationId");
+    internal static readonly OperationMeta O449 = new("payments.sync", "POST", true, false, new string[] { "%2Did" }, "organizationId");
+    internal static readonly OperationMeta O450 = new("payments.ingestExternal", "POST", true, false, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O451 = new("payments.deleteExternal", "DELETE", true, true, new string[] { "externalId" }, "organizationId");
+    internal static readonly OperationMeta O452 = new("payments.listUnassigned", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O453 = new("payments.updateInvoiceAssignment", "PATCH", true, false, new string[] { "%2Did" }, "organizationId");
+    internal static readonly OperationMeta O454 = new("payments.create", "POST", true, false, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O455 = new("payments.delete", "DELETE", true, true, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O456 = new("payments.skipDelay", "POST", true, false, new string[] { "%2Did" }, "organizationId");
+    internal static readonly OperationMeta O457 = new("terminals.list", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O458 = new("terminals.executePayment", "POST", true, false, new string[] { "terminalId" }, "organizationId");
+    internal static readonly OperationMeta O459 = new("terminals.setPaymentFollowUps", "PUT", true, true, new string[] { "paymentId" }, "organizationId");
+    internal static readonly OperationMeta O460 = new("terminals.payments.cancel", "DELETE", true, true, new string[] { "paymentId" }, "organizationId");
+    internal static readonly OperationMeta O461 = new("customerMandates.list", "GET", true, true, new string[] { "customer%2Did" }, "organizationId");
+    internal static readonly OperationMeta O462 = new("customerMandates.create", "POST", true, false, new string[] { "customer%2Did" }, "organizationId");
+    internal static readonly OperationMeta O463 = new("mandates.listSupportedMethods", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O464 = new("mandates.get", "GET", true, true, new string[] { "mandateId" }, "organizationId");
+    internal static readonly OperationMeta O465 = new("mandates.delete", "DELETE", true, true, new string[] { "mandateId" }, "organizationId");
+    internal static readonly OperationMeta O466 = new("mandates.executePayment", "POST", true, false, new string[] { "mandateId" }, "organizationId");
+    internal static readonly OperationMeta O467 = new("mandateAgreements.list", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O468 = new("mandateAgreements.create", "POST", true, false, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O469 = new("mandateAgreements.get", "GET", true, true, new string[] { "agreement%2Did" }, "organizationId");
+    internal static readonly OperationMeta O470 = new("mandateAgreements.resend", "POST", true, false, new string[] { "agreement%2Did" }, "organizationId");
+    internal static readonly OperationMeta O471 = new("mandateAgreements.sendReminder", "POST", true, false, new string[] { "agreement%2Did" }, "organizationId");
+    internal static readonly OperationMeta O472 = new("mandateAgreements.cancel", "POST", true, false, new string[] { "agreement%2Did" }, "organizationId");
+    internal static readonly OperationMeta O473 = new("mandateAgreements.revoke", "POST", true, false, new string[] { "agreement%2Did" }, "organizationId");
+    internal static readonly OperationMeta O474 = new("mandateAgreements.getSignedDocumentUrl", "GET", true, true, new string[] { "agreement%2Did" }, "organizationId");
+    internal static readonly OperationMeta O475 = new("mandateAgreements.getSigningDeviceAvailability", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O476 = new("mandateAgreements.sendToDevice", "POST", true, false, new string[] { "agreement%2Did" }, "organizationId");
+    internal static readonly OperationMeta O477 = new("mandateAgreements.getForDevice", "GET", true, true, new string[] { "agreement%2Did" }, "organizationId");
+    internal static readonly OperationMeta O478 = new("mandateAgreements.sendDeviceVerificationCode", "POST", true, false, new string[] { "agreement%2Did" }, "organizationId");
+    internal static readonly OperationMeta O479 = new("mandateAgreements.signOnDevice", "POST", true, false, new string[] { "agreement%2Did" }, "organizationId");
+    internal static readonly OperationMeta O480 = new("mandateAgreements.startDeviceCheckout", "POST", true, false, new string[] { "agreement%2Did" }, "organizationId");
+    internal static readonly OperationMeta O481 = new("mandateAgreements.getDeviceCheckoutState", "GET", true, true, new string[] { "agreement%2Did", "paymentId" }, "organizationId");
+    internal static readonly OperationMeta O482 = new("bankTransactions.list", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O483 = new("bankTransactions.get", "GET", true, true, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O484 = new("bankTransactions.sync", "POST", true, false, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O485 = new("bankTransactions.assignToInvoice", "POST", true, false, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O486 = new("bankAccounts.list", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O487 = new("mqtt.createCredentials", "POST", true, false, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O488 = new("mqtt.staticCredentials.list", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O489 = new("mqtt.staticCredentials.create", "POST", true, false, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O490 = new("mqtt.staticCredentials.delete", "DELETE", true, true, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O491 = new("connectors.list", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O492 = new("connector.getCredentials", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O493 = new("connector.requestPendingPush", "POST", true, false, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O494 = new("connector.resetCache", "POST", true, false, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O495 = new("identityDocumentScans.list", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O496 = new("identityDocumentScans.get", "GET", true, true, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O497 = new("identityDocumentScans.delete", "DELETE", true, true, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O498 = new("identityDocumentScans.download", "GET", true, true, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O499 = new("identityDocumentScans.getRaster", "GET", true, true, new string[] { "id", "kind" }, "organizationId");
+    internal static readonly OperationMeta O500 = new("identityDocumentScans.getPdf", "GET", true, true, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O501 = new("identityDocumentScans.printPdf", "POST", true, false, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O502 = new("identityDocumentScans.getNameMatchSuggestions", "GET", true, true, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O503 = new("identityDocumentScans.assignToCustomer", "POST", true, false, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O504 = new("identityDocumentScans.assignToContact", "POST", true, false, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O505 = new("identityDocumentScans.createCustomer", "POST", true, false, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O506 = new("identityDocumentScans.createContact", "POST", true, false, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O507 = new("identityDocumentScans.unlink", "POST", true, false, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O508 = new("identityDocumentReader.getConnection", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O509 = new("identityDocumentReader.replaceAuthority", "POST", true, false, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O510 = new("identityDocumentReader.certificates.create", "POST", true, false, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O511 = new("identityDocumentReader.webCertificates.create", "POST", true, false, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O512 = new("accessLogs.list", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O513 = new("accessLogs.get", "GET", true, true, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O514 = new("accessLogs.getCameraSnapshot", "GET", true, true, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O515 = new("accessLogs.readPlateFromRecording", "POST", true, false, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O516 = new("accessLogs.getSecondReading", "GET", true, true, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O517 = new("accessLogs.export", "POST", true, false, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O518 = new("accessLogs.exportForCustomer", "POST", true, false, new string[] { "customerId" }, "organizationId");
+    internal static readonly OperationMeta O519 = new("accessPoints.open", "POST", true, false, new string[] { "accessPoint%2Did" }, "organizationId");
+    internal static readonly OperationMeta O520 = new("accessPoints.close", "POST", true, false, new string[] { "accessPoint%2Did" }, "organizationId");
+    internal static readonly OperationMeta O521 = new("accessPoints.list", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O522 = new("accessPoints.create", "POST", true, false, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O523 = new("accessPoints.getUnifiProtectPlaybackContext", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O524 = new("accessPoints.get", "GET", true, true, new string[] { "accessPoint%2Did" }, "organizationId");
+    internal static readonly OperationMeta O525 = new("accessPoints.update", "PUT", true, true, new string[] { "accessPoint%2Did" }, "organizationId");
+    internal static readonly OperationMeta O526 = new("accessPoints.delete", "DELETE", true, true, new string[] { "accessPoint%2Did" }, "organizationId");
+    internal static readonly OperationMeta O527 = new("accessControllers.clearApbList", "POST", true, false, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O528 = new("accessControllers.list", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O529 = new("accessControllers.create", "POST", true, false, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O530 = new("accessControllers.get", "GET", true, true, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O531 = new("accessControllers.delete", "DELETE", true, true, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O532 = new("accessControllers.update", "PATCH", true, false, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O533 = new("accessMethods.list", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O534 = new("accessMethods.create", "POST", true, false, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O535 = new("accessMethods.get", "GET", true, true, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O536 = new("accessMethods.update", "PUT", true, true, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O537 = new("accessMethods.delete", "DELETE", true, true, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O538 = new("accessMethods.listUnusedNfcTags", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O539 = new("accessMethods.deleteMany", "POST", true, false, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O540 = new("accessMethods.getQrCodeImage", "GET", true, true, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O541 = new("accessMethods.sendNotification", "POST", true, false, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O542 = new("accessMethods.printQrCodeLabel", "POST", true, false, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O543 = new("accessMethods.sync", "POST", true, false, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O544 = new("accessMethods.importFromAccessExport", "POST", true, false, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O545 = new("accessMethods.createPersonalUrl", "POST", true, false, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O546 = new("accessMethods.walletPass.getApple", "GET", true, true, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O547 = new("accessMethods.walletPass.getGoogleUrl", "GET", true, true, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O548 = new("accessMethods.walletPass.sync", "POST", true, false, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O549 = new("accessPointStateEvents.list", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O550 = new("walletPass.getStatus", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O551 = new("walletPass.getGoogleBrandingLogo", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O552 = new("walletPass.getGoogleBrandingHero", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O553 = new("walletPass.getGoogleWalletNfcTagPassBrandingHero", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O554 = new("walletPass.guest.getAccessMethodInstalled", "GET", true, true, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O555 = new("walletPass.guest.getAccessMethod", "GET", true, true, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O556 = new("walletPass.guest.getAccessMethodGoogleUrl", "GET", true, true, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O557 = new("walletPass.guest.getNfcTag", "GET", true, true, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O558 = new("walletPass.guest.getNfcTagGoogleUrl", "GET", true, true, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O559 = new("accessOperations.list", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O560 = new("accessOperations.get", "GET", true, true, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O561 = new("vehiclePresences.list", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O562 = new("vehiclePresences.getTrends", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O563 = new("audit.list", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O564 = new("audit.export", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O565 = new("audit.getIntegrity", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O566 = new("audit.getEntryIntegrity", "GET", true, true, new string[] { "auditLogId" }, "organizationId");
+    internal static readonly OperationMeta O567 = new("audit.get", "GET", true, true, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O568 = new("customerEvents.list", "GET", true, true, new string[] { "customer%2Did" }, "organizationId");
+    internal static readonly OperationMeta O569 = new("attachments.list", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O570 = new("attachments.get", "GET", true, true, new string[] { "attachment%2Did" }, "organizationId");
+    internal static readonly OperationMeta O571 = new("attachments.delete", "DELETE", true, true, new string[] { "attachment%2Did" }, "organizationId");
+    internal static readonly OperationMeta O572 = new("attachments.update", "PATCH", true, false, new string[] { "attachment%2Did" }, "organizationId");
+    internal static readonly OperationMeta O573 = new("attachments.upload", "POST", true, false, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O574 = new("attachments.createLink", "POST", true, false, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O575 = new("attachments.download", "GET", true, true, new string[] { "attachment%2Did" }, "organizationId");
+    internal static readonly OperationMeta O576 = new("attachments.preview", "GET", true, true, new string[] { "attachment%2Did" }, "organizationId");
+    internal static readonly OperationMeta O577 = new("attachments.ensurePreview", "POST", true, false, new string[] { "attachment%2Did" }, "organizationId");
+    internal static readonly OperationMeta O578 = new("comments.get", "GET", true, true, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O579 = new("comments.delete", "DELETE", true, true, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O580 = new("comments.update", "PATCH", true, false, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O581 = new("comments.list", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O582 = new("comments.create", "POST", true, false, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O583 = new("comments.listAsTree", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O584 = new("comments.getPdf", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O585 = new("comments.previewPdf", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O586 = new("comments.pin", "PATCH", true, false, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O587 = new("comments.resolve", "PATCH", true, false, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O588 = new("paymentReports.list", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O589 = new("paymentReports.get", "GET", true, true, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O590 = new("paymentReports.getNavigation", "GET", true, true, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O591 = new("paymentReports.getPdf", "POST", true, false, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O592 = new("paymentReports.print", "POST", true, false, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O593 = new("paymentReports.exportToAccounting", "POST", true, false, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O594 = new("paymentReports.getMonthlyExport", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O595 = new("paymentReports.recalculate", "POST", true, false, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O596 = new("paymentGroups.list", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O597 = new("paymentGroups.create", "POST", true, false, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O598 = new("paymentGroups.get", "GET", true, true, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O599 = new("paymentGroups.delete", "DELETE", true, true, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O600 = new("paymentGroups.update", "PATCH", true, false, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O601 = new("paymentGroups.assignToInvoice", "POST", true, false, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O602 = new("paymentGroups.unassignFromInvoice", "POST", true, false, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O603 = new("paymentGroups.syncPayments", "POST", true, false, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O604 = new("paymentGroups.payments.add", "POST", true, false, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O605 = new("paymentGroups.payments.remove", "DELETE", true, true, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O606 = new("webhooks.list", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O607 = new("webhooks.create", "POST", true, false, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O608 = new("webhooks.getDeliveryStats", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O609 = new("webhooks.retryDeliveries", "POST", true, false, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O610 = new("webhooks.get", "GET", true, true, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O611 = new("webhooks.delete", "DELETE", true, true, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O612 = new("webhooks.update", "PATCH", true, false, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O613 = new("automations.list", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O614 = new("automations.create", "POST", true, false, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O615 = new("automations.get", "GET", true, true, new string[] { "automation%2Did" }, "organizationId");
+    internal static readonly OperationMeta O616 = new("automations.delete", "DELETE", true, true, new string[] { "automation%2Did" }, "organizationId");
+    internal static readonly OperationMeta O617 = new("automations.update", "PATCH", true, false, new string[] { "automation%2Did" }, "organizationId");
+    internal static readonly OperationMeta O618 = new("automations.listApiOperations", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O619 = new("automations.getWebhookUrl", "GET", true, true, new string[] { "automation%2Did" }, "organizationId");
+    internal static readonly OperationMeta O620 = new("automations.requestStep", "POST", true, false, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O621 = new("automations.listTestRecords", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O622 = new("automations.fetchRequestSample", "POST", true, false, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O623 = new("automations.loadTestContext", "POST", true, false, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O624 = new("automationHooks.receiveAutomationWebhook", "POST", true, false, new string[] { "id", "token" }, "organizationId");
+    internal static readonly OperationMeta O625 = new("automationRuns.list", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O626 = new("automationVersions.list", "GET", true, true, new string[] { "automation%2Did" }, "organizationId");
+    internal static readonly OperationMeta O627 = new("automationVersions.get", "GET", true, true, new string[] { "automation%2Did", "versionId" }, "organizationId");
+    internal static readonly OperationMeta O628 = new("printer.printPdf", "POST", true, false, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O629 = new("printQueue.list", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O630 = new("printQueue.getControl", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O631 = new("printQueue.setPaused", "POST", true, false, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O632 = new("printQueue.get", "GET", true, true, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O633 = new("printQueue.retry", "POST", true, false, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O634 = new("printQueue.cancel", "POST", true, false, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O635 = new("printQueue.flush", "POST", true, false, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O636 = new("misc.sendImage", "POST", true, false, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O637 = new("misc.sendPdf", "POST", true, false, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O638 = new("misc.getCurrentDisplay", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O639 = new("organizationSettings.get", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O640 = new("organizationSettings.update", "PATCH", true, false, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O641 = new("organizationSettings.getFeatureFlags", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O642 = new("organizationSettings.getValidTaxPercentages", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O643 = new("organizationSettings.getTerrainTariffFormula", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O644 = new("organizationSettings.listOpeningHours", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O645 = new("organizationSettings.getOpeningHoursOverview", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O646 = new("organizationSettings.walletPassBackground.get", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O647 = new("organizationSettings.walletPassBackground.upload", "POST", true, false, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O648 = new("organizationSettings.walletPassBackground.delete", "DELETE", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O649 = new("organizationSettings.walletPassBackground.getPreview", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O650 = new("admisol.listCustomerOpenDocuments", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O651 = new("notifications.list", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O652 = new("notifications.get", "GET", true, true, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O653 = new("notifications.createExternal", "POST", true, false, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O654 = new("notifications.deleteExternal", "DELETE", true, true, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O655 = new("notifications.updateExternal", "PATCH", true, false, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O656 = new("notificationInbox.list", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O657 = new("notificationInbox.getUnreadCount", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O658 = new("notificationInbox.get", "GET", true, true, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O659 = new("notificationInbox.markRead", "POST", true, false, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O660 = new("notificationInbox.markUnread", "POST", true, false, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O661 = new("emailNotificationDeliveries.list", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O662 = new("emailNotificationDeliveries.get", "GET", true, true, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O663 = new("emailNotificationDeliveries.getAttachmentUrl", "GET", true, true, new string[] { "id", "index" }, "organizationId");
+    internal static readonly OperationMeta O664 = new("smsNotificationDeliveries.list", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O665 = new("smsNotificationDeliveries.get", "GET", true, true, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O666 = new("whatsappNotificationDeliveries.list", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O667 = new("whatsappNotificationDeliveries.get", "GET", true, true, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O668 = new("pushNotificationDeliveries.list", "GET", true, true, new string[] {  }, "organizationId");
+    internal static readonly OperationMeta O669 = new("pushNotificationDeliveries.get", "GET", true, true, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O670 = new("pushNotificationDeliveries.resend", "POST", true, false, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O671 = new("postNotificationDeliveries.getPdfPreview", "GET", true, true, new string[] { "id" }, "organizationId");
+    internal static readonly OperationMeta O672 = new("post.getRegisteredQuote", "GET", true, true, new string[] {  }, "organizationId");
 }
 
 /// <summary>The organizations resource.</summary>
@@ -2595,20 +2599,12 @@ public sealed partial class NfcTagsResource
         => (await _ctx.SendAsync(Ops.O142, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.NfcTags.Item.Blocked.BlockedRequestBuilder(p, a), (b, c, ct) => b.PutAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
-    /// Create Top-up Invoice
-    ///
-    /// Creates an invoice for topping up an NFC tag.
-    /// </summary>
-    public async Task<global::Tillor.Generated.Orgs.Item.NfcTags.Item.TopUp.TopUpRequestBuilder.TopUpPostResponse> CreateTopUpInvoiceAsync(string nfcTagId, global::Tillor.Generated.Orgs.Item.NfcTags.Item.TopUp.TopUpPostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O143, new[] { nfcTagId }, (a, p) => new global::Tillor.Generated.Orgs.Item.NfcTags.Item.TopUp.TopUpRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
-
-    /// <summary>
     /// Set NFC Tag Block Status
     ///
     /// Sets whether an NFC tag is blocked or unblocked.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.NfcTag> SetSelfServiceBlockedAsync(string nfcTagId, global::Tillor.Generated.Orgs.Item.NfcTags.Item.SelfService.Blocked.BlockedPutRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O144, new[] { nfcTagId }, (a, p) => new global::Tillor.Generated.Orgs.Item.NfcTags.Item.SelfService.Blocked.BlockedRequestBuilder(p, a), (b, c, ct) => b.PutAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O143, new[] { nfcTagId }, (a, p) => new global::Tillor.Generated.Orgs.Item.NfcTags.Item.SelfService.Blocked.BlockedRequestBuilder(p, a), (b, c, ct) => b.PutAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The posTopUps resource.</summary>
@@ -2624,7 +2620,7 @@ public sealed partial class NfcTagsPosTopUpsResource
     /// Takes the money for a top-up of an NFC tag at the POS: cash is recorded and credited at once, a terminal payment is sent to the terminal set for the device and credited when it is paid. The invoice is made once the payment is paid. Repeating a request with the same topupId returns the first attempt.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.NfcPosTopUpState> CreateAsync(global::Tillor.Generated.Orgs.Item.NfcTags.PosTopUps.PosTopUpsPostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O145, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.NfcTags.PosTopUps.PosTopUpsRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O144, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.NfcTags.PosTopUps.PosTopUpsRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Get NFC Top-up (POS)
@@ -2632,7 +2628,7 @@ public sealed partial class NfcTagsPosTopUpsResource
     /// State of a POS top-up: the payment's status, whether the tag is credited, and the tag's balance.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.NfcPosTopUpState> GetAsync(string topupId, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O146, new[] { topupId }, (a, p) => new global::Tillor.Generated.Orgs.Item.NfcTags.PosTopUps.Item.WithTopupItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O145, new[] { topupId }, (a, p) => new global::Tillor.Generated.Orgs.Item.NfcTags.PosTopUps.Item.WithTopupItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Cancel NFC Top-up (POS)
@@ -2640,7 +2636,7 @@ public sealed partial class NfcTagsPosTopUpsResource
     /// Cancels a terminal payment that is not paid yet. A top-up that is already paid stays as it is. A terminal payment the provider will not cancel answers 409 (NFC_POS_TOP_UP_NOT_CANCELABLE): stop it on the terminal.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.NfcPosTopUpState> CancelAsync(string topupId, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O147, new[] { topupId }, (a, p) => new global::Tillor.Generated.Orgs.Item.NfcTags.PosTopUps.Item.WithTopupItemRequestBuilder(p, a), (b, c, ct) => b.DeleteAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O146, new[] { topupId }, (a, p) => new global::Tillor.Generated.Orgs.Item.NfcTags.PosTopUps.Item.WithTopupItemRequestBuilder(p, a), (b, c, ct) => b.DeleteAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The walletPass resource.</summary>
@@ -2656,7 +2652,7 @@ public sealed partial class NfcTagsWalletPassResource
     /// Returns which wallets can issue virtual NFC tag passes: Apple needs an NFC-enabled pass type certificate, Google a Smart Tap reader key.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.WalletPass.NfcTags.Status.StatusGetResponse> GetStatusAsync(RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O148, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.WalletPass.NfcTags.Status.StatusRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O147, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.WalletPass.NfcTags.Status.StatusRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Share links of a virtual NFC tag
@@ -2664,7 +2660,7 @@ public sealed partial class NfcTagsWalletPassResource
     /// Returns the customer page of a virtual NFC tag (WALLET) and the Add to Apple Wallet / Save to Google Wallet links to share with its customer. A wallet that cannot issue NFC passes here has a null link.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.WalletPass.NfcTags.Item.Links.LinksGetResponse> ListLinksAsync(string id, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O149, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.WalletPass.NfcTags.Item.Links.LinksRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O148, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.WalletPass.NfcTags.Item.Links.LinksRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Wallet activity of a virtual NFC tag
@@ -2672,7 +2668,7 @@ public sealed partial class NfcTagsWalletPassResource
     /// Whether the Google pass is saved (from Google's save / delete callbacks), how many iPhones are registered for the Apple pass, the devices the Add to Wallet links were opened from (parsed, approximate) and the last tap. The last tap needs nfc-tag-transactions:read.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.WalletPass.NfcTags.Item.Activity.ActivityGetResponse> GetActivityAsync(string id, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O150, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.WalletPass.NfcTags.Item.Activity.ActivityRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O149, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.WalletPass.NfcTags.Item.Activity.ActivityRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The customerNfcTags resource.</summary>
@@ -2688,7 +2684,7 @@ public sealed partial class CustomerNfcTagsResource
     /// Lists NFC tags for a customer with pagination, filtering, and sorting.
     /// </summary>
     public Task<Page<global::Tillor.Generated.Models.NfcTagWithRelations>> PageAsync(string customerId, global::Tillor.Queries.CustomerNfcTagsListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.Customers.Item.NfcTags.NfcTagsRequestBuilder, global::Tillor.Generated.Orgs.Item.Customers.Item.NfcTags.NfcTagsRequestBuilder.NfcTagsRequestBuilderGetQueryParameters, global::Tillor.Queries.CustomerNfcTagsListQuery, global::Tillor.Generated.Models.NfcTagWithRelationsPage, global::Tillor.Generated.Models.NfcTagWithRelations>(Ops.O151, new[] { customerId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Customers.Item.NfcTags.NfcTagsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.Customers.Item.NfcTags.NfcTagsRequestBuilder, global::Tillor.Generated.Orgs.Item.Customers.Item.NfcTags.NfcTagsRequestBuilder.NfcTagsRequestBuilderGetQueryParameters, global::Tillor.Queries.CustomerNfcTagsListQuery, global::Tillor.Generated.Models.NfcTagWithRelationsPage, global::Tillor.Generated.Models.NfcTagWithRelations>(Ops.O150, new[] { customerId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Customers.Item.NfcTags.NfcTagsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 
     /// <summary>
     /// List Customer NFC Tags
@@ -2696,7 +2692,31 @@ public sealed partial class CustomerNfcTagsResource
     /// Lists NFC tags for a customer with pagination, filtering, and sorting.
     /// </summary>
     public IAsyncEnumerable<global::Tillor.Generated.Models.NfcTagWithRelations> IterateAsync(string customerId, global::Tillor.Queries.CustomerNfcTagsListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.Customers.Item.NfcTags.NfcTagsRequestBuilder, global::Tillor.Generated.Orgs.Item.Customers.Item.NfcTags.NfcTagsRequestBuilder.NfcTagsRequestBuilderGetQueryParameters, global::Tillor.Queries.CustomerNfcTagsListQuery, global::Tillor.Generated.Models.NfcTagWithRelationsPage, global::Tillor.Generated.Models.NfcTagWithRelations>(Ops.O151, new[] { customerId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Customers.Item.NfcTags.NfcTagsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.Customers.Item.NfcTags.NfcTagsRequestBuilder, global::Tillor.Generated.Orgs.Item.Customers.Item.NfcTags.NfcTagsRequestBuilder.NfcTagsRequestBuilderGetQueryParameters, global::Tillor.Queries.CustomerNfcTagsListQuery, global::Tillor.Generated.Models.NfcTagWithRelationsPage, global::Tillor.Generated.Models.NfcTagWithRelations>(Ops.O150, new[] { customerId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Customers.Item.NfcTags.NfcTagsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+}
+
+/// <summary>The nfcTagTopUp resource.</summary>
+public sealed partial class NfcTagTopUpResource
+{
+    private readonly ClientContext _ctx;
+
+    internal NfcTagTopUpResource(ClientContext ctx) => _ctx = ctx;
+
+    /// <summary>
+    /// Start NFC Tag Top-up Checkout
+    ///
+    /// Creates the online payment for a top-up of an NFC tag, for whoever holds the tag's verification code: the provider page to open, and a QR code or app link when the method allows finishing in place. No invoice exists until the payment is paid; then the top-up is invoiced and the tag credited. Repeating a request with the same topupId returns the first payment.
+    /// </summary>
+    public async Task<global::Tillor.Generated.Orgs.Item.NfcTags.Item.TopUp.TopUpPostResponse> StartCheckoutAsync(string nfcTagId, global::Tillor.Generated.Orgs.Item.NfcTags.Item.TopUp.TopUpPostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
+        => (await _ctx.SendAsync(Ops.O151, new[] { nfcTagId }, (a, p) => new global::Tillor.Generated.Orgs.Item.NfcTags.Item.TopUp.TopUpRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+
+    /// <summary>
+    /// Get NFC Tag Top-up Checkout State
+    ///
+    /// Where a top-up payment stands: open, pending at the provider, settled (paid, invoiced and credited) or failed.
+    /// </summary>
+    public async Task<global::Tillor.Generated.Orgs.Item.NfcTags.Item.TopUp.Item.WithPaymentGetResponse> GetCheckoutStateAsync(string nfcTagId, string paymentId, global::Tillor.Queries.NfcTagTopUpGetCheckoutStateQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
+        => (await _ctx.SendAsync(Ops.O152, new[] { nfcTagId, paymentId }, (a, p) => new global::Tillor.Generated.Orgs.Item.NfcTags.Item.TopUp.Item.WithPaymentItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.NfcTags.Item.TopUp.Item.WithPaymentItemRequestBuilder.WithPaymentItemRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The nfcTagTransactions resource.</summary>
@@ -2712,7 +2732,7 @@ public sealed partial class NfcTagTransactionsResource
     /// Lists NFC tag transactions with pagination, filtering, and sorting. Use include parameter to include relations like nfcTag, controller.
     /// </summary>
     public Task<Page<global::Tillor.Generated.Models.NfcTagTransactionWithControllerAndNfcTag>> PageAsync(global::Tillor.Queries.NfcTagTransactionsListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.NfcTagTransactions.NfcTagTransactionsRequestBuilder, global::Tillor.Generated.Orgs.Item.NfcTagTransactions.NfcTagTransactionsRequestBuilder.NfcTagTransactionsRequestBuilderGetQueryParameters, global::Tillor.Queries.NfcTagTransactionsListQuery, global::Tillor.Generated.Orgs.Item.NfcTagTransactions.NfcTagTransactionsGetResponse, global::Tillor.Generated.Models.NfcTagTransactionWithControllerAndNfcTag>(Ops.O152, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.NfcTagTransactions.NfcTagTransactionsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.NfcTagTransactions.NfcTagTransactionsRequestBuilder, global::Tillor.Generated.Orgs.Item.NfcTagTransactions.NfcTagTransactionsRequestBuilder.NfcTagTransactionsRequestBuilderGetQueryParameters, global::Tillor.Queries.NfcTagTransactionsListQuery, global::Tillor.Generated.Orgs.Item.NfcTagTransactions.NfcTagTransactionsGetResponse, global::Tillor.Generated.Models.NfcTagTransactionWithControllerAndNfcTag>(Ops.O153, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.NfcTagTransactions.NfcTagTransactionsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 
     /// <summary>
     /// List NFC Tag Transactions
@@ -2720,7 +2740,7 @@ public sealed partial class NfcTagTransactionsResource
     /// Lists NFC tag transactions with pagination, filtering, and sorting. Use include parameter to include relations like nfcTag, controller.
     /// </summary>
     public IAsyncEnumerable<global::Tillor.Generated.Models.NfcTagTransactionWithControllerAndNfcTag> IterateAsync(global::Tillor.Queries.NfcTagTransactionsListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.NfcTagTransactions.NfcTagTransactionsRequestBuilder, global::Tillor.Generated.Orgs.Item.NfcTagTransactions.NfcTagTransactionsRequestBuilder.NfcTagTransactionsRequestBuilderGetQueryParameters, global::Tillor.Queries.NfcTagTransactionsListQuery, global::Tillor.Generated.Orgs.Item.NfcTagTransactions.NfcTagTransactionsGetResponse, global::Tillor.Generated.Models.NfcTagTransactionWithControllerAndNfcTag>(Ops.O152, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.NfcTagTransactions.NfcTagTransactionsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.NfcTagTransactions.NfcTagTransactionsRequestBuilder, global::Tillor.Generated.Orgs.Item.NfcTagTransactions.NfcTagTransactionsRequestBuilder.NfcTagTransactionsRequestBuilderGetQueryParameters, global::Tillor.Queries.NfcTagTransactionsListQuery, global::Tillor.Generated.Orgs.Item.NfcTagTransactions.NfcTagTransactionsGetResponse, global::Tillor.Generated.Models.NfcTagTransactionWithControllerAndNfcTag>(Ops.O153, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.NfcTagTransactions.NfcTagTransactionsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 
     /// <summary>
     /// Get NFC Tag Transaction
@@ -2728,7 +2748,7 @@ public sealed partial class NfcTagTransactionsResource
     /// Gets an NFC tag transaction by its ID. Use include parameter to include relations like nfcTag, controller.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.NfcTagTransactionWithControllerAndNfcTag> GetAsync(string id, global::Tillor.Queries.NfcTagTransactionsGetQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O153, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.NfcTagTransactions.Item.NfcTagTransactionsItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.NfcTagTransactions.Item.NfcTagTransactionsItemRequestBuilder.NfcTagTransactionsItemRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O154, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.NfcTagTransactions.Item.NfcTagTransactionsItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.NfcTagTransactions.Item.NfcTagTransactionsItemRequestBuilder.NfcTagTransactionsItemRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The nativeDevices resource.</summary>
@@ -2747,7 +2767,7 @@ public sealed partial class NativeDevicesResource
     /// Tablets and kiosks running the Tillor app for this organization, with their last heartbeat and pushed settings.
     /// </summary>
     public async Task<List<global::Tillor.Generated.Orgs.Item.NativeDevices.NativeDevices>> ListAsync(RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O154, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.NativeDevices.NativeDevicesRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O155, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.NativeDevices.NativeDevicesRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Get a tablet, kiosk or phone
@@ -2755,7 +2775,7 @@ public sealed partial class NativeDevicesResource
     /// One device with its last heartbeat and pushed settings.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesGetResponse> GetAsync(string id, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O155, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O156, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Forget a tablet or kiosk
@@ -2763,7 +2783,7 @@ public sealed partial class NativeDevicesResource
     /// Removes the device from the list. A device that is still in use registers again on its next heartbeat, without pushed settings.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesDeleteResponse> DeleteAsync(string id, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O156, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesItemRequestBuilder(p, a), (b, c, ct) => b.DeleteAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O157, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesItemRequestBuilder(p, a), (b, c, ct) => b.DeleteAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Update a tablet or kiosk
@@ -2771,7 +2791,7 @@ public sealed partial class NativeDevicesResource
     /// Renames the device, changes its kind or replaces its settings, and pushes the settings to the device right away. Settings left out stay the device's own choice.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.NativeDevice> UpdateAsync(string id, global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesPatchRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O157, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesItemRequestBuilder(p, a), (b, c, ct) => b.PatchAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O158, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesItemRequestBuilder(p, a), (b, c, ct) => b.PatchAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Latest screenshot of a device
@@ -2779,7 +2799,7 @@ public sealed partial class NativeDevicesResource
     /// The screenshot the device uploaded in answer to the last `screenshot` command, or null when it never sent one.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.NativeDevices.Item.Screenshot.ScreenshotGetResponse> GetScreenshotAsync(string id, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O158, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.NativeDevices.Item.Screenshot.ScreenshotRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O159, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.NativeDevices.Item.Screenshot.ScreenshotRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Copy settings to devices of the same kind
@@ -2787,7 +2807,7 @@ public sealed partial class NativeDevicesResource
     /// Copies this device's settings to every other tablet (or kiosk) of the organization and pushes them.
     /// </summary>
     public async Task<List<global::Tillor.Generated.Models.NativeDevice>> ApplyConfigToSameKindAsync(string id, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O159, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.NativeDevices.Item.ApplyToSameKind.ApplyToSameKindRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O160, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.NativeDevices.Item.ApplyToSameKind.ApplyToSameKindRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Send a command to a tablet or kiosk
@@ -2795,7 +2815,7 @@ public sealed partial class NativeDevicesResource
     /// `identify` shows the device's name on its screen; `reload` restarts the app; `playSound` plays the https audio file in `url`. Only reaches devices that are online.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.NativeDevices.Item.Command.CommandPostResponse> SendCommandAsync(string id, global::Tillor.Generated.Orgs.Item.NativeDevices.Item.Command.CommandPostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O160, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.NativeDevices.Item.Command.CommandRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O161, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.NativeDevices.Item.Command.CommandRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The slides resource.</summary>
@@ -2811,7 +2831,7 @@ public sealed partial class NativeDevicesSlidesResource
     /// Stores a photo (JPEG, PNG or WebP; kept as WebP) and returns the public path to use as a slide in a device's slideshow.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.NativeDevices.Slides.SlidesPostResponse> UploadAsync(MultipartInput body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O161, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.NativeDevices.Slides.SlidesRequestBuilder(p, a), (b, c, ct) => b.PostAsync(ClientContext.Multipart(body), c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O162, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.NativeDevices.Slides.SlidesRequestBuilder(p, a), (b, c, ct) => b.PostAsync(ClientContext.Multipart(body), c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The nativeDeviceSounds resource.</summary>
@@ -2830,7 +2850,7 @@ public sealed partial class NativeDeviceSoundsResource
     /// Sounds that replace the built-in tablet sounds for every device, unless a device sets its own.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.NativeDeviceSounds.NativeDeviceSoundsGetResponse> GetAsync(RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O162, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.NativeDeviceSounds.NativeDeviceSoundsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O163, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.NativeDeviceSounds.NativeDeviceSoundsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Replace organization sounds
@@ -2838,7 +2858,7 @@ public sealed partial class NativeDeviceSoundsResource
     /// Sets the sounds every device plays instead of the built-in ones, and pushes them. A key left out keeps the Tillor sound. A device can still override a key.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.NativeDeviceSounds.NativeDeviceSoundsPutResponse> UpdateAsync(global::Tillor.Generated.Orgs.Item.NativeDeviceSounds.NativeDeviceSoundsPutRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O163, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.NativeDeviceSounds.NativeDeviceSoundsRequestBuilder(p, a), (b, c, ct) => b.PutAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O164, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.NativeDeviceSounds.NativeDeviceSoundsRequestBuilder(p, a), (b, c, ct) => b.PutAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Upload a replacement sound
@@ -2846,7 +2866,7 @@ public sealed partial class NativeDeviceSoundsResource
     /// Stores an MP3, WAV, M4A or AAC (at most 8 MB) and returns the public path to use as an organization or device sound.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.NativeDeviceSounds.Upload.UploadPostResponse> UploadAsync(MultipartInput body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O164, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.NativeDeviceSounds.Upload.UploadRequestBuilder(p, a), (b, c, ct) => b.PostAsync(ClientContext.Multipart(body), c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O165, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.NativeDeviceSounds.Upload.UploadRequestBuilder(p, a), (b, c, ct) => b.PostAsync(ClientContext.Multipart(body), c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The files resource.</summary>
@@ -2862,7 +2882,7 @@ public sealed partial class NativeDeviceSoundsFilesResource
     /// The uploaded clip for this organization. The name is a content hash, so a cached copy never has to be revalidated.
     /// </summary>
     public async Task<Stream> GetAsync(string file, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O165, new[] { file }, (a, p) => new global::Tillor.Generated.Orgs.Item.NativeDeviceSounds.Item.WithFileItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O166, new[] { file }, (a, p) => new global::Tillor.Generated.Orgs.Item.NativeDeviceSounds.Item.WithFileItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The realtime resource.</summary>
@@ -2878,7 +2898,7 @@ public sealed partial class RealtimeResource
     /// Subscribe to organization realtime events via Server-Sent Events (SSE). Optionally filter by event types. Events are only delivered when the authenticated member has permission for that event type.
     /// </summary>
     public async Task<Stream> SubscribeAsync(global::Tillor.Queries.RealtimeSubscribeQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O166, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Realtime.Subscribe.SubscribeRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.Realtime.Subscribe.SubscribeRequestBuilder.SubscribeRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O167, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Realtime.Subscribe.SubscribeRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.Realtime.Subscribe.SubscribeRequestBuilder.SubscribeRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The calls resource.</summary>
@@ -2894,7 +2914,7 @@ public sealed partial class CallsResource
     /// Lists VOIP calls with filtering, sorting, and pagination
     /// </summary>
     public Task<Page<global::Tillor.Generated.Models.VoipCallWithRelations>> PageAsync(global::Tillor.Queries.CallsListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.Calls.CallsRequestBuilder, global::Tillor.Generated.Orgs.Item.Calls.CallsRequestBuilder.CallsRequestBuilderGetQueryParameters, global::Tillor.Queries.CallsListQuery, global::Tillor.Generated.Orgs.Item.Calls.CallsGetResponse, global::Tillor.Generated.Models.VoipCallWithRelations>(Ops.O167, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Calls.CallsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.Calls.CallsRequestBuilder, global::Tillor.Generated.Orgs.Item.Calls.CallsRequestBuilder.CallsRequestBuilderGetQueryParameters, global::Tillor.Queries.CallsListQuery, global::Tillor.Generated.Orgs.Item.Calls.CallsGetResponse, global::Tillor.Generated.Models.VoipCallWithRelations>(Ops.O168, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Calls.CallsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 
     /// <summary>
     /// List Calls
@@ -2902,7 +2922,7 @@ public sealed partial class CallsResource
     /// Lists VOIP calls with filtering, sorting, and pagination
     /// </summary>
     public IAsyncEnumerable<global::Tillor.Generated.Models.VoipCallWithRelations> IterateAsync(global::Tillor.Queries.CallsListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.Calls.CallsRequestBuilder, global::Tillor.Generated.Orgs.Item.Calls.CallsRequestBuilder.CallsRequestBuilderGetQueryParameters, global::Tillor.Queries.CallsListQuery, global::Tillor.Generated.Orgs.Item.Calls.CallsGetResponse, global::Tillor.Generated.Models.VoipCallWithRelations>(Ops.O167, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Calls.CallsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.Calls.CallsRequestBuilder, global::Tillor.Generated.Orgs.Item.Calls.CallsRequestBuilder.CallsRequestBuilderGetQueryParameters, global::Tillor.Queries.CallsListQuery, global::Tillor.Generated.Orgs.Item.Calls.CallsGetResponse, global::Tillor.Generated.Models.VoipCallWithRelations>(Ops.O168, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Calls.CallsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 
     /// <summary>
     /// Initiate VOIP Call
@@ -2910,7 +2930,7 @@ public sealed partial class CallsResource
     /// Initiates a new VOIP call between two phone numbers.
     /// </summary>
     public async Task<Stream> CreateAsync(global::Tillor.Generated.Orgs.Item.Calls.CallsPostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O168, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Calls.CallsRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O169, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Calls.CallsRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Get VOIP Call
@@ -2918,7 +2938,7 @@ public sealed partial class CallsResource
     /// Gets a VOIP call by ID with optional includes
     /// </summary>
     public async Task<global::Tillor.Generated.Models.VoipCallWithRelations> GetAsync(string id, global::Tillor.Queries.CallsGetQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O169, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Calls.Item.CallItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.Calls.Item.CallItemRequestBuilder.CallItemRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O170, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Calls.Item.CallItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.Calls.Item.CallItemRequestBuilder.CallItemRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Retranscribe Call
@@ -2926,7 +2946,7 @@ public sealed partial class CallsResource
     /// Force a new transcription using the currently configured provider and model
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Calls.Item.Retranscribe.RetranscribePostResponse> RetranscribeAsync(string callId, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O170, new[] { callId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Calls.Item.Retranscribe.RetranscribeRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O171, new[] { callId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Calls.Item.Retranscribe.RetranscribeRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Resummarize Call
@@ -2934,7 +2954,7 @@ public sealed partial class CallsResource
     /// Force a new summary using the currently configured provider and model
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Calls.Item.Resummarize.ResummarizePostResponse> ResummarizeAsync(string callId, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O171, new[] { callId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Calls.Item.Resummarize.ResummarizeRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O172, new[] { callId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Calls.Item.Resummarize.ResummarizeRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Download Call Recording
@@ -2942,7 +2962,7 @@ public sealed partial class CallsResource
     /// Downloads the recording for a specific call
     /// </summary>
     public async Task<Stream> GetRecordingAsync(string callId, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O172, new[] { callId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Calls.Item.Recording.RecordingRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O173, new[] { callId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Calls.Item.Recording.RecordingRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Send Organization Details
@@ -2950,7 +2970,7 @@ public sealed partial class CallsResource
     /// Sends organization details to the caller via SMS with a shortURL
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Calls.Item.SendOrganizationDetails.SendOrganizationDetailsPostResponse> SendOrganizationDetailsAsync(string callId, global::Tillor.Generated.Orgs.Item.Calls.Item.SendOrganizationDetails.SendOrganizationDetailsPostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O173, new[] { callId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Calls.Item.SendOrganizationDetails.SendOrganizationDetailsRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O174, new[] { callId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Calls.Item.SendOrganizationDetails.SendOrganizationDetailsRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The integrations resource.</summary>
@@ -2966,7 +2986,7 @@ public sealed partial class IntegrationsResource
     /// Lists all available VoIP accounts from the Voys provider.
     /// </summary>
     public async Task<List<global::Tillor.Generated.Orgs.Item.Integrations.Voys.Accounts.Accounts>> ListAccountsAsync(RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O174, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Integrations.Voys.Accounts.AccountsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O175, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Integrations.Voys.Accounts.AccountsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Get Phonebook
@@ -2974,7 +2994,7 @@ public sealed partial class IntegrationsResource
     /// Returns the organization's phonebook in XML format for VoIP phones
     /// </summary>
     public async Task<Stream> GetPhonebookAsync(RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O175, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Integrations.Voys.Phonebook.PhonebookRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O176, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Integrations.Voys.Phonebook.PhonebookRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The inbox resource.</summary>
@@ -2999,7 +3019,7 @@ public sealed partial class InboxResource
     /// Returns the public widget key and HTML snippet to embed the Tillor website chat on an external site.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Inbox.Website.Embed.EmbedGetResponse> GetWebsiteEmbedAsync(RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O176, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Inbox.Website.Embed.EmbedRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O177, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Inbox.Website.Embed.EmbedRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Get inbox channel availability
@@ -3007,7 +3027,7 @@ public sealed partial class InboxResource
     /// Returns which messaging channel integrations are installed for this organization.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Inbox.ChannelAvailability.ChannelAvailabilityGetResponse> GetChannelAvailabilityAsync(RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O177, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Inbox.ChannelAvailability.ChannelAvailabilityRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O178, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Inbox.ChannelAvailability.ChannelAvailabilityRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Get inbox unread count
@@ -3015,7 +3035,7 @@ public sealed partial class InboxResource
     /// Returns the number of open inbox threads with unread inbound messages (not yet opened in the inbox).
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Inbox.UnreadCount.UnreadCountGetResponse> GetUnreadCountAsync(RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O178, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Inbox.UnreadCount.UnreadCountRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O179, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Inbox.UnreadCount.UnreadCountRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Sync Messenger conversations
@@ -3023,7 +3043,7 @@ public sealed partial class InboxResource
     /// Schedules a background job to import recent messages from all Messenger conversations on the connected Facebook Page.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Inbox.SyncMessengerConversations.SyncMessengerConversationsPostResponse> SyncMessengerConversationsAsync(RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O179, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Inbox.SyncMessengerConversations.SyncMessengerConversationsRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O180, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Inbox.SyncMessengerConversations.SyncMessengerConversationsRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Get inbox translation settings
@@ -3031,7 +3051,7 @@ public sealed partial class InboxResource
     /// Returns whether language detection can run for this organization.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Inbox.TranslationSettings.TranslationSettingsGetResponse> GetTranslationSettingsAsync(RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O180, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Inbox.TranslationSettings.TranslationSettingsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O181, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Inbox.TranslationSettings.TranslationSettingsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The threads resource.</summary>
@@ -3050,7 +3070,7 @@ public sealed partial class InboxThreadsResource
     /// Lists omnichannel inbox conversation threads for the organization.
     /// </summary>
     public Task<Page<global::Tillor.Generated.Orgs.Item.Inbox.InboxGetResponse_items>> PageAsync(global::Tillor.Queries.InboxThreadsListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.Inbox.InboxRequestBuilder, global::Tillor.Generated.Orgs.Item.Inbox.InboxRequestBuilder.InboxRequestBuilderGetQueryParameters, global::Tillor.Queries.InboxThreadsListQuery, global::Tillor.Generated.Orgs.Item.Inbox.InboxGetResponse, global::Tillor.Generated.Orgs.Item.Inbox.InboxGetResponse_items>(Ops.O181, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Inbox.InboxRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.Inbox.InboxRequestBuilder, global::Tillor.Generated.Orgs.Item.Inbox.InboxRequestBuilder.InboxRequestBuilderGetQueryParameters, global::Tillor.Queries.InboxThreadsListQuery, global::Tillor.Generated.Orgs.Item.Inbox.InboxGetResponse, global::Tillor.Generated.Orgs.Item.Inbox.InboxGetResponse_items>(Ops.O182, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Inbox.InboxRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 
     /// <summary>
     /// List inbox threads
@@ -3058,7 +3078,7 @@ public sealed partial class InboxThreadsResource
     /// Lists omnichannel inbox conversation threads for the organization.
     /// </summary>
     public IAsyncEnumerable<global::Tillor.Generated.Orgs.Item.Inbox.InboxGetResponse_items> IterateAsync(global::Tillor.Queries.InboxThreadsListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.Inbox.InboxRequestBuilder, global::Tillor.Generated.Orgs.Item.Inbox.InboxRequestBuilder.InboxRequestBuilderGetQueryParameters, global::Tillor.Queries.InboxThreadsListQuery, global::Tillor.Generated.Orgs.Item.Inbox.InboxGetResponse, global::Tillor.Generated.Orgs.Item.Inbox.InboxGetResponse_items>(Ops.O181, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Inbox.InboxRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.Inbox.InboxRequestBuilder, global::Tillor.Generated.Orgs.Item.Inbox.InboxRequestBuilder.InboxRequestBuilderGetQueryParameters, global::Tillor.Queries.InboxThreadsListQuery, global::Tillor.Generated.Orgs.Item.Inbox.InboxGetResponse, global::Tillor.Generated.Orgs.Item.Inbox.InboxGetResponse_items>(Ops.O182, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Inbox.InboxRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 
     /// <summary>
     /// Get inbox thread
@@ -3066,7 +3086,7 @@ public sealed partial class InboxThreadsResource
     /// Returns a single inbox thread (metadata without messages).
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Inbox.Threads.Item.GetResponse> GetAsync(string id, global::Tillor.Queries.InboxThreadsGetQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O182, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Inbox.Threads.Item.ItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.Inbox.Threads.Item.ItemRequestBuilder.ItemRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O183, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Inbox.Threads.Item.ItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.Inbox.Threads.Item.ItemRequestBuilder.ItemRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Update inbox thread
@@ -3074,7 +3094,7 @@ public sealed partial class InboxThreadsResource
     /// Partially updates an inbox thread. Use `hasUnread` to mark a conversation read or unread. Use `aiAssistantMode` to force the AI assistant on, off, or back to automatic (30-minute pause after staff replies). Use `tagIds` to replace assigned inbox tags (requires inbox:write).
     /// </summary>
     public async Task<global::Tillor.Generated.Models.InboxThreadWithRelations> UpdateAsync(string id, global::Tillor.Generated.Orgs.Item.Inbox.Threads.Item.PatchRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O183, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Inbox.Threads.Item.ItemRequestBuilder(p, a), (b, c, ct) => b.PatchAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O184, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Inbox.Threads.Item.ItemRequestBuilder(p, a), (b, c, ct) => b.PatchAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Get inbox thread participant profile
@@ -3082,7 +3102,7 @@ public sealed partial class InboxThreadsResource
     /// Returns enriched participant profile details for the inbox context panel, including external profile links when available.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Inbox.Threads.Item.ParticipantProfile.ParticipantProfileGetResponse> GetParticipantProfileAsync(string id, global::Tillor.Queries.InboxThreadsGetParticipantProfileQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O184, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Inbox.Threads.Item.ParticipantProfile.ParticipantProfileRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.Inbox.Threads.Item.ParticipantProfile.ParticipantProfileRequestBuilder.ParticipantProfileRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O185, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Inbox.Threads.Item.ParticipantProfile.ParticipantProfileRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.Inbox.Threads.Item.ParticipantProfile.ParticipantProfileRequestBuilder.ParticipantProfileRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Download inbox participant avatar
@@ -3090,7 +3110,7 @@ public sealed partial class InboxThreadsResource
     /// Returns the stored participant profile image for an inbox thread when one has been saved.
     /// </summary>
     public async Task<Stream> GetParticipantAvatarAsync(string id, global::Tillor.Queries.InboxThreadsGetParticipantAvatarQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O185, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Inbox.Threads.Item.ParticipantAvatar.ParticipantAvatarRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.Inbox.Threads.Item.ParticipantAvatar.ParticipantAvatarRequestBuilder.ParticipantAvatarRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O186, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Inbox.Threads.Item.ParticipantAvatar.ParticipantAvatarRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.Inbox.Threads.Item.ParticipantAvatar.ParticipantAvatarRequestBuilder.ParticipantAvatarRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Mark all inbox threads read
@@ -3098,7 +3118,7 @@ public sealed partial class InboxThreadsResource
     /// Marks every open inbox thread with unread inbound messages as read for the organization.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Inbox.Threads.MarkAllRead.MarkAllReadPostResponse> MarkAllReadAsync(global::Tillor.Generated.Orgs.Item.Inbox.Threads.MarkAllRead.MarkAllReadPostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O186, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Inbox.Threads.MarkAllRead.MarkAllReadRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O187, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Inbox.Threads.MarkAllRead.MarkAllReadRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Signal inbox typing state
@@ -3106,7 +3126,7 @@ public sealed partial class InboxThreadsResource
     /// Updates staff typing state for a thread and sends typing indicators on channels that support them.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Inbox.Threads.Typing.TypingPostResponse> SignalTypingAsync(global::Tillor.Generated.Orgs.Item.Inbox.Threads.Typing.TypingPostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O187, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Inbox.Threads.Typing.TypingRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O188, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Inbox.Threads.Typing.TypingRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Get inbox thread typing state
@@ -3114,7 +3134,7 @@ public sealed partial class InboxThreadsResource
     /// Returns whether the visitor or staff side (including the AI assistant) is currently typing in the thread.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Inbox.Threads.Item.Typing.TypingGetResponse> GetTypingAsync(string id, global::Tillor.Queries.InboxThreadsGetTypingQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O188, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Inbox.Threads.Item.Typing.TypingRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.Inbox.Threads.Item.Typing.TypingRequestBuilder.TypingRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O189, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Inbox.Threads.Item.Typing.TypingRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.Inbox.Threads.Item.Typing.TypingRequestBuilder.TypingRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Sync inbox thread
@@ -3122,7 +3142,7 @@ public sealed partial class InboxThreadsResource
     /// Schedules a background sync for one thread: Messenger/Instagram re-import Graph history; WhatsApp retries pending image downloads.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Inbox.Threads.Item.Sync.SyncPostResponse> SyncAsync(string id, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O189, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Inbox.Threads.Item.Sync.SyncRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O190, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Inbox.Threads.Item.Sync.SyncRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Export inbox thread
@@ -3130,7 +3150,7 @@ public sealed partial class InboxThreadsResource
     /// Generates a plain-text export of an inbox thread, including messages and timeline events.
     /// </summary>
     public async Task<Stream> ExportAsync(string id, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O190, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Inbox.Threads.Item.Export.ExportRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O191, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Inbox.Threads.Item.Export.ExportRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Archive inbox thread
@@ -3138,7 +3158,7 @@ public sealed partial class InboxThreadsResource
     /// Marks an inbox thread as archived.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.InboxThreadWithRelations> ArchiveAsync(string id, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O191, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Inbox.Threads.Item.Archive.ArchiveRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O192, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Inbox.Threads.Item.Archive.ArchiveRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Unarchive inbox thread
@@ -3146,7 +3166,7 @@ public sealed partial class InboxThreadsResource
     /// Restores an archived inbox thread to the open conversations list.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.InboxThreadWithRelations> UnarchiveAsync(string id, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O192, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Inbox.Threads.Item.Unarchive.UnarchiveRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O193, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Inbox.Threads.Item.Unarchive.UnarchiveRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Archive inbox threads
@@ -3154,7 +3174,7 @@ public sealed partial class InboxThreadsResource
     /// Marks multiple open inbox threads as archived (maximum 1000).
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Inbox.Threads.BulkArchive.BulkArchivePostResponse> ArchiveManyAsync(global::Tillor.Generated.Orgs.Item.Inbox.Threads.BulkArchive.BulkArchivePostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O193, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Inbox.Threads.BulkArchive.BulkArchiveRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O194, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Inbox.Threads.BulkArchive.BulkArchiveRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Unarchive inbox threads
@@ -3162,7 +3182,7 @@ public sealed partial class InboxThreadsResource
     /// Restores multiple archived inbox threads to the open conversations list (maximum 1000).
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Inbox.Threads.BulkUnarchive.BulkUnarchivePostResponse> UnarchiveManyAsync(global::Tillor.Generated.Orgs.Item.Inbox.Threads.BulkUnarchive.BulkUnarchivePostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O194, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Inbox.Threads.BulkUnarchive.BulkUnarchiveRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O195, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Inbox.Threads.BulkUnarchive.BulkUnarchiveRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Generate AI draft reply
@@ -3170,7 +3190,7 @@ public sealed partial class InboxThreadsResource
     /// Generates an AI assistant draft reply to the latest visitor message for staff to review before sending.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Inbox.Threads.Item.GenerateAiDraftReply.GenerateAiDraftReplyPostResponse> GenerateAiDraftReplyAsync(string id, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O195, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Inbox.Threads.Item.GenerateAiDraftReply.GenerateAiDraftReplyRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O196, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Inbox.Threads.Item.GenerateAiDraftReply.GenerateAiDraftReplyRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Preview outbound inbox translation
@@ -3178,7 +3198,7 @@ public sealed partial class InboxThreadsResource
     /// Translates a draft reply into the contact's language so staff can review it before sending.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Inbox.Threads.Item.PreviewOutboundTranslation.PreviewOutboundTranslationPostResponse> PreviewOutboundTranslationAsync(string threadId, global::Tillor.Generated.Orgs.Item.Inbox.Threads.Item.PreviewOutboundTranslation.PreviewOutboundTranslationPostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O196, new[] { threadId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Inbox.Threads.Item.PreviewOutboundTranslation.PreviewOutboundTranslationRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O197, new[] { threadId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Inbox.Threads.Item.PreviewOutboundTranslation.PreviewOutboundTranslationRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Ensure inbox thread translations
@@ -3186,7 +3206,7 @@ public sealed partial class InboxThreadsResource
     /// Translates missing inbound and AI messages in a thread into the organization language.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Inbox.Threads.Item.EnsureTranslations.EnsureTranslationsPostResponse> EnsureTranslationsAsync(string id, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O197, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Inbox.Threads.Item.EnsureTranslations.EnsureTranslationsRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O198, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Inbox.Threads.Item.EnsureTranslations.EnsureTranslationsRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Detect inbox thread language again
@@ -3194,7 +3214,7 @@ public sealed partial class InboxThreadsResource
     /// Clears the language stored on the thread and detects it again from the guest's recent messages, translating them into the organization language.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Inbox.Threads.Item.DetectLanguage.DetectLanguagePostResponse> DetectLanguageAsync(string id, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O198, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Inbox.Threads.Item.DetectLanguage.DetectLanguageRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O199, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Inbox.Threads.Item.DetectLanguage.DetectLanguageRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Mark website chat visitor messages delivered
@@ -3202,7 +3222,7 @@ public sealed partial class InboxThreadsResource
     /// Sets delivery receipts on inbound website chat messages after staff loaded the conversation.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Inbox.Threads.Item.MarkInboundDelivered.MarkInboundDeliveredPostResponse> MarkInboundDeliveredAsync(string id, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O199, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Inbox.Threads.Item.MarkInboundDelivered.MarkInboundDeliveredRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O200, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Inbox.Threads.Item.MarkInboundDelivered.MarkInboundDeliveredRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Pin inbox thread
@@ -3210,7 +3230,7 @@ public sealed partial class InboxThreadsResource
     /// Pins an inbox thread to the top of the open conversations list.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.InboxThreadWithRelations> PinAsync(string id, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O200, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Inbox.Threads.Item.Pin.PinRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O201, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Inbox.Threads.Item.Pin.PinRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Unpin inbox thread
@@ -3218,7 +3238,7 @@ public sealed partial class InboxThreadsResource
     /// Removes the pin from an inbox thread.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.InboxThreadWithRelations> UnpinAsync(string id, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O201, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Inbox.Threads.Item.Unpin.UnpinRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O202, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Inbox.Threads.Item.Unpin.UnpinRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The messages resource.</summary>
@@ -3234,7 +3254,7 @@ public sealed partial class InboxThreadsMessagesResource
     /// Returns paginated messages for an inbox thread in chronological order. Omit page to load the latest page first; use previousPage to load older messages.
     /// </summary>
     public Task<Page<global::Tillor.Generated.Orgs.Item.Inbox.Threads.Item.Messages.MessagesGetResponse_items>> PageAsync(string threadId, global::Tillor.Queries.InboxThreadsMessagesListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.Inbox.Threads.Item.Messages.MessagesRequestBuilder, global::Tillor.Generated.Orgs.Item.Inbox.Threads.Item.Messages.MessagesRequestBuilder.MessagesRequestBuilderGetQueryParameters, global::Tillor.Queries.InboxThreadsMessagesListQuery, global::Tillor.Generated.Orgs.Item.Inbox.Threads.Item.Messages.MessagesGetResponse, global::Tillor.Generated.Orgs.Item.Inbox.Threads.Item.Messages.MessagesGetResponse_items>(Ops.O202, new[] { threadId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Inbox.Threads.Item.Messages.MessagesRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.Inbox.Threads.Item.Messages.MessagesRequestBuilder, global::Tillor.Generated.Orgs.Item.Inbox.Threads.Item.Messages.MessagesRequestBuilder.MessagesRequestBuilderGetQueryParameters, global::Tillor.Queries.InboxThreadsMessagesListQuery, global::Tillor.Generated.Orgs.Item.Inbox.Threads.Item.Messages.MessagesGetResponse, global::Tillor.Generated.Orgs.Item.Inbox.Threads.Item.Messages.MessagesGetResponse_items>(Ops.O203, new[] { threadId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Inbox.Threads.Item.Messages.MessagesRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 
     /// <summary>
     /// List inbox thread messages
@@ -3242,7 +3262,7 @@ public sealed partial class InboxThreadsMessagesResource
     /// Returns paginated messages for an inbox thread in chronological order. Omit page to load the latest page first; use previousPage to load older messages.
     /// </summary>
     public IAsyncEnumerable<global::Tillor.Generated.Orgs.Item.Inbox.Threads.Item.Messages.MessagesGetResponse_items> IterateAsync(string threadId, global::Tillor.Queries.InboxThreadsMessagesListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.Inbox.Threads.Item.Messages.MessagesRequestBuilder, global::Tillor.Generated.Orgs.Item.Inbox.Threads.Item.Messages.MessagesRequestBuilder.MessagesRequestBuilderGetQueryParameters, global::Tillor.Queries.InboxThreadsMessagesListQuery, global::Tillor.Generated.Orgs.Item.Inbox.Threads.Item.Messages.MessagesGetResponse, global::Tillor.Generated.Orgs.Item.Inbox.Threads.Item.Messages.MessagesGetResponse_items>(Ops.O202, new[] { threadId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Inbox.Threads.Item.Messages.MessagesRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.Inbox.Threads.Item.Messages.MessagesRequestBuilder, global::Tillor.Generated.Orgs.Item.Inbox.Threads.Item.Messages.MessagesRequestBuilder.MessagesRequestBuilderGetQueryParameters, global::Tillor.Queries.InboxThreadsMessagesListQuery, global::Tillor.Generated.Orgs.Item.Inbox.Threads.Item.Messages.MessagesGetResponse, global::Tillor.Generated.Orgs.Item.Inbox.Threads.Item.Messages.MessagesGetResponse_items>(Ops.O203, new[] { threadId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Inbox.Threads.Item.Messages.MessagesRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 }
 
 /// <summary>The tags resource.</summary>
@@ -3258,7 +3278,7 @@ public sealed partial class InboxTagsResource
     /// Lists organization-wide inbox tags used to label conversation threads.
     /// </summary>
     public Task<Page<global::Tillor.Generated.Orgs.Item.Inbox.Tags.TagsGetResponse_items>> PageAsync(global::Tillor.Queries.InboxTagsListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.Inbox.Tags.TagsRequestBuilder, global::Tillor.Generated.Orgs.Item.Inbox.Tags.TagsRequestBuilder.TagsRequestBuilderGetQueryParameters, global::Tillor.Queries.InboxTagsListQuery, global::Tillor.Generated.Orgs.Item.Inbox.Tags.TagsGetResponse, global::Tillor.Generated.Orgs.Item.Inbox.Tags.TagsGetResponse_items>(Ops.O203, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Inbox.Tags.TagsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.Inbox.Tags.TagsRequestBuilder, global::Tillor.Generated.Orgs.Item.Inbox.Tags.TagsRequestBuilder.TagsRequestBuilderGetQueryParameters, global::Tillor.Queries.InboxTagsListQuery, global::Tillor.Generated.Orgs.Item.Inbox.Tags.TagsGetResponse, global::Tillor.Generated.Orgs.Item.Inbox.Tags.TagsGetResponse_items>(Ops.O204, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Inbox.Tags.TagsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 
     /// <summary>
     /// List inbox tags
@@ -3266,7 +3286,7 @@ public sealed partial class InboxTagsResource
     /// Lists organization-wide inbox tags used to label conversation threads.
     /// </summary>
     public IAsyncEnumerable<global::Tillor.Generated.Orgs.Item.Inbox.Tags.TagsGetResponse_items> IterateAsync(global::Tillor.Queries.InboxTagsListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.Inbox.Tags.TagsRequestBuilder, global::Tillor.Generated.Orgs.Item.Inbox.Tags.TagsRequestBuilder.TagsRequestBuilderGetQueryParameters, global::Tillor.Queries.InboxTagsListQuery, global::Tillor.Generated.Orgs.Item.Inbox.Tags.TagsGetResponse, global::Tillor.Generated.Orgs.Item.Inbox.Tags.TagsGetResponse_items>(Ops.O203, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Inbox.Tags.TagsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.Inbox.Tags.TagsRequestBuilder, global::Tillor.Generated.Orgs.Item.Inbox.Tags.TagsRequestBuilder.TagsRequestBuilderGetQueryParameters, global::Tillor.Queries.InboxTagsListQuery, global::Tillor.Generated.Orgs.Item.Inbox.Tags.TagsGetResponse, global::Tillor.Generated.Orgs.Item.Inbox.Tags.TagsGetResponse_items>(Ops.O204, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Inbox.Tags.TagsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 
     /// <summary>
     /// Create inbox tag
@@ -3274,7 +3294,7 @@ public sealed partial class InboxTagsResource
     /// Creates an organization-wide inbox tag. Set `aiCanApply` to allow the inbox AI assistant to add this tag after replies.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Inbox.Tags.TagsPostResponse> CreateAsync(global::Tillor.Generated.Orgs.Item.Inbox.Tags.TagsPostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O204, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Inbox.Tags.TagsRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O205, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Inbox.Tags.TagsRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Get inbox tag
@@ -3282,7 +3302,7 @@ public sealed partial class InboxTagsResource
     /// Returns a single organization-wide inbox tag by id.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Inbox.Tags.Item.TagsGetResponse> GetAsync(string id, global::Tillor.Queries.InboxTagsGetQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O205, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Inbox.Tags.Item.TagsItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.Inbox.Tags.Item.TagsItemRequestBuilder.TagsItemRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O206, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Inbox.Tags.Item.TagsItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.Inbox.Tags.Item.TagsItemRequestBuilder.TagsItemRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Delete inbox tag
@@ -3290,7 +3310,7 @@ public sealed partial class InboxTagsResource
     /// Deletes an organization-wide inbox tag and removes it from all conversation threads.
     /// </summary>
     public async Task<Stream> DeleteAsync(string id, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O206, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Inbox.Tags.Item.TagsItemRequestBuilder(p, a), (b, c, ct) => b.DeleteAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O207, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Inbox.Tags.Item.TagsItemRequestBuilder(p, a), (b, c, ct) => b.DeleteAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Update inbox tag
@@ -3298,7 +3318,7 @@ public sealed partial class InboxTagsResource
     /// Updates an organization-wide inbox tag name, color, or AI applicability.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Inbox.Tags.Item.TagsPatchResponse> UpdateAsync(string id, global::Tillor.Generated.Orgs.Item.Inbox.Tags.Item.TagsPatchRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O207, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Inbox.Tags.Item.TagsItemRequestBuilder(p, a), (b, c, ct) => b.PatchAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O208, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Inbox.Tags.Item.TagsItemRequestBuilder(p, a), (b, c, ct) => b.PatchAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The messages resource.</summary>
@@ -3314,7 +3334,7 @@ public sealed partial class InboxMessagesResource
     /// Sends an outbound message in an existing inbox thread.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.InboxThreadWithRelations> SendAsync(global::Tillor.Generated.Orgs.Item.Inbox.Messages.MessagesPostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O208, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Inbox.Messages.MessagesRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O209, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Inbox.Messages.MessagesRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Remove outbound inbox message
@@ -3322,7 +3342,7 @@ public sealed partial class InboxMessagesResource
     /// Removes an outbound message on channels that support it. Website inbox messages are soft-deleted in Tillor only. Staff can remove their own messages with inbox:write; other staff or AI messages require inbox:messages:manage-others.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.InboxThreadWithRelations> DeleteAsync(string id, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O209, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Inbox.Messages.Item.Delete.DeleteRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O210, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Inbox.Messages.Item.Delete.DeleteRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Edit outbound inbox message
@@ -3330,7 +3350,7 @@ public sealed partial class InboxMessagesResource
     /// Updates the text and attachments of an outbound message on channels that support it. Website inbox messages are updated in Tillor only. Staff can edit their own messages with inbox:write; other staff messages require inbox:messages:manage-others; AI assistant messages require inbox:messages:edit-ai.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.InboxThreadWithRelations> UpdateAsync(string id, global::Tillor.Generated.Orgs.Item.Inbox.Messages.Item.MessagesPatchRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O210, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Inbox.Messages.Item.MessagesItemRequestBuilder(p, a), (b, c, ct) => b.PatchAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O211, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Inbox.Messages.Item.MessagesItemRequestBuilder(p, a), (b, c, ct) => b.PatchAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The search resource.</summary>
@@ -3346,7 +3366,7 @@ public sealed partial class SearchResource
     /// Searches across multiple resources.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Search.SearchGetResponse> SearchAsync(global::Tillor.Queries.SearchSearchQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O211, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Search.SearchRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.Search.SearchRequestBuilder.SearchRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O212, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Search.SearchRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.Search.SearchRequestBuilder.SearchRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The customers resource.</summary>
@@ -3371,7 +3391,7 @@ public sealed partial class CustomersResource
     /// Lists customers with pagination, filtering, sorting, and includes. Supports virtual fields (terrains, meters, consumption), filtering by id, status, customerType, displayId, and text search.
     /// </summary>
     public Task<Page<global::Tillor.Generated.Orgs.Item.Customers.CustomersGetResponse_items>> PageAsync(global::Tillor.Queries.CustomersListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.Customers.CustomersRequestBuilder, global::Tillor.Generated.Orgs.Item.Customers.CustomersRequestBuilder.CustomersRequestBuilderGetQueryParameters, global::Tillor.Queries.CustomersListQuery, global::Tillor.Generated.Orgs.Item.Customers.CustomersGetResponse, global::Tillor.Generated.Orgs.Item.Customers.CustomersGetResponse_items>(Ops.O212, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Customers.CustomersRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.Customers.CustomersRequestBuilder, global::Tillor.Generated.Orgs.Item.Customers.CustomersRequestBuilder.CustomersRequestBuilderGetQueryParameters, global::Tillor.Queries.CustomersListQuery, global::Tillor.Generated.Orgs.Item.Customers.CustomersGetResponse, global::Tillor.Generated.Orgs.Item.Customers.CustomersGetResponse_items>(Ops.O213, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Customers.CustomersRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 
     /// <summary>
     /// List Customers
@@ -3379,7 +3399,7 @@ public sealed partial class CustomersResource
     /// Lists customers with pagination, filtering, sorting, and includes. Supports virtual fields (terrains, meters, consumption), filtering by id, status, customerType, displayId, and text search.
     /// </summary>
     public IAsyncEnumerable<global::Tillor.Generated.Orgs.Item.Customers.CustomersGetResponse_items> IterateAsync(global::Tillor.Queries.CustomersListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.Customers.CustomersRequestBuilder, global::Tillor.Generated.Orgs.Item.Customers.CustomersRequestBuilder.CustomersRequestBuilderGetQueryParameters, global::Tillor.Queries.CustomersListQuery, global::Tillor.Generated.Orgs.Item.Customers.CustomersGetResponse, global::Tillor.Generated.Orgs.Item.Customers.CustomersGetResponse_items>(Ops.O212, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Customers.CustomersRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.Customers.CustomersRequestBuilder, global::Tillor.Generated.Orgs.Item.Customers.CustomersRequestBuilder.CustomersRequestBuilderGetQueryParameters, global::Tillor.Queries.CustomersListQuery, global::Tillor.Generated.Orgs.Item.Customers.CustomersGetResponse, global::Tillor.Generated.Orgs.Item.Customers.CustomersGetResponse_items>(Ops.O213, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Customers.CustomersRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 
     /// <summary>
     /// Create Customer
@@ -3387,7 +3407,7 @@ public sealed partial class CustomersResource
     /// Creates a new customer with the provided data. Optional `displayId` keeps a customer number from another system: it must be unused and not above the highest number in use (409 when taken, 400 when too high); without it the next number is assigned. Optional `identityDocumentScanId` links an unassigned (pending) identity document scan to the new customer in the same atomic transaction.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.Customer> CreateAsync(global::Tillor.Generated.Orgs.Item.Customers.CustomersPostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O213, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Customers.CustomersRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O214, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Customers.CustomersRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Get Customer
@@ -3395,7 +3415,7 @@ public sealed partial class CustomersResource
     /// Retrieves a customer by their ID. Supports virtual fields: terrains, meters, consumption (same as list endpoint).
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Customers.Item.CustomerGetResponse> GetAsync(string id, global::Tillor.Queries.CustomersGetQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O214, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Customers.Item.CustomerItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.Customers.Item.CustomerItemRequestBuilder.CustomerItemRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O215, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Customers.Item.CustomerItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.Customers.Item.CustomerItemRequestBuilder.CustomerItemRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Delete Customer
@@ -3403,7 +3423,7 @@ public sealed partial class CustomersResource
     /// Deletes a customer by their ID.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.Customer> DeleteAsync(string id, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O215, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Customers.Item.CustomerItemRequestBuilder(p, a), (b, c, ct) => b.DeleteAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O216, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Customers.Item.CustomerItemRequestBuilder(p, a), (b, c, ct) => b.DeleteAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Update Customer
@@ -3411,7 +3431,7 @@ public sealed partial class CustomersResource
     /// Updates an existing customer with partial data. Omitted fields stay unchanged; `null` or an empty string clears a nullable field.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.Customer> UpdateAsync(string id, global::Tillor.Generated.Orgs.Item.Customers.Item.CustomerPatchRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O216, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Customers.Item.CustomerItemRequestBuilder(p, a), (b, c, ct) => b.PatchAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O217, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Customers.Item.CustomerItemRequestBuilder(p, a), (b, c, ct) => b.PatchAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Check Customer Exists
@@ -3419,7 +3439,7 @@ public sealed partial class CustomersResource
     /// Checks if a customer already exists by first name + last name or phone number. Used to prevent duplicate creation.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Customers.CheckExists.CheckExistsPostResponse> CheckExistsAsync(global::Tillor.Generated.Orgs.Item.Customers.CheckExists.CheckExistsPostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O217, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Customers.CheckExists.CheckExistsRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O218, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Customers.CheckExists.CheckExistsRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Get Customer Invoicing Settings
@@ -3427,7 +3447,7 @@ public sealed partial class CustomersResource
     /// Retrieves the invoicing settings for a customer.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Customers.Item.Invoices.InvoicesGetResponse> GetInvoicingSettingsAsync(string id, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O218, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Customers.Item.Invoices.InvoicesRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O219, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Customers.Item.Invoices.InvoicesRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Update Customer Invoicing Settings
@@ -3435,7 +3455,7 @@ public sealed partial class CustomersResource
     /// Updates the invoicing settings for a customer.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Customers.Item.Invoices.InvoicesPatchResponse> UpdateInvoicingSettingsAsync(string id, global::Tillor.Generated.Orgs.Item.Customers.Item.Invoices.InvoicesPatchRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O219, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Customers.Item.Invoices.InvoicesRequestBuilder(p, a), (b, c, ct) => b.PatchAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O220, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Customers.Item.Invoices.InvoicesRequestBuilder(p, a), (b, c, ct) => b.PatchAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Get Customer Communication Settings
@@ -3443,7 +3463,7 @@ public sealed partial class CustomersResource
     /// Retrieves the communication settings for a customer.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Customers.Item.CommunicationSettings.CommunicationSettingsGetResponse> GetCommunicationSettingsAsync(string id, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O220, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Customers.Item.CommunicationSettings.CommunicationSettingsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O221, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Customers.Item.CommunicationSettings.CommunicationSettingsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Update Customer Communication Settings
@@ -3451,7 +3471,7 @@ public sealed partial class CustomersResource
     /// Updates the communication settings for a customer, e.g. auto-voicemail or static call routing.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Customers.Item.CommunicationSettings.CommunicationSettingsPatchResponse> UpdateCommunicationSettingsAsync(string id, global::Tillor.Generated.Orgs.Item.Customers.Item.CommunicationSettings.CommunicationSettingsPatchRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O221, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Customers.Item.CommunicationSettings.CommunicationSettingsRequestBuilder(p, a), (b, c, ct) => b.PatchAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O222, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Customers.Item.CommunicationSettings.CommunicationSettingsRequestBuilder(p, a), (b, c, ct) => b.PatchAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Get Customer Communications
@@ -3459,7 +3479,7 @@ public sealed partial class CustomersResource
     /// Retrieves all communications for a specific customer.
     /// </summary>
     public async Task<List<global::Tillor.Generated.Models.VoipCall>> GetCommunicationAsync(string customerId, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O222, new[] { customerId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Customers.Item.Communication.CommunicationRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O223, new[] { customerId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Customers.Item.Communication.CommunicationRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Get Customer Call Card
@@ -3467,7 +3487,7 @@ public sealed partial class CustomersResource
     /// Returns the customer, their communication settings and the call plan features. Used by the active-call card UI.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Customers.Item.CallCard.CallCardGetResponse> GetCallCardAsync(string customerId, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O223, new[] { customerId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Customers.Item.CallCard.CallCardRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O224, new[] { customerId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Customers.Item.CallCard.CallCardRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Get Customer Key Info
@@ -3475,7 +3495,7 @@ public sealed partial class CustomersResource
     /// Returns what the customer page and the call card show at a glance: checked-in and upcoming reservations, and meters that are 'on' (switchState=true) with an unresolved alarm.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Customers.Item.KeyInfo.KeyInfoGetResponse> GetKeyInfoAsync(string customerId, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O224, new[] { customerId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Customers.Item.KeyInfo.KeyInfoRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O225, new[] { customerId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Customers.Item.KeyInfo.KeyInfoRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Get Customer Face Portrait
@@ -3483,7 +3503,7 @@ public sealed partial class CustomersResource
     /// Returns the latest customer-level identity document scan metadata for rendering a face portrait.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Customers.Item.FacePortrait.FacePortraitGetResponse> GetFacePortraitAsync(string customerId, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O225, new[] { customerId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Customers.Item.FacePortrait.FacePortraitRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O226, new[] { customerId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Customers.Item.FacePortrait.FacePortraitRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Export Customers
@@ -3491,7 +3511,7 @@ public sealed partial class CustomersResource
     /// Generates an XLSX export of customers with insurance documents.
     /// </summary>
     public async Task<Stream> ExportAsync(RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O226, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Customers.Export.ExportRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O227, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Customers.Export.ExportRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Export customer invoice overview PDF
@@ -3499,7 +3519,7 @@ public sealed partial class CustomersResource
     /// Generates an in-memory PDF with organization header, booked invoices (totals, invoice date, due date), and connected PAID payments.
     /// </summary>
     public async Task<Stream> GetInvoiceOverviewPdfAsync(string id, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O227, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Customers.Item.InvoiceOverviewPdf.InvoiceOverviewPdfRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O228, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Customers.Item.InvoiceOverviewPdf.InvoiceOverviewPdfRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Export customer invoice overview Excel
@@ -3507,7 +3527,7 @@ public sealed partial class CustomersResource
     /// Generates an XLSX with booked invoices (totals, invoice date, due date) and connected PAID payments.
     /// </summary>
     public async Task<Stream> GetInvoiceOverviewXlsxAsync(string id, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O228, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Customers.Item.InvoiceOverviewXlsx.InvoiceOverviewXlsxRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O229, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Customers.Item.InvoiceOverviewXlsx.InvoiceOverviewXlsxRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Send invoice overview PDF to iPad
@@ -3515,7 +3535,7 @@ public sealed partial class CustomersResource
     /// Generates the customer invoice overview PDF and sends it to iPad devices.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Customers.Item.SendInvoiceOverviewPdfToIpad.SendInvoiceOverviewPdfToIpadPostResponse> SendInvoiceOverviewPdfToIpadAsync(string id, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O229, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Customers.Item.SendInvoiceOverviewPdfToIpad.SendInvoiceOverviewPdfToIpadRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O230, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Customers.Item.SendInvoiceOverviewPdfToIpad.SendInvoiceOverviewPdfToIpadRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Export Customer to Accounting
@@ -3523,7 +3543,7 @@ public sealed partial class CustomersResource
     /// Sends the customer address to the organization's installed accounting integration.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Customers.Item.ExportToAccounting.ExportToAccountingPostResponse> ExportToAccountingAsync(string id, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O230, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Customers.Item.ExportToAccounting.ExportToAccountingRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O231, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Customers.Item.ExportToAccounting.ExportToAccountingRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// List Guarded Ledger Balances
@@ -3531,7 +3551,7 @@ public sealed partial class CustomersResource
     /// Lists the customer's booked balance on every ledger that a product guards. Drafts do not count.
     /// </summary>
     public async Task<List<global::Tillor.Generated.Orgs.Item.Customers.Item.Invoices.GuardedLedgerBalances.GuardedLedgerBalances>> ListGuardedLedgerBalancesAsync(string customerId, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O231, new[] { customerId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Customers.Item.Invoices.GuardedLedgerBalances.GuardedLedgerBalancesRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O232, new[] { customerId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Customers.Item.Invoices.GuardedLedgerBalances.GuardedLedgerBalancesRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// List Ledger Accounts
@@ -3539,7 +3559,7 @@ public sealed partial class CustomersResource
     /// Lists every ledger the customer has booked invoice lines on, with the booked balance, the products booked on it and whether a product guards it. Drafts do not count.
     /// </summary>
     public async Task<List<global::Tillor.Generated.Orgs.Item.Customers.Item.Invoices.LedgerAccounts.LedgerAccounts>> ListLedgerAccountsAsync(string customerId, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O232, new[] { customerId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Customers.Item.Invoices.LedgerAccounts.LedgerAccountsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O233, new[] { customerId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Customers.Item.Invoices.LedgerAccounts.LedgerAccountsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// List Ledger Account Entries
@@ -3547,7 +3567,7 @@ public sealed partial class CustomersResource
     /// Lists the newest booked invoices with lines on the ledger, each with its amount and the customer's running balance, plus how many there are in all. The running balance includes older invoices.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Customers.Item.Invoices.LedgerAccounts.Item.Entries.EntriesGetResponse> ListLedgerAccountEntriesAsync(string customerId, string ledger, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O233, new[] { customerId, ledger }, (a, p) => new global::Tillor.Generated.Orgs.Item.Customers.Item.Invoices.LedgerAccounts.Item.Entries.EntriesRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O234, new[] { customerId, ledger }, (a, p) => new global::Tillor.Generated.Orgs.Item.Customers.Item.Invoices.LedgerAccounts.Item.Entries.EntriesRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Get Customer Outstanding Balance
@@ -3555,7 +3575,7 @@ public sealed partial class CustomersResource
     /// Gets the total outstanding balance for a customer's invoices.
     /// </summary>
     public async Task<double?> GetOutstandingBalanceAsync(string customerId, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O234, new[] { customerId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Customers.Item.Invoices.Balance.BalanceRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false));
+        => (await _ctx.SendAsync(Ops.O235, new[] { customerId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Customers.Item.Invoices.Balance.BalanceRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false));
 
     /// <summary>
     /// Get Products Used in Customer Invoices
@@ -3563,7 +3583,7 @@ public sealed partial class CustomersResource
     /// Gets the distinct products that have been used in a customer's invoices.
     /// </summary>
     public async Task<List<global::Tillor.Generated.Models.Product>> GetProductsAsync(string customerId, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O235, new[] { customerId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Customers.Item.Invoices.Products.ProductsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O236, new[] { customerId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Customers.Item.Invoices.Products.ProductsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// List Creditable Occupation Lines
@@ -3571,7 +3591,7 @@ public sealed partial class CustomersResource
     /// Lists the customer's booked extend-occupation lines on a terrain that a credit line can credit, with unit price, VAT and the quantity and amount still creditable.
     /// </summary>
     public async Task<List<global::Tillor.Generated.Orgs.Item.Customers.Item.Invoices.ExtendOccupationCreditSources.ExtendOccupationCreditSources>> ListExtendOccupationCreditSourcesAsync(string customerId, global::Tillor.Queries.CustomersListExtendOccupationCreditSourcesQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O236, new[] { customerId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Customers.Item.Invoices.ExtendOccupationCreditSources.ExtendOccupationCreditSourcesRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.Customers.Item.Invoices.ExtendOccupationCreditSources.ExtendOccupationCreditSourcesRequestBuilder.ExtendOccupationCreditSourcesRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O237, new[] { customerId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Customers.Item.Invoices.ExtendOccupationCreditSources.ExtendOccupationCreditSourcesRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.Customers.Item.Invoices.ExtendOccupationCreditSources.ExtendOccupationCreditSourcesRequestBuilder.ExtendOccupationCreditSourcesRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// List Outstanding Consumption
@@ -3579,7 +3599,7 @@ public sealed partial class CustomersResource
     /// Lists customers with outstanding consumption. Supports pagination, sorting, and filters (no water/electricity/gas outstanding, last utility invoice min days ago, automatic billing).
     /// </summary>
     public Task<Page<global::Tillor.Generated.Orgs.Item.Customers.OutstandingConsumption.OutstandingConsumptionGetResponse_items>> ListOutstandingConsumptionAsync(global::Tillor.Queries.CustomersListOutstandingConsumptionQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.Customers.OutstandingConsumption.OutstandingConsumptionRequestBuilder, global::Tillor.Generated.Orgs.Item.Customers.OutstandingConsumption.OutstandingConsumptionRequestBuilder.OutstandingConsumptionRequestBuilderGetQueryParameters, global::Tillor.Queries.CustomersListOutstandingConsumptionQuery, global::Tillor.Generated.Orgs.Item.Customers.OutstandingConsumption.OutstandingConsumptionGetResponse, global::Tillor.Generated.Orgs.Item.Customers.OutstandingConsumption.OutstandingConsumptionGetResponse_items>(Ops.O237, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Customers.OutstandingConsumption.OutstandingConsumptionRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.Customers.OutstandingConsumption.OutstandingConsumptionRequestBuilder, global::Tillor.Generated.Orgs.Item.Customers.OutstandingConsumption.OutstandingConsumptionRequestBuilder.OutstandingConsumptionRequestBuilderGetQueryParameters, global::Tillor.Queries.CustomersListOutstandingConsumptionQuery, global::Tillor.Generated.Orgs.Item.Customers.OutstandingConsumption.OutstandingConsumptionGetResponse, global::Tillor.Generated.Orgs.Item.Customers.OutstandingConsumption.OutstandingConsumptionGetResponse_items>(Ops.O238, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Customers.OutstandingConsumption.OutstandingConsumptionRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 
     /// <summary>
     /// List Outstanding Consumption
@@ -3587,7 +3607,7 @@ public sealed partial class CustomersResource
     /// Lists customers with outstanding consumption. Supports pagination, sorting, and filters (no water/electricity/gas outstanding, last utility invoice min days ago, automatic billing).
     /// </summary>
     public IAsyncEnumerable<global::Tillor.Generated.Orgs.Item.Customers.OutstandingConsumption.OutstandingConsumptionGetResponse_items> IterateOutstandingConsumptionAsync(global::Tillor.Queries.CustomersListOutstandingConsumptionQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.Customers.OutstandingConsumption.OutstandingConsumptionRequestBuilder, global::Tillor.Generated.Orgs.Item.Customers.OutstandingConsumption.OutstandingConsumptionRequestBuilder.OutstandingConsumptionRequestBuilderGetQueryParameters, global::Tillor.Queries.CustomersListOutstandingConsumptionQuery, global::Tillor.Generated.Orgs.Item.Customers.OutstandingConsumption.OutstandingConsumptionGetResponse, global::Tillor.Generated.Orgs.Item.Customers.OutstandingConsumption.OutstandingConsumptionGetResponse_items>(Ops.O237, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Customers.OutstandingConsumption.OutstandingConsumptionRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.Customers.OutstandingConsumption.OutstandingConsumptionRequestBuilder, global::Tillor.Generated.Orgs.Item.Customers.OutstandingConsumption.OutstandingConsumptionRequestBuilder.OutstandingConsumptionRequestBuilderGetQueryParameters, global::Tillor.Queries.CustomersListOutstandingConsumptionQuery, global::Tillor.Generated.Orgs.Item.Customers.OutstandingConsumption.OutstandingConsumptionGetResponse, global::Tillor.Generated.Orgs.Item.Customers.OutstandingConsumption.OutstandingConsumptionGetResponse_items>(Ops.O238, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Customers.OutstandingConsumption.OutstandingConsumptionRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 
     /// <summary>
     /// Get Customer Consumption Summary
@@ -3595,7 +3615,7 @@ public sealed partial class CustomersResource
     /// Gets consumption summary for all meters for a customer.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.CustomerConsumptionSummary> GetConsumptionSummaryAsync(string customerId, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O238, new[] { customerId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Customers.Item.Consumption.ConsumptionRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O239, new[] { customerId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Customers.Item.Consumption.ConsumptionRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Invoice All Consumption
@@ -3603,7 +3623,7 @@ public sealed partial class CustomersResource
     /// Invoices all outstanding consumption for a customer. Optionally adds items to an existing draft invoice. Optionally filters by specific meter IDs.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Customers.Item.Consumption.Invoice.InvoicePostResponse> InvoiceAllConsumptionAsync(string customerId, global::Tillor.Generated.Orgs.Item.Customers.Item.Consumption.Invoice.InvoicePostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O239, new[] { customerId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Customers.Item.Consumption.Invoice.InvoiceRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O240, new[] { customerId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Customers.Item.Consumption.Invoice.InvoiceRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Invoice, Book and Send
@@ -3611,7 +3631,7 @@ public sealed partial class CustomersResource
     /// Invoices all outstanding consumption for a customer, books the invoice, and sends notifications.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Customers.Item.Consumption.InvoiceBookSendPrint.InvoiceBookSendPrintPostResponse> InvoiceBookSendAndPrintAsync(string customerId, global::Tillor.Generated.Orgs.Item.Customers.Item.Consumption.InvoiceBookSendPrint.InvoiceBookSendPrintPostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O240, new[] { customerId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Customers.Item.Consumption.InvoiceBookSendPrint.InvoiceBookSendPrintRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O241, new[] { customerId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Customers.Item.Consumption.InvoiceBookSendPrint.InvoiceBookSendPrintRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The contacts resource.</summary>
@@ -3627,7 +3647,7 @@ public sealed partial class CustomersContactsResource
     /// Lists all contacts for a customer.
     /// </summary>
     public async Task<List<global::Tillor.Generated.Models.Contact>> ListAsync(string customerId, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O241, new[] { customerId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Customers.Item.Contacts.ContactsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O242, new[] { customerId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Customers.Item.Contacts.ContactsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The ledgerOpeningBalances resource.</summary>
@@ -3643,7 +3663,7 @@ public sealed partial class CustomersLedgerOpeningBalancesResource
     /// Lists the customer's opening balances from before Tillor, by ledger and date. They count in the customer's ledger balances.
     /// </summary>
     public async Task<List<global::Tillor.Generated.Models.CustomerLedgerOpeningBalance>> ListAsync(string customerId, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O242, new[] { customerId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Customers.Item.LedgerOpeningBalances.LedgerOpeningBalancesRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O243, new[] { customerId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Customers.Item.LedgerOpeningBalances.LedgerOpeningBalancesRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Create Ledger Opening Balance
@@ -3651,7 +3671,7 @@ public sealed partial class CustomersLedgerOpeningBalancesResource
     /// Adds an opening balance on a ledger for a customer. A negative amount that takes a guarded ledger below zero is refused (409, `INVOICE_LEDGER_BALANCE_EXCEEDED`); a reference the customer already has on that ledger is refused (409, `LEDGER_OPENING_BALANCE_REFERENCE_EXISTS`). With `ledgerBalanceOverride`, users with invoicing:override-ledger-balance may take a guarded ledger below zero; the motivation and the violations are recorded on the customer's timeline.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.CustomerLedgerOpeningBalance> CreateAsync(string customerId, global::Tillor.Generated.Orgs.Item.Customers.Item.LedgerOpeningBalances.LedgerOpeningBalancesPostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O243, new[] { customerId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Customers.Item.LedgerOpeningBalances.LedgerOpeningBalancesRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O244, new[] { customerId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Customers.Item.LedgerOpeningBalances.LedgerOpeningBalancesRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The meters resource.</summary>
@@ -3667,7 +3687,7 @@ public sealed partial class CustomersMetersResource
     /// Gets the open consumption batch for a customer-meter pair.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Customers.Item.Meters.Item.Batch.BatchGetResponse> GetOpenBatchAsync(string customerId, string meterId, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O244, new[] { customerId, meterId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Customers.Item.Meters.Item.Batch.BatchRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O245, new[] { customerId, meterId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Customers.Item.Meters.Item.Batch.BatchRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The contacts resource.</summary>
@@ -3683,7 +3703,7 @@ public sealed partial class ContactsResource
     /// Lists contacts of every customer, newest first; `search` matches name or email.
     /// </summary>
     public async Task<List<global::Tillor.Generated.Orgs.Item.Contacts.Contacts>> ListAsync(global::Tillor.Queries.ContactsListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O245, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Contacts.ContactsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.Contacts.ContactsRequestBuilder.ContactsRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O246, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Contacts.ContactsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.Contacts.ContactsRequestBuilder.ContactsRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Create Contact
@@ -3691,7 +3711,7 @@ public sealed partial class ContactsResource
     /// Creates a new contact for a customer. Optional `identityDocumentScanId` links a scan to the new contact in the same atomic transaction when the scan is not already tied to another contact and, if already linked to a customer, that customer matches `customerId`.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.Contact> CreateAsync(global::Tillor.Generated.Orgs.Item.Contacts.ContactsPostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O246, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Contacts.ContactsRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O247, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Contacts.ContactsRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Get Contact
@@ -3699,7 +3719,7 @@ public sealed partial class ContactsResource
     /// Retrieves a contact by their ID.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Contacts.Item.ContactsGetResponse> GetAsync(string id, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O247, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Contacts.Item.ContactsItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O248, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Contacts.Item.ContactsItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Delete Contact
@@ -3707,7 +3727,7 @@ public sealed partial class ContactsResource
     /// Deletes a contact by their ID. Linked identity document scans are permanently deleted (not reassigned to the customer).
     /// </summary>
     public async Task<global::Tillor.Generated.Models.Contact> DeleteAsync(string id, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O248, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Contacts.Item.ContactsItemRequestBuilder(p, a), (b, c, ct) => b.DeleteAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O249, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Contacts.Item.ContactsItemRequestBuilder(p, a), (b, c, ct) => b.DeleteAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Update Contact
@@ -3715,7 +3735,7 @@ public sealed partial class ContactsResource
     /// Updates an existing contact with partial data. Omitted fields stay unchanged; `null` or an empty string clears a nullable field.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.Contact> UpdateAsync(string id, global::Tillor.Generated.Orgs.Item.Contacts.Item.ContactsPatchRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O249, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Contacts.Item.ContactsItemRequestBuilder(p, a), (b, c, ct) => b.PatchAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O250, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Contacts.Item.ContactsItemRequestBuilder(p, a), (b, c, ct) => b.PatchAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The invoices resource.</summary>
@@ -3731,7 +3751,7 @@ public sealed partial class InvoicesResource
     /// Lists all invoices in the system with pagination support.
     /// </summary>
     public Task<Page<global::Tillor.Generated.Orgs.Item.Invoices.InvoicesGetResponse_items>> PageAsync(global::Tillor.Queries.InvoicesListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.Invoices.InvoicesRequestBuilder, global::Tillor.Generated.Orgs.Item.Invoices.InvoicesRequestBuilder.InvoicesRequestBuilderGetQueryParameters, global::Tillor.Queries.InvoicesListQuery, global::Tillor.Generated.Orgs.Item.Invoices.InvoicesGetResponse, global::Tillor.Generated.Orgs.Item.Invoices.InvoicesGetResponse_items>(Ops.O250, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Invoices.InvoicesRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.Invoices.InvoicesRequestBuilder, global::Tillor.Generated.Orgs.Item.Invoices.InvoicesRequestBuilder.InvoicesRequestBuilderGetQueryParameters, global::Tillor.Queries.InvoicesListQuery, global::Tillor.Generated.Orgs.Item.Invoices.InvoicesGetResponse, global::Tillor.Generated.Orgs.Item.Invoices.InvoicesGetResponse_items>(Ops.O251, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Invoices.InvoicesRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 
     /// <summary>
     /// List Invoices
@@ -3739,7 +3759,7 @@ public sealed partial class InvoicesResource
     /// Lists all invoices in the system with pagination support.
     /// </summary>
     public IAsyncEnumerable<global::Tillor.Generated.Orgs.Item.Invoices.InvoicesGetResponse_items> IterateAsync(global::Tillor.Queries.InvoicesListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.Invoices.InvoicesRequestBuilder, global::Tillor.Generated.Orgs.Item.Invoices.InvoicesRequestBuilder.InvoicesRequestBuilderGetQueryParameters, global::Tillor.Queries.InvoicesListQuery, global::Tillor.Generated.Orgs.Item.Invoices.InvoicesGetResponse, global::Tillor.Generated.Orgs.Item.Invoices.InvoicesGetResponse_items>(Ops.O250, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Invoices.InvoicesRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.Invoices.InvoicesRequestBuilder, global::Tillor.Generated.Orgs.Item.Invoices.InvoicesRequestBuilder.InvoicesRequestBuilderGetQueryParameters, global::Tillor.Queries.InvoicesListQuery, global::Tillor.Generated.Orgs.Item.Invoices.InvoicesGetResponse, global::Tillor.Generated.Orgs.Item.Invoices.InvoicesGetResponse_items>(Ops.O251, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Invoices.InvoicesRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 
     /// <summary>
     /// Create Invoice
@@ -3747,7 +3767,7 @@ public sealed partial class InvoicesResource
     /// Creates a new invoice with the provided data.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.InvoiceWithItems> CreateAsync(global::Tillor.Generated.Orgs.Item.Invoices.InvoicesPostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O251, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Invoices.InvoicesRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O252, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Invoices.InvoicesRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Invoice dashboard stats
@@ -3755,7 +3775,7 @@ public sealed partial class InvoicesResource
     /// Returns total invoice count, open and overdue counts (unpaid or partially paid booked invoices, credit notes excluded), and the sum of outstanding amounts for open booked invoices and credit notes in the organization's currency.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Invoices.DashboardStats.DashboardStatsGetResponse> GetDashboardStatsAsync(RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O252, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Invoices.DashboardStats.DashboardStatsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O253, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Invoices.DashboardStats.DashboardStatsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Get Invoice
@@ -3763,7 +3783,7 @@ public sealed partial class InvoicesResource
     /// Gets an invoice by its ID with optional includes. Use include parameter to include relations like items, customer.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Invoices.Item.GetResponse> GetAsync(string id, global::Tillor.Queries.InvoicesGetQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O253, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Invoices.Item.ItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.Invoices.Item.ItemRequestBuilder.ItemRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O254, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Invoices.Item.ItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.Invoices.Item.ItemRequestBuilder.ItemRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Replace Invoice
@@ -3771,7 +3791,7 @@ public sealed partial class InvoicesResource
     /// Replaces an existing invoice with new data. For lines whose product defines metadata.invoiceBundle, bundle child rows are regenerated server-side only when that anchor's product, quantity, or (Extend occupation period) occupation changed versus the stored invoice; otherwise the submitted bundle children are preserved.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.InvoiceWithItemsAndPayments> UpdateAsync(string id, global::Tillor.Generated.Orgs.Item.Invoices.Item.PutRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O254, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Invoices.Item.ItemRequestBuilder(p, a), (b, c, ct) => b.PutAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O255, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Invoices.Item.ItemRequestBuilder(p, a), (b, c, ct) => b.PutAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Delete Invoice
@@ -3779,7 +3799,7 @@ public sealed partial class InvoicesResource
     /// Deletes an invoice by its ID.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.Invoice> DeleteAsync(string id, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O255, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Invoices.Item.ItemRequestBuilder(p, a), (b, c, ct) => b.DeleteAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O256, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Invoices.Item.ItemRequestBuilder(p, a), (b, c, ct) => b.DeleteAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Get Invoice PDF
@@ -3787,7 +3807,7 @@ public sealed partial class InvoicesResource
     /// Generates and returns a PDF for the specified invoice.
     /// </summary>
     public async Task<string> GetPdfAsync(string id, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O256, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Invoices.Item.Pdf.PdfRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O257, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Invoices.Item.Pdf.PdfRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Generate Personal URL
@@ -3795,7 +3815,7 @@ public sealed partial class InvoicesResource
     /// Generates a personal URL for accessing the invoice.
     /// </summary>
     public async Task<string> CreatePersonalUrlAsync(string id, global::Tillor.Generated.Orgs.Item.Invoices.Item.PersonalUrl.PersonalUrlPostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O257, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Invoices.Item.PersonalUrl.PersonalUrlRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O258, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Invoices.Item.PersonalUrl.PersonalUrlRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Update Invoice Mandate
@@ -3803,7 +3823,7 @@ public sealed partial class InvoicesResource
     /// Couples a customer mandate to the invoice, or clears it. Credit notes cannot use mandates. On booked invoices this creates a pending mandate payment immediately and sends it to the bank two days later.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.Invoice> UpdateMandateAsync(string id, global::Tillor.Generated.Orgs.Item.Invoices.Item.Mandate.MandatePostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O258, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Invoices.Item.Mandate.MandateRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O259, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Invoices.Item.Mandate.MandateRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Update Invoice Automated Reminders
@@ -3811,7 +3831,7 @@ public sealed partial class InvoicesResource
     /// Keeps this invoice out of automated overdue reminder flows, or lets it take part again. An optional end date brings it back into those flows after that day. Other invoices of the customer are not affected.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Invoices.Item.AutomatedReminders.AutomatedRemindersPostResponse> UpdateAutomatedRemindersAsync(string id, global::Tillor.Generated.Orgs.Item.Invoices.Item.AutomatedReminders.AutomatedRemindersPostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O259, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Invoices.Item.AutomatedReminders.AutomatedRemindersRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O260, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Invoices.Item.AutomatedReminders.AutomatedRemindersRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Preview invoice bundle lines
@@ -3819,7 +3839,7 @@ public sealed partial class InvoicesResource
     /// Resolves bundle child lines for a product with metadata.invoiceBundle using the same resolver and expand rules as replaceInvoice when that invoice rebuild runs for an anchor. Pass anchorLineQuantity when bundle steps use quantityScale anchor_line_quantity so preview matches the extend-occupation / period main line. When the anchor is Extend occupation period, pass terrainId so ICY meter steps match that terrain, and invoiceBillingAnchorEndDateIso (anchor endDate) when steps use extendAccessMethod. Pass invoiceItemsForBillOnceContext and anchorItemListIndex together so steps with billOncePerInvoice behave like replaceInvoice (shared steps only under the first eligible anchor in array order). Optional existingAnchorSnapshots aligns regenerate detection with the last-loaded invoice for preview.
     /// </summary>
     public async Task<List<global::Tillor.Generated.Orgs.Item.Invoices.PreviewBundleLines.PreviewBundleLines>> PreviewBundleLinesAsync(global::Tillor.Generated.Orgs.Item.Invoices.PreviewBundleLines.PreviewBundleLinesPostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O260, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Invoices.PreviewBundleLines.PreviewBundleLinesRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O261, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Invoices.PreviewBundleLines.PreviewBundleLinesRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Book Invoice
@@ -3827,7 +3847,7 @@ public sealed partial class InvoicesResource
     /// Books an invoice, transitioning it from draft to final state. With force: true, users with invoicing:correct may book offer-only extend-occupation lines. With ledgerBalanceOverride, users with invoicing:override-ledger-balance may take a customer's balance on a guarded ledger below zero; the motivation is recorded on the timeline.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.InvoiceWithItems> BookAsync(string id, global::Tillor.Generated.Orgs.Item.Invoices.Item.Book.BookPostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O261, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Invoices.Item.Book.BookRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O262, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Invoices.Item.Book.BookRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Get Invoice Navigation
@@ -3835,7 +3855,7 @@ public sealed partial class InvoicesResource
     /// Gets navigation information for an invoice.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Invoices.Item.Navigation.NavigationGetResponse> GetNavigationAsync(string id, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O262, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Invoices.Item.Navigation.NavigationRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O263, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Invoices.Item.Navigation.NavigationRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Print Invoice PDF
@@ -3843,7 +3863,7 @@ public sealed partial class InvoicesResource
     /// Prints an invoice PDF.
     /// </summary>
     public async Task<Stream> PrintPdfAsync(string id, global::Tillor.Generated.Orgs.Item.Invoices.Item.PrintPdf.PrintPdfPostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O263, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Invoices.Item.PrintPdf.PrintPdfRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O264, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Invoices.Item.PrintPdf.PrintPdfRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Get Invoice Payment Information
@@ -3851,7 +3871,7 @@ public sealed partial class InvoicesResource
     /// Gets payment information for an invoice.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Invoices.Item.PaymentInfo.PaymentInfoGetResponse> GetPaymentInformationAsync(string id, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O264, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Invoices.Item.PaymentInfo.PaymentInfoRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O265, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Invoices.Item.PaymentInfo.PaymentInfoRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Send New Invoice Notification
@@ -3859,7 +3879,7 @@ public sealed partial class InvoicesResource
     /// Manually sends a new invoice notification for the specified invoice.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Invoices.Item.SendNotification.SendNotificationPostResponse> SendNotificationAsync(string id, global::Tillor.Generated.Orgs.Item.Invoices.Item.SendNotification.SendNotificationPostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O265, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Invoices.Item.SendNotification.SendNotificationRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O266, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Invoices.Item.SendNotification.SendNotificationRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Send Invoice Reminder Notification
@@ -3867,7 +3887,7 @@ public sealed partial class InvoicesResource
     /// Manually sends a reminder notification for the specified invoice.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Invoices.Item.SendReminder.SendReminderPostResponse> SendReminderAsync(string id, global::Tillor.Generated.Orgs.Item.Invoices.Item.SendReminder.SendReminderPostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O266, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Invoices.Item.SendReminder.SendReminderRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O267, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Invoices.Item.SendReminder.SendReminderRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Copy Invoice
@@ -3875,7 +3895,7 @@ public sealed partial class InvoicesResource
     /// Creates a new draft invoice with the same items as the source invoice.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.InvoiceWithItems> CopyAsync(string id, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O267, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Invoices.Item.Copy.CopyRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O268, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Invoices.Item.Copy.CopyRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Reverse Invoice
@@ -3883,7 +3903,7 @@ public sealed partial class InvoicesResource
     /// Creates a new draft invoice with reversed type (credit note becomes invoice, invoice becomes credit note) and negated amounts.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.InvoiceWithItems> ReverseAsync(string id, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O268, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Invoices.Item.Reverse.ReverseRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O269, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Invoices.Item.Reverse.ReverseRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Recalculate Invoice
@@ -3891,7 +3911,7 @@ public sealed partial class InvoicesResource
     /// Recalculates all amounts for an invoice including subtotal, tax, total, amount paid, and outstanding amount. Also updates payment status.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.InvoiceWithItemsAndPayments> RecalculateAsync(string id, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O269, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Invoices.Item.Recalculate.RecalculateRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O270, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Invoices.Item.Recalculate.RecalculateRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Revert Invoice to Draft
@@ -3899,7 +3919,7 @@ public sealed partial class InvoicesResource
     /// Reverts a booked invoice to DRAFT state, preserving the original displayId for rebooking. By default, only if no notifications have been sent, not on Peppol, and within one week. With force: true, super admins may bypass those rules. With ledgerBalanceOverride, users with invoicing:override-ledger-balance may take a customer's balance on a guarded ledger below zero; the motivation is recorded on the timeline.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.Invoice> RevertToDraftAsync(string id, global::Tillor.Generated.Orgs.Item.Invoices.Item.RevertToDraft.RevertToDraftPostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O270, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Invoices.Item.RevertToDraft.RevertToDraftRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O271, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Invoices.Item.RevertToDraft.RevertToDraftRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Restore Invoice Version
@@ -3907,7 +3927,7 @@ public sealed partial class InvoicesResource
     /// Restores the invoice lines and product actions captured on an earlier revert-to-draft event. If the invoice is currently booked it is reverted to draft first (with force: true, super admins may bypass the revert window).
     /// </summary>
     public async Task<global::Tillor.Generated.Models.InvoiceWithItemsAndPayments> RestoreVersionAsync(string id, global::Tillor.Generated.Orgs.Item.Invoices.Item.RestoreVersion.RestoreVersionPostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O271, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Invoices.Item.RestoreVersion.RestoreVersionRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O272, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Invoices.Item.RestoreVersion.RestoreVersionRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Move Invoice to Another Customer
@@ -3915,7 +3935,7 @@ public sealed partial class InvoicesResource
     /// Relocates an invoice to a different customer: updates the invoice, linked payments, meter consumption batches linked to the invoice, and invoice comments that referred to the previous customer. For booked invoices, queues a job to export the invoice to the installed accounting integration. Blocked when a Peppol document id is set.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Invoices.Item.MoveToCustomer.MoveToCustomerPostResponse> MoveToCustomerAsync(string id, global::Tillor.Generated.Orgs.Item.Invoices.Item.MoveToCustomer.MoveToCustomerPostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O272, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Invoices.Item.MoveToCustomer.MoveToCustomerRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O273, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Invoices.Item.MoveToCustomer.MoveToCustomerRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Export Invoice to Accounting
@@ -3923,7 +3943,7 @@ public sealed partial class InvoicesResource
     /// Exports a booked invoice to the organization's installed accounting integration.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Invoices.Item.ExportToAccounting.ExportToAccountingPostResponse> ExportToAccountingAsync(string id, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O273, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Invoices.Item.ExportToAccounting.ExportToAccountingRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O274, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Invoices.Item.ExportToAccounting.ExportToAccountingRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Send Invoice PDF to iPad
@@ -3931,7 +3951,7 @@ public sealed partial class InvoicesResource
     /// Sends the invoice PDF to iPad devices via realtime event.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Invoices.Item.SendPdfToIpad.SendPdfToIpadPostResponse> SendPdfToIpadAsync(string id, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O274, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Invoices.Item.SendPdfToIpad.SendPdfToIpadRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O275, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Invoices.Item.SendPdfToIpad.SendPdfToIpadRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Send Invoice over Peppol
@@ -3939,7 +3959,7 @@ public sealed partial class InvoicesResource
     /// Manually sends a booked invoice over Peppol after confirming eligibility (booked, not yet sent, customer has a Peppol recipient id). Recovers invoices whose automatic send on booking did not go out.
     /// </summary>
     public async Task<Stream> SendOverPeppolAsync(string id, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O275, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Invoices.Item.SendOverPeppol.SendOverPeppolRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O276, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Invoices.Item.SendOverPeppol.SendOverPeppolRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// List Terminal Payments
@@ -3947,15 +3967,15 @@ public sealed partial class InvoicesResource
     /// Lists all terminal payments for an invoice.
     /// </summary>
     public async Task<List<global::Tillor.Generated.Models.Payment>> ListPaymentsAsync(string invoiceId, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O276, new[] { invoiceId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Invoices.Item.TerminalPayments.TerminalPaymentsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O277, new[] { invoiceId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Invoices.Item.TerminalPayments.TerminalPaymentsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Create Payment Link
     ///
-    /// Creates a payment link for an invoice.
+    /// Returns the link to the invoice's payment page, where the customer picks a method in Tillor's checkout. Pass amount for a part payment; without it the link asks for the whole open balance. Pass method to skip the checkout: the payment is created at once and the link goes straight to the payment provider for that method.
     /// </summary>
     public async Task<string> CreatePaymentLinkAsync(string invoiceId, global::Tillor.Generated.Orgs.Item.Invoices.Item.PaymentLink.PaymentLinkPostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O277, new[] { invoiceId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Invoices.Item.PaymentLink.PaymentLinkRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O278, new[] { invoiceId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Invoices.Item.PaymentLink.PaymentLinkRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The invoiceItems resource.</summary>
@@ -3971,7 +3991,7 @@ public sealed partial class InvoiceItemsResource
     /// Lists invoice line items with pagination, sorting, and filters. Optional `search` matches line description, invoice display id, product name, and numeric quantity or amounts. Default sort follows display sequence.
     /// </summary>
     public Task<Page<global::Tillor.Generated.Models.InvoiceItemWithRelations>> PageAsync(global::Tillor.Queries.InvoiceItemsListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.InvoiceItems.InvoiceItemsRequestBuilder, global::Tillor.Generated.Orgs.Item.InvoiceItems.InvoiceItemsRequestBuilder.InvoiceItemsRequestBuilderGetQueryParameters, global::Tillor.Queries.InvoiceItemsListQuery, global::Tillor.Generated.Orgs.Item.InvoiceItems.InvoiceItemsGetResponse, global::Tillor.Generated.Models.InvoiceItemWithRelations>(Ops.O278, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.InvoiceItems.InvoiceItemsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.InvoiceItems.InvoiceItemsRequestBuilder, global::Tillor.Generated.Orgs.Item.InvoiceItems.InvoiceItemsRequestBuilder.InvoiceItemsRequestBuilderGetQueryParameters, global::Tillor.Queries.InvoiceItemsListQuery, global::Tillor.Generated.Orgs.Item.InvoiceItems.InvoiceItemsGetResponse, global::Tillor.Generated.Models.InvoiceItemWithRelations>(Ops.O279, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.InvoiceItems.InvoiceItemsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 
     /// <summary>
     /// List Invoice Items
@@ -3979,7 +3999,7 @@ public sealed partial class InvoiceItemsResource
     /// Lists invoice line items with pagination, sorting, and filters. Optional `search` matches line description, invoice display id, product name, and numeric quantity or amounts. Default sort follows display sequence.
     /// </summary>
     public IAsyncEnumerable<global::Tillor.Generated.Models.InvoiceItemWithRelations> IterateAsync(global::Tillor.Queries.InvoiceItemsListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.InvoiceItems.InvoiceItemsRequestBuilder, global::Tillor.Generated.Orgs.Item.InvoiceItems.InvoiceItemsRequestBuilder.InvoiceItemsRequestBuilderGetQueryParameters, global::Tillor.Queries.InvoiceItemsListQuery, global::Tillor.Generated.Orgs.Item.InvoiceItems.InvoiceItemsGetResponse, global::Tillor.Generated.Models.InvoiceItemWithRelations>(Ops.O278, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.InvoiceItems.InvoiceItemsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.InvoiceItems.InvoiceItemsRequestBuilder, global::Tillor.Generated.Orgs.Item.InvoiceItems.InvoiceItemsRequestBuilder.InvoiceItemsRequestBuilderGetQueryParameters, global::Tillor.Queries.InvoiceItemsListQuery, global::Tillor.Generated.Orgs.Item.InvoiceItems.InvoiceItemsGetResponse, global::Tillor.Generated.Models.InvoiceItemWithRelations>(Ops.O279, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.InvoiceItems.InvoiceItemsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 
     /// <summary>
     /// Get Invoice Item
@@ -3987,7 +4007,7 @@ public sealed partial class InvoiceItemsResource
     /// Returns a single invoice line item by ID. Optional includes: invoice, product.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.InvoiceItemWithRelations> GetAsync(string id, global::Tillor.Queries.InvoiceItemsGetQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O279, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.InvoiceItems.Item.InvoiceItemsItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.InvoiceItems.Item.InvoiceItemsItemRequestBuilder.InvoiceItemsItemRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O280, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.InvoiceItems.Item.InvoiceItemsItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.InvoiceItems.Item.InvoiceItemsItemRequestBuilder.InvoiceItemsItemRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The ledgerOpeningBalances resource.</summary>
@@ -4003,7 +4023,7 @@ public sealed partial class LedgerOpeningBalancesResource
     /// Removes an opening balance. Refused (409, `INVOICE_LEDGER_BALANCE_EXCEEDED`) when the customer's guarded ledger would go below zero, for example when the deposit was refunded since. With `ledgerBalanceOverride`, users with invoicing:override-ledger-balance may take a guarded ledger below zero; the motivation and the violations are recorded on the customer's timeline.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.CustomerLedgerOpeningBalance> DeleteAsync(string id, global::Tillor.Generated.Orgs.Item.LedgerOpeningBalances.Item.LedgerOpeningBalancesDeleteRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O280, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.LedgerOpeningBalances.Item.LedgerOpeningBalancesItemRequestBuilder(p, a), (b, c, ct) => b.DeleteAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O281, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.LedgerOpeningBalances.Item.LedgerOpeningBalancesItemRequestBuilder(p, a), (b, c, ct) => b.DeleteAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Update Ledger Opening Balance
@@ -4011,7 +4031,7 @@ public sealed partial class LedgerOpeningBalancesResource
     /// Changes an opening balance. Lowering it below what the customer's guarded ledger still holds is refused (409, `INVOICE_LEDGER_BALANCE_EXCEEDED`). With `ledgerBalanceOverride`, users with invoicing:override-ledger-balance may take a guarded ledger below zero; the motivation and the violations are recorded on the customer's timeline.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.CustomerLedgerOpeningBalance> UpdateAsync(string id, global::Tillor.Generated.Orgs.Item.LedgerOpeningBalances.Item.LedgerOpeningBalancesPatchRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O281, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.LedgerOpeningBalances.Item.LedgerOpeningBalancesItemRequestBuilder(p, a), (b, c, ct) => b.PatchAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O282, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.LedgerOpeningBalances.Item.LedgerOpeningBalancesItemRequestBuilder(p, a), (b, c, ct) => b.PatchAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Preview Ledger Opening Balance Import
@@ -4019,7 +4039,7 @@ public sealed partial class LedgerOpeningBalancesResource
     /// Matches each row to a customer (Tillor customer number or id) and an existing opening balance (same ledger and reference), without writing anything. Returns the status per row and the total per ledger.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.LedgerOpeningBalances.Import.Preview.PreviewPostResponse> PreviewImportAsync(global::Tillor.Generated.Orgs.Item.LedgerOpeningBalances.Import.Preview.PreviewPostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O282, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.LedgerOpeningBalances.Import.Preview.PreviewRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O283, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.LedgerOpeningBalances.Import.Preview.PreviewRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Import Ledger Opening Balances
@@ -4027,7 +4047,7 @@ public sealed partial class LedgerOpeningBalancesResource
     /// Creates opening balances and updates the ones whose reference already exists; rows without a matching customer or repeated in the file are skipped. Refused as a whole (409, `INVOICE_LEDGER_BALANCE_EXCEEDED`) when a row would take a guarded ledger below zero. With `ledgerBalanceOverride`, users with invoicing:override-ledger-balance may take a guarded ledger below zero; the motivation and the violations are recorded on the customer's timeline.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.LedgerOpeningBalances.Import.ImportPostResponse> ImportAsync(global::Tillor.Generated.Orgs.Item.LedgerOpeningBalances.Import.ImportPostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O283, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.LedgerOpeningBalances.Import.ImportRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O284, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.LedgerOpeningBalances.Import.ImportRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The peppol resource.</summary>
@@ -4043,7 +4063,7 @@ public sealed partial class PeppolResource
     /// Search Peppol recipients. Backend uses PEPPOL_DIRECTORY_PROVIDER (recommand | eu): Recommand search-peppol-directory API or official EU directory.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.PeppolDirectoryResponse> LookupDirectoryAsync(global::Tillor.Generated.Orgs.Item.Peppol.DirectoryNamespace.Lookup.LookupPostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O284, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Peppol.DirectoryNamespace.Lookup.LookupRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O285, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Peppol.DirectoryNamespace.Lookup.LookupRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Lookup Peppol Directory by Customer
@@ -4051,7 +4071,7 @@ public sealed partial class PeppolResource
     /// Directory lookup by customer VAT (sanitized; FR VAT check digits stripped to SIREN). Provider is selected via PEPPOL_DIRECTORY_PROVIDER.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.PeppolDirectoryResponse> LookupDirectoryByCustomerAsync(global::Tillor.Queries.PeppolLookupDirectoryByCustomerQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O285, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Peppol.DirectoryNamespace.Lookup.Customer.CustomerRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.Peppol.DirectoryNamespace.Lookup.Customer.CustomerRequestBuilder.CustomerRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O286, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Peppol.DirectoryNamespace.Lookup.Customer.CustomerRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.Peppol.DirectoryNamespace.Lookup.Customer.CustomerRequestBuilder.CustomerRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The meters resource.</summary>
@@ -4070,7 +4090,7 @@ public sealed partial class MetersResource
     /// Lists meters with pagination, filtering, and sorting. Supports filtering by type, provider, terrain, and search. Can include relations like terrain (with nested occupations and customer), lastReading, alarms, and metadata. Use 'customer' or 'occupation' in include to fetch nested data through terrain.
     /// </summary>
     public Task<Page<global::Tillor.Generated.Orgs.Item.Meters.MetersGetResponse_items>> PageAsync(global::Tillor.Queries.MetersListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.Meters.MetersRequestBuilder, global::Tillor.Generated.Orgs.Item.Meters.MetersRequestBuilder.MetersRequestBuilderGetQueryParameters, global::Tillor.Queries.MetersListQuery, global::Tillor.Generated.Orgs.Item.Meters.MetersGetResponse, global::Tillor.Generated.Orgs.Item.Meters.MetersGetResponse_items>(Ops.O286, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Meters.MetersRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.Meters.MetersRequestBuilder, global::Tillor.Generated.Orgs.Item.Meters.MetersRequestBuilder.MetersRequestBuilderGetQueryParameters, global::Tillor.Queries.MetersListQuery, global::Tillor.Generated.Orgs.Item.Meters.MetersGetResponse, global::Tillor.Generated.Orgs.Item.Meters.MetersGetResponse_items>(Ops.O287, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Meters.MetersRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 
     /// <summary>
     /// List Meters
@@ -4078,7 +4098,7 @@ public sealed partial class MetersResource
     /// Lists meters with pagination, filtering, and sorting. Supports filtering by type, provider, terrain, and search. Can include relations like terrain (with nested occupations and customer), lastReading, alarms, and metadata. Use 'customer' or 'occupation' in include to fetch nested data through terrain.
     /// </summary>
     public IAsyncEnumerable<global::Tillor.Generated.Orgs.Item.Meters.MetersGetResponse_items> IterateAsync(global::Tillor.Queries.MetersListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.Meters.MetersRequestBuilder, global::Tillor.Generated.Orgs.Item.Meters.MetersRequestBuilder.MetersRequestBuilderGetQueryParameters, global::Tillor.Queries.MetersListQuery, global::Tillor.Generated.Orgs.Item.Meters.MetersGetResponse, global::Tillor.Generated.Orgs.Item.Meters.MetersGetResponse_items>(Ops.O286, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Meters.MetersRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.Meters.MetersRequestBuilder, global::Tillor.Generated.Orgs.Item.Meters.MetersRequestBuilder.MetersRequestBuilderGetQueryParameters, global::Tillor.Queries.MetersListQuery, global::Tillor.Generated.Orgs.Item.Meters.MetersGetResponse, global::Tillor.Generated.Orgs.Item.Meters.MetersGetResponse_items>(Ops.O287, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Meters.MetersRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 
     /// <summary>
     /// Create Meter
@@ -4086,7 +4106,7 @@ public sealed partial class MetersResource
     /// Creates a new meter with the provided data.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.Meter> CreateAsync(global::Tillor.Generated.Orgs.Item.Meters.MetersRequestBuilder.MetersPostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O287, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Meters.MetersRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O288, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Meters.MetersRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Get Meter
@@ -4094,7 +4114,7 @@ public sealed partial class MetersResource
     /// Gets a meter by its ID. Supports virtual fields: customer, occupation (same as list endpoint). Use include parameter to include relations like terrain, lastReading.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Meters.Item.WithMeterGetResponse> GetAsync(string meterId, global::Tillor.Queries.MetersGetQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O288, new[] { meterId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Meters.Item.WithMeterItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.Meters.Item.WithMeterItemRequestBuilder.WithMeterItemRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O289, new[] { meterId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Meters.Item.WithMeterItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.Meters.Item.WithMeterItemRequestBuilder.WithMeterItemRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Delete Meter
@@ -4102,7 +4122,7 @@ public sealed partial class MetersResource
     /// Deletes a meter.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Meters.Item.WithMeterDeleteResponse> DeleteAsync(string meterId, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O289, new[] { meterId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Meters.Item.WithMeterItemRequestBuilder(p, a), (b, c, ct) => b.DeleteAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O290, new[] { meterId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Meters.Item.WithMeterItemRequestBuilder(p, a), (b, c, ct) => b.DeleteAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Update Meter
@@ -4110,7 +4130,7 @@ public sealed partial class MetersResource
     /// Updates a meter with the provided data.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.Meter> UpdateAsync(string meterId, global::Tillor.Generated.Orgs.Item.Meters.Item.WithMeterPatchRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O290, new[] { meterId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Meters.Item.WithMeterItemRequestBuilder(p, a), (b, c, ct) => b.PatchAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O291, new[] { meterId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Meters.Item.WithMeterItemRequestBuilder(p, a), (b, c, ct) => b.PatchAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Get Meter Capabilities
@@ -4118,7 +4138,7 @@ public sealed partial class MetersResource
     /// Gets the capabilities for a meter.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Meters.Item.Capabilities.CapabilitiesGetResponse> GetCapabilitiesAsync(string meterId, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O291, new[] { meterId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Meters.Item.Capabilities.CapabilitiesRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O292, new[] { meterId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Meters.Item.Capabilities.CapabilitiesRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// List External Meters
@@ -4126,7 +4146,7 @@ public sealed partial class MetersResource
     /// Lists external meters from a specific provider.
     /// </summary>
     public async Task<List<global::Tillor.Generated.Orgs.Item.Meters.External.External>> ListExternalAsync(global::Tillor.Queries.MetersListExternalQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O292, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Meters.External.ExternalRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.Meters.External.ExternalRequestBuilder.ExternalRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O293, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Meters.External.ExternalRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.Meters.External.ExternalRequestBuilder.ExternalRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Get External Meter Name
@@ -4134,7 +4154,7 @@ public sealed partial class MetersResource
     /// Gets the name of an external meter.
     /// </summary>
     public async Task<string> GetExternalNameAsync(string meterId, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O293, new[] { meterId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Meters.Item.ExternalName.ExternalNameRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O294, new[] { meterId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Meters.Item.ExternalName.ExternalNameRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Synchronize Meter
@@ -4142,7 +4162,7 @@ public sealed partial class MetersResource
     /// Synchronizes a meter with its external provider. With `requestDevice: true` the provider asks the device for a fresh reading (iCY), which can take up to a minute.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.Meter> SyncAsync(string meterId, global::Tillor.Generated.Orgs.Item.Meters.Item.Sync.SyncPostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O294, new[] { meterId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Meters.Item.Sync.SyncRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O295, new[] { meterId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Meters.Item.Sync.SyncRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Export Meters
@@ -4150,7 +4170,7 @@ public sealed partial class MetersResource
     /// Generates an XLSX export of meters grouped by provider with provider-specific sheets.
     /// </summary>
     public async Task<Stream> ExportAsync(RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O295, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Meters.Export.ExportRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O296, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Meters.Export.ExportRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Import Meters
@@ -4158,7 +4178,7 @@ public sealed partial class MetersResource
     /// Imports meter data from an XLSX file and upserts changes. Creates new meters or updates existing ones based on ID (primary) or name+provider (fallback). Only requires name, type, and provider columns. Optional: serial, terrainName, meterCabinetName.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.ImportMeters> ImportAsync(MultipartInput body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O296, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Meters.Import.ImportRequestBuilder(p, a), (b, c, ct) => b.PostAsync(ClientContext.Multipart(body), c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O297, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Meters.Import.ImportRequestBuilder(p, a), (b, c, ct) => b.PostAsync(ClientContext.Multipart(body), c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Set Switch State
@@ -4166,7 +4186,7 @@ public sealed partial class MetersResource
     /// Sets the switch state of a meter.
     /// </summary>
     public async Task<bool?> SetSwitchStateAsync(string meterId, global::Tillor.Generated.Orgs.Item.Meters.Item.Switch.SwitchPutRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O297, new[] { meterId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Meters.Item.Switch.SwitchRequestBuilder(p, a), (b, c, ct) => b.PutAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false));
+        => (await _ctx.SendAsync(Ops.O298, new[] { meterId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Meters.Item.Switch.SwitchRequestBuilder(p, a), (b, c, ct) => b.PutAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false));
 
     /// <summary>
     /// List amperage options
@@ -4174,7 +4194,7 @@ public sealed partial class MetersResource
     /// Lists the amperage steps configured for this organization's iCY branch.
     /// </summary>
     public async Task<List<double?>> ListAmperageOptionsAsync(RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O298, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Meters.AmperageOptions.AmperageOptionsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O299, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Meters.AmperageOptions.AmperageOptionsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Set Current Amperage
@@ -4182,7 +4202,7 @@ public sealed partial class MetersResource
     /// Sets the current amperage of a meter.
     /// </summary>
     public async Task<bool?> SetCurrentAmperageAsync(string meterId, global::Tillor.Generated.Orgs.Item.Meters.Item.Amperage.AmperagePutRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O299, new[] { meterId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Meters.Item.Amperage.AmperageRequestBuilder(p, a), (b, c, ct) => b.PutAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false));
+        => (await _ctx.SendAsync(Ops.O300, new[] { meterId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Meters.Item.Amperage.AmperageRequestBuilder(p, a), (b, c, ct) => b.PutAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false));
 
     /// <summary>
     /// Assign Meter
@@ -4190,7 +4210,7 @@ public sealed partial class MetersResource
     /// Assigns a meter to a terrain.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.Meter> AssignToTerrainAsync(string meterId, string terrainId, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O300, new[] { meterId, terrainId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Meters.Item.Assign.Item.WithTerrainItemRequestBuilder(p, a), (b, c, ct) => b.PutAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O301, new[] { meterId, terrainId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Meters.Item.Assign.Item.WithTerrainItemRequestBuilder(p, a), (b, c, ct) => b.PutAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Unassign Meter
@@ -4198,7 +4218,7 @@ public sealed partial class MetersResource
     /// Unassigns a meter from its terrain.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.Meter> UnassignAsync(string meterId, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O301, new[] { meterId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Meters.Item.Unassign.UnassignRequestBuilder(p, a), (b, c, ct) => b.PutAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O302, new[] { meterId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Meters.Item.Unassign.UnassignRequestBuilder(p, a), (b, c, ct) => b.PutAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Clear Alarms
@@ -4206,7 +4226,7 @@ public sealed partial class MetersResource
     /// Clears all alarms for a meter.
     /// </summary>
     public async Task<Stream> ClearAlarmsAsync(string meterId, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O302, new[] { meterId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Meters.Item.Alarms.Clear.ClearRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O303, new[] { meterId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Meters.Item.Alarms.Clear.ClearRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Reset Amperage Warning Count
@@ -4214,7 +4234,7 @@ public sealed partial class MetersResource
     /// Resets the amperage warning notification count for a meter.
     /// </summary>
     public async Task<bool?> ResetAmperageWarningsAsync(string meterId, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O303, new[] { meterId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Meters.Item.AmperageWarnings.Reset.ResetRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false));
+        => (await _ctx.SendAsync(Ops.O304, new[] { meterId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Meters.Item.AmperageWarnings.Reset.ResetRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false));
 
     /// <summary>
     /// Get Meter Consumption Trends
@@ -4222,7 +4242,7 @@ public sealed partial class MetersResource
     /// Returns per-day (and, with granularity=hour, per-hour) consumption derived from this meter's readings, plus weekly totals, a trailing baseline, and an elevated-usage signal.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Meters.Item.ConsumptionTrends.ConsumptionTrendsGetResponse> GetConsumptionTrendsAsync(string meterId, global::Tillor.Queries.MetersGetConsumptionTrendsQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O304, new[] { meterId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Meters.Item.ConsumptionTrends.ConsumptionTrendsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.Meters.Item.ConsumptionTrends.ConsumptionTrendsRequestBuilder.ConsumptionTrendsRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O305, new[] { meterId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Meters.Item.ConsumptionTrends.ConsumptionTrendsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.Meters.Item.ConsumptionTrends.ConsumptionTrendsRequestBuilder.ConsumptionTrendsRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Get Park Consumption Trends
@@ -4230,7 +4250,7 @@ public sealed partial class MetersResource
     /// Returns park-wide consumption trends grouped per meter type, derived from meter readings, optionally narrowed by meter type and provider.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Meters.ConsumptionTrends.ConsumptionTrendsGetResponse> GetParkConsumptionTrendsAsync(global::Tillor.Queries.MetersGetParkConsumptionTrendsQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O305, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Meters.ConsumptionTrends.ConsumptionTrendsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.Meters.ConsumptionTrends.ConsumptionTrendsRequestBuilder.ConsumptionTrendsRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O306, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Meters.ConsumptionTrends.ConsumptionTrendsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.Meters.ConsumptionTrends.ConsumptionTrendsRequestBuilder.ConsumptionTrendsRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Get Meter Batches
@@ -4238,7 +4258,7 @@ public sealed partial class MetersResource
     /// Gets all consumption batches for a meter across all customers.
     /// </summary>
     public async Task<List<global::Tillor.Generated.Orgs.Item.Meters.Item.Batches.Batches>> ListBatchesAsync(string meterId, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O306, new[] { meterId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Meters.Item.Batches.BatchesRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O307, new[] { meterId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Meters.Item.Batches.BatchesRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The readings resource.</summary>
@@ -4254,7 +4274,7 @@ public sealed partial class MetersReadingsResource
     /// Gets readings for a meter within an optional date range.
     /// </summary>
     public async Task<List<global::Tillor.Generated.Orgs.Item.Meters.Item.Readings.Readings>> ListAsync(string meterId, global::Tillor.Queries.MetersReadingsListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O307, new[] { meterId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Meters.Item.Readings.ReadingsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.Meters.Item.Readings.ReadingsRequestBuilder.ReadingsRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O308, new[] { meterId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Meters.Item.Readings.ReadingsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.Meters.Item.Readings.ReadingsRequestBuilder.ReadingsRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Add Meter Readings
@@ -4262,7 +4282,7 @@ public sealed partial class MetersReadingsResource
     /// Adds readings for a meter.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.MeterWithLastReading> CreateAsync(string meterId, global::Tillor.Generated.Orgs.Item.Meters.Item.Readings.ReadingsPostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O308, new[] { meterId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Meters.Item.Readings.ReadingsRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O309, new[] { meterId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Meters.Item.Readings.ReadingsRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Delete Meter Reading
@@ -4270,7 +4290,7 @@ public sealed partial class MetersReadingsResource
     /// Deletes a reading for a meter.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.MeterReading> DeleteAsync(string id, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O309, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Meters.Readings.Item.ReadingsItemRequestBuilder(p, a), (b, c, ct) => b.DeleteAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O310, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Meters.Readings.Item.ReadingsItemRequestBuilder(p, a), (b, c, ct) => b.DeleteAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Get Last Meter Reading
@@ -4278,7 +4298,7 @@ public sealed partial class MetersReadingsResource
     /// Gets the last reading for a meter.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Meters.Item.Readings.Last.LastGetResponse> GetLastAsync(string meterId, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O310, new[] { meterId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Meters.Item.Readings.Last.LastRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O311, new[] { meterId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Meters.Item.Readings.Last.LastRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The integrationAlarms resource.</summary>
@@ -4294,7 +4314,7 @@ public sealed partial class IntegrationAlarmsResource
     /// Lists alarms raised by integrated systems, on a meter or on an ICY controller, with pagination, filtering, and sorting. Filter by meter, controller, resolution state, dates, and message. Optional search matches message, external ID, or meter name. Include `meter` or `icyController` for the device the alarm is on; exactly one of `meterId` and `icyControllerId` is set.
     /// </summary>
     public Task<Page<global::Tillor.Generated.Models.IntegrationAlarmWithIcyControllerAndMeter>> PageAsync(global::Tillor.Queries.IntegrationAlarmsListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.IntegrationAlarms.IntegrationAlarmsRequestBuilder, global::Tillor.Generated.Orgs.Item.IntegrationAlarms.IntegrationAlarmsRequestBuilder.IntegrationAlarmsRequestBuilderGetQueryParameters, global::Tillor.Queries.IntegrationAlarmsListQuery, global::Tillor.Generated.Orgs.Item.IntegrationAlarms.IntegrationAlarmsGetResponse, global::Tillor.Generated.Models.IntegrationAlarmWithIcyControllerAndMeter>(Ops.O311, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.IntegrationAlarms.IntegrationAlarmsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.IntegrationAlarms.IntegrationAlarmsRequestBuilder, global::Tillor.Generated.Orgs.Item.IntegrationAlarms.IntegrationAlarmsRequestBuilder.IntegrationAlarmsRequestBuilderGetQueryParameters, global::Tillor.Queries.IntegrationAlarmsListQuery, global::Tillor.Generated.Orgs.Item.IntegrationAlarms.IntegrationAlarmsGetResponse, global::Tillor.Generated.Models.IntegrationAlarmWithIcyControllerAndMeter>(Ops.O312, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.IntegrationAlarms.IntegrationAlarmsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 
     /// <summary>
     /// List Integration Alarms
@@ -4302,7 +4322,7 @@ public sealed partial class IntegrationAlarmsResource
     /// Lists alarms raised by integrated systems, on a meter or on an ICY controller, with pagination, filtering, and sorting. Filter by meter, controller, resolution state, dates, and message. Optional search matches message, external ID, or meter name. Include `meter` or `icyController` for the device the alarm is on; exactly one of `meterId` and `icyControllerId` is set.
     /// </summary>
     public IAsyncEnumerable<global::Tillor.Generated.Models.IntegrationAlarmWithIcyControllerAndMeter> IterateAsync(global::Tillor.Queries.IntegrationAlarmsListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.IntegrationAlarms.IntegrationAlarmsRequestBuilder, global::Tillor.Generated.Orgs.Item.IntegrationAlarms.IntegrationAlarmsRequestBuilder.IntegrationAlarmsRequestBuilderGetQueryParameters, global::Tillor.Queries.IntegrationAlarmsListQuery, global::Tillor.Generated.Orgs.Item.IntegrationAlarms.IntegrationAlarmsGetResponse, global::Tillor.Generated.Models.IntegrationAlarmWithIcyControllerAndMeter>(Ops.O311, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.IntegrationAlarms.IntegrationAlarmsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.IntegrationAlarms.IntegrationAlarmsRequestBuilder, global::Tillor.Generated.Orgs.Item.IntegrationAlarms.IntegrationAlarmsRequestBuilder.IntegrationAlarmsRequestBuilderGetQueryParameters, global::Tillor.Queries.IntegrationAlarmsListQuery, global::Tillor.Generated.Orgs.Item.IntegrationAlarms.IntegrationAlarmsGetResponse, global::Tillor.Generated.Models.IntegrationAlarmWithIcyControllerAndMeter>(Ops.O312, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.IntegrationAlarms.IntegrationAlarmsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 
     /// <summary>
     /// Get Integration Alarm
@@ -4310,7 +4330,7 @@ public sealed partial class IntegrationAlarmsResource
     /// Gets an alarm by ID. Use include to load the meter or the ICY controller the alarm is on.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.IntegrationAlarmWithIcyControllerAndMeter> GetAsync(string id, global::Tillor.Queries.IntegrationAlarmsGetQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O312, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.IntegrationAlarms.Item.IntegrationAlarmsItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.IntegrationAlarms.Item.IntegrationAlarmsItemRequestBuilder.IntegrationAlarmsItemRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O313, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.IntegrationAlarms.Item.IntegrationAlarmsItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.IntegrationAlarms.Item.IntegrationAlarmsItemRequestBuilder.IntegrationAlarmsItemRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The consumption resource.</summary>
@@ -4337,7 +4357,7 @@ public sealed partial class ConsumptionBatchesResource
     /// Marks a consumption batch as invoiced without creating an invoice.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Consumption.Batches.Item.MarkInvoiced.MarkInvoicedPostResponse> MarkInvoicedAsync(string batchId, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O313, new[] { batchId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Consumption.Batches.Item.MarkInvoiced.MarkInvoicedRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O314, new[] { batchId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Consumption.Batches.Item.MarkInvoiced.MarkInvoicedRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Mark Batch as Not Invoiced
@@ -4345,7 +4365,7 @@ public sealed partial class ConsumptionBatchesResource
     /// Marks a consumption batch as not invoiced. Only works for manually marked batches without an invoice.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Consumption.Batches.Item.MarkNotInvoiced.MarkNotInvoicedPostResponse> MarkNotInvoicedAsync(string batchId, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O314, new[] { batchId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Consumption.Batches.Item.MarkNotInvoiced.MarkNotInvoicedRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O315, new[] { batchId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Consumption.Batches.Item.MarkNotInvoiced.MarkNotInvoicedRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The occupations resource.</summary>
@@ -4361,7 +4381,7 @@ public sealed partial class OccupationsResource
     /// Lists occupations with pagination, filtering, sorting, and includes. Supports filtering by customer, terrain, reservation, and paidUntil date range.
     /// </summary>
     public Task<Page<global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items>> PageAsync(global::Tillor.Queries.OccupationsListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.Occupations.OccupationsRequestBuilder, global::Tillor.Generated.Orgs.Item.Occupations.OccupationsRequestBuilder.OccupationsRequestBuilderGetQueryParameters, global::Tillor.Queries.OccupationsListQuery, global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse, global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items>(Ops.O315, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Occupations.OccupationsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.Occupations.OccupationsRequestBuilder, global::Tillor.Generated.Orgs.Item.Occupations.OccupationsRequestBuilder.OccupationsRequestBuilderGetQueryParameters, global::Tillor.Queries.OccupationsListQuery, global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse, global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items>(Ops.O316, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Occupations.OccupationsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 
     /// <summary>
     /// List Occupations
@@ -4369,7 +4389,7 @@ public sealed partial class OccupationsResource
     /// Lists occupations with pagination, filtering, sorting, and includes. Supports filtering by customer, terrain, reservation, and paidUntil date range.
     /// </summary>
     public IAsyncEnumerable<global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items> IterateAsync(global::Tillor.Queries.OccupationsListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.Occupations.OccupationsRequestBuilder, global::Tillor.Generated.Orgs.Item.Occupations.OccupationsRequestBuilder.OccupationsRequestBuilderGetQueryParameters, global::Tillor.Queries.OccupationsListQuery, global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse, global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items>(Ops.O315, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Occupations.OccupationsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.Occupations.OccupationsRequestBuilder, global::Tillor.Generated.Orgs.Item.Occupations.OccupationsRequestBuilder.OccupationsRequestBuilderGetQueryParameters, global::Tillor.Queries.OccupationsListQuery, global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse, global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items>(Ops.O316, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Occupations.OccupationsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 
     /// <summary>
     /// Create Occupation
@@ -4377,7 +4397,7 @@ public sealed partial class OccupationsResource
     /// Creates a new occupation (optional description, paid until and invoiced until).
     /// </summary>
     public async Task<global::Tillor.Generated.Models.Occupation> CreateAsync(global::Tillor.Generated.Orgs.Item.Occupations.OccupationsPostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O316, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Occupations.OccupationsRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O317, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Occupations.OccupationsRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Get Occupation
@@ -4385,7 +4405,7 @@ public sealed partial class OccupationsResource
     /// Gets a single occupation by ID with optional includes.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsGetResponse> GetAsync(string id, global::Tillor.Queries.OccupationsGetQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O317, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsItemRequestBuilder.OccupationsItemRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O318, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsItemRequestBuilder.OccupationsItemRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Delete Occupation
@@ -4393,7 +4413,7 @@ public sealed partial class OccupationsResource
     /// Deletes an existing occupation.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.Occupation> DeleteAsync(string id, global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsDeleteRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O318, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsItemRequestBuilder(p, a), (b, c, ct) => b.DeleteAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O319, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsItemRequestBuilder(p, a), (b, c, ct) => b.DeleteAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Update Occupation
@@ -4401,7 +4421,7 @@ public sealed partial class OccupationsResource
     /// Updates an existing occupation (type, rent period, price, description, paid until, invoiced until).
     /// </summary>
     public async Task<global::Tillor.Generated.Models.Occupation> UpdateAsync(string id, global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsPatchRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O319, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsItemRequestBuilder(p, a), (b, c, ct) => b.PatchAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O320, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsItemRequestBuilder(p, a), (b, c, ct) => b.PatchAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Get Occupation by Terrain ID
@@ -4409,7 +4429,7 @@ public sealed partial class OccupationsResource
     /// Gets the occupation for a specific terrain, if it exists.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Occupations.Terrains.Item.WithTerrainGetResponse> GetByTerrainAsync(string terrainId, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O320, new[] { terrainId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Occupations.Terrains.Item.WithTerrainItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O321, new[] { terrainId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Occupations.Terrains.Item.WithTerrainItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Create Extend-Occupation Draft Invoices
@@ -4417,7 +4437,7 @@ public sealed partial class OccupationsResource
     /// Creates one draft invoice for the customer with the first Extend occupation period product (sorted by name) and one anchor line per occupation id (same order as the request). Invoice-bundle children are resolved server-side per anchor. When requested, appends billable meter consumption for all meters on those occupations' terrains to the same draft. All occupation ids must belong to the same customer.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Occupations.ExtendDraftInvoices.ExtendDraftInvoicesPostResponse> CreateExtendDraftInvoicesAsync(global::Tillor.Generated.Orgs.Item.Occupations.ExtendDraftInvoices.ExtendDraftInvoicesPostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O321, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Occupations.ExtendDraftInvoices.ExtendDraftInvoicesRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O322, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Occupations.ExtendDraftInvoices.ExtendDraftInvoicesRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The controllers resource.</summary>
@@ -4433,7 +4453,7 @@ public sealed partial class ControllersResource
     /// Lists controllers with pagination, filtering, and sorting.
     /// </summary>
     public Task<Page<global::Tillor.Generated.Models.ControllerWithRelations>> PageAsync(global::Tillor.Queries.ControllersListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.Controllers.ControllersRequestBuilder, global::Tillor.Generated.Orgs.Item.Controllers.ControllersRequestBuilder.ControllersRequestBuilderGetQueryParameters, global::Tillor.Queries.ControllersListQuery, global::Tillor.Generated.Orgs.Item.Controllers.ControllersGetResponse, global::Tillor.Generated.Models.ControllerWithRelations>(Ops.O322, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Controllers.ControllersRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.Controllers.ControllersRequestBuilder, global::Tillor.Generated.Orgs.Item.Controllers.ControllersRequestBuilder.ControllersRequestBuilderGetQueryParameters, global::Tillor.Queries.ControllersListQuery, global::Tillor.Generated.Orgs.Item.Controllers.ControllersGetResponse, global::Tillor.Generated.Models.ControllerWithRelations>(Ops.O323, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Controllers.ControllersRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 
     /// <summary>
     /// List Controllers
@@ -4441,7 +4461,7 @@ public sealed partial class ControllersResource
     /// Lists controllers with pagination, filtering, and sorting.
     /// </summary>
     public IAsyncEnumerable<global::Tillor.Generated.Models.ControllerWithRelations> IterateAsync(global::Tillor.Queries.ControllersListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.Controllers.ControllersRequestBuilder, global::Tillor.Generated.Orgs.Item.Controllers.ControllersRequestBuilder.ControllersRequestBuilderGetQueryParameters, global::Tillor.Queries.ControllersListQuery, global::Tillor.Generated.Orgs.Item.Controllers.ControllersGetResponse, global::Tillor.Generated.Models.ControllerWithRelations>(Ops.O322, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Controllers.ControllersRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.Controllers.ControllersRequestBuilder, global::Tillor.Generated.Orgs.Item.Controllers.ControllersRequestBuilder.ControllersRequestBuilderGetQueryParameters, global::Tillor.Queries.ControllersListQuery, global::Tillor.Generated.Orgs.Item.Controllers.ControllersGetResponse, global::Tillor.Generated.Models.ControllerWithRelations>(Ops.O323, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Controllers.ControllersRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 
     /// <summary>
     /// Get Controller
@@ -4449,7 +4469,7 @@ public sealed partial class ControllersResource
     /// Gets a controller by its ID. Use include parameter to include relations like controllerGroup, settings.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.ControllerWithRelations> GetAsync(string id, global::Tillor.Queries.ControllersGetQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O323, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersItemRequestBuilder.ControllersItemRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O324, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersItemRequestBuilder.ControllersItemRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Update Controller
@@ -4457,7 +4477,7 @@ public sealed partial class ControllersResource
     /// Updates a controller's properties. settings.targetVersion is only applied for super admins.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutResponse> UpdateAsync(string id, global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O324, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersItemRequestBuilder(p, a), (b, c, ct) => b.PutAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O325, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersItemRequestBuilder(p, a), (b, c, ct) => b.PutAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Delete Controller
@@ -4465,7 +4485,7 @@ public sealed partial class ControllersResource
     /// Deletes a controller. The controller can request adoption again to be re-added.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersDeleteResponse> DeleteAsync(string id, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O325, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersItemRequestBuilder(p, a), (b, c, ct) => b.DeleteAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O326, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersItemRequestBuilder(p, a), (b, c, ct) => b.DeleteAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The controllerGroups resource.</summary>
@@ -4481,7 +4501,7 @@ public sealed partial class ControllerGroupsResource
     /// Lists controller groups with pagination, filtering, and sorting.
     /// </summary>
     public Task<Page<global::Tillor.Generated.Models.ControllerGroupWithRelations>> PageAsync(global::Tillor.Queries.ControllerGroupsListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.ControllerGroups.ControllerGroupsRequestBuilder, global::Tillor.Generated.Orgs.Item.ControllerGroups.ControllerGroupsRequestBuilder.ControllerGroupsRequestBuilderGetQueryParameters, global::Tillor.Queries.ControllerGroupsListQuery, global::Tillor.Generated.Orgs.Item.ControllerGroups.ControllerGroupsGetResponse, global::Tillor.Generated.Models.ControllerGroupWithRelations>(Ops.O326, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.ControllerGroups.ControllerGroupsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.ControllerGroups.ControllerGroupsRequestBuilder, global::Tillor.Generated.Orgs.Item.ControllerGroups.ControllerGroupsRequestBuilder.ControllerGroupsRequestBuilderGetQueryParameters, global::Tillor.Queries.ControllerGroupsListQuery, global::Tillor.Generated.Orgs.Item.ControllerGroups.ControllerGroupsGetResponse, global::Tillor.Generated.Models.ControllerGroupWithRelations>(Ops.O327, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.ControllerGroups.ControllerGroupsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 
     /// <summary>
     /// List Controller Groups
@@ -4489,7 +4509,7 @@ public sealed partial class ControllerGroupsResource
     /// Lists controller groups with pagination, filtering, and sorting.
     /// </summary>
     public IAsyncEnumerable<global::Tillor.Generated.Models.ControllerGroupWithRelations> IterateAsync(global::Tillor.Queries.ControllerGroupsListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.ControllerGroups.ControllerGroupsRequestBuilder, global::Tillor.Generated.Orgs.Item.ControllerGroups.ControllerGroupsRequestBuilder.ControllerGroupsRequestBuilderGetQueryParameters, global::Tillor.Queries.ControllerGroupsListQuery, global::Tillor.Generated.Orgs.Item.ControllerGroups.ControllerGroupsGetResponse, global::Tillor.Generated.Models.ControllerGroupWithRelations>(Ops.O326, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.ControllerGroups.ControllerGroupsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.ControllerGroups.ControllerGroupsRequestBuilder, global::Tillor.Generated.Orgs.Item.ControllerGroups.ControllerGroupsRequestBuilder.ControllerGroupsRequestBuilderGetQueryParameters, global::Tillor.Queries.ControllerGroupsListQuery, global::Tillor.Generated.Orgs.Item.ControllerGroups.ControllerGroupsGetResponse, global::Tillor.Generated.Models.ControllerGroupWithRelations>(Ops.O327, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.ControllerGroups.ControllerGroupsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 
     /// <summary>
     /// Create Controller Group
@@ -4497,7 +4517,7 @@ public sealed partial class ControllerGroupsResource
     /// Creates a controller group used for NFC authorized-groups and controller assignment.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.ControllerGroups.ControllerGroupsPostResponse> CreateAsync(global::Tillor.Generated.Orgs.Item.ControllerGroups.ControllerGroupsPostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O327, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.ControllerGroups.ControllerGroupsRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O328, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.ControllerGroups.ControllerGroupsRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Get Controller Group
@@ -4505,7 +4525,7 @@ public sealed partial class ControllerGroupsResource
     /// Gets a controller group by its ID.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.ControllerGroupWithRelations> GetAsync(string id, global::Tillor.Queries.ControllerGroupsGetQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O328, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.ControllerGroups.Item.ControllerGroupsItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.ControllerGroups.Item.ControllerGroupsItemRequestBuilder.ControllerGroupsItemRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O329, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.ControllerGroups.Item.ControllerGroupsItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.ControllerGroups.Item.ControllerGroupsItemRequestBuilder.ControllerGroupsItemRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Delete Controller Group
@@ -4513,7 +4533,7 @@ public sealed partial class ControllerGroupsResource
     /// Deletes a controller group. Controllers in the group are unassigned, not deleted.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.ControllerGroups.Item.ControllerGroupsDeleteResponse> DeleteAsync(string id, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O329, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.ControllerGroups.Item.ControllerGroupsItemRequestBuilder(p, a), (b, c, ct) => b.DeleteAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O330, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.ControllerGroups.Item.ControllerGroupsItemRequestBuilder(p, a), (b, c, ct) => b.DeleteAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Update Controller Group
@@ -4521,7 +4541,7 @@ public sealed partial class ControllerGroupsResource
     /// Updates a controller group's name.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.ControllerGroups.Item.ControllerGroupsPatchResponse> UpdateAsync(string id, global::Tillor.Generated.Orgs.Item.ControllerGroups.Item.ControllerGroupsPatchRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O330, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.ControllerGroups.Item.ControllerGroupsItemRequestBuilder(p, a), (b, c, ct) => b.PatchAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O331, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.ControllerGroups.Item.ControllerGroupsItemRequestBuilder(p, a), (b, c, ct) => b.PatchAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The controllerTariffPlans resource.</summary>
@@ -4537,7 +4557,7 @@ public sealed partial class ControllerTariffPlansResource
     /// Lists the tariff plans that set what a start on a controller costs.
     /// </summary>
     public Task<Page<global::Tillor.Generated.Orgs.Item.ControllerTariffPlans.ControllerTariffPlansGetResponse_items>> PageAsync(global::Tillor.Queries.ControllerTariffPlansListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.ControllerTariffPlans.ControllerTariffPlansRequestBuilder, global::Tillor.Generated.Orgs.Item.ControllerTariffPlans.ControllerTariffPlansRequestBuilder.ControllerTariffPlansRequestBuilderGetQueryParameters, global::Tillor.Queries.ControllerTariffPlansListQuery, global::Tillor.Generated.Orgs.Item.ControllerTariffPlans.ControllerTariffPlansGetResponse, global::Tillor.Generated.Orgs.Item.ControllerTariffPlans.ControllerTariffPlansGetResponse_items>(Ops.O331, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.ControllerTariffPlans.ControllerTariffPlansRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.ControllerTariffPlans.ControllerTariffPlansRequestBuilder, global::Tillor.Generated.Orgs.Item.ControllerTariffPlans.ControllerTariffPlansRequestBuilder.ControllerTariffPlansRequestBuilderGetQueryParameters, global::Tillor.Queries.ControllerTariffPlansListQuery, global::Tillor.Generated.Orgs.Item.ControllerTariffPlans.ControllerTariffPlansGetResponse, global::Tillor.Generated.Orgs.Item.ControllerTariffPlans.ControllerTariffPlansGetResponse_items>(Ops.O332, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.ControllerTariffPlans.ControllerTariffPlansRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 
     /// <summary>
     /// List Controller Tariff Plans
@@ -4545,7 +4565,7 @@ public sealed partial class ControllerTariffPlansResource
     /// Lists the tariff plans that set what a start on a controller costs.
     /// </summary>
     public IAsyncEnumerable<global::Tillor.Generated.Orgs.Item.ControllerTariffPlans.ControllerTariffPlansGetResponse_items> IterateAsync(global::Tillor.Queries.ControllerTariffPlansListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.ControllerTariffPlans.ControllerTariffPlansRequestBuilder, global::Tillor.Generated.Orgs.Item.ControllerTariffPlans.ControllerTariffPlansRequestBuilder.ControllerTariffPlansRequestBuilderGetQueryParameters, global::Tillor.Queries.ControllerTariffPlansListQuery, global::Tillor.Generated.Orgs.Item.ControllerTariffPlans.ControllerTariffPlansGetResponse, global::Tillor.Generated.Orgs.Item.ControllerTariffPlans.ControllerTariffPlansGetResponse_items>(Ops.O331, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.ControllerTariffPlans.ControllerTariffPlansRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.ControllerTariffPlans.ControllerTariffPlansRequestBuilder, global::Tillor.Generated.Orgs.Item.ControllerTariffPlans.ControllerTariffPlansRequestBuilder.ControllerTariffPlansRequestBuilderGetQueryParameters, global::Tillor.Queries.ControllerTariffPlansListQuery, global::Tillor.Generated.Orgs.Item.ControllerTariffPlans.ControllerTariffPlansGetResponse, global::Tillor.Generated.Orgs.Item.ControllerTariffPlans.ControllerTariffPlansGetResponse_items>(Ops.O332, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.ControllerTariffPlans.ControllerTariffPlansRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 
     /// <summary>
     /// Create Controller Tariff Plan
@@ -4553,7 +4573,7 @@ public sealed partial class ControllerTariffPlansResource
     /// Creates a tariff plan with the price of one start.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.ControllerTariffPlans.ControllerTariffPlansPostResponse> CreateAsync(global::Tillor.Generated.Orgs.Item.ControllerTariffPlans.ControllerTariffPlansPostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O332, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.ControllerTariffPlans.ControllerTariffPlansRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O333, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.ControllerTariffPlans.ControllerTariffPlansRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Get Controller Tariff Plan
@@ -4561,7 +4581,7 @@ public sealed partial class ControllerTariffPlansResource
     /// Gets a controller tariff plan by its ID.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.ControllerTariffPlans.Item.ControllerTariffPlansGetResponse> GetAsync(string id, global::Tillor.Queries.ControllerTariffPlansGetQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O333, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.ControllerTariffPlans.Item.ControllerTariffPlansItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.ControllerTariffPlans.Item.ControllerTariffPlansItemRequestBuilder.ControllerTariffPlansItemRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O334, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.ControllerTariffPlans.Item.ControllerTariffPlansItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.ControllerTariffPlans.Item.ControllerTariffPlansItemRequestBuilder.ControllerTariffPlansItemRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Delete Controller Tariff Plan
@@ -4569,7 +4589,7 @@ public sealed partial class ControllerTariffPlansResource
     /// Deletes a tariff plan. Controllers on it lose their price and can no longer be paid for until they get another plan.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.ControllerTariffPlans.Item.ControllerTariffPlansDeleteResponse> DeleteAsync(string id, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O334, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.ControllerTariffPlans.Item.ControllerTariffPlansItemRequestBuilder(p, a), (b, c, ct) => b.DeleteAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O335, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.ControllerTariffPlans.Item.ControllerTariffPlansItemRequestBuilder(p, a), (b, c, ct) => b.DeleteAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Update Controller Tariff Plan
@@ -4577,7 +4597,7 @@ public sealed partial class ControllerTariffPlansResource
     /// Updates a tariff plan. Controllers on the plan are asked to fetch the new price.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.ControllerTariffPlans.Item.ControllerTariffPlansPatchResponse> UpdateAsync(string id, global::Tillor.Generated.Orgs.Item.ControllerTariffPlans.Item.ControllerTariffPlansPatchRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O335, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.ControllerTariffPlans.Item.ControllerTariffPlansItemRequestBuilder(p, a), (b, c, ct) => b.PatchAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O336, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.ControllerTariffPlans.Item.ControllerTariffPlansItemRequestBuilder(p, a), (b, c, ct) => b.PatchAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The controllerPaymentPoints resource.</summary>
@@ -4593,7 +4613,7 @@ public sealed partial class ControllerPaymentPointsResource
     /// Lists the payment points: places where a guest scans one QR code and picks a controller (a laundry room).
     /// </summary>
     public Task<Page<global::Tillor.Generated.Orgs.Item.ControllerPaymentPoints.ControllerPaymentPointsGetResponse_items>> PageAsync(global::Tillor.Queries.ControllerPaymentPointsListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.ControllerPaymentPoints.ControllerPaymentPointsRequestBuilder, global::Tillor.Generated.Orgs.Item.ControllerPaymentPoints.ControllerPaymentPointsRequestBuilder.ControllerPaymentPointsRequestBuilderGetQueryParameters, global::Tillor.Queries.ControllerPaymentPointsListQuery, global::Tillor.Generated.Orgs.Item.ControllerPaymentPoints.ControllerPaymentPointsGetResponse, global::Tillor.Generated.Orgs.Item.ControllerPaymentPoints.ControllerPaymentPointsGetResponse_items>(Ops.O336, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.ControllerPaymentPoints.ControllerPaymentPointsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.ControllerPaymentPoints.ControllerPaymentPointsRequestBuilder, global::Tillor.Generated.Orgs.Item.ControllerPaymentPoints.ControllerPaymentPointsRequestBuilder.ControllerPaymentPointsRequestBuilderGetQueryParameters, global::Tillor.Queries.ControllerPaymentPointsListQuery, global::Tillor.Generated.Orgs.Item.ControllerPaymentPoints.ControllerPaymentPointsGetResponse, global::Tillor.Generated.Orgs.Item.ControllerPaymentPoints.ControllerPaymentPointsGetResponse_items>(Ops.O337, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.ControllerPaymentPoints.ControllerPaymentPointsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 
     /// <summary>
     /// List Controller Payment Points
@@ -4601,7 +4621,7 @@ public sealed partial class ControllerPaymentPointsResource
     /// Lists the payment points: places where a guest scans one QR code and picks a controller (a laundry room).
     /// </summary>
     public IAsyncEnumerable<global::Tillor.Generated.Orgs.Item.ControllerPaymentPoints.ControllerPaymentPointsGetResponse_items> IterateAsync(global::Tillor.Queries.ControllerPaymentPointsListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.ControllerPaymentPoints.ControllerPaymentPointsRequestBuilder, global::Tillor.Generated.Orgs.Item.ControllerPaymentPoints.ControllerPaymentPointsRequestBuilder.ControllerPaymentPointsRequestBuilderGetQueryParameters, global::Tillor.Queries.ControllerPaymentPointsListQuery, global::Tillor.Generated.Orgs.Item.ControllerPaymentPoints.ControllerPaymentPointsGetResponse, global::Tillor.Generated.Orgs.Item.ControllerPaymentPoints.ControllerPaymentPointsGetResponse_items>(Ops.O336, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.ControllerPaymentPoints.ControllerPaymentPointsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.ControllerPaymentPoints.ControllerPaymentPointsRequestBuilder, global::Tillor.Generated.Orgs.Item.ControllerPaymentPoints.ControllerPaymentPointsRequestBuilder.ControllerPaymentPointsRequestBuilderGetQueryParameters, global::Tillor.Queries.ControllerPaymentPointsListQuery, global::Tillor.Generated.Orgs.Item.ControllerPaymentPoints.ControllerPaymentPointsGetResponse, global::Tillor.Generated.Orgs.Item.ControllerPaymentPoints.ControllerPaymentPointsGetResponse_items>(Ops.O337, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.ControllerPaymentPoints.ControllerPaymentPointsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 
     /// <summary>
     /// Create Controller Payment Point
@@ -4609,7 +4629,7 @@ public sealed partial class ControllerPaymentPointsResource
     /// Creates a payment point with the controllers a guest can pick from. A controller sits on one payment point at most.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.ControllerPaymentPoints.ControllerPaymentPointsPostResponse> CreateAsync(global::Tillor.Generated.Orgs.Item.ControllerPaymentPoints.ControllerPaymentPointsPostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O337, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.ControllerPaymentPoints.ControllerPaymentPointsRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O338, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.ControllerPaymentPoints.ControllerPaymentPointsRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Get Controller Payment Point
@@ -4617,7 +4637,7 @@ public sealed partial class ControllerPaymentPointsResource
     /// Gets a controller payment point by its ID.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.ControllerPaymentPoints.Item.ControllerPaymentPointsGetResponse> GetAsync(string id, global::Tillor.Queries.ControllerPaymentPointsGetQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O338, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.ControllerPaymentPoints.Item.ControllerPaymentPointsItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.ControllerPaymentPoints.Item.ControllerPaymentPointsItemRequestBuilder.ControllerPaymentPointsItemRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O339, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.ControllerPaymentPoints.Item.ControllerPaymentPointsItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.ControllerPaymentPoints.Item.ControllerPaymentPointsItemRequestBuilder.ControllerPaymentPointsItemRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Delete Controller Payment Point
@@ -4625,7 +4645,7 @@ public sealed partial class ControllerPaymentPointsResource
     /// Deletes a payment point. Its controllers keep working and keep their own QR code; the payment point's QR code stops working.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.ControllerPaymentPoints.Item.ControllerPaymentPointsDeleteResponse> DeleteAsync(string id, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O339, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.ControllerPaymentPoints.Item.ControllerPaymentPointsItemRequestBuilder(p, a), (b, c, ct) => b.DeleteAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O340, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.ControllerPaymentPoints.Item.ControllerPaymentPointsItemRequestBuilder(p, a), (b, c, ct) => b.DeleteAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Update Controller Payment Point
@@ -4633,7 +4653,7 @@ public sealed partial class ControllerPaymentPointsResource
     /// Updates a payment point's name and controllers. Its QR code and short link stay the same.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.ControllerPaymentPoints.Item.ControllerPaymentPointsPatchResponse> UpdateAsync(string id, global::Tillor.Generated.Orgs.Item.ControllerPaymentPoints.Item.ControllerPaymentPointsPatchRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O340, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.ControllerPaymentPoints.Item.ControllerPaymentPointsItemRequestBuilder(p, a), (b, c, ct) => b.PatchAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O341, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.ControllerPaymentPoints.Item.ControllerPaymentPointsItemRequestBuilder(p, a), (b, c, ct) => b.PatchAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The controllerStarts resource.</summary>
@@ -4649,7 +4669,7 @@ public sealed partial class ControllerStartsResource
     /// Lists the starts of machines and showers that charge per start, from QR payments and NFC tag taps, newest first. Without a status filter, checkouts nobody paid (UNPAID) are left out. `summary` counts started and failed starts and their revenue over the same period, controllers and sources. Starts of a deleted controller have `controller: null` and are left out when filtering on `controllerId` or `paymentPointId`.
     /// </summary>
     public Task<Page<global::Tillor.Generated.Orgs.Item.ControllerStarts.ControllerStartsGetResponse_items>> PageAsync(global::Tillor.Queries.ControllerStartsListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.ControllerStarts.ControllerStartsRequestBuilder, global::Tillor.Generated.Orgs.Item.ControllerStarts.ControllerStartsRequestBuilder.ControllerStartsRequestBuilderGetQueryParameters, global::Tillor.Queries.ControllerStartsListQuery, global::Tillor.Generated.Orgs.Item.ControllerStarts.ControllerStartsGetResponse, global::Tillor.Generated.Orgs.Item.ControllerStarts.ControllerStartsGetResponse_items>(Ops.O341, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.ControllerStarts.ControllerStartsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.ControllerStarts.ControllerStartsRequestBuilder, global::Tillor.Generated.Orgs.Item.ControllerStarts.ControllerStartsRequestBuilder.ControllerStartsRequestBuilderGetQueryParameters, global::Tillor.Queries.ControllerStartsListQuery, global::Tillor.Generated.Orgs.Item.ControllerStarts.ControllerStartsGetResponse, global::Tillor.Generated.Orgs.Item.ControllerStarts.ControllerStartsGetResponse_items>(Ops.O342, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.ControllerStarts.ControllerStartsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 
     /// <summary>
     /// List Controller Starts
@@ -4657,7 +4677,7 @@ public sealed partial class ControllerStartsResource
     /// Lists the starts of machines and showers that charge per start, from QR payments and NFC tag taps, newest first. Without a status filter, checkouts nobody paid (UNPAID) are left out. `summary` counts started and failed starts and their revenue over the same period, controllers and sources. Starts of a deleted controller have `controller: null` and are left out when filtering on `controllerId` or `paymentPointId`.
     /// </summary>
     public IAsyncEnumerable<global::Tillor.Generated.Orgs.Item.ControllerStarts.ControllerStartsGetResponse_items> IterateAsync(global::Tillor.Queries.ControllerStartsListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.ControllerStarts.ControllerStartsRequestBuilder, global::Tillor.Generated.Orgs.Item.ControllerStarts.ControllerStartsRequestBuilder.ControllerStartsRequestBuilderGetQueryParameters, global::Tillor.Queries.ControllerStartsListQuery, global::Tillor.Generated.Orgs.Item.ControllerStarts.ControllerStartsGetResponse, global::Tillor.Generated.Orgs.Item.ControllerStarts.ControllerStartsGetResponse_items>(Ops.O341, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.ControllerStarts.ControllerStartsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.ControllerStarts.ControllerStartsRequestBuilder, global::Tillor.Generated.Orgs.Item.ControllerStarts.ControllerStartsRequestBuilder.ControllerStartsRequestBuilderGetQueryParameters, global::Tillor.Queries.ControllerStartsListQuery, global::Tillor.Generated.Orgs.Item.ControllerStarts.ControllerStartsGetResponse, global::Tillor.Generated.Orgs.Item.ControllerStarts.ControllerStartsGetResponse_items>(Ops.O342, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.ControllerStarts.ControllerStartsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 }
 
 /// <summary>The controllerShortLinks resource.</summary>
@@ -4673,7 +4693,7 @@ public sealed partial class ControllerShortLinksResource
     /// Gets the permanent short link (/c/&lt;code&gt;) and its QR code (PNG, base64) of a controller or a payment point. The code never changes, also not when the controller's hardware is replaced.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.ControllerShortLinks.Item.Item.WithTargetGetResponse> GetAsync(string targetType, string targetId, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O342, new[] { targetType, targetId }, (a, p) => new global::Tillor.Generated.Orgs.Item.ControllerShortLinks.Item.Item.WithTargetItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O343, new[] { targetType, targetId }, (a, p) => new global::Tillor.Generated.Orgs.Item.ControllerShortLinks.Item.Item.WithTargetItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The products resource.</summary>
@@ -4689,7 +4709,7 @@ public sealed partial class ProductsResource
     /// Lists all products with optional filtering and sorting. Filter by configured side-effect type via `configuredActionType` (include `null` for products without actions).
     /// </summary>
     public Task<Page<global::Tillor.Generated.Models.ProductWithRelations>> PageAsync(global::Tillor.Queries.ProductsListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.Products.ProductsRequestBuilder, global::Tillor.Generated.Orgs.Item.Products.ProductsRequestBuilder.ProductsRequestBuilderGetQueryParameters, global::Tillor.Queries.ProductsListQuery, global::Tillor.Generated.Orgs.Item.Products.ProductsGetResponse, global::Tillor.Generated.Models.ProductWithRelations>(Ops.O343, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Products.ProductsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.Products.ProductsRequestBuilder, global::Tillor.Generated.Orgs.Item.Products.ProductsRequestBuilder.ProductsRequestBuilderGetQueryParameters, global::Tillor.Queries.ProductsListQuery, global::Tillor.Generated.Orgs.Item.Products.ProductsGetResponse, global::Tillor.Generated.Models.ProductWithRelations>(Ops.O344, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Products.ProductsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 
     /// <summary>
     /// List Products
@@ -4697,7 +4717,7 @@ public sealed partial class ProductsResource
     /// Lists all products with optional filtering and sorting. Filter by configured side-effect type via `configuredActionType` (include `null` for products without actions).
     /// </summary>
     public IAsyncEnumerable<global::Tillor.Generated.Models.ProductWithRelations> IterateAsync(global::Tillor.Queries.ProductsListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.Products.ProductsRequestBuilder, global::Tillor.Generated.Orgs.Item.Products.ProductsRequestBuilder.ProductsRequestBuilderGetQueryParameters, global::Tillor.Queries.ProductsListQuery, global::Tillor.Generated.Orgs.Item.Products.ProductsGetResponse, global::Tillor.Generated.Models.ProductWithRelations>(Ops.O343, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Products.ProductsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.Products.ProductsRequestBuilder, global::Tillor.Generated.Orgs.Item.Products.ProductsRequestBuilder.ProductsRequestBuilderGetQueryParameters, global::Tillor.Queries.ProductsListQuery, global::Tillor.Generated.Orgs.Item.Products.ProductsGetResponse, global::Tillor.Generated.Models.ProductWithRelations>(Ops.O344, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Products.ProductsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 
     /// <summary>
     /// Create Product
@@ -4705,7 +4725,7 @@ public sealed partial class ProductsResource
     /// Creates a new product.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.Product> CreateAsync(global::Tillor.Generated.Orgs.Item.Products.ProductsPostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O344, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Products.ProductsRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O345, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Products.ProductsRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Get Product
@@ -4713,7 +4733,7 @@ public sealed partial class ProductsResource
     /// Retrieves a product by its ID.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.ProductWithRelations> GetAsync(string id, global::Tillor.Queries.ProductsGetQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O345, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Products.Item.ItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.Products.Item.ItemRequestBuilder.ItemRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O346, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Products.Item.ItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.Products.Item.ItemRequestBuilder.ItemRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Update Product
@@ -4721,7 +4741,7 @@ public sealed partial class ProductsResource
     /// Updates an existing product.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.Product> UpdateAsync(string id, global::Tillor.Generated.Orgs.Item.Products.Item.PutRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O346, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Products.Item.ItemRequestBuilder(p, a), (b, c, ct) => b.PutAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O347, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Products.Item.ItemRequestBuilder(p, a), (b, c, ct) => b.PutAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Delete Product
@@ -4729,7 +4749,7 @@ public sealed partial class ProductsResource
     /// Deletes a product by its ID.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.Product> DeleteAsync(string id, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O347, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Products.Item.ItemRequestBuilder(p, a), (b, c, ct) => b.DeleteAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O348, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Products.Item.ItemRequestBuilder(p, a), (b, c, ct) => b.DeleteAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The productPriceChanges resource.</summary>
@@ -4745,7 +4765,7 @@ public sealed partial class ProductPriceChangesResource
     /// Lists the queued and applied price changes of a product, newest date first. `effectiveFrom` is a date in the organization's time zone; `appliedAt` is set once the price was copied onto the product.
     /// </summary>
     public async Task<List<global::Tillor.Generated.Models.ProductPriceChange>> ListAsync(string productId, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O348, new[] { productId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Products.Item.PriceChanges.PriceChangesRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O349, new[] { productId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Products.Item.PriceChanges.PriceChangesRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Queue Product Price Change
@@ -4753,7 +4773,7 @@ public sealed partial class ProductPriceChangesResource
     /// Queues a new price (including VAT) and optionally a new VAT rate for a product, starting on `effectiveFrom` (yyyy-MM-dd, organization time zone, today or later). Replaces a pending change on the same date; a change for today is applied immediately.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.ProductPriceChange> CreateAsync(string productId, global::Tillor.Generated.Orgs.Item.Products.Item.PriceChanges.PriceChangesPostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O349, new[] { productId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Products.Item.PriceChanges.PriceChangesRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O350, new[] { productId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Products.Item.PriceChanges.PriceChangesRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Delete Product Price Change
@@ -4761,7 +4781,7 @@ public sealed partial class ProductPriceChangesResource
     /// Removes a pending price change. Applied changes are history and cannot be deleted, except by a super admin with `force`.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.ProductPriceChange> DeleteAsync(string productId, string id, global::Tillor.Generated.Orgs.Item.Products.Item.PriceChanges.Item.PriceChangesDeleteRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O350, new[] { productId, id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Products.Item.PriceChanges.Item.PriceChangesItemRequestBuilder(p, a), (b, c, ct) => b.DeleteAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O351, new[] { productId, id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Products.Item.PriceChanges.Item.PriceChangesItemRequestBuilder(p, a), (b, c, ct) => b.DeleteAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The thermostats resource.</summary>
@@ -4777,7 +4797,7 @@ public sealed partial class ThermostatsResource
     /// Lists thermostats with their latest reported state and, in `pendingSettings`, the desired values the device has not confirmed yet.
     /// </summary>
     public Task<Page<global::Tillor.Generated.Models.ThermostatWithRelations>> PageAsync(global::Tillor.Queries.ThermostatsListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.Thermostats.ThermostatsRequestBuilder, global::Tillor.Generated.Orgs.Item.Thermostats.ThermostatsRequestBuilder.ThermostatsRequestBuilderGetQueryParameters, global::Tillor.Queries.ThermostatsListQuery, global::Tillor.Generated.Orgs.Item.Thermostats.ThermostatsGetResponse, global::Tillor.Generated.Models.ThermostatWithRelations>(Ops.O351, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Thermostats.ThermostatsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.Thermostats.ThermostatsRequestBuilder, global::Tillor.Generated.Orgs.Item.Thermostats.ThermostatsRequestBuilder.ThermostatsRequestBuilderGetQueryParameters, global::Tillor.Queries.ThermostatsListQuery, global::Tillor.Generated.Orgs.Item.Thermostats.ThermostatsGetResponse, global::Tillor.Generated.Models.ThermostatWithRelations>(Ops.O352, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Thermostats.ThermostatsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 
     /// <summary>
     /// List Thermostats
@@ -4785,7 +4805,7 @@ public sealed partial class ThermostatsResource
     /// Lists thermostats with their latest reported state and, in `pendingSettings`, the desired values the device has not confirmed yet.
     /// </summary>
     public IAsyncEnumerable<global::Tillor.Generated.Models.ThermostatWithRelations> IterateAsync(global::Tillor.Queries.ThermostatsListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.Thermostats.ThermostatsRequestBuilder, global::Tillor.Generated.Orgs.Item.Thermostats.ThermostatsRequestBuilder.ThermostatsRequestBuilderGetQueryParameters, global::Tillor.Queries.ThermostatsListQuery, global::Tillor.Generated.Orgs.Item.Thermostats.ThermostatsGetResponse, global::Tillor.Generated.Models.ThermostatWithRelations>(Ops.O351, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Thermostats.ThermostatsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.Thermostats.ThermostatsRequestBuilder, global::Tillor.Generated.Orgs.Item.Thermostats.ThermostatsRequestBuilder.ThermostatsRequestBuilderGetQueryParameters, global::Tillor.Queries.ThermostatsListQuery, global::Tillor.Generated.Orgs.Item.Thermostats.ThermostatsGetResponse, global::Tillor.Generated.Models.ThermostatWithRelations>(Ops.O352, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Thermostats.ThermostatsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 
     /// <summary>
     /// Register Thermostat
@@ -4793,7 +4813,7 @@ public sealed partial class ThermostatsResource
     /// Registers a LoRaWAN thermostat by its DevEUI.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.Thermostat> CreateAsync(global::Tillor.Generated.Orgs.Item.Thermostats.ThermostatsPostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O352, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Thermostats.ThermostatsRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O353, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Thermostats.ThermostatsRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Get Thermostat
@@ -4801,7 +4821,7 @@ public sealed partial class ThermostatsResource
     /// Retrieves a thermostat by its ID, with its latest reported state and the unconfirmed desired values in `pendingSettings`.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.ThermostatWithRelations> GetAsync(string id, global::Tillor.Queries.ThermostatsGetQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O353, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Thermostats.Item.ThermostatsItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.Thermostats.Item.ThermostatsItemRequestBuilder.ThermostatsItemRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O354, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Thermostats.Item.ThermostatsItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.Thermostats.Item.ThermostatsItemRequestBuilder.ThermostatsItemRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Delete Thermostat
@@ -4809,7 +4829,7 @@ public sealed partial class ThermostatsResource
     /// Deletes a thermostat. The device itself keeps its settings.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.Thermostat> DeleteAsync(string id, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O354, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Thermostats.Item.ThermostatsItemRequestBuilder(p, a), (b, c, ct) => b.DeleteAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O355, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Thermostats.Item.ThermostatsItemRequestBuilder(p, a), (b, c, ct) => b.DeleteAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Update Thermostat
@@ -4817,7 +4837,7 @@ public sealed partial class ThermostatsResource
     /// Renames a thermostat, or assigns it to a terrain or removes it from one.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.Thermostat> UpdateAsync(string id, global::Tillor.Generated.Orgs.Item.Thermostats.Item.ThermostatsPatchRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O355, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Thermostats.Item.ThermostatsItemRequestBuilder(p, a), (b, c, ct) => b.PatchAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O356, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Thermostats.Item.ThermostatsItemRequestBuilder(p, a), (b, c, ct) => b.PatchAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Send Thermostat Command
@@ -4825,7 +4845,7 @@ public sealed partial class ThermostatsResource
     /// Saves a command and returns at once; it is sent right away, or once the previous downlink to the device is settled. A setting becomes the desired value, replaces the unconfirmed one before it and is sent again until the device confirms it; an action is sent once. Returns the saved commands: one per schedule slot, plan, button or other entry, and none when a setting is only set back to what the device reports before anything was sent. Commands that touch the installation also need `thermostats:write`.
     /// </summary>
     public async Task<List<global::Tillor.Generated.Models.ThermostatCommand>> SendCommandAsync(string id, global::Tillor.Generated.Orgs.Item.Thermostats.Item.Commands.CommandsPostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O356, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Thermostats.Item.Commands.CommandsRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O357, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Thermostats.Item.Commands.CommandsRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Discard Thermostat Command
@@ -4833,7 +4853,7 @@ public sealed partial class ThermostatsResource
     /// Discards an unconfirmed desired value, which is then no longer sent, or an action that was not sent yet. What the device already received stays. Needs the permissions that sending the command needs.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.ThermostatCommand> CancelCommandAsync(string id, string commandId, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O357, new[] { id, commandId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Thermostats.Item.Commands.Item.Cancel.CancelRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O358, new[] { id, commandId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Thermostats.Item.Commands.Item.Cancel.CancelRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The thermostatCommands resource.</summary>
@@ -4849,7 +4869,7 @@ public sealed partial class ThermostatCommandsResource
     /// Lists a thermostat's commands and how far each is confirmed, newest first.
     /// </summary>
     public Task<Page<global::Tillor.Generated.Orgs.Item.Thermostats.Item.Commands.CommandsGetResponse_items>> PageAsync(string id, global::Tillor.Queries.ThermostatCommandsListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.Thermostats.Item.Commands.CommandsRequestBuilder, global::Tillor.Generated.Orgs.Item.Thermostats.Item.Commands.CommandsRequestBuilder.CommandsRequestBuilderGetQueryParameters, global::Tillor.Queries.ThermostatCommandsListQuery, global::Tillor.Generated.Orgs.Item.Thermostats.Item.Commands.CommandsGetResponse, global::Tillor.Generated.Orgs.Item.Thermostats.Item.Commands.CommandsGetResponse_items>(Ops.O358, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Thermostats.Item.Commands.CommandsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.Thermostats.Item.Commands.CommandsRequestBuilder, global::Tillor.Generated.Orgs.Item.Thermostats.Item.Commands.CommandsRequestBuilder.CommandsRequestBuilderGetQueryParameters, global::Tillor.Queries.ThermostatCommandsListQuery, global::Tillor.Generated.Orgs.Item.Thermostats.Item.Commands.CommandsGetResponse, global::Tillor.Generated.Orgs.Item.Thermostats.Item.Commands.CommandsGetResponse_items>(Ops.O359, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Thermostats.Item.Commands.CommandsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 
     /// <summary>
     /// List Thermostat Commands
@@ -4857,7 +4877,7 @@ public sealed partial class ThermostatCommandsResource
     /// Lists a thermostat's commands and how far each is confirmed, newest first.
     /// </summary>
     public IAsyncEnumerable<global::Tillor.Generated.Orgs.Item.Thermostats.Item.Commands.CommandsGetResponse_items> IterateAsync(string id, global::Tillor.Queries.ThermostatCommandsListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.Thermostats.Item.Commands.CommandsRequestBuilder, global::Tillor.Generated.Orgs.Item.Thermostats.Item.Commands.CommandsRequestBuilder.CommandsRequestBuilderGetQueryParameters, global::Tillor.Queries.ThermostatCommandsListQuery, global::Tillor.Generated.Orgs.Item.Thermostats.Item.Commands.CommandsGetResponse, global::Tillor.Generated.Orgs.Item.Thermostats.Item.Commands.CommandsGetResponse_items>(Ops.O358, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Thermostats.Item.Commands.CommandsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.Thermostats.Item.Commands.CommandsRequestBuilder, global::Tillor.Generated.Orgs.Item.Thermostats.Item.Commands.CommandsRequestBuilder.CommandsRequestBuilderGetQueryParameters, global::Tillor.Queries.ThermostatCommandsListQuery, global::Tillor.Generated.Orgs.Item.Thermostats.Item.Commands.CommandsGetResponse, global::Tillor.Generated.Orgs.Item.Thermostats.Item.Commands.CommandsGetResponse_items>(Ops.O359, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Thermostats.Item.Commands.CommandsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 }
 
 /// <summary>The meterCabinets resource.</summary>
@@ -4873,7 +4893,7 @@ public sealed partial class MeterCabinetsResource
     /// Lists all meter cabinets with optional filtering and sorting.
     /// </summary>
     public Task<Page<global::Tillor.Generated.Models.MeterCabinetWithRelations>> PageAsync(global::Tillor.Queries.MeterCabinetsListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.MeterCabinets.MeterCabinetsRequestBuilder, global::Tillor.Generated.Orgs.Item.MeterCabinets.MeterCabinetsRequestBuilder.MeterCabinetsRequestBuilderGetQueryParameters, global::Tillor.Queries.MeterCabinetsListQuery, global::Tillor.Generated.Orgs.Item.MeterCabinets.MeterCabinetsGetResponse, global::Tillor.Generated.Models.MeterCabinetWithRelations>(Ops.O359, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.MeterCabinets.MeterCabinetsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.MeterCabinets.MeterCabinetsRequestBuilder, global::Tillor.Generated.Orgs.Item.MeterCabinets.MeterCabinetsRequestBuilder.MeterCabinetsRequestBuilderGetQueryParameters, global::Tillor.Queries.MeterCabinetsListQuery, global::Tillor.Generated.Orgs.Item.MeterCabinets.MeterCabinetsGetResponse, global::Tillor.Generated.Models.MeterCabinetWithRelations>(Ops.O360, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.MeterCabinets.MeterCabinetsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 
     /// <summary>
     /// List Meter Cabinets
@@ -4881,7 +4901,7 @@ public sealed partial class MeterCabinetsResource
     /// Lists all meter cabinets with optional filtering and sorting.
     /// </summary>
     public IAsyncEnumerable<global::Tillor.Generated.Models.MeterCabinetWithRelations> IterateAsync(global::Tillor.Queries.MeterCabinetsListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.MeterCabinets.MeterCabinetsRequestBuilder, global::Tillor.Generated.Orgs.Item.MeterCabinets.MeterCabinetsRequestBuilder.MeterCabinetsRequestBuilderGetQueryParameters, global::Tillor.Queries.MeterCabinetsListQuery, global::Tillor.Generated.Orgs.Item.MeterCabinets.MeterCabinetsGetResponse, global::Tillor.Generated.Models.MeterCabinetWithRelations>(Ops.O359, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.MeterCabinets.MeterCabinetsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.MeterCabinets.MeterCabinetsRequestBuilder, global::Tillor.Generated.Orgs.Item.MeterCabinets.MeterCabinetsRequestBuilder.MeterCabinetsRequestBuilderGetQueryParameters, global::Tillor.Queries.MeterCabinetsListQuery, global::Tillor.Generated.Orgs.Item.MeterCabinets.MeterCabinetsGetResponse, global::Tillor.Generated.Models.MeterCabinetWithRelations>(Ops.O360, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.MeterCabinets.MeterCabinetsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 
     /// <summary>
     /// Create Meter Cabinet
@@ -4889,7 +4909,7 @@ public sealed partial class MeterCabinetsResource
     /// Creates a new meter cabinet.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.MeterCabinets.MeterCabinetsPostResponse> CreateAsync(global::Tillor.Generated.Orgs.Item.MeterCabinets.MeterCabinetsPostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O360, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.MeterCabinets.MeterCabinetsRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O361, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.MeterCabinets.MeterCabinetsRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Get Meter Cabinet
@@ -4897,7 +4917,7 @@ public sealed partial class MeterCabinetsResource
     /// Retrieves a meter cabinet by its ID.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.MeterCabinetWithRelations> GetAsync(string id, global::Tillor.Queries.MeterCabinetsGetQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O361, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.MeterCabinets.Item.MeterCabinetsItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.MeterCabinets.Item.MeterCabinetsItemRequestBuilder.MeterCabinetsItemRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O362, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.MeterCabinets.Item.MeterCabinetsItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.MeterCabinets.Item.MeterCabinetsItemRequestBuilder.MeterCabinetsItemRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Update Meter Cabinet
@@ -4905,7 +4925,7 @@ public sealed partial class MeterCabinetsResource
     /// Updates an existing meter cabinet.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.MeterCabinets.Item.MeterCabinetsPutResponse> UpdateAsync(string id, global::Tillor.Generated.Orgs.Item.MeterCabinets.Item.MeterCabinetsPutRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O362, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.MeterCabinets.Item.MeterCabinetsItemRequestBuilder(p, a), (b, c, ct) => b.PutAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O363, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.MeterCabinets.Item.MeterCabinetsItemRequestBuilder(p, a), (b, c, ct) => b.PutAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Delete Meter Cabinet
@@ -4913,7 +4933,7 @@ public sealed partial class MeterCabinetsResource
     /// Deletes a meter cabinet by its ID.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.MeterCabinets.Item.MeterCabinetsDeleteResponse> DeleteAsync(string id, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O363, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.MeterCabinets.Item.MeterCabinetsItemRequestBuilder(p, a), (b, c, ct) => b.DeleteAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O364, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.MeterCabinets.Item.MeterCabinetsItemRequestBuilder(p, a), (b, c, ct) => b.DeleteAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The reservations resource.</summary>
@@ -4929,7 +4949,7 @@ public sealed partial class ReservationsResource
     /// Lists reservations with pagination, filtering, sorting, and includes.
     /// </summary>
     public Task<Page<global::Tillor.Generated.Models.ReservationWithRelations>> PageAsync(global::Tillor.Queries.ReservationsListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.Reservations.ReservationsRequestBuilder, global::Tillor.Generated.Orgs.Item.Reservations.ReservationsRequestBuilder.ReservationsRequestBuilderGetQueryParameters, global::Tillor.Queries.ReservationsListQuery, global::Tillor.Generated.Models.ReservationWithRelationsPage, global::Tillor.Generated.Models.ReservationWithRelations>(Ops.O364, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Reservations.ReservationsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.Reservations.ReservationsRequestBuilder, global::Tillor.Generated.Orgs.Item.Reservations.ReservationsRequestBuilder.ReservationsRequestBuilderGetQueryParameters, global::Tillor.Queries.ReservationsListQuery, global::Tillor.Generated.Models.ReservationWithRelationsPage, global::Tillor.Generated.Models.ReservationWithRelations>(Ops.O365, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Reservations.ReservationsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 
     /// <summary>
     /// List Reservations
@@ -4937,7 +4957,7 @@ public sealed partial class ReservationsResource
     /// Lists reservations with pagination, filtering, sorting, and includes.
     /// </summary>
     public IAsyncEnumerable<global::Tillor.Generated.Models.ReservationWithRelations> IterateAsync(global::Tillor.Queries.ReservationsListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.Reservations.ReservationsRequestBuilder, global::Tillor.Generated.Orgs.Item.Reservations.ReservationsRequestBuilder.ReservationsRequestBuilderGetQueryParameters, global::Tillor.Queries.ReservationsListQuery, global::Tillor.Generated.Models.ReservationWithRelationsPage, global::Tillor.Generated.Models.ReservationWithRelations>(Ops.O364, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Reservations.ReservationsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.Reservations.ReservationsRequestBuilder, global::Tillor.Generated.Orgs.Item.Reservations.ReservationsRequestBuilder.ReservationsRequestBuilderGetQueryParameters, global::Tillor.Queries.ReservationsListQuery, global::Tillor.Generated.Models.ReservationWithRelationsPage, global::Tillor.Generated.Models.ReservationWithRelations>(Ops.O365, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Reservations.ReservationsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 
     /// <summary>
     /// Create Reservation
@@ -4945,7 +4965,7 @@ public sealed partial class ReservationsResource
     /// Creates a new reservation.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.ReservationWithCustomer> CreateAsync(global::Tillor.Generated.Orgs.Item.Reservations.ReservationsPostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O365, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Reservations.ReservationsRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O366, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Reservations.ReservationsRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Get Reservation
@@ -4953,7 +4973,7 @@ public sealed partial class ReservationsResource
     /// Gets a reservation by its ID.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.ReservationWithRelations> GetAsync(string id, global::Tillor.Queries.ReservationsGetQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O366, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Reservations.Item.ItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.Reservations.Item.ItemRequestBuilder.ItemRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O367, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Reservations.Item.ItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.Reservations.Item.ItemRequestBuilder.ItemRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Replace Reservation
@@ -4961,7 +4981,7 @@ public sealed partial class ReservationsResource
     /// Replaces an existing reservation.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.ReservationWithCustomer> UpdateAsync(string id, global::Tillor.Generated.Orgs.Item.Reservations.Item.PutRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O367, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Reservations.Item.ItemRequestBuilder(p, a), (b, c, ct) => b.PutAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O368, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Reservations.Item.ItemRequestBuilder(p, a), (b, c, ct) => b.PutAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Check in reservation
@@ -4969,7 +4989,7 @@ public sealed partial class ReservationsResource
     /// Records check-in (status → checked in).
     /// </summary>
     public async Task<global::Tillor.Generated.Models.ReservationWithCustomer> CheckInAsync(string id, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O368, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Reservations.Item.CheckIn.CheckInRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O369, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Reservations.Item.CheckIn.CheckInRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Check out reservation
@@ -4977,7 +4997,7 @@ public sealed partial class ReservationsResource
     /// Records check-out (status → checked out).
     /// </summary>
     public async Task<global::Tillor.Generated.Models.ReservationWithCustomer> CheckOutAsync(string id, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O369, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Reservations.Item.CheckOut.CheckOutRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O370, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Reservations.Item.CheckOut.CheckOutRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Revert check-out (backoffice)
@@ -4985,7 +5005,7 @@ public sealed partial class ReservationsResource
     /// Clears check-out timestamp and sets status back to checked in (accidental check-out).
     /// </summary>
     public async Task<global::Tillor.Generated.Models.ReservationWithCustomer> RevertCheckOutAsync(string id, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O370, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Reservations.Item.RevertCheckOut.RevertCheckOutRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O371, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Reservations.Item.RevertCheckOut.RevertCheckOutRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Revert check-in (backoffice)
@@ -4993,7 +5013,7 @@ public sealed partial class ReservationsResource
     /// Clears check-in timestamp and sets status back to booked (accidental check-in). Not allowed when already checked out.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.ReservationWithCustomer> RevertCheckInAsync(string id, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O371, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Reservations.Item.RevertCheckIn.RevertCheckInRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O372, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Reservations.Item.RevertCheckIn.RevertCheckInRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Cancel reservation
@@ -5001,7 +5021,7 @@ public sealed partial class ReservationsResource
     /// Records cancellation (status → canceled). Only allowed while the reservation is still booked (not checked in).
     /// </summary>
     public async Task<global::Tillor.Generated.Models.ReservationWithCustomer> CancelAsync(string id, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O372, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Reservations.Item.Cancel.CancelRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O373, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Reservations.Item.Cancel.CancelRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Revert cancellation (backoffice)
@@ -5009,7 +5029,7 @@ public sealed partial class ReservationsResource
     /// Clears cancellation and sets status back to booked (accidental cancellation). Only allowed when the reservation was canceled before check-in.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.ReservationWithCustomer> RevertCancelAsync(string id, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O373, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Reservations.Item.RevertCancel.RevertCancelRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O374, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Reservations.Item.RevertCancel.RevertCancelRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Get the group booking of a reservation
@@ -5017,7 +5037,7 @@ public sealed partial class ReservationsResource
     /// Null when the reservation is not part of a group.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Reservations.Item.Group.GroupGetResponse> GetGroupAsync(string id, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O374, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Reservations.Item.Group.GroupRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O375, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Reservations.Item.Group.GroupRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The customerReservations resource.</summary>
@@ -5033,7 +5053,7 @@ public sealed partial class CustomerReservationsResource
     /// Lists reservations for a customer with pagination, filtering, and sorting.
     /// </summary>
     public Task<Page<global::Tillor.Generated.Models.ReservationWithRelations>> PageAsync(string customerId, global::Tillor.Queries.CustomerReservationsListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.Customers.Item.Reservations.ReservationsRequestBuilder, global::Tillor.Generated.Orgs.Item.Customers.Item.Reservations.ReservationsRequestBuilder.ReservationsRequestBuilderGetQueryParameters, global::Tillor.Queries.CustomerReservationsListQuery, global::Tillor.Generated.Models.ReservationWithRelationsPage, global::Tillor.Generated.Models.ReservationWithRelations>(Ops.O375, new[] { customerId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Customers.Item.Reservations.ReservationsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.Customers.Item.Reservations.ReservationsRequestBuilder, global::Tillor.Generated.Orgs.Item.Customers.Item.Reservations.ReservationsRequestBuilder.ReservationsRequestBuilderGetQueryParameters, global::Tillor.Queries.CustomerReservationsListQuery, global::Tillor.Generated.Models.ReservationWithRelationsPage, global::Tillor.Generated.Models.ReservationWithRelations>(Ops.O376, new[] { customerId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Customers.Item.Reservations.ReservationsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 
     /// <summary>
     /// List Customer Reservations
@@ -5041,7 +5061,7 @@ public sealed partial class CustomerReservationsResource
     /// Lists reservations for a customer with pagination, filtering, and sorting.
     /// </summary>
     public IAsyncEnumerable<global::Tillor.Generated.Models.ReservationWithRelations> IterateAsync(string customerId, global::Tillor.Queries.CustomerReservationsListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.Customers.Item.Reservations.ReservationsRequestBuilder, global::Tillor.Generated.Orgs.Item.Customers.Item.Reservations.ReservationsRequestBuilder.ReservationsRequestBuilderGetQueryParameters, global::Tillor.Queries.CustomerReservationsListQuery, global::Tillor.Generated.Models.ReservationWithRelationsPage, global::Tillor.Generated.Models.ReservationWithRelations>(Ops.O375, new[] { customerId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Customers.Item.Reservations.ReservationsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.Customers.Item.Reservations.ReservationsRequestBuilder, global::Tillor.Generated.Orgs.Item.Customers.Item.Reservations.ReservationsRequestBuilder.ReservationsRequestBuilderGetQueryParameters, global::Tillor.Queries.CustomerReservationsListQuery, global::Tillor.Generated.Models.ReservationWithRelationsPage, global::Tillor.Generated.Models.ReservationWithRelations>(Ops.O376, new[] { customerId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Customers.Item.Reservations.ReservationsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 }
 
 /// <summary>The reservationGuestSegments resource.</summary>
@@ -5057,7 +5077,7 @@ public sealed partial class ReservationGuestSegmentsResource
     /// Periods of the stay where a different party is present.
     /// </summary>
     public async Task<List<global::Tillor.Generated.Models.ReservationGuestSegment>> ListAsync(string reservationId, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O376, new[] { reservationId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Reservations.Item.GuestSegments.GuestSegmentsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O377, new[] { reservationId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Reservations.Item.GuestSegments.GuestSegmentsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Add or change a guest segment
@@ -5065,7 +5085,7 @@ public sealed partial class ReservationGuestSegmentsResource
     /// Sets who is there for part of the stay; the segment must lie inside the stay and not overlap another.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.ReservationGuestSegment> UpsertAsync(string reservationId, global::Tillor.Generated.Orgs.Item.Reservations.Item.GuestSegments.GuestSegmentsPostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O377, new[] { reservationId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Reservations.Item.GuestSegments.GuestSegmentsRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O378, new[] { reservationId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Reservations.Item.GuestSegments.GuestSegmentsRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Remove a guest segment
@@ -5073,7 +5093,7 @@ public sealed partial class ReservationGuestSegmentsResource
     /// The reservation's own counts apply again on those nights.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Reservations.Item.GuestSegments.Item.GuestSegmentsDeleteResponse> DeleteAsync(string reservationId, string id, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O378, new[] { reservationId, id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Reservations.Item.GuestSegments.Item.GuestSegmentsItemRequestBuilder(p, a), (b, c, ct) => b.DeleteAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O379, new[] { reservationId, id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Reservations.Item.GuestSegments.Item.GuestSegmentsItemRequestBuilder(p, a), (b, c, ct) => b.DeleteAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The reservationExtras resource.</summary>
@@ -5089,7 +5109,7 @@ public sealed partial class ReservationExtrasResource
     /// Add-ons on the reservation with their agreed price.
     /// </summary>
     public async Task<List<global::Tillor.Generated.Models.ReservationExtra>> ListAsync(string reservationId, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O379, new[] { reservationId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Reservations.Item.Extras.ExtrasRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O380, new[] { reservationId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Reservations.Item.Extras.ExtrasRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Add or change a reservation extra
@@ -5097,7 +5117,7 @@ public sealed partial class ReservationExtrasResource
     /// From the booking catalog or typed in; a period limits per-night extras to part of the stay.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.ReservationExtra> UpsertAsync(string reservationId, global::Tillor.Generated.Orgs.Item.Reservations.Item.Extras.ExtrasPostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O380, new[] { reservationId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Reservations.Item.Extras.ExtrasRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O381, new[] { reservationId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Reservations.Item.Extras.ExtrasRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Remove a reservation extra
@@ -5105,7 +5125,7 @@ public sealed partial class ReservationExtrasResource
     /// Removes the add-on from the reservation.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Reservations.Item.Extras.Item.ExtrasDeleteResponse> DeleteAsync(string reservationId, string id, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O381, new[] { reservationId, id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Reservations.Item.Extras.Item.ExtrasItemRequestBuilder(p, a), (b, c, ct) => b.DeleteAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O382, new[] { reservationId, id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Reservations.Item.Extras.Item.ExtrasItemRequestBuilder(p, a), (b, c, ct) => b.DeleteAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The reservationGroups resource.</summary>
@@ -5124,7 +5144,7 @@ public sealed partial class ReservationGroupsResource
     /// The lead customer, the invoice and every stay in the group with its guests and extras.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.ReservationGroupWithInvoiceAndLeadCustomerAndReservations> GetAsync(string reservationGroupId, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O382, new[] { reservationGroupId }, (a, p) => new global::Tillor.Generated.Orgs.Item.ReservationGroups.Item.WithReservationGroupItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O383, new[] { reservationGroupId }, (a, p) => new global::Tillor.Generated.Orgs.Item.ReservationGroups.Item.WithReservationGroupItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Update a group booking
@@ -5132,7 +5152,7 @@ public sealed partial class ReservationGroupsResource
     /// Name and note of the group.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.ReservationGroupWithInvoiceAndLeadCustomerAndReservations> UpdateAsync(string reservationGroupId, global::Tillor.Generated.Orgs.Item.ReservationGroups.Item.WithReservationGroupPatchRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O383, new[] { reservationGroupId }, (a, p) => new global::Tillor.Generated.Orgs.Item.ReservationGroups.Item.WithReservationGroupItemRequestBuilder(p, a), (b, c, ct) => b.PatchAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O384, new[] { reservationGroupId }, (a, p) => new global::Tillor.Generated.Orgs.Item.ReservationGroups.Item.WithReservationGroupItemRequestBuilder(p, a), (b, c, ct) => b.PatchAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Start a group booking
@@ -5140,7 +5160,7 @@ public sealed partial class ReservationGroupsResource
     /// The reservation becomes the group's first stay and its customer the lead.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.ReservationGroupWithInvoiceAndLeadCustomerAndReservations> CreateAsync(global::Tillor.Generated.Orgs.Item.ReservationGroups.ReservationGroupsPostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O384, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.ReservationGroups.ReservationGroupsRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O385, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.ReservationGroups.ReservationGroupsRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Reservations that can join a group booking
@@ -5148,7 +5168,7 @@ public sealed partial class ReservationGroupsResource
     /// Ungrouped, live reservations around the group's dates; `search` matches number, reference or guest.
     /// </summary>
     public async Task<List<global::Tillor.Generated.Orgs.Item.ReservationGroups.Item.Candidates.Candidates>> ListCandidatesAsync(string reservationGroupId, global::Tillor.Queries.ReservationGroupsListCandidatesQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O385, new[] { reservationGroupId }, (a, p) => new global::Tillor.Generated.Orgs.Item.ReservationGroups.Item.Candidates.CandidatesRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.ReservationGroups.Item.Candidates.CandidatesRequestBuilder.CandidatesRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O386, new[] { reservationGroupId }, (a, p) => new global::Tillor.Generated.Orgs.Item.ReservationGroups.Item.Candidates.CandidatesRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.ReservationGroups.Item.Candidates.CandidatesRequestBuilder.CandidatesRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The stays resource.</summary>
@@ -5164,7 +5184,7 @@ public sealed partial class ReservationGroupsStaysResource
     /// Creates another reservation (own terrain, dates and guests) in the group.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.ReservationGroupWithInvoiceAndLeadCustomerAndReservations> AddAsync(string reservationGroupId, global::Tillor.Generated.Orgs.Item.ReservationGroups.Item.Stays.StaysPostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O386, new[] { reservationGroupId }, (a, p) => new global::Tillor.Generated.Orgs.Item.ReservationGroups.Item.Stays.StaysRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O387, new[] { reservationGroupId }, (a, p) => new global::Tillor.Generated.Orgs.Item.ReservationGroups.Item.Stays.StaysRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Link an existing reservation to a group booking
@@ -5172,7 +5192,7 @@ public sealed partial class ReservationGroupsStaysResource
     /// Adds a reservation of any customer to the group; it keeps its own customer, so every stay can pay its own part.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.ReservationGroupWithInvoiceAndLeadCustomerAndReservations> LinkAsync(string reservationGroupId, string reservationId, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O387, new[] { reservationGroupId, reservationId }, (a, p) => new global::Tillor.Generated.Orgs.Item.ReservationGroups.Item.Stays.Item.Link.LinkRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O388, new[] { reservationGroupId, reservationId }, (a, p) => new global::Tillor.Generated.Orgs.Item.ReservationGroups.Item.Stays.Item.Link.LinkRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Take a stay out of a group booking
@@ -5180,7 +5200,7 @@ public sealed partial class ReservationGroupsStaysResource
     /// The reservation stays; an emptied group is removed.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.ReservationGroups.Item.Stays.Item.WithReservationDeleteResponse> RemoveAsync(string reservationGroupId, string reservationId, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O388, new[] { reservationGroupId, reservationId }, (a, p) => new global::Tillor.Generated.Orgs.Item.ReservationGroups.Item.Stays.Item.WithReservationItemRequestBuilder(p, a), (b, c, ct) => b.DeleteAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O389, new[] { reservationGroupId, reservationId }, (a, p) => new global::Tillor.Generated.Orgs.Item.ReservationGroups.Item.Stays.Item.WithReservationItemRequestBuilder(p, a), (b, c, ct) => b.DeleteAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The holidays resource.</summary>
@@ -5196,7 +5216,7 @@ public sealed partial class HolidaysResource
     /// Lists public or school holidays for the organization country and locale from OpenHolidays API. Country and language default from organization settings; optional overrides apply per request.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Holidays.HolidaysGetResponse> ListAsync(global::Tillor.Queries.HolidaysListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O389, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Holidays.HolidaysRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.Holidays.HolidaysRequestBuilder.HolidaysRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O390, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Holidays.HolidaysRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.Holidays.HolidaysRequestBuilder.HolidaysRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The booking resource.</summary>
@@ -5233,7 +5253,7 @@ public sealed partial class BookingResource
     /// Returns the public widget key, the hosted booking page URL and the script snippet that embeds the booking widget on an external site.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Booking.Embed.EmbedGetResponse> GetEmbedAsync(RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O390, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Booking.Embed.EmbedRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O391, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Booking.Embed.EmbedRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Get booking catalog
@@ -5241,7 +5261,7 @@ public sealed partial class BookingResource
     /// Accommodation types with their online-booking settings, rates, extras, promo codes and closures.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse> GetCatalogAsync(RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O391, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O392, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The accommodations resource.</summary>
@@ -5257,7 +5277,7 @@ public sealed partial class BookingAccommodationsResource
     /// How a terrain type is offered online: visibility, capacity, prices, nights, photos and amenities.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.TerrainType> UpdateAsync(string id, global::Tillor.Generated.Orgs.Item.Booking.Accommodations.Item.AccommodationsPutRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O392, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Booking.Accommodations.Item.AccommodationsItemRequestBuilder(p, a), (b, c, ct) => b.PutAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O393, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Booking.Accommodations.Item.AccommodationsItemRequestBuilder(p, a), (b, c, ct) => b.PutAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The rates resource.</summary>
@@ -5273,7 +5293,7 @@ public sealed partial class BookingRatesResource
     /// Adds a seasonal price per night for an accommodation type.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.BookingRateWithType> CreateAsync(global::Tillor.Generated.Orgs.Item.Booking.Rates.RatesPostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O393, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Booking.Rates.RatesRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O394, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Booking.Rates.RatesRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Update booking rate
@@ -5281,7 +5301,7 @@ public sealed partial class BookingRatesResource
     /// Changes a seasonal rate.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.BookingRateWithType> UpdateAsync(string id, global::Tillor.Generated.Orgs.Item.Booking.Rates.Item.RatesPutRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O394, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Booking.Rates.Item.RatesItemRequestBuilder(p, a), (b, c, ct) => b.PutAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O395, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Booking.Rates.Item.RatesItemRequestBuilder(p, a), (b, c, ct) => b.PutAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Delete booking rate
@@ -5289,7 +5309,7 @@ public sealed partial class BookingRatesResource
     /// Removes a seasonal rate.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.BookingRateWithType> DeleteAsync(string id, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O395, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Booking.Rates.Item.RatesItemRequestBuilder(p, a), (b, c, ct) => b.DeleteAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O396, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Booking.Rates.Item.RatesItemRequestBuilder(p, a), (b, c, ct) => b.DeleteAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The extras resource.</summary>
@@ -5305,7 +5325,7 @@ public sealed partial class BookingExtrasResource
     /// Adds an optional add-on guests can pick while booking.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.CreateBookingExtra> CreateAsync(global::Tillor.Generated.Orgs.Item.Booking.Extras.ExtrasPostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O396, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Booking.Extras.ExtrasRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O397, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Booking.Extras.ExtrasRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Update booking extra
@@ -5313,7 +5333,7 @@ public sealed partial class BookingExtrasResource
     /// Changes an add-on.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.CreateBookingExtra> UpdateAsync(string id, global::Tillor.Generated.Orgs.Item.Booking.Extras.Item.ExtrasPutRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O397, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Booking.Extras.Item.ExtrasItemRequestBuilder(p, a), (b, c, ct) => b.PutAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O398, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Booking.Extras.Item.ExtrasItemRequestBuilder(p, a), (b, c, ct) => b.PutAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Delete booking extra
@@ -5321,7 +5341,7 @@ public sealed partial class BookingExtrasResource
     /// Removes an add-on.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.CreateBookingExtra> DeleteAsync(string id, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O398, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Booking.Extras.Item.ExtrasItemRequestBuilder(p, a), (b, c, ct) => b.DeleteAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O399, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Booking.Extras.Item.ExtrasItemRequestBuilder(p, a), (b, c, ct) => b.DeleteAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The promoCodes resource.</summary>
@@ -5340,7 +5360,7 @@ public sealed partial class BookingPromoCodesResource
     /// Adds a discount code for the booking widget.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.CreateBookingPromoCode> CreateAsync(global::Tillor.Generated.Orgs.Item.Booking.PromoCodes.PromoCodesPostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O399, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Booking.PromoCodes.PromoCodesRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O400, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Booking.PromoCodes.PromoCodesRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Update promo code
@@ -5348,7 +5368,7 @@ public sealed partial class BookingPromoCodesResource
     /// Changes a discount code.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.CreateBookingPromoCode> UpdateAsync(string id, global::Tillor.Generated.Orgs.Item.Booking.PromoCodes.Item.PromoCodesPutRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O400, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Booking.PromoCodes.Item.PromoCodesItemRequestBuilder(p, a), (b, c, ct) => b.PutAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O401, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Booking.PromoCodes.Item.PromoCodesItemRequestBuilder(p, a), (b, c, ct) => b.PutAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Delete promo code
@@ -5356,7 +5376,7 @@ public sealed partial class BookingPromoCodesResource
     /// Removes a discount code.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.CreateBookingPromoCode> DeleteAsync(string id, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O401, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Booking.PromoCodes.Item.PromoCodesItemRequestBuilder(p, a), (b, c, ct) => b.DeleteAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O402, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Booking.PromoCodes.Item.PromoCodesItemRequestBuilder(p, a), (b, c, ct) => b.DeleteAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The redemptions resource.</summary>
@@ -5372,7 +5392,7 @@ public sealed partial class BookingPromoCodesRedemptionsResource
     /// The reservations that used a code, newest first.
     /// </summary>
     public async Task<List<global::Tillor.Generated.Orgs.Item.Booking.PromoCodes.Item.Redemptions.Redemptions>> ListAsync(string id, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O402, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Booking.PromoCodes.Item.Redemptions.RedemptionsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O403, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Booking.PromoCodes.Item.Redemptions.RedemptionsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The closures resource.</summary>
@@ -5388,7 +5408,7 @@ public sealed partial class BookingClosuresResource
     /// Blocks online bookings for a period, for one accommodation type or the whole park.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Booking.Closures.ClosuresPostResponse> CreateAsync(global::Tillor.Generated.Orgs.Item.Booking.Closures.ClosuresPostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O403, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Booking.Closures.ClosuresRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O404, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Booking.Closures.ClosuresRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Update booking closure
@@ -5396,7 +5416,7 @@ public sealed partial class BookingClosuresResource
     /// Changes a closure.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Booking.Closures.Item.ClosuresPutResponse> UpdateAsync(string id, global::Tillor.Generated.Orgs.Item.Booking.Closures.Item.ClosuresPutRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O404, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Booking.Closures.Item.ClosuresItemRequestBuilder(p, a), (b, c, ct) => b.PutAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O405, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Booking.Closures.Item.ClosuresItemRequestBuilder(p, a), (b, c, ct) => b.PutAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Delete booking closure
@@ -5404,7 +5424,7 @@ public sealed partial class BookingClosuresResource
     /// Removes a closure.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Booking.Closures.Item.ClosuresDeleteResponse> DeleteAsync(string id, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O405, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Booking.Closures.Item.ClosuresItemRequestBuilder(p, a), (b, c, ct) => b.DeleteAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O406, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Booking.Closures.Item.ClosuresItemRequestBuilder(p, a), (b, c, ct) => b.DeleteAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The requests resource.</summary>
@@ -5420,7 +5440,7 @@ public sealed partial class BookingRequestsResource
     /// Reservations that came in through the website, newest first; filter by status to see open requests.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Booking.Requests.RequestsGetResponse> ListAsync(global::Tillor.Queries.BookingRequestsListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O406, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Booking.Requests.RequestsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.Booking.Requests.RequestsRequestBuilder.RequestsRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O407, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Booking.Requests.RequestsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.Booking.Requests.RequestsRequestBuilder.RequestsRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Confirm website booking
@@ -5428,7 +5448,7 @@ public sealed partial class BookingRequestsResource
     /// Accepts a requested stay: the terrain is checked again, the reservation is booked and the guest gets a confirmation.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.ReservationWithCustomer> ConfirmAsync(string id, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O407, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Booking.Requests.Item.Confirm.ConfirmRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O408, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Booking.Requests.Item.Confirm.ConfirmRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Decline website booking
@@ -5436,7 +5456,7 @@ public sealed partial class BookingRequestsResource
     /// Cancels a requested or unpaid stay and tells the guest, with an optional message.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.ReservationWithCustomer> DeclineAsync(string id, global::Tillor.Generated.Orgs.Item.Booking.Requests.Item.Decline.DeclinePostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O408, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Booking.Requests.Item.Decline.DeclineRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O409, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Booking.Requests.Item.Decline.DeclineRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Keep a website booking after a cancellation request
@@ -5444,7 +5464,7 @@ public sealed partial class BookingRequestsResource
     /// Declines the guest's cancellation request: the booking stays, the request is closed and the guest is told by e-mail (when confirmation e-mails are on), with an optional message.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.ReservationWithCustomer> DeclineCancellationAsync(string id, global::Tillor.Generated.Orgs.Item.Booking.Requests.Item.CancellationRequest.Decline.DeclinePostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O409, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Booking.Requests.Item.CancellationRequest.Decline.DeclineRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O410, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Booking.Requests.Item.CancellationRequest.Decline.DeclineRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The reservations resource.</summary>
@@ -5460,7 +5480,7 @@ public sealed partial class BookingReservationsResource
     /// The stay priced like the widget does: nightly rates of the terrain's type, person surcharges per night, extras and tourist tax. Null when the terrain has no priced type.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Booking.Reservations.Item.Quote.QuoteGetResponse> GetQuoteAsync(string reservationId, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O410, new[] { reservationId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Booking.Reservations.Item.Quote.QuoteRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O411, new[] { reservationId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Booking.Reservations.Item.Quote.QuoteRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Apply a promo code to a reservation
@@ -5468,7 +5488,7 @@ public sealed partial class BookingReservationsResource
     /// Checks the code's conditions against the stay and the guest, ties it to the reservation and returns the new price. A stay holds one code; applying another replaces it.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Booking.Reservations.Item.PromoCode.PromoCodePostResponse> ApplyPromoCodeAsync(string reservationId, global::Tillor.Generated.Orgs.Item.Booking.Reservations.Item.PromoCode.PromoCodePostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O411, new[] { reservationId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Booking.Reservations.Item.PromoCode.PromoCodeRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O412, new[] { reservationId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Booking.Reservations.Item.PromoCode.PromoCodeRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Remove the promo code from a reservation
@@ -5476,7 +5496,7 @@ public sealed partial class BookingReservationsResource
     /// Releases the code's use and returns the price without it.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Booking.Reservations.Item.PromoCode.PromoCodeDeleteResponse> RemovePromoCodeAsync(string reservationId, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O412, new[] { reservationId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Booking.Reservations.Item.PromoCode.PromoCodeRequestBuilder(p, a), (b, c, ct) => b.DeleteAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O413, new[] { reservationId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Booking.Reservations.Item.PromoCode.PromoCodeRequestBuilder(p, a), (b, c, ct) => b.DeleteAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Create a draft invoice for a reservation
@@ -5484,7 +5504,7 @@ public sealed partial class BookingReservationsResource
     /// Puts the reservation's price lines on a new draft invoice; a group booking gets one invoice with every stay's lines.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Booking.Reservations.Item.Invoice.InvoicePostResponse> CreateInvoiceAsync(string reservationId, global::Tillor.Generated.Orgs.Item.Booking.Reservations.Item.Invoice.InvoicePostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O413, new[] { reservationId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Booking.Reservations.Item.Invoice.InvoiceRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O414, new[] { reservationId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Booking.Reservations.Item.Invoice.InvoiceRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Invoice a reservation's price change
@@ -5492,7 +5512,7 @@ public sealed partial class BookingReservationsResource
     /// Compares the reservation's current price lines with everything already invoiced for it and bills the difference: a draft extra invoice when the price went up, a draft credit note on the original invoice when it went down. An unpaid draft invoice gets its lines replaced instead.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Booking.Reservations.Item.InvoiceAdjustment.InvoiceAdjustmentPostResponse> CreateInvoiceAdjustmentAsync(string reservationId, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O414, new[] { reservationId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Booking.Reservations.Item.InvoiceAdjustment.InvoiceAdjustmentRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O415, new[] { reservationId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Booking.Reservations.Item.InvoiceAdjustment.InvoiceAdjustmentRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The weather resource.</summary>
@@ -5508,7 +5528,7 @@ public sealed partial class WeatherResource
     /// Returns stored daily weather for the organization map center between two calendar dates (org timezone). Data is populated by scheduled sync tasks.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Weather.WeatherGetResponse> ListDailyAsync(global::Tillor.Queries.WeatherListDailyQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O415, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Weather.WeatherRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.Weather.WeatherRequestBuilder.WeatherRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O416, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Weather.WeatherRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.Weather.WeatherRequestBuilder.WeatherRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The addresses resource.</summary>
@@ -5524,7 +5544,7 @@ public sealed partial class AddressesResource
     /// Completes a partly typed postal address from OpenStreetMap data (Geoapify, or the public Photon instance without a key), nearest to the organization map center first. Returns an empty list when the lookup service is unavailable.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Addresses.Suggestions.SuggestionsGetResponse> ListSuggestionsAsync(global::Tillor.Queries.AddressesListSuggestionsQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O416, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Addresses.Suggestions.SuggestionsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.Addresses.Suggestions.SuggestionsRequestBuilder.SuggestionsRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O417, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Addresses.Suggestions.SuggestionsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.Addresses.Suggestions.SuggestionsRequestBuilder.SuggestionsRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The documents resource.</summary>
@@ -5540,7 +5560,7 @@ public sealed partial class DocumentsResource
     /// Lists documents with pagination, filtering, and sorting.
     /// </summary>
     public Task<Page<global::Tillor.Generated.Models.DocumentWithRelations>> PageAsync(global::Tillor.Queries.DocumentsListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.Documents.DocumentsRequestBuilder, global::Tillor.Generated.Orgs.Item.Documents.DocumentsRequestBuilder.DocumentsRequestBuilderGetQueryParameters, global::Tillor.Queries.DocumentsListQuery, global::Tillor.Generated.Models.DocumentWithRelationsPage, global::Tillor.Generated.Models.DocumentWithRelations>(Ops.O417, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Documents.DocumentsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.Documents.DocumentsRequestBuilder, global::Tillor.Generated.Orgs.Item.Documents.DocumentsRequestBuilder.DocumentsRequestBuilderGetQueryParameters, global::Tillor.Queries.DocumentsListQuery, global::Tillor.Generated.Models.DocumentWithRelationsPage, global::Tillor.Generated.Models.DocumentWithRelations>(Ops.O418, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Documents.DocumentsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 
     /// <summary>
     /// List Documents
@@ -5548,7 +5568,7 @@ public sealed partial class DocumentsResource
     /// Lists documents with pagination, filtering, and sorting.
     /// </summary>
     public IAsyncEnumerable<global::Tillor.Generated.Models.DocumentWithRelations> IterateAsync(global::Tillor.Queries.DocumentsListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.Documents.DocumentsRequestBuilder, global::Tillor.Generated.Orgs.Item.Documents.DocumentsRequestBuilder.DocumentsRequestBuilderGetQueryParameters, global::Tillor.Queries.DocumentsListQuery, global::Tillor.Generated.Models.DocumentWithRelationsPage, global::Tillor.Generated.Models.DocumentWithRelations>(Ops.O417, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Documents.DocumentsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.Documents.DocumentsRequestBuilder, global::Tillor.Generated.Orgs.Item.Documents.DocumentsRequestBuilder.DocumentsRequestBuilderGetQueryParameters, global::Tillor.Queries.DocumentsListQuery, global::Tillor.Generated.Models.DocumentWithRelationsPage, global::Tillor.Generated.Models.DocumentWithRelations>(Ops.O418, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Documents.DocumentsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 
     /// <summary>
     /// Get Document
@@ -5556,7 +5576,7 @@ public sealed partial class DocumentsResource
     /// Retrieves a document by its ID.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.DocumentWithRelations> GetAsync(string id, global::Tillor.Queries.DocumentsGetQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O418, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Documents.Item.DocumentItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.Documents.Item.DocumentItemRequestBuilder.DocumentItemRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O419, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Documents.Item.DocumentItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.Documents.Item.DocumentItemRequestBuilder.DocumentItemRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Update Document
@@ -5564,7 +5584,7 @@ public sealed partial class DocumentsResource
     /// Updates a document by its ID.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.Document> UpdateAsync(string id, global::Tillor.Generated.Orgs.Item.Documents.Item.DocumentPutRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O419, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Documents.Item.DocumentItemRequestBuilder(p, a), (b, c, ct) => b.PutAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O420, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Documents.Item.DocumentItemRequestBuilder(p, a), (b, c, ct) => b.PutAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Delete Document
@@ -5572,7 +5592,7 @@ public sealed partial class DocumentsResource
     /// Deletes a document by its ID.
     /// </summary>
     public async Task<Stream> DeleteAsync(string id, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O420, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Documents.Item.DocumentItemRequestBuilder(p, a), (b, c, ct) => b.DeleteAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O421, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Documents.Item.DocumentItemRequestBuilder(p, a), (b, c, ct) => b.DeleteAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Get Document PDF
@@ -5581,7 +5601,7 @@ public sealed partial class DocumentsResource
     /// </summary>
     /// <returns>The file the API redirects to. Credentials are not sent to its host.</returns>
     public async Task<Stream> GetPdfAsync(string documentId, global::Tillor.Queries.DocumentsGetPdfQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O421, new[] { documentId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Documents.Item.Pdf.PdfRequestBuilder(p, a), (b, c, ct) => _ctx.FileAsync(b.ToGetRequestInformation(c), new Dictionary<string, ParsableFactory<IParsable>> { { "400", global::Tillor.Generated.Models.TillorError.CreateFromDiscriminatorValue }, { "401", global::Tillor.Generated.Models.TillorError.CreateFromDiscriminatorValue }, { "403", global::Tillor.Generated.Models.TillorError.CreateFromDiscriminatorValue }, { "404", global::Tillor.Generated.Models.TillorError.CreateFromDiscriminatorValue }, { "409", global::Tillor.Generated.Models.ConflictError.CreateFromDiscriminatorValue }, { "410", global::Tillor.Generated.Models.TillorError.CreateFromDiscriminatorValue }, { "416", global::Tillor.Generated.Models.TillorError.CreateFromDiscriminatorValue }, { "422", global::Tillor.Generated.Models.UnprocessableContentError.CreateFromDiscriminatorValue }, { "429", global::Tillor.Generated.Models.TooManyRequestsError.CreateFromDiscriminatorValue }, { "500", global::Tillor.Generated.Models.TillorError.CreateFromDiscriminatorValue }, { "503", global::Tillor.Generated.Models.TillorError.CreateFromDiscriminatorValue } }, ct), (global::Tillor.Generated.Orgs.Item.Documents.Item.Pdf.PdfRequestBuilder.PdfRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O422, new[] { documentId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Documents.Item.Pdf.PdfRequestBuilder(p, a), (b, c, ct) => _ctx.FileAsync(b.ToGetRequestInformation(c), new Dictionary<string, ParsableFactory<IParsable>> { { "400", global::Tillor.Generated.Models.TillorError.CreateFromDiscriminatorValue }, { "401", global::Tillor.Generated.Models.TillorError.CreateFromDiscriminatorValue }, { "403", global::Tillor.Generated.Models.TillorError.CreateFromDiscriminatorValue }, { "404", global::Tillor.Generated.Models.TillorError.CreateFromDiscriminatorValue }, { "409", global::Tillor.Generated.Models.ConflictError.CreateFromDiscriminatorValue }, { "410", global::Tillor.Generated.Models.TillorError.CreateFromDiscriminatorValue }, { "416", global::Tillor.Generated.Models.TillorError.CreateFromDiscriminatorValue }, { "422", global::Tillor.Generated.Models.UnprocessableContentError.CreateFromDiscriminatorValue }, { "429", global::Tillor.Generated.Models.TooManyRequestsError.CreateFromDiscriminatorValue }, { "500", global::Tillor.Generated.Models.TillorError.CreateFromDiscriminatorValue }, { "503", global::Tillor.Generated.Models.TillorError.CreateFromDiscriminatorValue } }, ct), (global::Tillor.Generated.Orgs.Item.Documents.Item.Pdf.PdfRequestBuilder.PdfRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Download Document
@@ -5590,7 +5610,7 @@ public sealed partial class DocumentsResource
     /// </summary>
     /// <returns>The file the API redirects to. Credentials are not sent to its host.</returns>
     public async Task<Stream> DownloadAsync(string documentId, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O422, new[] { documentId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Documents.Item.Download.DownloadRequestBuilder(p, a), (b, c, ct) => _ctx.FileAsync(b.ToGetRequestInformation(c), new Dictionary<string, ParsableFactory<IParsable>> { { "400", global::Tillor.Generated.Models.TillorError.CreateFromDiscriminatorValue }, { "401", global::Tillor.Generated.Models.TillorError.CreateFromDiscriminatorValue }, { "403", global::Tillor.Generated.Models.TillorError.CreateFromDiscriminatorValue }, { "404", global::Tillor.Generated.Models.TillorError.CreateFromDiscriminatorValue }, { "409", global::Tillor.Generated.Models.ConflictError.CreateFromDiscriminatorValue }, { "410", global::Tillor.Generated.Models.TillorError.CreateFromDiscriminatorValue }, { "416", global::Tillor.Generated.Models.TillorError.CreateFromDiscriminatorValue }, { "422", global::Tillor.Generated.Models.UnprocessableContentError.CreateFromDiscriminatorValue }, { "429", global::Tillor.Generated.Models.TooManyRequestsError.CreateFromDiscriminatorValue }, { "500", global::Tillor.Generated.Models.TillorError.CreateFromDiscriminatorValue }, { "503", global::Tillor.Generated.Models.TillorError.CreateFromDiscriminatorValue } }, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O423, new[] { documentId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Documents.Item.Download.DownloadRequestBuilder(p, a), (b, c, ct) => _ctx.FileAsync(b.ToGetRequestInformation(c), new Dictionary<string, ParsableFactory<IParsable>> { { "400", global::Tillor.Generated.Models.TillorError.CreateFromDiscriminatorValue }, { "401", global::Tillor.Generated.Models.TillorError.CreateFromDiscriminatorValue }, { "403", global::Tillor.Generated.Models.TillorError.CreateFromDiscriminatorValue }, { "404", global::Tillor.Generated.Models.TillorError.CreateFromDiscriminatorValue }, { "409", global::Tillor.Generated.Models.ConflictError.CreateFromDiscriminatorValue }, { "410", global::Tillor.Generated.Models.TillorError.CreateFromDiscriminatorValue }, { "416", global::Tillor.Generated.Models.TillorError.CreateFromDiscriminatorValue }, { "422", global::Tillor.Generated.Models.UnprocessableContentError.CreateFromDiscriminatorValue }, { "429", global::Tillor.Generated.Models.TooManyRequestsError.CreateFromDiscriminatorValue }, { "500", global::Tillor.Generated.Models.TillorError.CreateFromDiscriminatorValue }, { "503", global::Tillor.Generated.Models.TillorError.CreateFromDiscriminatorValue } }, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Ensure Document Preview
@@ -5598,7 +5618,7 @@ public sealed partial class DocumentsResource
     /// Returns how to show the document in a browser (image or PDF rendition). Starts PDF generation when a rendition is missing; poll while the status is `generating`.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Documents.Item.Preview.PreviewPostResponse> EnsurePreviewAsync(string documentId, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O423, new[] { documentId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Documents.Item.Preview.PreviewRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O424, new[] { documentId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Documents.Item.Preview.PreviewRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Archive Document
@@ -5606,7 +5626,7 @@ public sealed partial class DocumentsResource
     /// Archives a document so it is hidden from active document lists.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.Document> ArchiveAsync(string id, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O424, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Documents.Item.Archive.ArchiveRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O425, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Documents.Item.Archive.ArchiveRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Unarchive Document
@@ -5614,7 +5634,7 @@ public sealed partial class DocumentsResource
     /// Restores an archived document to the active document lists.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.Document> UnarchiveAsync(string id, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O425, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Documents.Item.Unarchive.UnarchiveRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O426, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Documents.Item.Unarchive.UnarchiveRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Upload Document
@@ -5622,7 +5642,7 @@ public sealed partial class DocumentsResource
     /// Uploads a new document.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.Document> UploadAsync(MultipartInput body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O426, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Documents.Upload.UploadRequestBuilder(p, a), (b, c, ct) => b.PostAsync(ClientContext.Multipart(body), c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O427, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Documents.Upload.UploadRequestBuilder(p, a), (b, c, ct) => b.PostAsync(ClientContext.Multipart(body), c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Restore Document From Temp
@@ -5630,7 +5650,7 @@ public sealed partial class DocumentsResource
     /// Recreates a deleted document from its temp-folder copy (tempKey from the deletion notification).
     /// </summary>
     public async Task<global::Tillor.Generated.Models.Document> RestoreFromTempAsync(global::Tillor.Generated.Orgs.Item.Documents.RestoreFromTemp.RestoreFromTempPostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O427, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Documents.RestoreFromTemp.RestoreFromTempRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O428, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Documents.RestoreFromTemp.RestoreFromTempRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The customerDocuments resource.</summary>
@@ -5646,7 +5666,7 @@ public sealed partial class CustomerDocumentsResource
     /// Lists documents for a customer with pagination, filtering, and sorting.
     /// </summary>
     public Task<Page<global::Tillor.Generated.Models.DocumentWithRelations>> PageAsync(string customerId, global::Tillor.Queries.CustomerDocumentsListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.Customers.Item.Documents.DocumentsRequestBuilder, global::Tillor.Generated.Orgs.Item.Customers.Item.Documents.DocumentsRequestBuilder.DocumentsRequestBuilderGetQueryParameters, global::Tillor.Queries.CustomerDocumentsListQuery, global::Tillor.Generated.Models.DocumentWithRelationsPage, global::Tillor.Generated.Models.DocumentWithRelations>(Ops.O428, new[] { customerId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Customers.Item.Documents.DocumentsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.Customers.Item.Documents.DocumentsRequestBuilder, global::Tillor.Generated.Orgs.Item.Customers.Item.Documents.DocumentsRequestBuilder.DocumentsRequestBuilderGetQueryParameters, global::Tillor.Queries.CustomerDocumentsListQuery, global::Tillor.Generated.Models.DocumentWithRelationsPage, global::Tillor.Generated.Models.DocumentWithRelations>(Ops.O429, new[] { customerId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Customers.Item.Documents.DocumentsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 
     /// <summary>
     /// List Customer Documents
@@ -5654,7 +5674,7 @@ public sealed partial class CustomerDocumentsResource
     /// Lists documents for a customer with pagination, filtering, and sorting.
     /// </summary>
     public IAsyncEnumerable<global::Tillor.Generated.Models.DocumentWithRelations> IterateAsync(string customerId, global::Tillor.Queries.CustomerDocumentsListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.Customers.Item.Documents.DocumentsRequestBuilder, global::Tillor.Generated.Orgs.Item.Customers.Item.Documents.DocumentsRequestBuilder.DocumentsRequestBuilderGetQueryParameters, global::Tillor.Queries.CustomerDocumentsListQuery, global::Tillor.Generated.Models.DocumentWithRelationsPage, global::Tillor.Generated.Models.DocumentWithRelations>(Ops.O428, new[] { customerId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Customers.Item.Documents.DocumentsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.Customers.Item.Documents.DocumentsRequestBuilder, global::Tillor.Generated.Orgs.Item.Customers.Item.Documents.DocumentsRequestBuilder.DocumentsRequestBuilderGetQueryParameters, global::Tillor.Queries.CustomerDocumentsListQuery, global::Tillor.Generated.Models.DocumentWithRelationsPage, global::Tillor.Generated.Models.DocumentWithRelations>(Ops.O429, new[] { customerId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Customers.Item.Documents.DocumentsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 }
 
 /// <summary>The signatureRequests resource.</summary>
@@ -5673,7 +5693,7 @@ public sealed partial class SignatureRequestsResource
     /// Lists signature requests with pagination, filtering (e.g. `customerId`, `status`), search on the title or customer name and sorting.
     /// </summary>
     public Task<Page<global::Tillor.Generated.Models.SignatureRequestWithRelations>> PageAsync(global::Tillor.Queries.SignatureRequestsListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.SignatureRequests.SignatureRequestsRequestBuilder, global::Tillor.Generated.Orgs.Item.SignatureRequests.SignatureRequestsRequestBuilder.SignatureRequestsRequestBuilderGetQueryParameters, global::Tillor.Queries.SignatureRequestsListQuery, global::Tillor.Generated.Orgs.Item.SignatureRequests.SignatureRequestsGetResponse, global::Tillor.Generated.Models.SignatureRequestWithRelations>(Ops.O429, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.SignatureRequests.SignatureRequestsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.SignatureRequests.SignatureRequestsRequestBuilder, global::Tillor.Generated.Orgs.Item.SignatureRequests.SignatureRequestsRequestBuilder.SignatureRequestsRequestBuilderGetQueryParameters, global::Tillor.Queries.SignatureRequestsListQuery, global::Tillor.Generated.Orgs.Item.SignatureRequests.SignatureRequestsGetResponse, global::Tillor.Generated.Models.SignatureRequestWithRelations>(Ops.O430, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.SignatureRequests.SignatureRequestsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 
     /// <summary>
     /// List Signature Requests
@@ -5681,7 +5701,7 @@ public sealed partial class SignatureRequestsResource
     /// Lists signature requests with pagination, filtering (e.g. `customerId`, `status`), search on the title or customer name and sorting.
     /// </summary>
     public IAsyncEnumerable<global::Tillor.Generated.Models.SignatureRequestWithRelations> IterateAsync(global::Tillor.Queries.SignatureRequestsListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.SignatureRequests.SignatureRequestsRequestBuilder, global::Tillor.Generated.Orgs.Item.SignatureRequests.SignatureRequestsRequestBuilder.SignatureRequestsRequestBuilderGetQueryParameters, global::Tillor.Queries.SignatureRequestsListQuery, global::Tillor.Generated.Orgs.Item.SignatureRequests.SignatureRequestsGetResponse, global::Tillor.Generated.Models.SignatureRequestWithRelations>(Ops.O429, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.SignatureRequests.SignatureRequestsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.SignatureRequests.SignatureRequestsRequestBuilder, global::Tillor.Generated.Orgs.Item.SignatureRequests.SignatureRequestsRequestBuilder.SignatureRequestsRequestBuilderGetQueryParameters, global::Tillor.Queries.SignatureRequestsListQuery, global::Tillor.Generated.Orgs.Item.SignatureRequests.SignatureRequestsGetResponse, global::Tillor.Generated.Models.SignatureRequestWithRelations>(Ops.O430, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.SignatureRequests.SignatureRequestsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 
     /// <summary>
     /// Create Signature Request
@@ -5689,7 +5709,7 @@ public sealed partial class SignatureRequestsResource
     /// Starts a draft signature request for a customer from an uploaded PDF (stored on the customer) or from one of the customer's PDF documents.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.SignatureRequest> CreateAsync(MultipartInput body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O430, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.SignatureRequests.SignatureRequestsRequestBuilder(p, a), (b, c, ct) => b.PostAsync(ClientContext.Multipart(body), c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O431, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.SignatureRequests.SignatureRequestsRequestBuilder(p, a), (b, c, ct) => b.PostAsync(ClientContext.Multipart(body), c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Get Signature Request
@@ -5697,7 +5717,7 @@ public sealed partial class SignatureRequestsResource
     /// Returns one signature request, optionally with its customer, documents, signers or fields.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.SignatureRequestWithRelations> GetAsync(string requestId, global::Tillor.Queries.SignatureRequestsGetQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O431, new[] { requestId }, (a, p) => new global::Tillor.Generated.Orgs.Item.SignatureRequests.Item.WithRequestItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.SignatureRequests.Item.WithRequestItemRequestBuilder.WithRequestItemRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O432, new[] { requestId }, (a, p) => new global::Tillor.Generated.Orgs.Item.SignatureRequests.Item.WithRequestItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.SignatureRequests.Item.WithRequestItemRequestBuilder.WithRequestItemRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Delete Signature Request Draft
@@ -5705,7 +5725,7 @@ public sealed partial class SignatureRequestsResource
     /// Deletes a draft that was never sent. The uploaded PDF stays on the customer. Sent requests are evidence: cancel them instead.
     /// </summary>
     public async Task<Stream> DeleteAsync(string requestId, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O432, new[] { requestId }, (a, p) => new global::Tillor.Generated.Orgs.Item.SignatureRequests.Item.WithRequestItemRequestBuilder(p, a), (b, c, ct) => b.DeleteAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O433, new[] { requestId }, (a, p) => new global::Tillor.Generated.Orgs.Item.SignatureRequests.Item.WithRequestItemRequestBuilder(p, a), (b, c, ct) => b.DeleteAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Update Signature Request Draft
@@ -5713,7 +5733,7 @@ public sealed partial class SignatureRequestsResource
     /// Replaces the title, message, expiry, signers (in signing order) and signature fields of a draft. Sent requests cannot be edited.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.SignatureRequestWithCustomerAndFieldsAndSigners> UpdateAsync(string requestId, global::Tillor.Generated.Orgs.Item.SignatureRequests.Item.WithRequestPatchRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O433, new[] { requestId }, (a, p) => new global::Tillor.Generated.Orgs.Item.SignatureRequests.Item.WithRequestItemRequestBuilder(p, a), (b, c, ct) => b.PatchAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O434, new[] { requestId }, (a, p) => new global::Tillor.Generated.Orgs.Item.SignatureRequests.Item.WithRequestItemRequestBuilder(p, a), (b, c, ct) => b.PatchAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Send Signature Request
@@ -5721,7 +5741,7 @@ public sealed partial class SignatureRequestsResource
     /// Sends a draft: the first signer gets their signing link, the next ones follow in order as each signs.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.SignatureRequest> SendAsync(string requestId, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O434, new[] { requestId }, (a, p) => new global::Tillor.Generated.Orgs.Item.SignatureRequests.Item.Send.SendRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O435, new[] { requestId }, (a, p) => new global::Tillor.Generated.Orgs.Item.SignatureRequests.Item.Send.SendRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Revert Signature Request to Draft
@@ -5729,7 +5749,7 @@ public sealed partial class SignatureRequestsResource
     /// Takes a sent request back to the editor while nobody signed, or when the only signature is the current user's own. Every signer starts over and links already sent stop working.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.SignatureRequest> RevertToDraftAsync(string requestId, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O435, new[] { requestId }, (a, p) => new global::Tillor.Generated.Orgs.Item.SignatureRequests.Item.RevertToDraft.RevertToDraftRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O436, new[] { requestId }, (a, p) => new global::Tillor.Generated.Orgs.Item.SignatureRequests.Item.RevertToDraft.RevertToDraftRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Cancel Signature Request
@@ -5737,7 +5757,7 @@ public sealed partial class SignatureRequestsResource
     /// Withdraws a request that has not completed; its signing links stop working.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.SignatureRequest> CancelAsync(string requestId, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O436, new[] { requestId }, (a, p) => new global::Tillor.Generated.Orgs.Item.SignatureRequests.Item.Cancel.CancelRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O437, new[] { requestId }, (a, p) => new global::Tillor.Generated.Orgs.Item.SignatureRequests.Item.Cancel.CancelRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The signers resource.</summary>
@@ -5753,7 +5773,7 @@ public sealed partial class SignatureRequestsSignersResource
     /// Sends the signer whose turn it is a new signing link; the previous link stops working.
     /// </summary>
     public async Task<Stream> RemindAsync(string signerId, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O437, new[] { signerId }, (a, p) => new global::Tillor.Generated.Orgs.Item.SignatureRequests.Signers.Item.Remind.RemindRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O438, new[] { signerId }, (a, p) => new global::Tillor.Generated.Orgs.Item.SignatureRequests.Signers.Item.Remind.RemindRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Send Signer to Tablet
@@ -5761,7 +5781,7 @@ public sealed partial class SignatureRequestsSignersResource
     /// Opens the signing page of the signer whose turn it is on the on-site tablets of the organization. With `skipVerification` the staff member vouches for the signer's identity and no code is asked.
     /// </summary>
     public async Task<Stream> SendToTabletAsync(string signerId, global::Tillor.Generated.Orgs.Item.SignatureRequests.Signers.Item.SendToTablet.SendToTabletPostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O438, new[] { signerId }, (a, p) => new global::Tillor.Generated.Orgs.Item.SignatureRequests.Signers.Item.SendToTablet.SendToTabletRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O439, new[] { signerId }, (a, p) => new global::Tillor.Generated.Orgs.Item.SignatureRequests.Signers.Item.SendToTablet.SendToTabletRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Start Tablet Signing Session
@@ -5769,7 +5789,7 @@ public sealed partial class SignatureRequestsSignersResource
     /// What the on-site tablet opens for a signer: their signing page, marked as on-site for the device user, plus the name to show. The signer still confirms with a verification code.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.SignatureRequests.Signers.Item.TabletSession.TabletSessionPostResponse> StartTabletSessionAsync(string signerId, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O439, new[] { signerId }, (a, p) => new global::Tillor.Generated.Orgs.Item.SignatureRequests.Signers.Item.TabletSession.TabletSessionRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O440, new[] { signerId }, (a, p) => new global::Tillor.Generated.Orgs.Item.SignatureRequests.Signers.Item.TabletSession.TabletSessionRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The vies resource.</summary>
@@ -5785,7 +5805,7 @@ public sealed partial class ViesResource
     /// Validates a VAT number using the VIES system.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Vies.Validate.ValidatePostResponse> ValidateVatNumberAsync(global::Tillor.Generated.Orgs.Item.Vies.Validate.ValidatePostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O440, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Vies.Validate.ValidateRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O441, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Vies.Validate.ValidateRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The payments resource.</summary>
@@ -5801,7 +5821,7 @@ public sealed partial class PaymentsResource
     /// Payment methods the provider is currently reporting problems with. Returns an empty list when the provider status source is unavailable.
     /// </summary>
     public async Task<List<global::Tillor.Generated.Orgs.Item.Payments.MethodStatuses.MethodStatuses>> ListMethodStatusesAsync(RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O441, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Payments.MethodStatuses.MethodStatusesRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O442, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Payments.MethodStatuses.MethodStatusesRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Export payment evidence PDF
@@ -5809,7 +5829,7 @@ public sealed partial class PaymentsResource
     /// Generates an in-memory PDF with organization header, payment details, and bank transfer evidence when available.
     /// </summary>
     public async Task<Stream> GetPdfAsync(string id, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O442, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Payments.Item.Pdf.PdfRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O443, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Payments.Item.Pdf.PdfRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Send payment evidence PDF to iPad
@@ -5817,7 +5837,7 @@ public sealed partial class PaymentsResource
     /// Generates the payment evidence PDF and sends it to iPad devices.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Payments.Item.SendPdfToIpad.SendPdfToIpadPostResponse> SendPdfToIpadAsync(string id, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O443, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Payments.Item.SendPdfToIpad.SendPdfToIpadRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O444, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Payments.Item.SendPdfToIpad.SendPdfToIpadRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Send manual bank transfer reminder
@@ -5825,7 +5845,7 @@ public sealed partial class PaymentsResource
     /// Emails the customer that their bank transfer was matched to the invoice by hand and asks them to use the invoice's structured communication next time. The payment must be a bank transfer linked to a booked invoice (not a credit note) whose customer has an email address and which has a structured communication.
     /// </summary>
     public async Task<Stream> SendManualBankTransferReminderAsync(string id, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O444, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Payments.Item.SendManualBankTransferReminder.SendManualBankTransferReminderRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O445, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Payments.Item.SendManualBankTransferReminder.SendManualBankTransferReminderRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// List Payments
@@ -5833,7 +5853,7 @@ public sealed partial class PaymentsResource
     /// Lists payments with filtering, sorting, pagination, optional includes, and relation-exists filters (`has{Relation}` style). Search matches Tillor payment IDs, references, descriptions, customers, and invoices. Use `cardFingerprint` for an exact match on Mollie `channelInfo.details.cardFingerprint`, `maskedNumber` for an exact match on `channelInfo.details.maskedNumber` or `cardMaskedNumber`, or pass the same values via `search`. Json path filters such as `channelInfo.details.maskedNumber` are also supported.
     /// </summary>
     public Task<Page<global::Tillor.Generated.Models.PaymentWithRelations>> PageAsync(global::Tillor.Queries.PaymentsListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.Payments.PaymentsRequestBuilder, global::Tillor.Generated.Orgs.Item.Payments.PaymentsRequestBuilder.PaymentsRequestBuilderGetQueryParameters, global::Tillor.Queries.PaymentsListQuery, global::Tillor.Generated.Orgs.Item.Payments.PaymentsGetResponse, global::Tillor.Generated.Models.PaymentWithRelations>(Ops.O445, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Payments.PaymentsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.Payments.PaymentsRequestBuilder, global::Tillor.Generated.Orgs.Item.Payments.PaymentsRequestBuilder.PaymentsRequestBuilderGetQueryParameters, global::Tillor.Queries.PaymentsListQuery, global::Tillor.Generated.Orgs.Item.Payments.PaymentsGetResponse, global::Tillor.Generated.Models.PaymentWithRelations>(Ops.O446, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Payments.PaymentsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 
     /// <summary>
     /// List Payments
@@ -5841,7 +5861,7 @@ public sealed partial class PaymentsResource
     /// Lists payments with filtering, sorting, pagination, optional includes, and relation-exists filters (`has{Relation}` style). Search matches Tillor payment IDs, references, descriptions, customers, and invoices. Use `cardFingerprint` for an exact match on Mollie `channelInfo.details.cardFingerprint`, `maskedNumber` for an exact match on `channelInfo.details.maskedNumber` or `cardMaskedNumber`, or pass the same values via `search`. Json path filters such as `channelInfo.details.maskedNumber` are also supported.
     /// </summary>
     public IAsyncEnumerable<global::Tillor.Generated.Models.PaymentWithRelations> IterateAsync(global::Tillor.Queries.PaymentsListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.Payments.PaymentsRequestBuilder, global::Tillor.Generated.Orgs.Item.Payments.PaymentsRequestBuilder.PaymentsRequestBuilderGetQueryParameters, global::Tillor.Queries.PaymentsListQuery, global::Tillor.Generated.Orgs.Item.Payments.PaymentsGetResponse, global::Tillor.Generated.Models.PaymentWithRelations>(Ops.O445, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Payments.PaymentsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.Payments.PaymentsRequestBuilder, global::Tillor.Generated.Orgs.Item.Payments.PaymentsRequestBuilder.PaymentsRequestBuilderGetQueryParameters, global::Tillor.Queries.PaymentsListQuery, global::Tillor.Generated.Orgs.Item.Payments.PaymentsGetResponse, global::Tillor.Generated.Models.PaymentWithRelations>(Ops.O446, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Payments.PaymentsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 
     /// <summary>
     /// Get Payment
@@ -5849,7 +5869,7 @@ public sealed partial class PaymentsResource
     /// Returns a single payment by ID with optional relation includes (e.g. customer, invoice).
     /// </summary>
     public async Task<global::Tillor.Generated.Models.PaymentWithRelations> GetAsync(string id, global::Tillor.Queries.PaymentsGetQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O446, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Payments.Item.ItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.Payments.Item.ItemRequestBuilder.ItemRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O447, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Payments.Item.ItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.Payments.Item.ItemRequestBuilder.ItemRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// EPC QR to pay a credit note
@@ -5857,7 +5877,7 @@ public sealed partial class PaymentsResource
     /// Builds an EPC QR code that pays a booked credit note of the same customer back to the IBAN of this bank transfer. The structured communication is the credit note's, so the outgoing transfer can be matched when the bank syncs it.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Payments.Item.CreditRefundEpcQr.CreditRefundEpcQrGetResponse> GetCreditRefundEpcQrAsync(string paymentId, global::Tillor.Queries.PaymentsGetCreditRefundEpcQrQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O447, new[] { paymentId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Payments.Item.CreditRefundEpcQr.CreditRefundEpcQrRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.Payments.Item.CreditRefundEpcQr.CreditRefundEpcQrRequestBuilder.CreditRefundEpcQrRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O448, new[] { paymentId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Payments.Item.CreditRefundEpcQr.CreditRefundEpcQrRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.Payments.Item.CreditRefundEpcQr.CreditRefundEpcQrRequestBuilder.CreditRefundEpcQrRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Sync payment from provider
@@ -5865,7 +5885,7 @@ public sealed partial class PaymentsResource
     /// For a Tillor payment backed by a supported provider, fetches latest state from the provider and reapplies webhook-equivalent processing. The server derives the provider transaction id from stored payment fields.
     /// </summary>
     public async Task<Stream> SyncAsync(string paymentId, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O448, new[] { paymentId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Payments.Item.Sync.SyncRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O449, new[] { paymentId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Payments.Item.Sync.SyncRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Ingest external provider payment
@@ -5873,7 +5893,7 @@ public sealed partial class PaymentsResource
     /// Provider-discriminated ingest. `MOLLIE`: returns an existing Tillor payment when `channelInfo.externalId` matches `paymentId`, otherwise fetches from Mollie using `paymentId` + `profileId`. `MANUAL`: upserts a PAID transferrable payment by `externalId` and assigns it to an OPEN PaymentGroup (`paymentGroupName` / `paymentGroupExternalId`). Requires invoice correction permission.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Payments.IngestExternal.IngestExternalPostResponse> IngestExternalAsync(global::Tillor.Generated.Orgs.Item.Payments.IngestExternal.IngestExternalRequestBuilder.IngestExternalPostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O449, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Payments.IngestExternal.IngestExternalRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O450, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Payments.IngestExternal.IngestExternalRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Delete external MANUAL payment
@@ -5881,7 +5901,7 @@ public sealed partial class PaymentsResource
     /// Deletes a transferrable MANUAL payment previously ingested via `POST /payments/ingest-external` when `channelInfo.externalId` matches. No-ops with `deleted: false` when missing. Requires invoice correction permission.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Payments.External.Item.WithExternalDeleteResponse> DeleteExternalAsync(string externalId, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O450, new[] { externalId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Payments.External.Item.WithExternalItemRequestBuilder(p, a), (b, c, ct) => b.DeleteAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O451, new[] { externalId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Payments.External.Item.WithExternalItemRequestBuilder(p, a), (b, c, ct) => b.DeleteAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// List Unassigned Payments
@@ -5889,7 +5909,7 @@ public sealed partial class PaymentsResource
     /// Lists payments that can be assigned to an invoice. Returns transferrable payments (Mollie synced, Ponto transactions, external MANUAL) in PAID status that have no invoice assigned.
     /// </summary>
     public async Task<List<global::Tillor.Generated.Orgs.Item.Payments.Unassigned.Unassigned>> ListUnassignedAsync(global::Tillor.Queries.PaymentsListUnassignedQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O451, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Payments.Unassigned.UnassignedRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.Payments.Unassigned.UnassignedRequestBuilder.UnassignedRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O452, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Payments.Unassigned.UnassignedRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.Payments.Unassigned.UnassignedRequestBuilder.UnassignedRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Update Payment Invoice Assignment
@@ -5897,7 +5917,7 @@ public sealed partial class PaymentsResource
     /// Updates the invoice assignment for a transferrable payment. When an invoice is assigned, the payment's customerId is automatically set from the invoice. Passing invoiceId null unassigns the payment. Payments that belong to a payment group cannot be changed here. With force: true, super admins may reassign non-transferrable Mollie payments.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.Payment> UpdateInvoiceAssignmentAsync(string paymentId, global::Tillor.Generated.Orgs.Item.Payments.Item.Invoice.InvoicePatchRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O452, new[] { paymentId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Payments.Item.Invoice.InvoiceRequestBuilder(p, a), (b, c, ct) => b.PatchAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O453, new[] { paymentId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Payments.Item.Invoice.InvoiceRequestBuilder(p, a), (b, c, ct) => b.PatchAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Create Manual Payment
@@ -5905,7 +5925,7 @@ public sealed partial class PaymentsResource
     /// Creates a new manual payment.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.Payment> CreateAsync(global::Tillor.Generated.Orgs.Item.Payments.Manual.ManualPostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O453, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Payments.Manual.ManualRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O454, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Payments.Manual.ManualRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Delete Manual Payment
@@ -5913,7 +5933,7 @@ public sealed partial class PaymentsResource
     /// Deletes a manual payment.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.Payment> DeleteAsync(string id, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O454, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Payments.Manual.Item.ManualItemRequestBuilder(p, a), (b, c, ct) => b.DeleteAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O455, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Payments.Manual.Item.ManualItemRequestBuilder(p, a), (b, c, ct) => b.DeleteAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Skip Mandate Payment Delay
@@ -5921,7 +5941,7 @@ public sealed partial class PaymentsResource
     /// Sends a delayed mandate payment to the bank immediately.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.Payment> SkipDelayAsync(string paymentId, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O455, new[] { paymentId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Payments.Item.SkipDelay.SkipDelayRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O456, new[] { paymentId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Payments.Item.SkipDelay.SkipDelayRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The terminals resource.</summary>
@@ -5940,7 +5960,7 @@ public sealed partial class TerminalsResource
     /// Lists all payment terminals.
     /// </summary>
     public async Task<List<global::Tillor.Generated.Orgs.Item.Terminals.Terminals>> ListAsync(global::Tillor.Queries.TerminalsListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O456, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Terminals.TerminalsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.Terminals.TerminalsRequestBuilder.TerminalsRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O457, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Terminals.TerminalsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.Terminals.TerminalsRequestBuilder.TerminalsRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Execute Terminal Payment
@@ -5948,7 +5968,7 @@ public sealed partial class TerminalsResource
     /// Executes a payment using a terminal.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.Payment> ExecutePaymentAsync(string terminalId, global::Tillor.Generated.Orgs.Item.Terminals.Item.Payments.PaymentsPostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O457, new[] { terminalId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Terminals.Item.Payments.PaymentsRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O458, new[] { terminalId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Terminals.Item.Payments.PaymentsRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Set Terminal Payment Follow-ups
@@ -5956,7 +5976,7 @@ public sealed partial class TerminalsResource
     /// Prints the invoice on A4 and/or mails it once the terminal payment succeeds, even if the client disconnects.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Terminals.Payments.Item.FollowUps.FollowUpsPutResponse> SetPaymentFollowUpsAsync(string paymentId, global::Tillor.Generated.Orgs.Item.Terminals.Payments.Item.FollowUps.FollowUpsPutRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O458, new[] { paymentId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Terminals.Payments.Item.FollowUps.FollowUpsRequestBuilder(p, a), (b, c, ct) => b.PutAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O459, new[] { paymentId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Terminals.Payments.Item.FollowUps.FollowUpsRequestBuilder(p, a), (b, c, ct) => b.PutAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The payments resource.</summary>
@@ -5972,7 +5992,7 @@ public sealed partial class TerminalsPaymentsResource
     /// Cancels a terminal payment.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.Payment> CancelAsync(string paymentId, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O459, new[] { paymentId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Terminals.Payments.Item.WithPaymentItemRequestBuilder(p, a), (b, c, ct) => b.DeleteAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O460, new[] { paymentId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Terminals.Payments.Item.WithPaymentItemRequestBuilder(p, a), (b, c, ct) => b.DeleteAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The customerMandates resource.</summary>
@@ -5988,7 +6008,7 @@ public sealed partial class CustomerMandatesResource
     /// Lists mandates with pagination, filtering, and sorting. Scoped to the customer in the path.
     /// </summary>
     public Task<Page<global::Tillor.Generated.Orgs.Item.Customers.Item.Mandates.MandatesGetResponse_items>> PageAsync(string customerId, global::Tillor.Queries.CustomerMandatesListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.Customers.Item.Mandates.MandatesRequestBuilder, global::Tillor.Generated.Orgs.Item.Customers.Item.Mandates.MandatesRequestBuilder.MandatesRequestBuilderGetQueryParameters, global::Tillor.Queries.CustomerMandatesListQuery, global::Tillor.Generated.Orgs.Item.Customers.Item.Mandates.MandatesGetResponse, global::Tillor.Generated.Orgs.Item.Customers.Item.Mandates.MandatesGetResponse_items>(Ops.O460, new[] { customerId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Customers.Item.Mandates.MandatesRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.Customers.Item.Mandates.MandatesRequestBuilder, global::Tillor.Generated.Orgs.Item.Customers.Item.Mandates.MandatesRequestBuilder.MandatesRequestBuilderGetQueryParameters, global::Tillor.Queries.CustomerMandatesListQuery, global::Tillor.Generated.Orgs.Item.Customers.Item.Mandates.MandatesGetResponse, global::Tillor.Generated.Orgs.Item.Customers.Item.Mandates.MandatesGetResponse_items>(Ops.O461, new[] { customerId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Customers.Item.Mandates.MandatesRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 
     /// <summary>
     /// List Mandates
@@ -5996,7 +6016,7 @@ public sealed partial class CustomerMandatesResource
     /// Lists mandates with pagination, filtering, and sorting. Scoped to the customer in the path.
     /// </summary>
     public IAsyncEnumerable<global::Tillor.Generated.Orgs.Item.Customers.Item.Mandates.MandatesGetResponse_items> IterateAsync(string customerId, global::Tillor.Queries.CustomerMandatesListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.Customers.Item.Mandates.MandatesRequestBuilder, global::Tillor.Generated.Orgs.Item.Customers.Item.Mandates.MandatesRequestBuilder.MandatesRequestBuilderGetQueryParameters, global::Tillor.Queries.CustomerMandatesListQuery, global::Tillor.Generated.Orgs.Item.Customers.Item.Mandates.MandatesGetResponse, global::Tillor.Generated.Orgs.Item.Customers.Item.Mandates.MandatesGetResponse_items>(Ops.O460, new[] { customerId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Customers.Item.Mandates.MandatesRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.Customers.Item.Mandates.MandatesRequestBuilder, global::Tillor.Generated.Orgs.Item.Customers.Item.Mandates.MandatesRequestBuilder.MandatesRequestBuilderGetQueryParameters, global::Tillor.Queries.CustomerMandatesListQuery, global::Tillor.Generated.Orgs.Item.Customers.Item.Mandates.MandatesGetResponse, global::Tillor.Generated.Orgs.Item.Customers.Item.Mandates.MandatesGetResponse_items>(Ops.O461, new[] { customerId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Customers.Item.Mandates.MandatesRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 
     /// <summary>
     /// Create Mandate
@@ -6004,7 +6024,7 @@ public sealed partial class CustomerMandatesResource
     /// Creates a new mandate for a customer.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Customers.Item.Mandates.MandatesRequestBuilder.MandatesPostResponse> CreateAsync(string customerId, global::Tillor.Generated.Orgs.Item.Customers.Item.Mandates.MandatesPostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O461, new[] { customerId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Customers.Item.Mandates.MandatesRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O462, new[] { customerId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Customers.Item.Mandates.MandatesRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The mandates resource.</summary>
@@ -6020,7 +6040,7 @@ public sealed partial class MandatesResource
     /// Gets the supported mandate methods.
     /// </summary>
     public async Task<List<global::Tillor.Generated.Orgs.Item.Mandates.SupportedMethods.SupportedMethods?>> ListSupportedMethodsAsync(RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O462, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Mandates.SupportedMethods.SupportedMethodsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O463, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Mandates.SupportedMethods.SupportedMethodsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Get Mandate
@@ -6028,7 +6048,7 @@ public sealed partial class MandatesResource
     /// Gets a mandate by its ID.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.Mandate> GetAsync(string mandateId, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O463, new[] { mandateId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Mandates.Item.WithMandateItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O464, new[] { mandateId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Mandates.Item.WithMandateItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Delete Mandate
@@ -6036,7 +6056,7 @@ public sealed partial class MandatesResource
     /// Deletes a mandate for a customer.
     /// </summary>
     public async Task<Stream> DeleteAsync(string mandateId, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O464, new[] { mandateId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Mandates.Item.WithMandateItemRequestBuilder(p, a), (b, c, ct) => b.DeleteAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O465, new[] { mandateId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Mandates.Item.WithMandateItemRequestBuilder(p, a), (b, c, ct) => b.DeleteAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Execute Mandate Payment
@@ -6044,7 +6064,7 @@ public sealed partial class MandatesResource
     /// Creates or executes a mandate payment. Pass delayDays (0-7) to wait before sending to the bank.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.Payment> ExecutePaymentAsync(string mandateId, global::Tillor.Generated.Orgs.Item.Mandates.Item.Payments.PaymentsPostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O465, new[] { mandateId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Mandates.Item.Payments.PaymentsRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O466, new[] { mandateId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Mandates.Item.Payments.PaymentsRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The mandateAgreements resource.</summary>
@@ -6060,7 +6080,7 @@ public sealed partial class MandateAgreementsResource
     /// Lists mandate agreements with pagination, filtering (e.g. `customerId`, `status`) and sorting.
     /// </summary>
     public Task<Page<global::Tillor.Generated.Models.MandateAgreementWithCustomerAndMandateAndSignedDocument>> PageAsync(global::Tillor.Queries.MandateAgreementsListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.MandateAgreements.MandateAgreementsRequestBuilder, global::Tillor.Generated.Orgs.Item.MandateAgreements.MandateAgreementsRequestBuilder.MandateAgreementsRequestBuilderGetQueryParameters, global::Tillor.Queries.MandateAgreementsListQuery, global::Tillor.Generated.Orgs.Item.MandateAgreements.MandateAgreementsGetResponse, global::Tillor.Generated.Models.MandateAgreementWithCustomerAndMandateAndSignedDocument>(Ops.O466, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.MandateAgreements.MandateAgreementsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.MandateAgreements.MandateAgreementsRequestBuilder, global::Tillor.Generated.Orgs.Item.MandateAgreements.MandateAgreementsRequestBuilder.MandateAgreementsRequestBuilderGetQueryParameters, global::Tillor.Queries.MandateAgreementsListQuery, global::Tillor.Generated.Orgs.Item.MandateAgreements.MandateAgreementsGetResponse, global::Tillor.Generated.Models.MandateAgreementWithCustomerAndMandateAndSignedDocument>(Ops.O467, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.MandateAgreements.MandateAgreementsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 
     /// <summary>
     /// List Mandate Agreements
@@ -6068,7 +6088,7 @@ public sealed partial class MandateAgreementsResource
     /// Lists mandate agreements with pagination, filtering (e.g. `customerId`, `status`) and sorting.
     /// </summary>
     public IAsyncEnumerable<global::Tillor.Generated.Models.MandateAgreementWithCustomerAndMandateAndSignedDocument> IterateAsync(global::Tillor.Queries.MandateAgreementsListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.MandateAgreements.MandateAgreementsRequestBuilder, global::Tillor.Generated.Orgs.Item.MandateAgreements.MandateAgreementsRequestBuilder.MandateAgreementsRequestBuilderGetQueryParameters, global::Tillor.Queries.MandateAgreementsListQuery, global::Tillor.Generated.Orgs.Item.MandateAgreements.MandateAgreementsGetResponse, global::Tillor.Generated.Models.MandateAgreementWithCustomerAndMandateAndSignedDocument>(Ops.O466, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.MandateAgreements.MandateAgreementsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.MandateAgreements.MandateAgreementsRequestBuilder, global::Tillor.Generated.Orgs.Item.MandateAgreements.MandateAgreementsRequestBuilder.MandateAgreementsRequestBuilderGetQueryParameters, global::Tillor.Queries.MandateAgreementsListQuery, global::Tillor.Generated.Orgs.Item.MandateAgreements.MandateAgreementsGetResponse, global::Tillor.Generated.Models.MandateAgreementWithCustomerAndMandateAndSignedDocument>(Ops.O467, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.MandateAgreements.MandateAgreementsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 
     /// <summary>
     /// Create Mandate Agreement
@@ -6076,7 +6096,7 @@ public sealed partial class MandateAgreementsResource
     /// Generates a SEPA mandate for the customer (IBAN optional) and sends it to sign: by email link, or on the reception iPad. The provider mandate is created once it is signed. Signed agreements are legal evidence, so there is no update or delete; use cancel or revoke.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.MandateAgreement> CreateAsync(global::Tillor.Generated.Orgs.Item.MandateAgreements.MandateAgreementsPostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O467, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.MandateAgreements.MandateAgreementsRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O468, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.MandateAgreements.MandateAgreementsRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Get Mandate Agreement
@@ -6084,7 +6104,7 @@ public sealed partial class MandateAgreementsResource
     /// Returns one mandate agreement, optionally with its customer, mandate or document.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.MandateAgreementWithCustomerAndMandateAndSignedDocument> GetAsync(string id, global::Tillor.Queries.MandateAgreementsGetQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O468, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.MandateAgreements.Item.AgreementItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.MandateAgreements.Item.AgreementItemRequestBuilder.AgreementItemRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O469, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.MandateAgreements.Item.AgreementItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.MandateAgreements.Item.AgreementItemRequestBuilder.AgreementItemRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Resend Mandate Agreement
@@ -6092,7 +6112,7 @@ public sealed partial class MandateAgreementsResource
     /// Issues a fresh signing link for an agreement that is still unsigned or expired.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.MandateAgreement> ResendAsync(string agreementId, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O469, new[] { agreementId }, (a, p) => new global::Tillor.Generated.Orgs.Item.MandateAgreements.Item.Resend.ResendRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O470, new[] { agreementId }, (a, p) => new global::Tillor.Generated.Orgs.Item.MandateAgreements.Item.Resend.ResendRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Send Mandate Agreement Reminder
@@ -6100,7 +6120,7 @@ public sealed partial class MandateAgreementsResource
     /// Emails another signing reminder for an agreement that is still waiting, without extending the expiry date.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.MandateAgreement> SendReminderAsync(string agreementId, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O470, new[] { agreementId }, (a, p) => new global::Tillor.Generated.Orgs.Item.MandateAgreements.Item.Remind.RemindRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O471, new[] { agreementId }, (a, p) => new global::Tillor.Generated.Orgs.Item.MandateAgreements.Item.Remind.RemindRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Cancel Mandate Agreement
@@ -6108,7 +6128,7 @@ public sealed partial class MandateAgreementsResource
     /// Withdraws a mandate request the customer has not signed.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.MandateAgreement> CancelAsync(string agreementId, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O471, new[] { agreementId }, (a, p) => new global::Tillor.Generated.Orgs.Item.MandateAgreements.Item.Cancel.CancelRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O472, new[] { agreementId }, (a, p) => new global::Tillor.Generated.Orgs.Item.MandateAgreements.Item.Cancel.CancelRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Revoke Mandate Agreement
@@ -6116,7 +6136,7 @@ public sealed partial class MandateAgreementsResource
     /// Revokes the active mandate behind a signed agreement at the provider. The agreement keeps its signed document (archived) and the customer is notified.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.MandateAgreement> RevokeAsync(string agreementId, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O472, new[] { agreementId }, (a, p) => new global::Tillor.Generated.Orgs.Item.MandateAgreements.Item.Revoke.RevokeRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O473, new[] { agreementId }, (a, p) => new global::Tillor.Generated.Orgs.Item.MandateAgreements.Item.Revoke.RevokeRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Get Signed Mandate Document URL
@@ -6124,7 +6144,7 @@ public sealed partial class MandateAgreementsResource
     /// Returns a link to the signed mandate PDF, or null while it is unsigned.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.MandateAgreements.Item.SignedDocumentUrl.SignedDocumentUrlGetResponse> GetSignedDocumentUrlAsync(string agreementId, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O473, new[] { agreementId }, (a, p) => new global::Tillor.Generated.Orgs.Item.MandateAgreements.Item.SignedDocumentUrl.SignedDocumentUrlRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O474, new[] { agreementId }, (a, p) => new global::Tillor.Generated.Orgs.Item.MandateAgreements.Item.SignedDocumentUrl.SignedDocumentUrlRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Is a Signing iPad Online
@@ -6132,7 +6152,7 @@ public sealed partial class MandateAgreementsResource
     /// Whether a reception iPad (Tillor app) of this organization is online, so mandates can be signed there.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.MandateAgreements.SigningDevice.SigningDeviceGetResponse> GetSigningDeviceAvailabilityAsync(RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O474, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.MandateAgreements.SigningDevice.SigningDeviceRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O475, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.MandateAgreements.SigningDevice.SigningDeviceRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Send Mandate Agreement to iPad
@@ -6140,7 +6160,7 @@ public sealed partial class MandateAgreementsResource
     /// Shows an unsigned mandate on the reception iPad so the customer signs it there.
     /// </summary>
     public async Task<Stream> SendToDeviceAsync(string agreementId, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O475, new[] { agreementId }, (a, p) => new global::Tillor.Generated.Orgs.Item.MandateAgreements.Item.SendToDevice.SendToDeviceRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O476, new[] { agreementId }, (a, p) => new global::Tillor.Generated.Orgs.Item.MandateAgreements.Item.SendToDevice.SendToDeviceRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Get Mandate Agreement for iPad
@@ -6148,7 +6168,7 @@ public sealed partial class MandateAgreementsResource
     /// What the reception iPad shows while a customer signs: mandate details, creditor, masked IBAN, first-payment methods and the SMS code state.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.MandateAgreements.Item.Device.DeviceGetResponse> GetForDeviceAsync(string agreementId, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O476, new[] { agreementId }, (a, p) => new global::Tillor.Generated.Orgs.Item.MandateAgreements.Item.Device.DeviceRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O477, new[] { agreementId }, (a, p) => new global::Tillor.Generated.Orgs.Item.MandateAgreements.Item.Device.DeviceRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Send Mandate Signing Code from iPad
@@ -6156,7 +6176,7 @@ public sealed partial class MandateAgreementsResource
     /// Texts the customer the code that confirms an IBAN mandate signed on the iPad.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.MandateAgreements.Item.Device.VerificationCode.VerificationCodePostResponse> SendDeviceVerificationCodeAsync(string agreementId, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O477, new[] { agreementId }, (a, p) => new global::Tillor.Generated.Orgs.Item.MandateAgreements.Item.Device.VerificationCode.VerificationCodeRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O478, new[] { agreementId }, (a, p) => new global::Tillor.Generated.Orgs.Item.MandateAgreements.Item.Device.VerificationCode.VerificationCodeRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Sign Mandate Agreement on iPad
@@ -6164,7 +6184,7 @@ public sealed partial class MandateAgreementsResource
     /// Signs an IBAN mandate on the reception iPad with the SMS code and the drawn signature; the signed PDF records the device user.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.MandateAgreements.Item.Device.Sign.SignPostResponse> SignOnDeviceAsync(string agreementId, global::Tillor.Generated.Orgs.Item.MandateAgreements.Item.Device.Sign.SignPostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O478, new[] { agreementId }, (a, p) => new global::Tillor.Generated.Orgs.Item.MandateAgreements.Item.Device.Sign.SignRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O479, new[] { agreementId }, (a, p) => new global::Tillor.Generated.Orgs.Item.MandateAgreements.Item.Device.Sign.SignRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Sign and Start Mandate First Payment on iPad
@@ -6172,7 +6192,7 @@ public sealed partial class MandateAgreementsResource
     /// Signs the mandate on the reception iPad (unless already signed) and starts the first payment; the response always carries a QR the customer scans to pay on their phone.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.MandateAgreements.Item.Device.Checkout.CheckoutPostResponse> StartDeviceCheckoutAsync(string agreementId, global::Tillor.Generated.Orgs.Item.MandateAgreements.Item.Device.Checkout.CheckoutPostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O479, new[] { agreementId }, (a, p) => new global::Tillor.Generated.Orgs.Item.MandateAgreements.Item.Device.Checkout.CheckoutRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O480, new[] { agreementId }, (a, p) => new global::Tillor.Generated.Orgs.Item.MandateAgreements.Item.Device.Checkout.CheckoutRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Get Mandate First Payment State on iPad
@@ -6180,7 +6200,7 @@ public sealed partial class MandateAgreementsResource
     /// Where a first payment started from the reception iPad stands.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.MandateAgreements.Item.Device.Checkout.Item.WithPaymentGetResponse> GetDeviceCheckoutStateAsync(string agreementId, string paymentId, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O480, new[] { agreementId, paymentId }, (a, p) => new global::Tillor.Generated.Orgs.Item.MandateAgreements.Item.Device.Checkout.Item.WithPaymentItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O481, new[] { agreementId, paymentId }, (a, p) => new global::Tillor.Generated.Orgs.Item.MandateAgreements.Item.Device.Checkout.Item.WithPaymentItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The bankTransactions resource.</summary>
@@ -6196,7 +6216,7 @@ public sealed partial class BankTransactionsResource
     /// Lists bank account transactions with filtering, sorting, and pagination
     /// </summary>
     public Task<Page<global::Tillor.Generated.Models.BankAccountTransactionWithPaymentAndPaymentReportAndTasks>> PageAsync(global::Tillor.Queries.BankTransactionsListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.BankTransactions.BankTransactionsRequestBuilder, global::Tillor.Generated.Orgs.Item.BankTransactions.BankTransactionsRequestBuilder.BankTransactionsRequestBuilderGetQueryParameters, global::Tillor.Queries.BankTransactionsListQuery, global::Tillor.Generated.Orgs.Item.BankTransactions.BankTransactionsGetResponse, global::Tillor.Generated.Models.BankAccountTransactionWithPaymentAndPaymentReportAndTasks>(Ops.O481, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.BankTransactions.BankTransactionsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.BankTransactions.BankTransactionsRequestBuilder, global::Tillor.Generated.Orgs.Item.BankTransactions.BankTransactionsRequestBuilder.BankTransactionsRequestBuilderGetQueryParameters, global::Tillor.Queries.BankTransactionsListQuery, global::Tillor.Generated.Orgs.Item.BankTransactions.BankTransactionsGetResponse, global::Tillor.Generated.Models.BankAccountTransactionWithPaymentAndPaymentReportAndTasks>(Ops.O482, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.BankTransactions.BankTransactionsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 
     /// <summary>
     /// List Bank Account Transactions
@@ -6204,7 +6224,7 @@ public sealed partial class BankTransactionsResource
     /// Lists bank account transactions with filtering, sorting, and pagination
     /// </summary>
     public IAsyncEnumerable<global::Tillor.Generated.Models.BankAccountTransactionWithPaymentAndPaymentReportAndTasks> IterateAsync(global::Tillor.Queries.BankTransactionsListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.BankTransactions.BankTransactionsRequestBuilder, global::Tillor.Generated.Orgs.Item.BankTransactions.BankTransactionsRequestBuilder.BankTransactionsRequestBuilderGetQueryParameters, global::Tillor.Queries.BankTransactionsListQuery, global::Tillor.Generated.Orgs.Item.BankTransactions.BankTransactionsGetResponse, global::Tillor.Generated.Models.BankAccountTransactionWithPaymentAndPaymentReportAndTasks>(Ops.O481, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.BankTransactions.BankTransactionsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.BankTransactions.BankTransactionsRequestBuilder, global::Tillor.Generated.Orgs.Item.BankTransactions.BankTransactionsRequestBuilder.BankTransactionsRequestBuilderGetQueryParameters, global::Tillor.Queries.BankTransactionsListQuery, global::Tillor.Generated.Orgs.Item.BankTransactions.BankTransactionsGetResponse, global::Tillor.Generated.Models.BankAccountTransactionWithPaymentAndPaymentReportAndTasks>(Ops.O482, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.BankTransactions.BankTransactionsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 
     /// <summary>
     /// Get Bank Account Transaction
@@ -6212,7 +6232,7 @@ public sealed partial class BankTransactionsResource
     /// Get a bank account transaction by ID
     /// </summary>
     public async Task<global::Tillor.Generated.Models.BankAccountTransactionWithPaymentAndPaymentReportAndTasks> GetAsync(string id, global::Tillor.Queries.BankTransactionsGetQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O482, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.BankTransactions.Item.BankTransactionsItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.BankTransactions.Item.BankTransactionsItemRequestBuilder.BankTransactionsItemRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O483, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.BankTransactions.Item.BankTransactionsItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.BankTransactions.Item.BankTransactionsItemRequestBuilder.BankTransactionsItemRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Sync Bank Account Transactions
@@ -6220,7 +6240,7 @@ public sealed partial class BankTransactionsResource
     /// Starts a background run that requests a fresh bank synchronization for all linked accounts and imports the transactions into Tillor. Returns the run with a read-only token to follow it over Trigger.dev realtime.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.BankTransactions.Sync.SyncPostResponse> SyncAsync(RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O483, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.BankTransactions.Sync.SyncRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O484, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.BankTransactions.Sync.SyncRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Assign Bank Account Transaction to Invoice
@@ -6228,7 +6248,7 @@ public sealed partial class BankTransactionsResource
     /// Creates or reuses a Ponto bank-transfer payment for the transaction and assigns it to a booked invoice. Manual assignment allows later unassignment from the payment or bank transactions table.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.BankTransactions.Item.AssignInvoice.AssignInvoicePostResponse> AssignToInvoiceAsync(string id, global::Tillor.Generated.Orgs.Item.BankTransactions.Item.AssignInvoice.AssignInvoicePostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O484, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.BankTransactions.Item.AssignInvoice.AssignInvoiceRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O485, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.BankTransactions.Item.AssignInvoice.AssignInvoiceRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The bankAccounts resource.</summary>
@@ -6244,7 +6264,7 @@ public sealed partial class BankAccountsResource
     /// Lists the bank accounts linked through the Bank Accounts integration, with the bank, the state of its consent and how many transactions Tillor imported for each.
     /// </summary>
     public async Task<List<global::Tillor.Generated.Orgs.Item.BankAccounts.BankAccounts>> ListAsync(RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O485, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.BankAccounts.BankAccountsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O486, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.BankAccounts.BankAccountsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The mqtt resource.</summary>
@@ -6263,7 +6283,7 @@ public sealed partial class MqttResource
     /// Generates JWT credentials for MQTT client connections. Tokens allow publish and subscribe under tillor/{env}/{orgId}/integration/# (or a narrower topic prefix). A clientId of your own must start with tillor-{orgId}-.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Mqtt.Credentials.CredentialsPostResponse> CreateCredentialsAsync(global::Tillor.Generated.Orgs.Item.Mqtt.Credentials.CredentialsPostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O486, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Mqtt.Credentials.CredentialsRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O487, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Mqtt.Credentials.CredentialsRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The staticCredentials resource.</summary>
@@ -6279,7 +6299,7 @@ public sealed partial class MqttStaticCredentialsResource
     /// Lists static (long-lived) MQTT credentials for this organization.
     /// </summary>
     public async Task<List<global::Tillor.Generated.Orgs.Item.Mqtt.StaticCredentials.StaticCredentials>> ListAsync(RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O487, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Mqtt.StaticCredentials.StaticCredentialsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O488, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Mqtt.StaticCredentials.StaticCredentialsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Create MQTT Static Credentials
@@ -6287,7 +6307,7 @@ public sealed partial class MqttStaticCredentialsResource
     /// Creates static (long-lived) MQTT credentials. Password is returned once and cannot be retrieved later. topicPrefix must stay inside the organization namespace; omitted means the integration prefix.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Mqtt.StaticCredentials.StaticCredentialsPostResponse> CreateAsync(global::Tillor.Generated.Orgs.Item.Mqtt.StaticCredentials.StaticCredentialsPostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O488, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Mqtt.StaticCredentials.StaticCredentialsRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O489, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Mqtt.StaticCredentials.StaticCredentialsRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Delete MQTT Static Credentials
@@ -6295,7 +6315,7 @@ public sealed partial class MqttStaticCredentialsResource
     /// Deletes static MQTT credentials and disconnects the client if it is connected.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Mqtt.StaticCredentials.Item.StaticCredentialsDeleteResponse> DeleteAsync(string id, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O489, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Mqtt.StaticCredentials.Item.StaticCredentialsItemRequestBuilder(p, a), (b, c, ct) => b.DeleteAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O490, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Mqtt.StaticCredentials.Item.StaticCredentialsItemRequestBuilder(p, a), (b, c, ct) => b.DeleteAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The connectors resource.</summary>
@@ -6311,7 +6331,7 @@ public sealed partial class ConnectorsResource
     /// Returns the organization's connectors (edge devices), oldest first, with their last heartbeat and label-printer availability. Used by the app to detect a live connector and whether label printing is possible.
     /// </summary>
     public async Task<List<global::Tillor.Generated.Orgs.Item.Connectors.Connectors>> ListAsync(RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O490, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Connectors.ConnectorsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O491, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Connectors.ConnectorsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The connector resource.</summary>
@@ -6327,7 +6347,7 @@ public sealed partial class ConnectorResource
     /// Returns MQTT broker connection info for the Tillor connector. Authenticate with x-api-key. Revalidate before token expiry.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Connector.Credentials.CredentialsGetResponse> GetCredentialsAsync(global::Tillor.Queries.ConnectorGetCredentialsQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O491, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Connector.Credentials.CredentialsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.Connector.Credentials.CredentialsRequestBuilder.CredentialsRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O492, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Connector.Credentials.CredentialsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.Connector.Credentials.CredentialsRequestBuilder.CredentialsRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Push pending access-control data from connector
@@ -6335,7 +6355,7 @@ public sealed partial class ConnectorResource
     /// Publishes MQTT so the connector uploads queued access-log entries (e.g. LPR), applies connector controller operations, and polls connected access hardware for pending log lines.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Connector.PendingPush.PendingPushPostResponse> RequestPendingPushAsync(global::Tillor.Generated.Orgs.Item.Connector.PendingPush.PendingPushPostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O492, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Connector.PendingPush.PendingPushRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O493, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Connector.PendingPush.PendingPushRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Reset connector access-control cache
@@ -6343,7 +6363,7 @@ public sealed partial class ConnectorResource
     /// Publishes MQTT so the connector clears its local access-control cache (queued logs, synced methods/points, device logs) and then runs a full sync to rebuild. Intended for debug/ops recovery.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Connector.ResetCache.ResetCachePostResponse> ResetCacheAsync(global::Tillor.Generated.Orgs.Item.Connector.ResetCache.ResetCachePostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O493, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Connector.ResetCache.ResetCacheRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O494, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Connector.ResetCache.ResetCacheRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The identityDocumentScans resource.</summary>
@@ -6359,7 +6379,7 @@ public sealed partial class IdentityDocumentScansResource
     /// Lists identity document scans with pagination, filtering, and sorting.
     /// </summary>
     public Task<Page<global::Tillor.Generated.Models.IdentityDocumentScanWithRelations>> PageAsync(global::Tillor.Queries.IdentityDocumentScansListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.IdentityDocumentScans.IdentityDocumentScansRequestBuilder, global::Tillor.Generated.Orgs.Item.IdentityDocumentScans.IdentityDocumentScansRequestBuilder.IdentityDocumentScansRequestBuilderGetQueryParameters, global::Tillor.Queries.IdentityDocumentScansListQuery, global::Tillor.Generated.Orgs.Item.IdentityDocumentScans.IdentityDocumentScansGetResponse, global::Tillor.Generated.Models.IdentityDocumentScanWithRelations>(Ops.O494, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.IdentityDocumentScans.IdentityDocumentScansRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.IdentityDocumentScans.IdentityDocumentScansRequestBuilder, global::Tillor.Generated.Orgs.Item.IdentityDocumentScans.IdentityDocumentScansRequestBuilder.IdentityDocumentScansRequestBuilderGetQueryParameters, global::Tillor.Queries.IdentityDocumentScansListQuery, global::Tillor.Generated.Orgs.Item.IdentityDocumentScans.IdentityDocumentScansGetResponse, global::Tillor.Generated.Models.IdentityDocumentScanWithRelations>(Ops.O495, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.IdentityDocumentScans.IdentityDocumentScansRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 
     /// <summary>
     /// List Identity Document Scans
@@ -6367,7 +6387,7 @@ public sealed partial class IdentityDocumentScansResource
     /// Lists identity document scans with pagination, filtering, and sorting.
     /// </summary>
     public IAsyncEnumerable<global::Tillor.Generated.Models.IdentityDocumentScanWithRelations> IterateAsync(global::Tillor.Queries.IdentityDocumentScansListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.IdentityDocumentScans.IdentityDocumentScansRequestBuilder, global::Tillor.Generated.Orgs.Item.IdentityDocumentScans.IdentityDocumentScansRequestBuilder.IdentityDocumentScansRequestBuilderGetQueryParameters, global::Tillor.Queries.IdentityDocumentScansListQuery, global::Tillor.Generated.Orgs.Item.IdentityDocumentScans.IdentityDocumentScansGetResponse, global::Tillor.Generated.Models.IdentityDocumentScanWithRelations>(Ops.O494, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.IdentityDocumentScans.IdentityDocumentScansRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.IdentityDocumentScans.IdentityDocumentScansRequestBuilder, global::Tillor.Generated.Orgs.Item.IdentityDocumentScans.IdentityDocumentScansRequestBuilder.IdentityDocumentScansRequestBuilderGetQueryParameters, global::Tillor.Queries.IdentityDocumentScansListQuery, global::Tillor.Generated.Orgs.Item.IdentityDocumentScans.IdentityDocumentScansGetResponse, global::Tillor.Generated.Models.IdentityDocumentScanWithRelations>(Ops.O495, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.IdentityDocumentScans.IdentityDocumentScansRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 
     /// <summary>
     /// Get Identity Document Scan
@@ -6375,7 +6395,7 @@ public sealed partial class IdentityDocumentScansResource
     /// Gets an identity document scan by its ID.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.IdentityDocumentScanWithRelations> GetAsync(string id, global::Tillor.Queries.IdentityDocumentScansGetQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O495, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.IdentityDocumentScans.Item.IdentityDocumentScansItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.IdentityDocumentScans.Item.IdentityDocumentScansItemRequestBuilder.IdentityDocumentScansItemRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O496, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.IdentityDocumentScans.Item.IdentityDocumentScansItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.IdentityDocumentScans.Item.IdentityDocumentScansItemRequestBuilder.IdentityDocumentScansItemRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Delete identity document scan
@@ -6383,7 +6403,7 @@ public sealed partial class IdentityDocumentScansResource
     /// Permanently deletes an identity document scan and its encrypted files from storage.
     /// </summary>
     public async Task<Stream> DeleteAsync(string id, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O496, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.IdentityDocumentScans.Item.IdentityDocumentScansItemRequestBuilder(p, a), (b, c, ct) => b.DeleteAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O497, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.IdentityDocumentScans.Item.IdentityDocumentScansItemRequestBuilder(p, a), (b, c, ct) => b.DeleteAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Download Identity Document Scan Files
@@ -6391,7 +6411,7 @@ public sealed partial class IdentityDocumentScansResource
     /// Downloads all decrypted files for an identity document scan as a ZIP archive.
     /// </summary>
     public async Task<Stream> DownloadAsync(string id, global::Tillor.Queries.IdentityDocumentScansDownloadQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O497, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.IdentityDocumentScans.Item.Download.DownloadRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.IdentityDocumentScans.Item.Download.DownloadRequestBuilder.DownloadRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O498, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.IdentityDocumentScans.Item.Download.DownloadRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.IdentityDocumentScans.Item.Download.DownloadRequestBuilder.DownloadRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Download Identity Document Scan Raster
@@ -6399,7 +6419,7 @@ public sealed partial class IdentityDocumentScansResource
     /// Downloads a decrypted raster image: document front, document back, or face portrait.
     /// </summary>
     public async Task<Stream> GetRasterAsync(string id, string kind, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O498, new[] { id, kind }, (a, p) => new global::Tillor.Generated.Orgs.Item.IdentityDocumentScans.Item.Raster.Item.WithKindItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O499, new[] { id, kind }, (a, p) => new global::Tillor.Generated.Orgs.Item.IdentityDocumentScans.Item.Raster.Item.WithKindItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Download Identity Document Scan PDF
@@ -6407,7 +6427,7 @@ public sealed partial class IdentityDocumentScansResource
     /// Generates a PDF with organization header, extracted metadata, and embedded document images (front, back, portrait when available).
     /// </summary>
     public async Task<Stream> GetPdfAsync(string id, global::Tillor.Queries.IdentityDocumentScansGetPdfQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O499, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.IdentityDocumentScans.Item.Pdf.PdfRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.IdentityDocumentScans.Item.Pdf.PdfRequestBuilder.PdfRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O500, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.IdentityDocumentScans.Item.Pdf.PdfRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.IdentityDocumentScans.Item.Pdf.PdfRequestBuilder.PdfRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Print Identity Document Scan PDF
@@ -6415,7 +6435,7 @@ public sealed partial class IdentityDocumentScansResource
     /// Queues the identity document scan PDF for the organization's A4 printer.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.IdentityDocumentScans.Item.PrintPdf.PrintPdfPostResponse> PrintPdfAsync(string id, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O500, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.IdentityDocumentScans.Item.PrintPdf.PrintPdfRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O501, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.IdentityDocumentScans.Item.PrintPdf.PrintPdfRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Contact link hints for identity document scan
@@ -6423,7 +6443,7 @@ public sealed partial class IdentityDocumentScansResource
     /// Re-syncs the scan's suggested customer (`matchingCustomerId`) and returns contact link hints (exact national register and/or exact name). Customer suggestions are persisted on the scan row.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.IdentityDocumentScans.Item.NameMatchSuggestions.NameMatchSuggestionsGetResponse> GetNameMatchSuggestionsAsync(string id, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O501, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.IdentityDocumentScans.Item.NameMatchSuggestions.NameMatchSuggestionsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O502, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.IdentityDocumentScans.Item.NameMatchSuggestions.NameMatchSuggestionsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Assign identity document scan to customer
@@ -6431,7 +6451,7 @@ public sealed partial class IdentityDocumentScansResource
     /// Links an identity document scan to an existing customer (primary guest). Clears any contact link.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.IdentityDocumentScans.Item.AssignCustomer.AssignCustomerPostResponse> AssignToCustomerAsync(string id, global::Tillor.Generated.Orgs.Item.IdentityDocumentScans.Item.AssignCustomer.AssignCustomerPostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O502, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.IdentityDocumentScans.Item.AssignCustomer.AssignCustomerRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O503, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.IdentityDocumentScans.Item.AssignCustomer.AssignCustomerRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Assign identity document scan to contact
@@ -6439,7 +6459,7 @@ public sealed partial class IdentityDocumentScansResource
     /// Links an identity document scan to an existing contact and sets the scan's customer to that contact's customer.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.IdentityDocumentScans.Item.AssignContact.AssignContactPostResponse> AssignToContactAsync(string id, global::Tillor.Generated.Orgs.Item.IdentityDocumentScans.Item.AssignContact.AssignContactPostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O503, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.IdentityDocumentScans.Item.AssignContact.AssignContactRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O504, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.IdentityDocumentScans.Item.AssignContact.AssignContactRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Create customer from identity document scan
@@ -6447,7 +6467,7 @@ public sealed partial class IdentityDocumentScansResource
     /// Creates a customer from MRZ-derived scan fields, applies extra fields where possible, and links the scan. Returns 400 if the scan is already linked or has no given name.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.Customer> CreateCustomerAsync(string id, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O504, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.IdentityDocumentScans.Item.CreateCustomer.CreateCustomerRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O505, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.IdentityDocumentScans.Item.CreateCustomer.CreateCustomerRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Create contact from identity document scan
@@ -6455,7 +6475,7 @@ public sealed partial class IdentityDocumentScansResource
     /// Creates a contact for the given customer using MRZ-derived scan fields (where present), assigns the scan to that customer if needed, and links the scan to the new contact in one step. The scan must not already be linked to another customer or to a contact. Returns 400 if data is insufficient.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.Contact> CreateContactAsync(string id, global::Tillor.Generated.Orgs.Item.IdentityDocumentScans.Item.CreateContact.CreateContactPostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O505, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.IdentityDocumentScans.Item.CreateContact.CreateContactRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O506, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.IdentityDocumentScans.Item.CreateContact.CreateContactRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Unlink identity document scan
@@ -6463,7 +6483,7 @@ public sealed partial class IdentityDocumentScansResource
     /// Removes the customer and contact link from an identity document scan. The scan itself is not deleted.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.IdentityDocumentScans.Item.Unlink.UnlinkPostResponse> UnlinkAsync(string id, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O506, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.IdentityDocumentScans.Item.Unlink.UnlinkRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O507, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.IdentityDocumentScans.Item.Unlink.UnlinkRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The identityDocumentReader resource.</summary>
@@ -6485,7 +6505,7 @@ public sealed partial class IdentityDocumentReaderResource
     /// Returns the organization's ID-card reader certificate authority (fingerprint and validity), the last secure handshake a reader made with the connector, and whether the unencrypted reader port is still open.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.IdentityDocumentReader.Connection.ConnectionGetResponse> GetConnectionAsync(RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O507, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.IdentityDocumentReader.Connection.ConnectionRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O508, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.IdentityDocumentReader.Connection.ConnectionRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Replace the ID-card reader certificate authority
@@ -6493,7 +6513,7 @@ public sealed partial class IdentityDocumentReaderResource
     /// Creates a new reader certificate authority. Every certificate the old one issued stops working: the connector fetches a new server certificate on its next heartbeat, and every reader needs a new client certificate.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.IdentityDocumentReader.Authority.Replace.ReplacePostResponse> ReplaceAuthorityAsync(RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O508, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.IdentityDocumentReader.Authority.Replace.ReplaceRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O509, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.IdentityDocumentReader.Authority.Replace.ReplaceRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The certificates resource.</summary>
@@ -6509,7 +6529,7 @@ public sealed partial class IdentityDocumentReaderCertificatesResource
     /// Issues a client certificate and private key for one ID-card reader, signed by the organization's reader certificate authority (created on first use). Returns a zip with the authority certificate, the client certificate and its private key, as PEM files. The private key is not stored.
     /// </summary>
     public async Task<Stream> CreateAsync(global::Tillor.Generated.Orgs.Item.IdentityDocumentReader.Certificates.CertificatesPostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O509, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.IdentityDocumentReader.Certificates.CertificatesRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O510, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.IdentityDocumentReader.Certificates.CertificatesRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The webCertificates resource.</summary>
@@ -6525,7 +6545,7 @@ public sealed partial class IdentityDocumentReaderWebCertificatesResource
     /// Issues an HTTPS server certificate for the web interface of one ID-card reader, for the given host names and IP addresses (the first is the common name), signed by the organization's reader certificate authority. Returns a zip with `&lt;host&gt;.ssl.pem` (certificate followed by its unencrypted private key, the format the reader's Web server page takes) and the authority certificate to trust in the browser. The private key is not stored.
     /// </summary>
     public async Task<Stream> CreateAsync(global::Tillor.Generated.Orgs.Item.IdentityDocumentReader.WebCertificates.WebCertificatesPostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O510, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.IdentityDocumentReader.WebCertificates.WebCertificatesRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O511, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.IdentityDocumentReader.WebCertificates.WebCertificatesRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The accessLogs resource.</summary>
@@ -6541,7 +6561,7 @@ public sealed partial class AccessLogsResource
     /// Lists access log entries with filtering, sorting, and pagination
     /// </summary>
     public Task<Page<global::Tillor.Generated.Models.AccessLogEntryWithRelations>> PageAsync(global::Tillor.Queries.AccessLogsListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.AccessLogs.AccessLogsRequestBuilder, global::Tillor.Generated.Orgs.Item.AccessLogs.AccessLogsRequestBuilder.AccessLogsRequestBuilderGetQueryParameters, global::Tillor.Queries.AccessLogsListQuery, global::Tillor.Generated.Orgs.Item.AccessLogs.AccessLogsGetResponse, global::Tillor.Generated.Models.AccessLogEntryWithRelations>(Ops.O511, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.AccessLogs.AccessLogsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.AccessLogs.AccessLogsRequestBuilder, global::Tillor.Generated.Orgs.Item.AccessLogs.AccessLogsRequestBuilder.AccessLogsRequestBuilderGetQueryParameters, global::Tillor.Queries.AccessLogsListQuery, global::Tillor.Generated.Orgs.Item.AccessLogs.AccessLogsGetResponse, global::Tillor.Generated.Models.AccessLogEntryWithRelations>(Ops.O512, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.AccessLogs.AccessLogsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 
     /// <summary>
     /// List Access Log Entries
@@ -6549,7 +6569,7 @@ public sealed partial class AccessLogsResource
     /// Lists access log entries with filtering, sorting, and pagination
     /// </summary>
     public IAsyncEnumerable<global::Tillor.Generated.Models.AccessLogEntryWithRelations> IterateAsync(global::Tillor.Queries.AccessLogsListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.AccessLogs.AccessLogsRequestBuilder, global::Tillor.Generated.Orgs.Item.AccessLogs.AccessLogsRequestBuilder.AccessLogsRequestBuilderGetQueryParameters, global::Tillor.Queries.AccessLogsListQuery, global::Tillor.Generated.Orgs.Item.AccessLogs.AccessLogsGetResponse, global::Tillor.Generated.Models.AccessLogEntryWithRelations>(Ops.O511, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.AccessLogs.AccessLogsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.AccessLogs.AccessLogsRequestBuilder, global::Tillor.Generated.Orgs.Item.AccessLogs.AccessLogsRequestBuilder.AccessLogsRequestBuilderGetQueryParameters, global::Tillor.Queries.AccessLogsListQuery, global::Tillor.Generated.Orgs.Item.AccessLogs.AccessLogsGetResponse, global::Tillor.Generated.Models.AccessLogEntryWithRelations>(Ops.O512, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.AccessLogs.AccessLogsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 
     /// <summary>
     /// Get Access Log Entry
@@ -6557,7 +6577,7 @@ public sealed partial class AccessLogsResource
     /// Returns one access log entry by ID, with optional includes
     /// </summary>
     public async Task<global::Tillor.Generated.Models.AccessLogEntryWithRelations> GetAsync(string id, global::Tillor.Queries.AccessLogsGetQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O512, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.AccessLogs.Item.AccessLogsItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.AccessLogs.Item.AccessLogsItemRequestBuilder.AccessLogsItemRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O513, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.AccessLogs.Item.AccessLogsItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.AccessLogs.Item.AccessLogsItemRequestBuilder.AccessLogsItemRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Get Access Log Entry Camera Snapshot
@@ -6565,7 +6585,7 @@ public sealed partial class AccessLogsResource
     /// The camera frame at the entry's detection time. Without an offset it returns imageUrl, a short-lived Tillor URL to the stored frame (kept 12 months as a 960 px WebP; NFC/QR entries use their coupled LPR entry's frame); a frame not stored yet is fetched live through the on-site connector and stored first. With offsetSeconds it returns the live recording frame inline as imageDataUrl.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.AccessLogs.Item.CameraSnapshot.CameraSnapshotRequestBuilder.CameraSnapshotGetResponse> GetCameraSnapshotAsync(string id, global::Tillor.Queries.AccessLogsGetCameraSnapshotQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O513, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.AccessLogs.Item.CameraSnapshot.CameraSnapshotRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.AccessLogs.Item.CameraSnapshot.CameraSnapshotRequestBuilder.CameraSnapshotRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O514, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.AccessLogs.Item.CameraSnapshot.CameraSnapshotRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.AccessLogs.Item.CameraSnapshot.CameraSnapshotRequestBuilder.CameraSnapshotRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Read the plate of a tap from the recording
@@ -6573,7 +6593,7 @@ public sealed partial class AccessLogsResource
     /// Queues a reading of the UniFi Protect recording around an NFC/QR entry that has no coupled LPR entry. A plate found in it becomes an LPR entry at the tap time, coupled to the tap (and converts the QR when it auto-converts and the reading is unambiguous); no plate is stored on the tap as NO_PLATE or PARTIAL. Protect must still have the recording.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.AccessLogs.Item.ReadPlateFromRecording.ReadPlateFromRecordingPostResponse> ReadPlateFromRecordingAsync(string id, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O514, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.AccessLogs.Item.ReadPlateFromRecording.ReadPlateFromRecordingRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O515, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.AccessLogs.Item.ReadPlateFromRecording.ReadPlateFromRecordingRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Get Access Log Entry Second Reading
@@ -6581,7 +6601,7 @@ public sealed partial class AccessLogsResource
     /// The second reading of the plate by the local LPR reader service: the outcome compared with the stored plate (CONFIRMED, MISMATCH, REGISTRATION_SUSPECT, PARTIAL or NO_PLATE), the plate the reader read, the reader's details and a crop of the plate. NFC/QR entries return the reading of their coupled LPR entry, or their own NO_PLATE / PARTIAL reading when the recording of a tap without a camera read had no plate. Null when the entry has not been read.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.AccessLogs.Item.SecondReading.SecondReadingGetResponse> GetSecondReadingAsync(string id, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O515, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.AccessLogs.Item.SecondReading.SecondReadingRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O516, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.AccessLogs.Item.SecondReading.SecondReadingRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Export Access Log Entries
@@ -6589,7 +6609,7 @@ public sealed partial class AccessLogsResource
     /// Generates an XLSX export of all access log entries.
     /// </summary>
     public async Task<Stream> ExportAsync(global::Tillor.Generated.Orgs.Item.AccessLogs.Export.ExportPostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O516, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.AccessLogs.Export.ExportRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O517, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.AccessLogs.Export.ExportRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Export Access Log Entries by Customer
@@ -6597,7 +6617,7 @@ public sealed partial class AccessLogsResource
     /// Generates an XLSX export of access log entries for a specific customer.
     /// </summary>
     public async Task<Stream> ExportForCustomerAsync(string customerId, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O517, new[] { customerId }, (a, p) => new global::Tillor.Generated.Orgs.Item.AccessLogs.Export.Customer.Item.WithCustomerItemRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O518, new[] { customerId }, (a, p) => new global::Tillor.Generated.Orgs.Item.AccessLogs.Export.Customer.Item.WithCustomerItemRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The accessPoints resource.</summary>
@@ -6613,7 +6633,7 @@ public sealed partial class AccessPointsResource
     /// Opens an access point by ID
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.AccessPoints.Item.Open.OpenPostResponse> OpenAsync(string accessPointId, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O518, new[] { accessPointId }, (a, p) => new global::Tillor.Generated.Orgs.Item.AccessPoints.Item.Open.OpenRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O519, new[] { accessPointId }, (a, p) => new global::Tillor.Generated.Orgs.Item.AccessPoints.Item.Open.OpenRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Close AccessPoint
@@ -6621,7 +6641,7 @@ public sealed partial class AccessPointsResource
     /// Closes an access point by ID (optional closeConfig required for CONNECTOR)
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.AccessPoints.Item.Close.ClosePostResponse> CloseAsync(string accessPointId, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O519, new[] { accessPointId }, (a, p) => new global::Tillor.Generated.Orgs.Item.AccessPoints.Item.Close.CloseRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O520, new[] { accessPointId }, (a, p) => new global::Tillor.Generated.Orgs.Item.AccessPoints.Item.Close.CloseRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// List access points
@@ -6629,7 +6649,7 @@ public sealed partial class AccessPointsResource
     /// Lists all access points with filtering, sorting, and pagination
     /// </summary>
     public Task<Page<global::Tillor.Generated.Models.AccessPointWithRelations>> PageAsync(global::Tillor.Queries.AccessPointsListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.AccessPoints.AccessPointsRequestBuilder, global::Tillor.Generated.Orgs.Item.AccessPoints.AccessPointsRequestBuilder.AccessPointsRequestBuilderGetQueryParameters, global::Tillor.Queries.AccessPointsListQuery, global::Tillor.Generated.Orgs.Item.AccessPoints.AccessPointsGetResponse, global::Tillor.Generated.Models.AccessPointWithRelations>(Ops.O520, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.AccessPoints.AccessPointsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.AccessPoints.AccessPointsRequestBuilder, global::Tillor.Generated.Orgs.Item.AccessPoints.AccessPointsRequestBuilder.AccessPointsRequestBuilderGetQueryParameters, global::Tillor.Queries.AccessPointsListQuery, global::Tillor.Generated.Orgs.Item.AccessPoints.AccessPointsGetResponse, global::Tillor.Generated.Models.AccessPointWithRelations>(Ops.O521, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.AccessPoints.AccessPointsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 
     /// <summary>
     /// List access points
@@ -6637,7 +6657,7 @@ public sealed partial class AccessPointsResource
     /// Lists all access points with filtering, sorting, and pagination
     /// </summary>
     public IAsyncEnumerable<global::Tillor.Generated.Models.AccessPointWithRelations> IterateAsync(global::Tillor.Queries.AccessPointsListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.AccessPoints.AccessPointsRequestBuilder, global::Tillor.Generated.Orgs.Item.AccessPoints.AccessPointsRequestBuilder.AccessPointsRequestBuilderGetQueryParameters, global::Tillor.Queries.AccessPointsListQuery, global::Tillor.Generated.Orgs.Item.AccessPoints.AccessPointsGetResponse, global::Tillor.Generated.Models.AccessPointWithRelations>(Ops.O520, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.AccessPoints.AccessPointsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.AccessPoints.AccessPointsRequestBuilder, global::Tillor.Generated.Orgs.Item.AccessPoints.AccessPointsRequestBuilder.AccessPointsRequestBuilderGetQueryParameters, global::Tillor.Queries.AccessPointsListQuery, global::Tillor.Generated.Orgs.Item.AccessPoints.AccessPointsGetResponse, global::Tillor.Generated.Models.AccessPointWithRelations>(Ops.O521, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.AccessPoints.AccessPointsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 
     /// <summary>
     /// Create AccessPoint
@@ -6645,7 +6665,7 @@ public sealed partial class AccessPointsResource
     /// Creates a new access point
     /// </summary>
     public async Task<global::Tillor.Generated.Models.AccessPoint> CreateAsync(global::Tillor.Generated.Orgs.Item.AccessPoints.AccessPointsPostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O521, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.AccessPoints.AccessPointsRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O522, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.AccessPoints.AccessPointsRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Get UniFi Protect playback context
@@ -6653,7 +6673,7 @@ public sealed partial class AccessPointsResource
     /// Returns the cloud console id and access-point camera mapping used to open Protect timelapse links.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.AccessPoints.UnifiProtectPlayback.UnifiProtectPlaybackGetResponse> GetUnifiProtectPlaybackContextAsync(RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O522, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.AccessPoints.UnifiProtectPlayback.UnifiProtectPlaybackRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O523, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.AccessPoints.UnifiProtectPlayback.UnifiProtectPlaybackRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Get AccessPoint by ID
@@ -6661,7 +6681,7 @@ public sealed partial class AccessPointsResource
     /// Gets an access point by its ID with optional includes
     /// </summary>
     public async Task<global::Tillor.Generated.Models.AccessPointWithRelations> GetAsync(string id, global::Tillor.Queries.AccessPointsGetQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O523, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.AccessPoints.Item.AccessPointItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.AccessPoints.Item.AccessPointItemRequestBuilder.AccessPointItemRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O524, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.AccessPoints.Item.AccessPointItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.AccessPoints.Item.AccessPointItemRequestBuilder.AccessPointItemRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Update AccessPoint
@@ -6669,7 +6689,7 @@ public sealed partial class AccessPointsResource
     /// Updates an access point
     /// </summary>
     public async Task<global::Tillor.Generated.Models.AccessPoint> UpdateAsync(string id, global::Tillor.Generated.Orgs.Item.AccessPoints.Item.AccessPointPutRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O524, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.AccessPoints.Item.AccessPointItemRequestBuilder(p, a), (b, c, ct) => b.PutAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O525, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.AccessPoints.Item.AccessPointItemRequestBuilder(p, a), (b, c, ct) => b.PutAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Delete AccessPoint
@@ -6677,7 +6697,7 @@ public sealed partial class AccessPointsResource
     /// Deletes an access point
     /// </summary>
     public async Task<global::Tillor.Generated.Models.AccessPoint> DeleteAsync(string id, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O525, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.AccessPoints.Item.AccessPointItemRequestBuilder(p, a), (b, c, ct) => b.DeleteAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O526, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.AccessPoints.Item.AccessPointItemRequestBuilder(p, a), (b, c, ct) => b.DeleteAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The accessControllers resource.</summary>
@@ -6693,19 +6713,19 @@ public sealed partial class AccessControllersResource
     /// Creates SYSTEM controller operations (CBLADALL) for each active Koole KC80 whose access method types include NFC or QR_CODE, then pings the connector via operation-sync MQTT to claim and execute them immediately (no full access-control sync).
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.AccessControllers.ClearApbList.ClearApbListPostResponse> ClearApbListAsync(global::Tillor.Generated.Orgs.Item.AccessControllers.ClearApbList.ClearApbListPostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O526, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.AccessControllers.ClearApbList.ClearApbListRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O527, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.AccessControllers.ClearApbList.ClearApbListRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// List Access Controllers
     /// </summary>
     public Task<Page<global::Tillor.Generated.Models.AccessControllerWithRelations>> PageAsync(global::Tillor.Queries.AccessControllersListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.AccessControllers.AccessControllersRequestBuilder, global::Tillor.Generated.Orgs.Item.AccessControllers.AccessControllersRequestBuilder.AccessControllersRequestBuilderGetQueryParameters, global::Tillor.Queries.AccessControllersListQuery, global::Tillor.Generated.Orgs.Item.AccessControllers.AccessControllersGetResponse, global::Tillor.Generated.Models.AccessControllerWithRelations>(Ops.O527, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.AccessControllers.AccessControllersRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.AccessControllers.AccessControllersRequestBuilder, global::Tillor.Generated.Orgs.Item.AccessControllers.AccessControllersRequestBuilder.AccessControllersRequestBuilderGetQueryParameters, global::Tillor.Queries.AccessControllersListQuery, global::Tillor.Generated.Orgs.Item.AccessControllers.AccessControllersGetResponse, global::Tillor.Generated.Models.AccessControllerWithRelations>(Ops.O528, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.AccessControllers.AccessControllersRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 
     /// <summary>
     /// List Access Controllers
     /// </summary>
     public IAsyncEnumerable<global::Tillor.Generated.Models.AccessControllerWithRelations> IterateAsync(global::Tillor.Queries.AccessControllersListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.AccessControllers.AccessControllersRequestBuilder, global::Tillor.Generated.Orgs.Item.AccessControllers.AccessControllersRequestBuilder.AccessControllersRequestBuilderGetQueryParameters, global::Tillor.Queries.AccessControllersListQuery, global::Tillor.Generated.Orgs.Item.AccessControllers.AccessControllersGetResponse, global::Tillor.Generated.Models.AccessControllerWithRelations>(Ops.O527, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.AccessControllers.AccessControllersRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.AccessControllers.AccessControllersRequestBuilder, global::Tillor.Generated.Orgs.Item.AccessControllers.AccessControllersRequestBuilder.AccessControllersRequestBuilderGetQueryParameters, global::Tillor.Queries.AccessControllersListQuery, global::Tillor.Generated.Orgs.Item.AccessControllers.AccessControllersGetResponse, global::Tillor.Generated.Models.AccessControllerWithRelations>(Ops.O528, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.AccessControllers.AccessControllersRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 
     /// <summary>
     /// Create Access Controller
@@ -6713,13 +6733,13 @@ public sealed partial class AccessControllersResource
     /// Creates an access controller (for example a KC80). Optional accessPointLinks attach entrance/exit points.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.AccessController> CreateAsync(global::Tillor.Generated.Orgs.Item.AccessControllers.AccessControllersPostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O528, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.AccessControllers.AccessControllersRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O529, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.AccessControllers.AccessControllersRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Get Access Controller
     /// </summary>
     public async Task<global::Tillor.Generated.Models.AccessControllerWithRelations> GetAsync(string id, global::Tillor.Queries.AccessControllersGetQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O529, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.AccessControllers.Item.AccessControllersItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.AccessControllers.Item.AccessControllersItemRequestBuilder.AccessControllersItemRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O530, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.AccessControllers.Item.AccessControllersItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.AccessControllers.Item.AccessControllersItemRequestBuilder.AccessControllersItemRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Delete Access Controller
@@ -6727,7 +6747,7 @@ public sealed partial class AccessControllersResource
     /// Deletes an access controller and its access-point links.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.AccessController> DeleteAsync(string id, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O530, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.AccessControllers.Item.AccessControllersItemRequestBuilder(p, a), (b, c, ct) => b.DeleteAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O531, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.AccessControllers.Item.AccessControllersItemRequestBuilder(p, a), (b, c, ct) => b.DeleteAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Update Access Controller
@@ -6735,7 +6755,7 @@ public sealed partial class AccessControllersResource
     /// Updates an access controller. When accessPointLinks is sent, it replaces the existing links.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.AccessController> UpdateAsync(string id, global::Tillor.Generated.Orgs.Item.AccessControllers.Item.AccessControllersPatchRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O531, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.AccessControllers.Item.AccessControllersItemRequestBuilder(p, a), (b, c, ct) => b.PatchAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O532, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.AccessControllers.Item.AccessControllersItemRequestBuilder(p, a), (b, c, ct) => b.PatchAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The accessMethods resource.</summary>
@@ -6754,7 +6774,7 @@ public sealed partial class AccessMethodsResource
     /// Lists all access methods with filtering, sorting, and pagination
     /// </summary>
     public Task<Page<global::Tillor.Generated.Models.AccessMethodWithRelations>> PageAsync(global::Tillor.Queries.AccessMethodsListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.AccessMethods.AccessMethodsRequestBuilder, global::Tillor.Generated.Orgs.Item.AccessMethods.AccessMethodsRequestBuilder.AccessMethodsRequestBuilderGetQueryParameters, global::Tillor.Queries.AccessMethodsListQuery, global::Tillor.Generated.Orgs.Item.AccessMethods.AccessMethodsGetResponse, global::Tillor.Generated.Models.AccessMethodWithRelations>(Ops.O532, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.AccessMethods.AccessMethodsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.AccessMethods.AccessMethodsRequestBuilder, global::Tillor.Generated.Orgs.Item.AccessMethods.AccessMethodsRequestBuilder.AccessMethodsRequestBuilderGetQueryParameters, global::Tillor.Queries.AccessMethodsListQuery, global::Tillor.Generated.Orgs.Item.AccessMethods.AccessMethodsGetResponse, global::Tillor.Generated.Models.AccessMethodWithRelations>(Ops.O533, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.AccessMethods.AccessMethodsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 
     /// <summary>
     /// List Access Methods
@@ -6762,7 +6782,7 @@ public sealed partial class AccessMethodsResource
     /// Lists all access methods with filtering, sorting, and pagination
     /// </summary>
     public IAsyncEnumerable<global::Tillor.Generated.Models.AccessMethodWithRelations> IterateAsync(global::Tillor.Queries.AccessMethodsListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.AccessMethods.AccessMethodsRequestBuilder, global::Tillor.Generated.Orgs.Item.AccessMethods.AccessMethodsRequestBuilder.AccessMethodsRequestBuilderGetQueryParameters, global::Tillor.Queries.AccessMethodsListQuery, global::Tillor.Generated.Orgs.Item.AccessMethods.AccessMethodsGetResponse, global::Tillor.Generated.Models.AccessMethodWithRelations>(Ops.O532, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.AccessMethods.AccessMethodsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.AccessMethods.AccessMethodsRequestBuilder, global::Tillor.Generated.Orgs.Item.AccessMethods.AccessMethodsRequestBuilder.AccessMethodsRequestBuilderGetQueryParameters, global::Tillor.Queries.AccessMethodsListQuery, global::Tillor.Generated.Orgs.Item.AccessMethods.AccessMethodsGetResponse, global::Tillor.Generated.Models.AccessMethodWithRelations>(Ops.O533, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.AccessMethods.AccessMethodsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 
     /// <summary>
     /// Add Access Method
@@ -6770,7 +6790,7 @@ public sealed partial class AccessMethodsResource
     /// Adds one or more access methods. For QR_CODE, optional quantity creates multiple distinct QR methods with generated values; optional printThermalOnCreate queues a thermal ticket print per created QR.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.AccessMethods.AccessMethodsPostResponse> CreateAsync(global::Tillor.Generated.Orgs.Item.AccessMethods.AccessMethodsPostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O533, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.AccessMethods.AccessMethodsRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O534, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.AccessMethods.AccessMethodsRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Get Access Method by ID
@@ -6778,7 +6798,7 @@ public sealed partial class AccessMethodsResource
     /// Gets an access method by its ID
     /// </summary>
     public async Task<global::Tillor.Generated.Models.AccessMethodWithRelations> GetAsync(string id, global::Tillor.Queries.AccessMethodsGetQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O534, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.AccessMethods.Item.AccessMethodsItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.AccessMethods.Item.AccessMethodsItemRequestBuilder.AccessMethodsItemRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O535, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.AccessMethods.Item.AccessMethodsItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.AccessMethods.Item.AccessMethodsItemRequestBuilder.AccessMethodsItemRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Update Access Method
@@ -6786,7 +6806,7 @@ public sealed partial class AccessMethodsResource
     /// Updates an access method
     /// </summary>
     public async Task<global::Tillor.Generated.Models.AccessMethod> UpdateAsync(string id, global::Tillor.Generated.Orgs.Item.AccessMethods.Item.AccessMethodsPutRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O535, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.AccessMethods.Item.AccessMethodsItemRequestBuilder(p, a), (b, c, ct) => b.PutAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O536, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.AccessMethods.Item.AccessMethodsItemRequestBuilder(p, a), (b, c, ct) => b.PutAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Delete Access Method
@@ -6794,7 +6814,7 @@ public sealed partial class AccessMethodsResource
     /// Deletes an access method
     /// </summary>
     public async Task<Stream> DeleteAsync(string id, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O536, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.AccessMethods.Item.AccessMethodsItemRequestBuilder(p, a), (b, c, ct) => b.DeleteAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O537, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.AccessMethods.Item.AccessMethodsItemRequestBuilder(p, a), (b, c, ct) => b.DeleteAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// List Unused NFC Tags
@@ -6802,7 +6822,7 @@ public sealed partial class AccessMethodsResource
     /// Returns NFC tags from the card registry that are not assigned to any access method. Optionally include a specific value (e.g. current selection) in the list.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.AccessMethods.UnusedNfcTags.UnusedNfcTagsGetResponse> ListUnusedNfcTagsAsync(global::Tillor.Queries.AccessMethodsListUnusedNfcTagsQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O537, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.AccessMethods.UnusedNfcTags.UnusedNfcTagsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.AccessMethods.UnusedNfcTags.UnusedNfcTagsRequestBuilder.UnusedNfcTagsRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O538, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.AccessMethods.UnusedNfcTags.UnusedNfcTagsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.AccessMethods.UnusedNfcTags.UnusedNfcTagsRequestBuilder.UnusedNfcTagsRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Delete Access Methods
@@ -6810,7 +6830,7 @@ public sealed partial class AccessMethodsResource
     /// Deletes multiple access methods by id (maximum 100)
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.AccessMethods.BulkDelete.BulkDeletePostResponse> DeleteManyAsync(global::Tillor.Generated.Orgs.Item.AccessMethods.BulkDelete.BulkDeletePostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O538, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.AccessMethods.BulkDelete.BulkDeleteRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O539, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.AccessMethods.BulkDelete.BulkDeleteRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Get QR Code Image
@@ -6818,7 +6838,7 @@ public sealed partial class AccessMethodsResource
     /// Returns base64 PNG of the QR code for a QR_CODE access method
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.AccessMethods.Item.QrCodeImage.QrCodeImageGetResponse> GetQrCodeImageAsync(string id, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O539, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.AccessMethods.Item.QrCodeImage.QrCodeImageRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O540, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.AccessMethods.Item.QrCodeImage.QrCodeImageRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Send QR Access Method Notification
@@ -6826,7 +6846,7 @@ public sealed partial class AccessMethodsResource
     /// Sends the QR code personal URL to the customer by email, SMS, and/or WhatsApp.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.AccessMethods.Item.SendNotification.SendNotificationPostResponse> SendNotificationAsync(string id, global::Tillor.Generated.Orgs.Item.AccessMethods.Item.SendNotification.SendNotificationPostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O540, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.AccessMethods.Item.SendNotification.SendNotificationRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O541, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.AccessMethods.Item.SendNotification.SendNotificationRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Print QR Code Ticket
@@ -6834,7 +6854,7 @@ public sealed partial class AccessMethodsResource
     /// Queues a QR code for printing as a thermal entrance ticket
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.AccessMethods.Item.PrintQrLabel.PrintQrLabelPostResponse> PrintQrCodeLabelAsync(string id, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O541, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.AccessMethods.Item.PrintQrLabel.PrintQrLabelRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O542, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.AccessMethods.Item.PrintQrLabel.PrintQrLabelRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Sync access method with connector
@@ -6842,7 +6862,7 @@ public sealed partial class AccessMethodsResource
     /// For NFC/QR, queues remove+add whitelist operations on matching controllers and pings the connector. For LPR, queues empty-command operations on LPR controllers when present, otherwise one controller-less history op (connector ACK), and pings the connector to refetch access methods.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.AccessMethods.Item.SyncConnector.SyncConnectorPostResponse> SyncAsync(string id, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O542, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.AccessMethods.Item.SyncConnector.SyncConnectorRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O543, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.AccessMethods.Item.SyncConnector.SyncConnectorRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Import Access Methods from Access Export
@@ -6850,7 +6870,7 @@ public sealed partial class AccessMethodsResource
     /// Imports access methods from an Excel export file (e.g. Camping Vlasaard export). Matches customers by the '#' column (customer displayId).
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.AccessMethods.ImportFromAccessExport.ImportFromAccessExportPostResponse> ImportFromAccessExportAsync(MultipartInput body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O543, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.AccessMethods.ImportFromAccessExport.ImportFromAccessExportRequestBuilder(p, a), (b, c, ct) => b.PostAsync(ClientContext.Multipart(body), c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O544, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.AccessMethods.ImportFromAccessExport.ImportFromAccessExportRequestBuilder(p, a), (b, c, ct) => b.PostAsync(ClientContext.Multipart(body), c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Generate personal access URL
@@ -6858,7 +6878,7 @@ public sealed partial class AccessMethodsResource
     /// Returns a customer-facing URL (signed token, no expiry) to preview the QR access method; Apple Wallet download is offered on that page when configured.
     /// </summary>
     public async Task<string> CreatePersonalUrlAsync(string id, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O544, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.WalletPass.AccessMethods.Item.PersonalUrl.PersonalUrlRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O545, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.WalletPass.AccessMethods.Item.PersonalUrl.PersonalUrlRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The walletPass resource.</summary>
@@ -6874,7 +6894,7 @@ public sealed partial class AccessMethodsWalletPassResource
     /// Creates or refreshes a signed .pkpass for a QR_CODE access method. Live updates use the PassKit Web Service routes on this router.
     /// </summary>
     public async Task<Stream> GetAppleAsync(string id, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O545, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.WalletPass.AccessMethods.Item.AccessMethodsItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O546, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.WalletPass.AccessMethods.Item.AccessMethodsItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Save QR pass to Google Wallet (staff)
@@ -6883,7 +6903,7 @@ public sealed partial class AccessMethodsWalletPassResource
     /// </summary>
     /// <returns>The URL the API redirects to, to open in a browser. It is not fetched.</returns>
     public async Task<string> GetGoogleUrlAsync(string id, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O546, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.WalletPass.AccessMethods.Item.Google.GoogleRequestBuilder(p, a), (b, c, ct) => _ctx.LocationAsync(b.ToGetRequestInformation(c), new Dictionary<string, ParsableFactory<IParsable>> { { "400", global::Tillor.Generated.Models.TillorError.CreateFromDiscriminatorValue }, { "401", global::Tillor.Generated.Models.TillorError.CreateFromDiscriminatorValue }, { "403", global::Tillor.Generated.Models.TillorError.CreateFromDiscriminatorValue }, { "404", global::Tillor.Generated.Models.TillorError.CreateFromDiscriminatorValue }, { "409", global::Tillor.Generated.Models.ConflictError.CreateFromDiscriminatorValue }, { "410", global::Tillor.Generated.Models.TillorError.CreateFromDiscriminatorValue }, { "416", global::Tillor.Generated.Models.TillorError.CreateFromDiscriminatorValue }, { "422", global::Tillor.Generated.Models.UnprocessableContentError.CreateFromDiscriminatorValue }, { "429", global::Tillor.Generated.Models.TooManyRequestsError.CreateFromDiscriminatorValue }, { "500", global::Tillor.Generated.Models.TillorError.CreateFromDiscriminatorValue }, { "503", global::Tillor.Generated.Models.TillorError.CreateFromDiscriminatorValue } }, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O547, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.WalletPass.AccessMethods.Item.Google.GoogleRequestBuilder(p, a), (b, c, ct) => _ctx.LocationAsync(b.ToGetRequestInformation(c), new Dictionary<string, ParsableFactory<IParsable>> { { "400", global::Tillor.Generated.Models.TillorError.CreateFromDiscriminatorValue }, { "401", global::Tillor.Generated.Models.TillorError.CreateFromDiscriminatorValue }, { "403", global::Tillor.Generated.Models.TillorError.CreateFromDiscriminatorValue }, { "404", global::Tillor.Generated.Models.TillorError.CreateFromDiscriminatorValue }, { "409", global::Tillor.Generated.Models.ConflictError.CreateFromDiscriminatorValue }, { "410", global::Tillor.Generated.Models.TillorError.CreateFromDiscriminatorValue }, { "416", global::Tillor.Generated.Models.TillorError.CreateFromDiscriminatorValue }, { "422", global::Tillor.Generated.Models.UnprocessableContentError.CreateFromDiscriminatorValue }, { "429", global::Tillor.Generated.Models.TooManyRequestsError.CreateFromDiscriminatorValue }, { "500", global::Tillor.Generated.Models.TillorError.CreateFromDiscriminatorValue }, { "503", global::Tillor.Generated.Models.TillorError.CreateFromDiscriminatorValue } }, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Force sync QR wallet passes
@@ -6891,7 +6911,7 @@ public sealed partial class AccessMethodsWalletPassResource
     /// Bumps every Apple and Google Wallet pass of a QR_CODE access method, even when its content is unchanged, and pushes the update to registered devices.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.WalletPass.AccessMethods.Item.Sync.SyncPostResponse> SyncAsync(string id, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O547, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.WalletPass.AccessMethods.Item.Sync.SyncRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O548, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.WalletPass.AccessMethods.Item.Sync.SyncRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The accessPointStateEvents resource.</summary>
@@ -6907,7 +6927,7 @@ public sealed partial class AccessPointStateEventsResource
     /// Lists physical open/closed history for access points (e.g. Shelly i4 contact sensors), with filtering, sorting, and pagination
     /// </summary>
     public Task<Page<global::Tillor.Generated.Orgs.Item.AccessPointStateEvents.AccessPointStateEventsGetResponse_items>> PageAsync(global::Tillor.Queries.AccessPointStateEventsListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.AccessPointStateEvents.AccessPointStateEventsRequestBuilder, global::Tillor.Generated.Orgs.Item.AccessPointStateEvents.AccessPointStateEventsRequestBuilder.AccessPointStateEventsRequestBuilderGetQueryParameters, global::Tillor.Queries.AccessPointStateEventsListQuery, global::Tillor.Generated.Orgs.Item.AccessPointStateEvents.AccessPointStateEventsGetResponse, global::Tillor.Generated.Orgs.Item.AccessPointStateEvents.AccessPointStateEventsGetResponse_items>(Ops.O548, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.AccessPointStateEvents.AccessPointStateEventsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.AccessPointStateEvents.AccessPointStateEventsRequestBuilder, global::Tillor.Generated.Orgs.Item.AccessPointStateEvents.AccessPointStateEventsRequestBuilder.AccessPointStateEventsRequestBuilderGetQueryParameters, global::Tillor.Queries.AccessPointStateEventsListQuery, global::Tillor.Generated.Orgs.Item.AccessPointStateEvents.AccessPointStateEventsGetResponse, global::Tillor.Generated.Orgs.Item.AccessPointStateEvents.AccessPointStateEventsGetResponse_items>(Ops.O549, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.AccessPointStateEvents.AccessPointStateEventsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 
     /// <summary>
     /// List AccessPoint State Events
@@ -6915,7 +6935,7 @@ public sealed partial class AccessPointStateEventsResource
     /// Lists physical open/closed history for access points (e.g. Shelly i4 contact sensors), with filtering, sorting, and pagination
     /// </summary>
     public IAsyncEnumerable<global::Tillor.Generated.Orgs.Item.AccessPointStateEvents.AccessPointStateEventsGetResponse_items> IterateAsync(global::Tillor.Queries.AccessPointStateEventsListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.AccessPointStateEvents.AccessPointStateEventsRequestBuilder, global::Tillor.Generated.Orgs.Item.AccessPointStateEvents.AccessPointStateEventsRequestBuilder.AccessPointStateEventsRequestBuilderGetQueryParameters, global::Tillor.Queries.AccessPointStateEventsListQuery, global::Tillor.Generated.Orgs.Item.AccessPointStateEvents.AccessPointStateEventsGetResponse, global::Tillor.Generated.Orgs.Item.AccessPointStateEvents.AccessPointStateEventsGetResponse_items>(Ops.O548, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.AccessPointStateEvents.AccessPointStateEventsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.AccessPointStateEvents.AccessPointStateEventsRequestBuilder, global::Tillor.Generated.Orgs.Item.AccessPointStateEvents.AccessPointStateEventsRequestBuilder.AccessPointStateEventsRequestBuilderGetQueryParameters, global::Tillor.Queries.AccessPointStateEventsListQuery, global::Tillor.Generated.Orgs.Item.AccessPointStateEvents.AccessPointStateEventsGetResponse, global::Tillor.Generated.Orgs.Item.AccessPointStateEvents.AccessPointStateEventsGetResponse_items>(Ops.O549, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.AccessPointStateEvents.AccessPointStateEventsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 }
 
 /// <summary>The walletPass resource.</summary>
@@ -6934,7 +6954,7 @@ public sealed partial class WalletPassResource
     /// Returns which wallet pass providers are configured for this environment (Apple Wallet today; Google Wallet when enabled).
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.WalletPass.Status.StatusGetResponse> GetStatusAsync(RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O549, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.WalletPass.Status.StatusRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O550, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.WalletPass.Status.StatusRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Google Wallet pass logo
@@ -6942,7 +6962,7 @@ public sealed partial class WalletPassResource
     /// Public PNG logo for Google Wallet passes (org mark on theme background). Fetched by Google when a pass is saved.
     /// </summary>
     public async Task<Stream> GetGoogleBrandingLogoAsync(RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O550, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.WalletPass.Branding.LogoPng.LogoPngRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O551, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.WalletPass.Branding.LogoPng.LogoPngRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Google Wallet pass hero image
@@ -6950,7 +6970,7 @@ public sealed partial class WalletPassResource
     /// Public wide gradient banner for Google Wallet passes, matching the Apple Wallet background theme.
     /// </summary>
     public async Task<Stream> GetGoogleBrandingHeroAsync(RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O551, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.WalletPass.Branding.HeroPng.HeroPngRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O552, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.WalletPass.Branding.HeroPng.HeroPngRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Google Wallet NFC tag pass hero image
@@ -6958,7 +6978,7 @@ public sealed partial class WalletPassResource
     /// Public 1032×812 hero for virtual NFC tag passes: the organization's Wallet pass background, else the theme gradient. Fetched by Google when a pass is saved or updated.
     /// </summary>
     public async Task<Stream> GetGoogleWalletNfcTagPassBrandingHeroAsync(RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O552, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.WalletPass.Branding.NfcTagHeroPng.NfcTagHeroPngRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O553, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.WalletPass.Branding.NfcTagHeroPng.NfcTagHeroPngRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The guest resource.</summary>
@@ -6974,7 +6994,7 @@ public sealed partial class WalletPassGuestResource
     /// Returns whether an Apple Wallet pass for this access method has been added on at least one device (PassKit device registration). Requires a valid personal-view token in query parameter v.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.WalletPass.Public.AccessMethods.Item.Installed.InstalledGetResponse> GetAccessMethodInstalledAsync(string id, global::Tillor.Queries.WalletPassGuestGetAccessMethodInstalledQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O553, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.WalletPass.Public.AccessMethods.Item.Installed.InstalledRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.WalletPass.Public.AccessMethods.Item.Installed.InstalledRequestBuilder.InstalledRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O554, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.WalletPass.Public.AccessMethods.Item.Installed.InstalledRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.WalletPass.Public.AccessMethods.Item.Installed.InstalledRequestBuilder.InstalledRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Download Apple Wallet pass (public link)
@@ -6982,7 +7002,7 @@ public sealed partial class WalletPassGuestResource
     /// Issues a signed .pkpass when the query parameter v contains a valid personal-view token.
     /// </summary>
     public async Task<Stream> GetAccessMethodAsync(string id, global::Tillor.Queries.WalletPassGuestGetAccessMethodQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O554, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.WalletPass.Public.AccessMethods.Item.AccessMethodsItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.WalletPass.Public.AccessMethods.Item.AccessMethodsItemRequestBuilder.AccessMethodsItemRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O555, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.WalletPass.Public.AccessMethods.Item.AccessMethodsItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.WalletPass.Public.AccessMethods.Item.AccessMethodsItemRequestBuilder.AccessMethodsItemRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Save Google Wallet pass (public link)
@@ -6991,7 +7011,7 @@ public sealed partial class WalletPassGuestResource
     /// </summary>
     /// <returns>The URL the API redirects to, to open in a browser. It is not fetched.</returns>
     public async Task<string> GetAccessMethodGoogleUrlAsync(string id, global::Tillor.Queries.WalletPassGuestGetAccessMethodGoogleUrlQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O555, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.WalletPass.Public.AccessMethods.Item.Google.GoogleRequestBuilder(p, a), (b, c, ct) => _ctx.LocationAsync(b.ToGetRequestInformation(c), new Dictionary<string, ParsableFactory<IParsable>> { { "400", global::Tillor.Generated.Models.TillorError.CreateFromDiscriminatorValue }, { "401", global::Tillor.Generated.Models.TillorError.CreateFromDiscriminatorValue }, { "403", global::Tillor.Generated.Models.TillorError.CreateFromDiscriminatorValue }, { "404", global::Tillor.Generated.Models.TillorError.CreateFromDiscriminatorValue }, { "409", global::Tillor.Generated.Models.ConflictError.CreateFromDiscriminatorValue }, { "410", global::Tillor.Generated.Models.TillorError.CreateFromDiscriminatorValue }, { "416", global::Tillor.Generated.Models.TillorError.CreateFromDiscriminatorValue }, { "422", global::Tillor.Generated.Models.UnprocessableContentError.CreateFromDiscriminatorValue }, { "429", global::Tillor.Generated.Models.TooManyRequestsError.CreateFromDiscriminatorValue }, { "500", global::Tillor.Generated.Models.TillorError.CreateFromDiscriminatorValue }, { "503", global::Tillor.Generated.Models.TillorError.CreateFromDiscriminatorValue } }, ct), (global::Tillor.Generated.Orgs.Item.WalletPass.Public.AccessMethods.Item.Google.GoogleRequestBuilder.GoogleRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O556, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.WalletPass.Public.AccessMethods.Item.Google.GoogleRequestBuilder(p, a), (b, c, ct) => _ctx.LocationAsync(b.ToGetRequestInformation(c), new Dictionary<string, ParsableFactory<IParsable>> { { "400", global::Tillor.Generated.Models.TillorError.CreateFromDiscriminatorValue }, { "401", global::Tillor.Generated.Models.TillorError.CreateFromDiscriminatorValue }, { "403", global::Tillor.Generated.Models.TillorError.CreateFromDiscriminatorValue }, { "404", global::Tillor.Generated.Models.TillorError.CreateFromDiscriminatorValue }, { "409", global::Tillor.Generated.Models.ConflictError.CreateFromDiscriminatorValue }, { "410", global::Tillor.Generated.Models.TillorError.CreateFromDiscriminatorValue }, { "416", global::Tillor.Generated.Models.TillorError.CreateFromDiscriminatorValue }, { "422", global::Tillor.Generated.Models.UnprocessableContentError.CreateFromDiscriminatorValue }, { "429", global::Tillor.Generated.Models.TooManyRequestsError.CreateFromDiscriminatorValue }, { "500", global::Tillor.Generated.Models.TillorError.CreateFromDiscriminatorValue }, { "503", global::Tillor.Generated.Models.TillorError.CreateFromDiscriminatorValue } }, ct), (global::Tillor.Generated.Orgs.Item.WalletPass.Public.AccessMethods.Item.Google.GoogleRequestBuilder.GoogleRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Add a virtual NFC tag to Apple Wallet (public link)
@@ -6999,7 +7019,7 @@ public sealed partial class WalletPassGuestResource
     /// Issues the signed .pkpass of a virtual NFC tag when the query parameter v holds the tag's validation code. One pass per tag: adding it again reinstalls the same pass.
     /// </summary>
     public async Task<Stream> GetNfcTagAsync(string id, global::Tillor.Queries.WalletPassGuestGetNfcTagQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O556, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.WalletPass.Public.NfcTags.Item.NfcTagsItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.WalletPass.Public.NfcTags.Item.NfcTagsItemRequestBuilder.NfcTagsItemRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O557, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.WalletPass.Public.NfcTags.Item.NfcTagsItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.WalletPass.Public.NfcTags.Item.NfcTagsItemRequestBuilder.NfcTagsItemRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Save a virtual NFC tag to Google Wallet (public link)
@@ -7008,7 +7028,7 @@ public sealed partial class WalletPassGuestResource
     /// </summary>
     /// <returns>The URL the API redirects to, to open in a browser. It is not fetched.</returns>
     public async Task<string> GetNfcTagGoogleUrlAsync(string id, global::Tillor.Queries.WalletPassGuestGetNfcTagGoogleUrlQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O557, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.WalletPass.Public.NfcTags.Item.Google.GoogleRequestBuilder(p, a), (b, c, ct) => _ctx.LocationAsync(b.ToGetRequestInformation(c), new Dictionary<string, ParsableFactory<IParsable>> { { "400", global::Tillor.Generated.Models.TillorError.CreateFromDiscriminatorValue }, { "401", global::Tillor.Generated.Models.TillorError.CreateFromDiscriminatorValue }, { "403", global::Tillor.Generated.Models.TillorError.CreateFromDiscriminatorValue }, { "404", global::Tillor.Generated.Models.TillorError.CreateFromDiscriminatorValue }, { "409", global::Tillor.Generated.Models.ConflictError.CreateFromDiscriminatorValue }, { "410", global::Tillor.Generated.Models.TillorError.CreateFromDiscriminatorValue }, { "416", global::Tillor.Generated.Models.TillorError.CreateFromDiscriminatorValue }, { "422", global::Tillor.Generated.Models.UnprocessableContentError.CreateFromDiscriminatorValue }, { "429", global::Tillor.Generated.Models.TooManyRequestsError.CreateFromDiscriminatorValue }, { "500", global::Tillor.Generated.Models.TillorError.CreateFromDiscriminatorValue }, { "503", global::Tillor.Generated.Models.TillorError.CreateFromDiscriminatorValue } }, ct), (global::Tillor.Generated.Orgs.Item.WalletPass.Public.NfcTags.Item.Google.GoogleRequestBuilder.GoogleRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O558, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.WalletPass.Public.NfcTags.Item.Google.GoogleRequestBuilder(p, a), (b, c, ct) => _ctx.LocationAsync(b.ToGetRequestInformation(c), new Dictionary<string, ParsableFactory<IParsable>> { { "400", global::Tillor.Generated.Models.TillorError.CreateFromDiscriminatorValue }, { "401", global::Tillor.Generated.Models.TillorError.CreateFromDiscriminatorValue }, { "403", global::Tillor.Generated.Models.TillorError.CreateFromDiscriminatorValue }, { "404", global::Tillor.Generated.Models.TillorError.CreateFromDiscriminatorValue }, { "409", global::Tillor.Generated.Models.ConflictError.CreateFromDiscriminatorValue }, { "410", global::Tillor.Generated.Models.TillorError.CreateFromDiscriminatorValue }, { "416", global::Tillor.Generated.Models.TillorError.CreateFromDiscriminatorValue }, { "422", global::Tillor.Generated.Models.UnprocessableContentError.CreateFromDiscriminatorValue }, { "429", global::Tillor.Generated.Models.TooManyRequestsError.CreateFromDiscriminatorValue }, { "500", global::Tillor.Generated.Models.TillorError.CreateFromDiscriminatorValue }, { "503", global::Tillor.Generated.Models.TillorError.CreateFromDiscriminatorValue } }, ct), (global::Tillor.Generated.Orgs.Item.WalletPass.Public.NfcTags.Item.Google.GoogleRequestBuilder.GoogleRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The accessOperations resource.</summary>
@@ -7022,19 +7042,19 @@ public sealed partial class AccessOperationsResource
     /// List Access Method Operations
     /// </summary>
     public Task<Page<global::Tillor.Generated.Models.AccessMethodOperationWithRelations>> PageAsync(global::Tillor.Queries.AccessOperationsListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.AccessOperations.AccessOperationsRequestBuilder, global::Tillor.Generated.Orgs.Item.AccessOperations.AccessOperationsRequestBuilder.AccessOperationsRequestBuilderGetQueryParameters, global::Tillor.Queries.AccessOperationsListQuery, global::Tillor.Generated.Orgs.Item.AccessOperations.AccessOperationsGetResponse, global::Tillor.Generated.Models.AccessMethodOperationWithRelations>(Ops.O558, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.AccessOperations.AccessOperationsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.AccessOperations.AccessOperationsRequestBuilder, global::Tillor.Generated.Orgs.Item.AccessOperations.AccessOperationsRequestBuilder.AccessOperationsRequestBuilderGetQueryParameters, global::Tillor.Queries.AccessOperationsListQuery, global::Tillor.Generated.Orgs.Item.AccessOperations.AccessOperationsGetResponse, global::Tillor.Generated.Models.AccessMethodOperationWithRelations>(Ops.O559, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.AccessOperations.AccessOperationsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 
     /// <summary>
     /// List Access Method Operations
     /// </summary>
     public IAsyncEnumerable<global::Tillor.Generated.Models.AccessMethodOperationWithRelations> IterateAsync(global::Tillor.Queries.AccessOperationsListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.AccessOperations.AccessOperationsRequestBuilder, global::Tillor.Generated.Orgs.Item.AccessOperations.AccessOperationsRequestBuilder.AccessOperationsRequestBuilderGetQueryParameters, global::Tillor.Queries.AccessOperationsListQuery, global::Tillor.Generated.Orgs.Item.AccessOperations.AccessOperationsGetResponse, global::Tillor.Generated.Models.AccessMethodOperationWithRelations>(Ops.O558, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.AccessOperations.AccessOperationsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.AccessOperations.AccessOperationsRequestBuilder, global::Tillor.Generated.Orgs.Item.AccessOperations.AccessOperationsRequestBuilder.AccessOperationsRequestBuilderGetQueryParameters, global::Tillor.Queries.AccessOperationsListQuery, global::Tillor.Generated.Orgs.Item.AccessOperations.AccessOperationsGetResponse, global::Tillor.Generated.Models.AccessMethodOperationWithRelations>(Ops.O559, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.AccessOperations.AccessOperationsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 
     /// <summary>
     /// Get Access Method Operation
     /// </summary>
     public async Task<global::Tillor.Generated.Models.AccessMethodOperationWithRelations> GetAsync(string id, global::Tillor.Queries.AccessOperationsGetQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O559, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.AccessOperations.Item.AccessOperationsItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.AccessOperations.Item.AccessOperationsItemRequestBuilder.AccessOperationsItemRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O560, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.AccessOperations.Item.AccessOperationsItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.AccessOperations.Item.AccessOperationsItemRequestBuilder.AccessOperationsItemRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The vehiclePresences resource.</summary>
@@ -7050,7 +7070,7 @@ public sealed partial class VehiclePresencesResource
     /// Lists per-plate vehicle presence derived from LPR reads at barriers (inside, ghost, or left), with filtering, sorting, and pagination
     /// </summary>
     public Task<Page<global::Tillor.Generated.Orgs.Item.VehiclePresences.VehiclePresencesGetResponse_items>> PageAsync(global::Tillor.Queries.VehiclePresencesListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.VehiclePresences.VehiclePresencesRequestBuilder, global::Tillor.Generated.Orgs.Item.VehiclePresences.VehiclePresencesRequestBuilder.VehiclePresencesRequestBuilderGetQueryParameters, global::Tillor.Queries.VehiclePresencesListQuery, global::Tillor.Generated.Orgs.Item.VehiclePresences.VehiclePresencesGetResponse, global::Tillor.Generated.Orgs.Item.VehiclePresences.VehiclePresencesGetResponse_items>(Ops.O560, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.VehiclePresences.VehiclePresencesRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.VehiclePresences.VehiclePresencesRequestBuilder, global::Tillor.Generated.Orgs.Item.VehiclePresences.VehiclePresencesRequestBuilder.VehiclePresencesRequestBuilderGetQueryParameters, global::Tillor.Queries.VehiclePresencesListQuery, global::Tillor.Generated.Orgs.Item.VehiclePresences.VehiclePresencesGetResponse, global::Tillor.Generated.Orgs.Item.VehiclePresences.VehiclePresencesGetResponse_items>(Ops.O561, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.VehiclePresences.VehiclePresencesRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 
     /// <summary>
     /// List Vehicle Presences
@@ -7058,7 +7078,7 @@ public sealed partial class VehiclePresencesResource
     /// Lists per-plate vehicle presence derived from LPR reads at barriers (inside, ghost, or left), with filtering, sorting, and pagination
     /// </summary>
     public IAsyncEnumerable<global::Tillor.Generated.Orgs.Item.VehiclePresences.VehiclePresencesGetResponse_items> IterateAsync(global::Tillor.Queries.VehiclePresencesListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.VehiclePresences.VehiclePresencesRequestBuilder, global::Tillor.Generated.Orgs.Item.VehiclePresences.VehiclePresencesRequestBuilder.VehiclePresencesRequestBuilderGetQueryParameters, global::Tillor.Queries.VehiclePresencesListQuery, global::Tillor.Generated.Orgs.Item.VehiclePresences.VehiclePresencesGetResponse, global::Tillor.Generated.Orgs.Item.VehiclePresences.VehiclePresencesGetResponse_items>(Ops.O560, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.VehiclePresences.VehiclePresencesRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.VehiclePresences.VehiclePresencesRequestBuilder, global::Tillor.Generated.Orgs.Item.VehiclePresences.VehiclePresencesRequestBuilder.VehiclePresencesRequestBuilderGetQueryParameters, global::Tillor.Queries.VehiclePresencesListQuery, global::Tillor.Generated.Orgs.Item.VehiclePresences.VehiclePresencesGetResponse, global::Tillor.Generated.Orgs.Item.VehiclePresences.VehiclePresencesGetResponse_items>(Ops.O561, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.VehiclePresences.VehiclePresencesRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 
     /// <summary>
     /// Get Vehicle Presence Trends
@@ -7066,7 +7086,7 @@ public sealed partial class VehiclePresencesResource
     /// Returns park occupancy trends derived from LPR reads at barriers: an entries/exits/occupancy series bucketed per hour or day in the organization timezone, an hour-of-day profile for spotting popular hours, and range totals
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.VehiclePresences.Trends.TrendsGetResponse> GetTrendsAsync(global::Tillor.Queries.VehiclePresencesGetTrendsQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O561, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.VehiclePresences.Trends.TrendsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.VehiclePresences.Trends.TrendsRequestBuilder.TrendsRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O562, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.VehiclePresences.Trends.TrendsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.VehiclePresences.Trends.TrendsRequestBuilder.TrendsRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The audit resource.</summary>
@@ -7082,7 +7102,7 @@ public sealed partial class AuditResource
     /// Lists audit logs with filtering, sorting, and pagination. A list filtered on an entity (customerId, invoiceId, taskId, …) needs read access to that entity's area; any other list, including one filtered only on userId, organizationMembershipId or oauthClientId, needs `audit-logs:read`.
     /// </summary>
     public Task<Page<global::Tillor.Generated.Models.EventLogWithRelations>> PageAsync(global::Tillor.Queries.AuditListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.Audit.AuditRequestBuilder, global::Tillor.Generated.Orgs.Item.Audit.AuditRequestBuilder.AuditRequestBuilderGetQueryParameters, global::Tillor.Queries.AuditListQuery, global::Tillor.Generated.Models.EventLogWithRelationsPage, global::Tillor.Generated.Models.EventLogWithRelations>(Ops.O562, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Audit.AuditRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.Audit.AuditRequestBuilder, global::Tillor.Generated.Orgs.Item.Audit.AuditRequestBuilder.AuditRequestBuilderGetQueryParameters, global::Tillor.Queries.AuditListQuery, global::Tillor.Generated.Models.EventLogWithRelationsPage, global::Tillor.Generated.Models.EventLogWithRelations>(Ops.O563, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Audit.AuditRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 
     /// <summary>
     /// List Audit Logs
@@ -7090,7 +7110,7 @@ public sealed partial class AuditResource
     /// Lists audit logs with filtering, sorting, and pagination. A list filtered on an entity (customerId, invoiceId, taskId, …) needs read access to that entity's area; any other list, including one filtered only on userId, organizationMembershipId or oauthClientId, needs `audit-logs:read`.
     /// </summary>
     public IAsyncEnumerable<global::Tillor.Generated.Models.EventLogWithRelations> IterateAsync(global::Tillor.Queries.AuditListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.Audit.AuditRequestBuilder, global::Tillor.Generated.Orgs.Item.Audit.AuditRequestBuilder.AuditRequestBuilderGetQueryParameters, global::Tillor.Queries.AuditListQuery, global::Tillor.Generated.Models.EventLogWithRelationsPage, global::Tillor.Generated.Models.EventLogWithRelations>(Ops.O562, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Audit.AuditRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.Audit.AuditRequestBuilder, global::Tillor.Generated.Orgs.Item.Audit.AuditRequestBuilder.AuditRequestBuilderGetQueryParameters, global::Tillor.Queries.AuditListQuery, global::Tillor.Generated.Models.EventLogWithRelationsPage, global::Tillor.Generated.Models.EventLogWithRelations>(Ops.O563, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Audit.AuditRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 
     /// <summary>
     /// Export Audit Logs
@@ -7098,7 +7118,7 @@ public sealed partial class AuditResource
     /// Exports every audit log entry in the period as a ZIP archive with the data file (CSV or JSON Lines, UTC timestamps), a manifest with its SHA-256 checksum, row count and exporter, and a sha256sum-compatible checksum file. The export is itself recorded in the audit log with the same checksum.
     /// </summary>
     public async Task<Stream> ExportAsync(global::Tillor.Queries.AuditExportQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O563, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Audit.Export.ExportRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.Audit.Export.ExportRequestBuilder.ExportRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O564, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Audit.Export.ExportRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.Audit.Export.ExportRequestBuilder.ExportRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Get Audit Log Integrity
@@ -7106,7 +7126,7 @@ public sealed partial class AuditResource
     /// Returns the state of the audit log hash chain: how many entries are chained, how many still wait for the hourly chain run, the last RFC 3161 timestamped checkpoint and the result of the last full verification, including the first broken entry when one was found.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Audit.Integrity.IntegrityGetResponse> GetIntegrityAsync(RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O564, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Audit.Integrity.IntegrityRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O565, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Audit.Integrity.IntegrityRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Get Audit Log Entry Integrity
@@ -7114,7 +7134,7 @@ public sealed partial class AuditResource
     /// Returns one audit log entry's place in the hash chain: its sequence, content and chain hash, the first RFC 3161 timestamped checkpoint that covers it and how long after the entry that came. An entry sealed more than three hours after it was written is reported as sealed late: its state before the seal is not proven.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Audit.Entries.Item.Integrity.IntegrityGetResponse> GetEntryIntegrityAsync(string auditLogId, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O565, new[] { auditLogId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Audit.Entries.Item.Integrity.IntegrityRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O566, new[] { auditLogId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Audit.Entries.Item.Integrity.IntegrityRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Get Audit Log
@@ -7122,7 +7142,7 @@ public sealed partial class AuditResource
     /// Gets a specific audit log by its ID with optional includes. Needs `audit-logs:read`, or read access to an entity the entry belongs to (a customer, invoice, visible task, …).
     /// </summary>
     public async Task<global::Tillor.Generated.Models.EventLogWithRelations> GetAsync(string id, global::Tillor.Queries.AuditGetQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O566, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Audit.Item.AuditItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.Audit.Item.AuditItemRequestBuilder.AuditItemRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O567, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Audit.Item.AuditItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.Audit.Item.AuditItemRequestBuilder.AuditItemRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The customerEvents resource.</summary>
@@ -7138,7 +7158,7 @@ public sealed partial class CustomerEventsResource
     /// Lists audit logs for a customer with filtering, sorting, and pagination.
     /// </summary>
     public Task<Page<global::Tillor.Generated.Models.EventLogWithRelations>> PageAsync(string customerId, global::Tillor.Queries.CustomerEventsListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.Customers.Item.Events.EventsRequestBuilder, global::Tillor.Generated.Orgs.Item.Customers.Item.Events.EventsRequestBuilder.EventsRequestBuilderGetQueryParameters, global::Tillor.Queries.CustomerEventsListQuery, global::Tillor.Generated.Models.EventLogWithRelationsPage, global::Tillor.Generated.Models.EventLogWithRelations>(Ops.O567, new[] { customerId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Customers.Item.Events.EventsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.Customers.Item.Events.EventsRequestBuilder, global::Tillor.Generated.Orgs.Item.Customers.Item.Events.EventsRequestBuilder.EventsRequestBuilderGetQueryParameters, global::Tillor.Queries.CustomerEventsListQuery, global::Tillor.Generated.Models.EventLogWithRelationsPage, global::Tillor.Generated.Models.EventLogWithRelations>(Ops.O568, new[] { customerId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Customers.Item.Events.EventsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 
     /// <summary>
     /// List Customer Audit Logs
@@ -7146,7 +7166,7 @@ public sealed partial class CustomerEventsResource
     /// Lists audit logs for a customer with filtering, sorting, and pagination.
     /// </summary>
     public IAsyncEnumerable<global::Tillor.Generated.Models.EventLogWithRelations> IterateAsync(string customerId, global::Tillor.Queries.CustomerEventsListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.Customers.Item.Events.EventsRequestBuilder, global::Tillor.Generated.Orgs.Item.Customers.Item.Events.EventsRequestBuilder.EventsRequestBuilderGetQueryParameters, global::Tillor.Queries.CustomerEventsListQuery, global::Tillor.Generated.Models.EventLogWithRelationsPage, global::Tillor.Generated.Models.EventLogWithRelations>(Ops.O567, new[] { customerId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Customers.Item.Events.EventsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.Customers.Item.Events.EventsRequestBuilder, global::Tillor.Generated.Orgs.Item.Customers.Item.Events.EventsRequestBuilder.EventsRequestBuilderGetQueryParameters, global::Tillor.Queries.CustomerEventsListQuery, global::Tillor.Generated.Models.EventLogWithRelationsPage, global::Tillor.Generated.Models.EventLogWithRelations>(Ops.O568, new[] { customerId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Customers.Item.Events.EventsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 }
 
 /// <summary>The attachments resource.</summary>
@@ -7162,7 +7182,7 @@ public sealed partial class AttachmentsResource
     /// Lists the attachments the caller may read, with filtering, sorting, and pagination: inbox attachments need `inbox:read`, task attachments `tasks:read` and a visible task, comment attachments `comments:read`, meter reading pictures `meters:read`, event log attachments read access to the entry; an upload not linked to anything yet only its uploader.
     /// </summary>
     public Task<Page<global::Tillor.Generated.Models.AttachmentWithRelations>> PageAsync(global::Tillor.Queries.AttachmentsListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.Attachments.AttachmentsRequestBuilder, global::Tillor.Generated.Orgs.Item.Attachments.AttachmentsRequestBuilder.AttachmentsRequestBuilderGetQueryParameters, global::Tillor.Queries.AttachmentsListQuery, global::Tillor.Generated.Orgs.Item.Attachments.AttachmentsGetResponse, global::Tillor.Generated.Models.AttachmentWithRelations>(Ops.O568, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Attachments.AttachmentsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.Attachments.AttachmentsRequestBuilder, global::Tillor.Generated.Orgs.Item.Attachments.AttachmentsRequestBuilder.AttachmentsRequestBuilderGetQueryParameters, global::Tillor.Queries.AttachmentsListQuery, global::Tillor.Generated.Orgs.Item.Attachments.AttachmentsGetResponse, global::Tillor.Generated.Models.AttachmentWithRelations>(Ops.O569, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Attachments.AttachmentsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 
     /// <summary>
     /// List attachments
@@ -7170,7 +7190,7 @@ public sealed partial class AttachmentsResource
     /// Lists the attachments the caller may read, with filtering, sorting, and pagination: inbox attachments need `inbox:read`, task attachments `tasks:read` and a visible task, comment attachments `comments:read`, meter reading pictures `meters:read`, event log attachments read access to the entry; an upload not linked to anything yet only its uploader.
     /// </summary>
     public IAsyncEnumerable<global::Tillor.Generated.Models.AttachmentWithRelations> IterateAsync(global::Tillor.Queries.AttachmentsListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.Attachments.AttachmentsRequestBuilder, global::Tillor.Generated.Orgs.Item.Attachments.AttachmentsRequestBuilder.AttachmentsRequestBuilderGetQueryParameters, global::Tillor.Queries.AttachmentsListQuery, global::Tillor.Generated.Orgs.Item.Attachments.AttachmentsGetResponse, global::Tillor.Generated.Models.AttachmentWithRelations>(Ops.O568, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Attachments.AttachmentsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.Attachments.AttachmentsRequestBuilder, global::Tillor.Generated.Orgs.Item.Attachments.AttachmentsRequestBuilder.AttachmentsRequestBuilderGetQueryParameters, global::Tillor.Queries.AttachmentsListQuery, global::Tillor.Generated.Orgs.Item.Attachments.AttachmentsGetResponse, global::Tillor.Generated.Models.AttachmentWithRelations>(Ops.O569, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Attachments.AttachmentsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 
     /// <summary>
     /// Get attachment
@@ -7178,7 +7198,7 @@ public sealed partial class AttachmentsResource
     /// Retrieves an attachment by its ID. Needs read access to what it belongs to, as for the list.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.AttachmentWithRelations> GetAsync(string id, global::Tillor.Queries.AttachmentsGetQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O569, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Attachments.Item.AttachmentItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.Attachments.Item.AttachmentItemRequestBuilder.AttachmentItemRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O570, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Attachments.Item.AttachmentItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.Attachments.Item.AttachmentItemRequestBuilder.AttachmentItemRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Delete attachment
@@ -7186,7 +7206,7 @@ public sealed partial class AttachmentsResource
     /// Deletes an attachment that is not yet linked to a sent inbox message. A task's attachment needs `tasks:write` and a visible task; any other one its uploader or a super admin.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.Attachment> DeleteAsync(string id, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O570, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Attachments.Item.AttachmentItemRequestBuilder(p, a), (b, c, ct) => b.DeleteAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O571, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Attachments.Item.AttachmentItemRequestBuilder(p, a), (b, c, ct) => b.DeleteAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Update attachment
@@ -7194,7 +7214,7 @@ public sealed partial class AttachmentsResource
     /// Renames an attachment that is not linked to a sent inbox message or event log. A task's attachment needs `tasks:write` and a visible task; any other one its uploader or a super admin.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.Attachment> UpdateAsync(string id, global::Tillor.Generated.Orgs.Item.Attachments.Item.AttachmentPatchRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O571, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Attachments.Item.AttachmentItemRequestBuilder(p, a), (b, c, ct) => b.PatchAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O572, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Attachments.Item.AttachmentItemRequestBuilder(p, a), (b, c, ct) => b.PatchAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Upload attachment
@@ -7202,7 +7222,7 @@ public sealed partial class AttachmentsResource
     /// Uploads a file as an orphan attachment. Pass purpose so inbox uploads require `inbox:write`, task uploads `tasks:write` and a visible task, meter reading pictures `meters:write`. Types a browser could render as markup or script are stored as `application/octet-stream`. With purpose `customField` (plus customFieldEntity and customFieldPath) the file is for a FILE custom field: the field's write access, type and size limits apply; save the returned id as the field's value, an upload no record holds is deleted after a day. Blobs are always encrypted at rest (AES-256-GCM).
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Attachments.Upload.UploadPostResponse> UploadAsync(MultipartInput body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O572, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Attachments.Upload.UploadRequestBuilder(p, a), (b, c, ct) => b.PostAsync(ClientContext.Multipart(body), c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O573, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Attachments.Upload.UploadRequestBuilder(p, a), (b, c, ct) => b.PostAsync(ClientContext.Multipart(body), c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Add link attachment
@@ -7210,7 +7230,7 @@ public sealed partial class AttachmentsResource
     /// Adds an https link (a SharePoint or OneDrive file, any web page) as an orphan attachment, to pass in a task's or comment's attachmentIds. Only the URL is stored: Tillor never fetches it, so download and preview refuse it and readers open `linkUrl`. Purpose `task` needs `tasks:write` and a visible task. Without a name, the file name in the URL or else its host is used.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Attachments.Link.LinkPostResponse> CreateLinkAsync(global::Tillor.Generated.Orgs.Item.Attachments.Link.LinkPostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O573, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Attachments.Link.LinkRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O574, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Attachments.Link.LinkRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Download attachment
@@ -7218,7 +7238,7 @@ public sealed partial class AttachmentsResource
     /// Downloads an attachment. PDFs, raster images and mp4/webm videos keep their type; every other file is sent as `application/octet-stream`.
     /// </summary>
     public async Task<Stream> DownloadAsync(string attachmentId, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O574, new[] { attachmentId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Attachments.Item.Download.DownloadRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O575, new[] { attachmentId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Attachments.Item.Download.DownloadRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Preview attachment
@@ -7226,7 +7246,7 @@ public sealed partial class AttachmentsResource
     /// Returns a signed preview URL for the attachment. Open in a browser to view PDFs/images inline.
     /// </summary>
     public async Task<string> PreviewAsync(string attachmentId, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O575, new[] { attachmentId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Attachments.Item.Preview.PreviewRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O576, new[] { attachmentId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Attachments.Item.Preview.PreviewRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Ensure attachment preview
@@ -7234,7 +7254,7 @@ public sealed partial class AttachmentsResource
     /// Returns how to show the attachment in a browser (image or PDF rendition). Starts PDF generation for office files and Outlook messages when the rendition is missing; poll while the status is `generating`.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Attachments.Item.Preview.PreviewPostResponse> EnsurePreviewAsync(string attachmentId, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O576, new[] { attachmentId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Attachments.Item.Preview.PreviewRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O577, new[] { attachmentId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Attachments.Item.Preview.PreviewRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The comments resource.</summary>
@@ -7250,7 +7270,7 @@ public sealed partial class CommentsResource
     /// Retrieves a comment by its ID.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.CommentWithRelations> GetAsync(string id, global::Tillor.Queries.CommentsGetQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O577, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Comments.Item.CommentsItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.Comments.Item.CommentsItemRequestBuilder.CommentsItemRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O578, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Comments.Item.CommentsItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.Comments.Item.CommentsItemRequestBuilder.CommentsItemRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Delete Comment
@@ -7258,7 +7278,7 @@ public sealed partial class CommentsResource
     /// Deletes a comment. Users can only delete their own comments unless they are a super admin.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.Comment> DeleteAsync(string id, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O578, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Comments.Item.CommentsItemRequestBuilder(p, a), (b, c, ct) => b.DeleteAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O579, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Comments.Item.CommentsItemRequestBuilder(p, a), (b, c, ct) => b.DeleteAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Update Comment
@@ -7266,7 +7286,7 @@ public sealed partial class CommentsResource
     /// Updates an existing comment with partial data. Users can only update their own comments unless they are a super admin.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.CommentWithRelationsForCreateComment> UpdateAsync(string id, global::Tillor.Generated.Orgs.Item.Comments.Item.CommentsPatchRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O579, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Comments.Item.CommentsItemRequestBuilder(p, a), (b, c, ct) => b.PatchAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O580, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Comments.Item.CommentsItemRequestBuilder(p, a), (b, c, ct) => b.PatchAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// List Comments
@@ -7274,7 +7294,7 @@ public sealed partial class CommentsResource
     /// Lists comments with filtering, sorting, and pagination.
     /// </summary>
     public Task<Page<global::Tillor.Generated.Models.CommentWithRelations>> PageAsync(global::Tillor.Queries.CommentsListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.Comments.CommentsRequestBuilder, global::Tillor.Generated.Orgs.Item.Comments.CommentsRequestBuilder.CommentsRequestBuilderGetQueryParameters, global::Tillor.Queries.CommentsListQuery, global::Tillor.Generated.Orgs.Item.Comments.CommentsGetResponse, global::Tillor.Generated.Models.CommentWithRelations>(Ops.O580, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Comments.CommentsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.Comments.CommentsRequestBuilder, global::Tillor.Generated.Orgs.Item.Comments.CommentsRequestBuilder.CommentsRequestBuilderGetQueryParameters, global::Tillor.Queries.CommentsListQuery, global::Tillor.Generated.Orgs.Item.Comments.CommentsGetResponse, global::Tillor.Generated.Models.CommentWithRelations>(Ops.O581, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Comments.CommentsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 
     /// <summary>
     /// List Comments
@@ -7282,7 +7302,7 @@ public sealed partial class CommentsResource
     /// Lists comments with filtering, sorting, and pagination.
     /// </summary>
     public IAsyncEnumerable<global::Tillor.Generated.Models.CommentWithRelations> IterateAsync(global::Tillor.Queries.CommentsListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.Comments.CommentsRequestBuilder, global::Tillor.Generated.Orgs.Item.Comments.CommentsRequestBuilder.CommentsRequestBuilderGetQueryParameters, global::Tillor.Queries.CommentsListQuery, global::Tillor.Generated.Orgs.Item.Comments.CommentsGetResponse, global::Tillor.Generated.Models.CommentWithRelations>(Ops.O580, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Comments.CommentsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.Comments.CommentsRequestBuilder, global::Tillor.Generated.Orgs.Item.Comments.CommentsRequestBuilder.CommentsRequestBuilderGetQueryParameters, global::Tillor.Queries.CommentsListQuery, global::Tillor.Generated.Orgs.Item.Comments.CommentsGetResponse, global::Tillor.Generated.Models.CommentWithRelations>(Ops.O581, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Comments.CommentsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 
     /// <summary>
     /// Create Comment
@@ -7290,7 +7310,7 @@ public sealed partial class CommentsResource
     /// Creates a new comment with the provided data.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.CommentWithRelationsForCreateComment> CreateAsync(global::Tillor.Generated.Orgs.Item.Comments.CommentsPostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O581, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Comments.CommentsRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O582, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Comments.CommentsRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// List Comments as Tree
@@ -7298,7 +7318,7 @@ public sealed partial class CommentsResource
     /// Lists comments as a tree structure with nested replies. Filter by customerId, invoiceId, terrainId, etc.
     /// </summary>
     public async Task<List<global::Tillor.Generated.Orgs.Item.Comments.Tree.Tree>> ListAsTreeAsync(global::Tillor.Queries.CommentsListAsTreeQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O582, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Comments.Tree.TreeRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.Comments.Tree.TreeRequestBuilder.TreeRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O583, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Comments.Tree.TreeRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.Comments.Tree.TreeRequestBuilder.TreeRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Export comments PDF
@@ -7306,7 +7326,7 @@ public sealed partial class CommentsResource
     /// Generates a PDF with organization header, author avatars, and threaded comments for the given entity. Optionally restrict to a single root comment thread via rootCommentId.
     /// </summary>
     public async Task<Stream> GetPdfAsync(global::Tillor.Queries.CommentsGetPdfQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O583, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Comments.Pdf.PdfRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.Comments.Pdf.PdfRequestBuilder.PdfRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O584, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Comments.Pdf.PdfRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.Comments.Pdf.PdfRequestBuilder.PdfRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Preview comments PDF
@@ -7314,7 +7334,7 @@ public sealed partial class CommentsResource
     /// Builds the same PDF as export, stores it temporarily, and returns a signed `/api/storage/preview/...` URL (like comment attachments).
     /// </summary>
     public async Task<string> PreviewPdfAsync(global::Tillor.Queries.CommentsPreviewPdfQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O584, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Comments.Pdf.Preview.PreviewRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.Comments.Pdf.Preview.PreviewRequestBuilder.PreviewRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O585, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Comments.Pdf.Preview.PreviewRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.Comments.Pdf.Preview.PreviewRequestBuilder.PreviewRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Pin/Unpin Comment
@@ -7322,7 +7342,7 @@ public sealed partial class CommentsResource
     /// Pins or unpins a comment. Any authenticated user can pin/unpin comments.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.CommentWithRelationsForCreateComment> PinAsync(string id, global::Tillor.Generated.Orgs.Item.Comments.Item.Pin.PinPatchRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O585, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Comments.Item.Pin.PinRequestBuilder(p, a), (b, c, ct) => b.PatchAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O586, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Comments.Item.Pin.PinRequestBuilder(p, a), (b, c, ct) => b.PatchAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Resolve/Unresolve Comment
@@ -7330,7 +7350,7 @@ public sealed partial class CommentsResource
     /// Resolves or unresolves a comment. Any authenticated user can resolve/unresolve comments.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.CommentWithRelationsForCreateComment> ResolveAsync(string id, global::Tillor.Generated.Orgs.Item.Comments.Item.Resolve.ResolvePatchRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O586, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Comments.Item.Resolve.ResolveRequestBuilder(p, a), (b, c, ct) => b.PatchAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O587, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Comments.Item.Resolve.ResolveRequestBuilder(p, a), (b, c, ct) => b.PatchAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The paymentReports resource.</summary>
@@ -7346,7 +7366,7 @@ public sealed partial class PaymentReportsResource
     /// Lists all payment reports with filtering, sorting, and pagination.
     /// </summary>
     public Task<Page<global::Tillor.Generated.Models.PaymentReportWithRelations>> PageAsync(global::Tillor.Queries.PaymentReportsListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.PaymentReports.PaymentReportsRequestBuilder, global::Tillor.Generated.Orgs.Item.PaymentReports.PaymentReportsRequestBuilder.PaymentReportsRequestBuilderGetQueryParameters, global::Tillor.Queries.PaymentReportsListQuery, global::Tillor.Generated.Orgs.Item.PaymentReports.PaymentReportsGetResponse, global::Tillor.Generated.Models.PaymentReportWithRelations>(Ops.O587, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.PaymentReports.PaymentReportsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.PaymentReports.PaymentReportsRequestBuilder, global::Tillor.Generated.Orgs.Item.PaymentReports.PaymentReportsRequestBuilder.PaymentReportsRequestBuilderGetQueryParameters, global::Tillor.Queries.PaymentReportsListQuery, global::Tillor.Generated.Orgs.Item.PaymentReports.PaymentReportsGetResponse, global::Tillor.Generated.Models.PaymentReportWithRelations>(Ops.O588, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.PaymentReports.PaymentReportsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 
     /// <summary>
     /// List Payment Reports
@@ -7354,7 +7374,7 @@ public sealed partial class PaymentReportsResource
     /// Lists all payment reports with filtering, sorting, and pagination.
     /// </summary>
     public IAsyncEnumerable<global::Tillor.Generated.Models.PaymentReportWithRelations> IterateAsync(global::Tillor.Queries.PaymentReportsListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.PaymentReports.PaymentReportsRequestBuilder, global::Tillor.Generated.Orgs.Item.PaymentReports.PaymentReportsRequestBuilder.PaymentReportsRequestBuilderGetQueryParameters, global::Tillor.Queries.PaymentReportsListQuery, global::Tillor.Generated.Orgs.Item.PaymentReports.PaymentReportsGetResponse, global::Tillor.Generated.Models.PaymentReportWithRelations>(Ops.O587, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.PaymentReports.PaymentReportsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.PaymentReports.PaymentReportsRequestBuilder, global::Tillor.Generated.Orgs.Item.PaymentReports.PaymentReportsRequestBuilder.PaymentReportsRequestBuilderGetQueryParameters, global::Tillor.Queries.PaymentReportsListQuery, global::Tillor.Generated.Orgs.Item.PaymentReports.PaymentReportsGetResponse, global::Tillor.Generated.Models.PaymentReportWithRelations>(Ops.O588, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.PaymentReports.PaymentReportsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 
     /// <summary>
     /// Get Payment Report
@@ -7362,7 +7382,7 @@ public sealed partial class PaymentReportsResource
     /// Retrieves a payment report by its ID with associated payments.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.PaymentReportWithRelations> GetAsync(string id, global::Tillor.Queries.PaymentReportsGetQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O588, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.PaymentReports.Item.PaymentReportsItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.PaymentReports.Item.PaymentReportsItemRequestBuilder.PaymentReportsItemRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O589, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.PaymentReports.Item.PaymentReportsItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.PaymentReports.Item.PaymentReportsItemRequestBuilder.PaymentReportsItemRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Get Payment Report Navigation
@@ -7370,7 +7390,7 @@ public sealed partial class PaymentReportsResource
     /// Gets navigation information for a payment report.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.PaymentReports.Item.Navigation.NavigationGetResponse> GetNavigationAsync(string id, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O589, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.PaymentReports.Item.Navigation.NavigationRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O590, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.PaymentReports.Item.Navigation.NavigationRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Generate Payment Report PDF
@@ -7378,7 +7398,7 @@ public sealed partial class PaymentReportsResource
     /// Generates a PDF for the payment report and returns a URL for inline viewing.
     /// </summary>
     public async Task<string> GetPdfAsync(string id, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O590, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.PaymentReports.Item.Pdf.PdfRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O591, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.PaymentReports.Item.Pdf.PdfRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Print Payment Report
@@ -7386,7 +7406,7 @@ public sealed partial class PaymentReportsResource
     /// Sends the payment report PDF to a printer.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.PaymentReports.Item.Print.PrintPostResponse> PrintAsync(string id, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O591, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.PaymentReports.Item.Print.PrintRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O592, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.PaymentReports.Item.Print.PrintRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Export Payment Report to Accounting
@@ -7394,7 +7414,7 @@ public sealed partial class PaymentReportsResource
     /// Starts a background run that exports the payment report to the organization's installed accounting integration. Returns the run with a read-only token to follow it over Trigger.dev realtime.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.PaymentReports.Item.ExportToAccounting.ExportToAccountingPostResponse> ExportToAccountingAsync(string id, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O592, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.PaymentReports.Item.ExportToAccounting.ExportToAccountingRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O593, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.PaymentReports.Item.ExportToAccounting.ExportToAccountingRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Download Payment Reports Export
@@ -7402,7 +7422,7 @@ public sealed partial class PaymentReportsResource
     /// Returns one merged export file for payment reports in the selected range. Use year + month (1-12) for the Brussels calendar month of each report's settlement date, or year + period (0-12) for the Admisol book period (period 0 = 1 January book date; 1-12 = remaining calendar months). Format depends on the active accounting integration.
     /// </summary>
     public async Task<Stream> GetMonthlyExportAsync(global::Tillor.Queries.PaymentReportsGetMonthlyExportQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O593, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.PaymentReports.Export.Monthly.MonthlyRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.PaymentReports.Export.Monthly.MonthlyRequestBuilder.MonthlyRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O594, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.PaymentReports.Export.Monthly.MonthlyRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.PaymentReports.Export.Monthly.MonthlyRequestBuilder.MonthlyRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Recalculate Payment Report
@@ -7410,7 +7430,7 @@ public sealed partial class PaymentReportsResource
     /// Recalculates total amount and payment count from linked payments, syncs Mollie settlement refund links when the report has a settlement, and emits update events for accounting export when configured.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.PaymentReports.Item.Recalculate.RecalculatePostResponse> RecalculateAsync(string id, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O594, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.PaymentReports.Item.Recalculate.RecalculateRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O595, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.PaymentReports.Item.Recalculate.RecalculateRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The paymentGroups resource.</summary>
@@ -7429,7 +7449,7 @@ public sealed partial class PaymentGroupsResource
     /// Lists all payment groups with filtering, sorting, and pagination (including JSON path filters on `metadata`, e.g. `?metadata[externalKey]=...`). Pass `withStats` (e.g. `true`, `yes`, bare `?withStats`, or `withStats=`) to enrich each row with `paymentCount`, `totalAmount`, and `totalAmountRemaining` (when member refunds apply) aggregated across member payments (single member query, regardless of page size). Combine with `include=invoice` to also load the assigned invoice — both are how the PaymentGroupsTable and its row dropdown (assign when OPEN; sync eligible Mollie payments; delete when OPEN with no payments) consume this endpoint.
     /// </summary>
     public Task<Page<global::Tillor.Generated.Models.PaymentGroupWithRelations>> PageAsync(global::Tillor.Queries.PaymentGroupsListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.PaymentGroups.PaymentGroupsRequestBuilder, global::Tillor.Generated.Orgs.Item.PaymentGroups.PaymentGroupsRequestBuilder.PaymentGroupsRequestBuilderGetQueryParameters, global::Tillor.Queries.PaymentGroupsListQuery, global::Tillor.Generated.Orgs.Item.PaymentGroups.PaymentGroupsGetResponse, global::Tillor.Generated.Models.PaymentGroupWithRelations>(Ops.O595, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.PaymentGroups.PaymentGroupsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.PaymentGroups.PaymentGroupsRequestBuilder, global::Tillor.Generated.Orgs.Item.PaymentGroups.PaymentGroupsRequestBuilder.PaymentGroupsRequestBuilderGetQueryParameters, global::Tillor.Queries.PaymentGroupsListQuery, global::Tillor.Generated.Orgs.Item.PaymentGroups.PaymentGroupsGetResponse, global::Tillor.Generated.Models.PaymentGroupWithRelations>(Ops.O596, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.PaymentGroups.PaymentGroupsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 
     /// <summary>
     /// List Payment Groups
@@ -7437,7 +7457,7 @@ public sealed partial class PaymentGroupsResource
     /// Lists all payment groups with filtering, sorting, and pagination (including JSON path filters on `metadata`, e.g. `?metadata[externalKey]=...`). Pass `withStats` (e.g. `true`, `yes`, bare `?withStats`, or `withStats=`) to enrich each row with `paymentCount`, `totalAmount`, and `totalAmountRemaining` (when member refunds apply) aggregated across member payments (single member query, regardless of page size). Combine with `include=invoice` to also load the assigned invoice — both are how the PaymentGroupsTable and its row dropdown (assign when OPEN; sync eligible Mollie payments; delete when OPEN with no payments) consume this endpoint.
     /// </summary>
     public IAsyncEnumerable<global::Tillor.Generated.Models.PaymentGroupWithRelations> IterateAsync(global::Tillor.Queries.PaymentGroupsListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.PaymentGroups.PaymentGroupsRequestBuilder, global::Tillor.Generated.Orgs.Item.PaymentGroups.PaymentGroupsRequestBuilder.PaymentGroupsRequestBuilderGetQueryParameters, global::Tillor.Queries.PaymentGroupsListQuery, global::Tillor.Generated.Orgs.Item.PaymentGroups.PaymentGroupsGetResponse, global::Tillor.Generated.Models.PaymentGroupWithRelations>(Ops.O595, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.PaymentGroups.PaymentGroupsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.PaymentGroups.PaymentGroupsRequestBuilder, global::Tillor.Generated.Orgs.Item.PaymentGroups.PaymentGroupsRequestBuilder.PaymentGroupsRequestBuilderGetQueryParameters, global::Tillor.Queries.PaymentGroupsListQuery, global::Tillor.Generated.Orgs.Item.PaymentGroups.PaymentGroupsGetResponse, global::Tillor.Generated.Models.PaymentGroupWithRelations>(Ops.O596, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.PaymentGroups.PaymentGroupsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 
     /// <summary>
     /// Create Payment Group
@@ -7445,7 +7465,7 @@ public sealed partial class PaymentGroupsResource
     /// Creates a new payment group. The customer is propagated per member payment from the invoice at assign-time, not stored on the group itself. Optional `metadata` is an integration-owned JSON object for dedupe keys, external shift ids, etc.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.PaymentGroup> CreateAsync(global::Tillor.Generated.Orgs.Item.PaymentGroups.PaymentGroupsPostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O596, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.PaymentGroups.PaymentGroupsRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O597, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.PaymentGroups.PaymentGroupsRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Get Payment Group
@@ -7453,7 +7473,7 @@ public sealed partial class PaymentGroupsResource
     /// Retrieves a payment group by its ID, optionally with member payments and assigned invoice. Pass `withStats` (e.g. `true`, `yes`, bare `?withStats`) to add `paymentCount`, `totalAmount`, and `totalAmountRemaining` (when member refunds apply) aggregated across member payments (same fields as the list endpoint).
     /// </summary>
     public async Task<global::Tillor.Generated.Models.PaymentGroupWithRelations> GetAsync(string id, global::Tillor.Queries.PaymentGroupsGetQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O597, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.PaymentGroups.Item.PaymentGroupsItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.PaymentGroups.Item.PaymentGroupsItemRequestBuilder.PaymentGroupsItemRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O598, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.PaymentGroups.Item.PaymentGroupsItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.PaymentGroups.Item.PaymentGroupsItemRequestBuilder.PaymentGroupsItemRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Delete Payment Group
@@ -7461,7 +7481,7 @@ public sealed partial class PaymentGroupsResource
     /// Deletes an OPEN payment group. Member payments are unlinked from the group (ON DELETE SET NULL); payment rows are not deleted.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.PaymentGroups.Item.PaymentGroupsDeleteResponse> DeleteAsync(string id, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O598, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.PaymentGroups.Item.PaymentGroupsItemRequestBuilder(p, a), (b, c, ct) => b.DeleteAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O599, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.PaymentGroups.Item.PaymentGroupsItemRequestBuilder(p, a), (b, c, ct) => b.DeleteAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Update Payment Group
@@ -7469,7 +7489,7 @@ public sealed partial class PaymentGroupsResource
     /// Updates an OPEN payment group: `name`, `description`, and/or `metadata` (integration JSON; send `null` to clear `metadata`). ASSIGNED groups are immutable.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.PaymentGroup> UpdateAsync(string id, global::Tillor.Generated.Orgs.Item.PaymentGroups.Item.PaymentGroupsPatchRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O599, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.PaymentGroups.Item.PaymentGroupsItemRequestBuilder(p, a), (b, c, ct) => b.PatchAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O600, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.PaymentGroups.Item.PaymentGroupsItemRequestBuilder(p, a), (b, c, ct) => b.PatchAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Assign Payment Group to Invoice
@@ -7477,7 +7497,7 @@ public sealed partial class PaymentGroupsResource
     /// Bulk-assigns all member payments to a BOOKED invoice in one operation. Each payment receives the invoice's customerId and a description derived from the invoice displayId; PaymentUpdatedEvent is emitted per payment so existing handlers (Mollie metadata sync, invoice payment recalc, payment report sync) run as usual. The group is marked ASSIGNED.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.PaymentGroup> AssignToInvoiceAsync(string id, global::Tillor.Generated.Orgs.Item.PaymentGroups.Item.AssignToInvoice.AssignToInvoicePostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O600, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.PaymentGroups.Item.AssignToInvoice.AssignToInvoiceRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O601, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.PaymentGroups.Item.AssignToInvoice.AssignToInvoiceRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Unassign Payment Group from Invoice
@@ -7485,7 +7505,7 @@ public sealed partial class PaymentGroupsResource
     /// Reverses an assignment: clears invoiceId/customerId on each member payment that is still pointing at the group's invoice, and flips the group back to OPEN.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.PaymentGroup> UnassignFromInvoiceAsync(string id, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O601, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.PaymentGroups.Item.UnassignFromInvoice.UnassignFromInvoiceRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O602, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.PaymentGroups.Item.UnassignFromInvoice.UnassignFromInvoiceRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Sync payment group's member payments from provider
@@ -7493,7 +7513,7 @@ public sealed partial class PaymentGroupsResource
     /// Loads all Tillor payments in the payment group by `id`, then refreshes each from the backing provider where supported (Mollie webhook-equivalent pathway). Non-applicable payments are skipped; failures are aggregated without stopping the remainder.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.PaymentGroups.Item.SyncPayments.SyncPaymentsPostResponse> SyncPaymentsAsync(string id, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O602, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.PaymentGroups.Item.SyncPayments.SyncPaymentsRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O603, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.PaymentGroups.Item.SyncPayments.SyncPaymentsRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The payments resource.</summary>
@@ -7509,7 +7529,7 @@ public sealed partial class PaymentGroupsPaymentsResource
     /// Adds one or more payments to an OPEN payment group. Each payment must be PAID, transferrable (synced Mollie / Ponto), unassigned to an invoice, and not already in another group.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.PaymentGroup> AddAsync(string id, global::Tillor.Generated.Orgs.Item.PaymentGroups.Item.Payments.PaymentsPostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O603, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.PaymentGroups.Item.Payments.PaymentsRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O604, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.PaymentGroups.Item.Payments.PaymentsRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Remove Payments from Payment Group
@@ -7517,7 +7537,7 @@ public sealed partial class PaymentGroupsPaymentsResource
     /// Unlinks one or more payments from an OPEN payment group.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.PaymentGroup> RemoveAsync(string id, global::Tillor.Generated.Orgs.Item.PaymentGroups.Item.Payments.PaymentsDeleteRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O604, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.PaymentGroups.Item.Payments.PaymentsRequestBuilder(p, a), (b, c, ct) => b.DeleteAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O605, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.PaymentGroups.Item.Payments.PaymentsRequestBuilder(p, a), (b, c, ct) => b.DeleteAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The webhooks resource.</summary>
@@ -7533,7 +7553,7 @@ public sealed partial class WebhooksResource
     /// Lists webhooks for the organization.
     /// </summary>
     public Task<Page<global::Tillor.Generated.Models.Webhook>> PageAsync(global::Tillor.Queries.WebhooksListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.Webhooks.WebhooksRequestBuilder, global::Tillor.Generated.Orgs.Item.Webhooks.WebhooksRequestBuilder.WebhooksRequestBuilderGetQueryParameters, global::Tillor.Queries.WebhooksListQuery, global::Tillor.Generated.Orgs.Item.Webhooks.WebhooksGetResponse, global::Tillor.Generated.Models.Webhook>(Ops.O605, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Webhooks.WebhooksRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.Webhooks.WebhooksRequestBuilder, global::Tillor.Generated.Orgs.Item.Webhooks.WebhooksRequestBuilder.WebhooksRequestBuilderGetQueryParameters, global::Tillor.Queries.WebhooksListQuery, global::Tillor.Generated.Orgs.Item.Webhooks.WebhooksGetResponse, global::Tillor.Generated.Models.Webhook>(Ops.O606, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Webhooks.WebhooksRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 
     /// <summary>
     /// List Webhooks
@@ -7541,7 +7561,7 @@ public sealed partial class WebhooksResource
     /// Lists webhooks for the organization.
     /// </summary>
     public IAsyncEnumerable<global::Tillor.Generated.Models.Webhook> IterateAsync(global::Tillor.Queries.WebhooksListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.Webhooks.WebhooksRequestBuilder, global::Tillor.Generated.Orgs.Item.Webhooks.WebhooksRequestBuilder.WebhooksRequestBuilderGetQueryParameters, global::Tillor.Queries.WebhooksListQuery, global::Tillor.Generated.Orgs.Item.Webhooks.WebhooksGetResponse, global::Tillor.Generated.Models.Webhook>(Ops.O605, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Webhooks.WebhooksRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.Webhooks.WebhooksRequestBuilder, global::Tillor.Generated.Orgs.Item.Webhooks.WebhooksRequestBuilder.WebhooksRequestBuilderGetQueryParameters, global::Tillor.Queries.WebhooksListQuery, global::Tillor.Generated.Orgs.Item.Webhooks.WebhooksGetResponse, global::Tillor.Generated.Models.Webhook>(Ops.O606, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Webhooks.WebhooksRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 
     /// <summary>
     /// Create Webhook
@@ -7549,7 +7569,7 @@ public sealed partial class WebhooksResource
     /// Creates a new webhook. subscribedEventKeys must only include events the current member is allowed to receive (see organization permissions).
     /// </summary>
     public async Task<global::Tillor.Generated.Models.Webhook> CreateAsync(global::Tillor.Generated.Orgs.Item.Webhooks.WebhooksPostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O606, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Webhooks.WebhooksRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O607, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Webhooks.WebhooksRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Get webhook delivery stats
@@ -7557,7 +7577,7 @@ public sealed partial class WebhooksResource
     /// Returns counts of webhook deliveries waiting for retry and permanently failed deliveries for the organization, grouped by webhook endpoint.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Webhooks.DeliveryStats.DeliveryStatsGetResponse> GetDeliveryStatsAsync(RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O607, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Webhooks.DeliveryStats.DeliveryStatsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O608, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Webhooks.DeliveryStats.DeliveryStatsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Retry webhook deliveries
@@ -7565,7 +7585,7 @@ public sealed partial class WebhooksResource
     /// Retries webhook dead-letter deliveries. Use `mode: failed` to re-queue permanently failed deliveries and attempt immediate redelivery (synchronous). Use `mode: force` to retry pending scheduled and permanently failed deliveries immediately in the background, ignoring retry wait times. Pass optional `id` to scope to one enabled webhook; omit `id` for all enabled webhooks.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Webhooks.RetryDeliveries.RetryDeliveriesRequestBuilder.RetryDeliveriesPostResponse> RetryDeliveriesAsync(global::Tillor.Generated.Orgs.Item.Webhooks.RetryDeliveries.RetryDeliveriesPostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O608, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Webhooks.RetryDeliveries.RetryDeliveriesRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O609, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Webhooks.RetryDeliveries.RetryDeliveriesRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Get Webhook
@@ -7573,7 +7593,7 @@ public sealed partial class WebhooksResource
     /// Gets a webhook by ID.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.Webhook> GetAsync(string id, global::Tillor.Queries.WebhooksGetQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O609, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Webhooks.Item.WebhooksItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.Webhooks.Item.WebhooksItemRequestBuilder.WebhooksItemRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O610, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Webhooks.Item.WebhooksItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.Webhooks.Item.WebhooksItemRequestBuilder.WebhooksItemRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Delete Webhook
@@ -7581,7 +7601,7 @@ public sealed partial class WebhooksResource
     /// Deletes a webhook.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Webhooks.Item.WebhooksDeleteResponse> DeleteAsync(string id, global::Tillor.Generated.Orgs.Item.Webhooks.Item.WebhooksDeleteRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O610, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Webhooks.Item.WebhooksItemRequestBuilder(p, a), (b, c, ct) => b.DeleteAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O611, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Webhooks.Item.WebhooksItemRequestBuilder(p, a), (b, c, ct) => b.DeleteAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Update Webhook
@@ -7589,7 +7609,7 @@ public sealed partial class WebhooksResource
     /// Updates a webhook. When subscribedEventKeys is set, each key must be allowed for the current member's permissions.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.Webhook> UpdateAsync(string id, global::Tillor.Generated.Orgs.Item.Webhooks.Item.WebhooksPatchRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O611, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Webhooks.Item.WebhooksItemRequestBuilder(p, a), (b, c, ct) => b.PatchAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O612, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Webhooks.Item.WebhooksItemRequestBuilder(p, a), (b, c, ct) => b.PatchAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The automations resource.</summary>
@@ -7605,7 +7625,7 @@ public sealed partial class AutomationsResource
     /// Lists the organization's automations. Needs automations:read (viewing) or automations:write (changing).
     /// </summary>
     public Task<Page<global::Tillor.Generated.Models.Automation>> PageAsync(global::Tillor.Queries.AutomationsListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.Automations.AutomationsRequestBuilder, global::Tillor.Generated.Orgs.Item.Automations.AutomationsRequestBuilder.AutomationsRequestBuilderGetQueryParameters, global::Tillor.Queries.AutomationsListQuery, global::Tillor.Generated.Orgs.Item.Automations.AutomationsGetResponse, global::Tillor.Generated.Models.Automation>(Ops.O612, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Automations.AutomationsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.Automations.AutomationsRequestBuilder, global::Tillor.Generated.Orgs.Item.Automations.AutomationsRequestBuilder.AutomationsRequestBuilderGetQueryParameters, global::Tillor.Queries.AutomationsListQuery, global::Tillor.Generated.Orgs.Item.Automations.AutomationsGetResponse, global::Tillor.Generated.Models.Automation>(Ops.O613, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Automations.AutomationsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 
     /// <summary>
     /// List Automations
@@ -7613,7 +7633,7 @@ public sealed partial class AutomationsResource
     /// Lists the organization's automations. Needs automations:read (viewing) or automations:write (changing).
     /// </summary>
     public IAsyncEnumerable<global::Tillor.Generated.Models.Automation> IterateAsync(global::Tillor.Queries.AutomationsListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.Automations.AutomationsRequestBuilder, global::Tillor.Generated.Orgs.Item.Automations.AutomationsRequestBuilder.AutomationsRequestBuilderGetQueryParameters, global::Tillor.Queries.AutomationsListQuery, global::Tillor.Generated.Orgs.Item.Automations.AutomationsGetResponse, global::Tillor.Generated.Models.Automation>(Ops.O612, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Automations.AutomationsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.Automations.AutomationsRequestBuilder, global::Tillor.Generated.Orgs.Item.Automations.AutomationsRequestBuilder.AutomationsRequestBuilderGetQueryParameters, global::Tillor.Queries.AutomationsListQuery, global::Tillor.Generated.Orgs.Item.Automations.AutomationsGetResponse, global::Tillor.Generated.Models.Automation>(Ops.O613, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Automations.AutomationsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 
     /// <summary>
     /// Create Automation
@@ -7621,7 +7641,7 @@ public sealed partial class AutomationsResource
     /// Creates an automation. It starts disabled. Needs automations:read (viewing) or automations:write (changing).
     /// </summary>
     public async Task<global::Tillor.Generated.Models.Automation> CreateAsync(global::Tillor.Generated.Orgs.Item.Automations.AutomationsPostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O613, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Automations.AutomationsRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O614, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Automations.AutomationsRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Get Automation
@@ -7629,7 +7649,7 @@ public sealed partial class AutomationsResource
     /// Gets an automation with its flow definition. Needs automations:read (viewing) or automations:write (changing).
     /// </summary>
     public async Task<global::Tillor.Generated.Models.Automation> GetAsync(string id, global::Tillor.Queries.AutomationsGetQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O614, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Automations.Item.AutomationItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.Automations.Item.AutomationItemRequestBuilder.AutomationItemRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O615, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Automations.Item.AutomationItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.Automations.Item.AutomationItemRequestBuilder.AutomationItemRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Delete Automation
@@ -7637,7 +7657,7 @@ public sealed partial class AutomationsResource
     /// Deletes an automation and its run history. Needs automations:read (viewing) or automations:write (changing).
     /// </summary>
     public async Task<Stream> DeleteAsync(string id, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O615, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Automations.Item.AutomationItemRequestBuilder(p, a), (b, c, ct) => b.DeleteAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O616, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Automations.Item.AutomationItemRequestBuilder(p, a), (b, c, ct) => b.DeleteAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Update Automation
@@ -7645,7 +7665,7 @@ public sealed partial class AutomationsResource
     /// Updates an automation's name, flow, or enabled state. An automation with open issues cannot be enabled. Needs automations:read (viewing) or automations:write (changing).
     /// </summary>
     public async Task<global::Tillor.Generated.Models.Automation> UpdateAsync(string id, global::Tillor.Generated.Orgs.Item.Automations.Item.AutomationPatchRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O616, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Automations.Item.AutomationItemRequestBuilder(p, a), (b, c, ct) => b.PatchAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O617, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Automations.Item.AutomationItemRequestBuilder(p, a), (b, c, ct) => b.PatchAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// List API operations
@@ -7653,7 +7673,7 @@ public sealed partial class AutomationsResource
     /// Lists Tillor API operations an automation can call, from the OpenAPI spec. Needs automations:read (viewing) or automations:write (changing).
     /// </summary>
     public async Task<List<global::Tillor.Generated.Orgs.Item.Automations.ApiOperations.ApiOperations>> ListApiOperationsAsync(RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O617, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Automations.ApiOperations.ApiOperationsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O618, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Automations.ApiOperations.ApiOperationsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Get Automation Webhook Address
@@ -7661,7 +7681,7 @@ public sealed partial class AutomationsResource
     /// Gets the secret address that starts an automation whose trigger is an incoming webhook. Null for other triggers. Needs automations:read (viewing) or automations:write (changing).
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Automations.Item.WebhookUrl.WebhookUrlGetResponse> GetWebhookUrlAsync(string id, global::Tillor.Queries.AutomationsGetWebhookUrlQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O618, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Automations.Item.WebhookUrl.WebhookUrlRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.Automations.Item.WebhookUrl.WebhookUrlRequestBuilder.WebhookUrlRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O619, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Automations.Item.WebhookUrl.WebhookUrlRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.Automations.Item.WebhookUrl.WebhookUrlRequestBuilder.WebhookUrlRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Request Automation Step
@@ -7669,7 +7689,7 @@ public sealed partial class AutomationsResource
     /// Asks the Tillor team for a trigger, condition or action that automations do not offer yet. Needs automations:read (viewing) or automations:write (changing).
     /// </summary>
     public async Task<Stream> RequestStepAsync(global::Tillor.Generated.Orgs.Item.Automations.StepRequests.StepRequestsPostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O619, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Automations.StepRequests.StepRequestsRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O620, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Automations.StepRequests.StepRequestsRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Search Automation Test Records
@@ -7677,7 +7697,7 @@ public sealed partial class AutomationsResource
     /// Finds records of one kind the trigger hands to a flow, to test the flow with. Needs automations:write.
     /// </summary>
     public async Task<List<global::Tillor.Generated.Orgs.Item.Automations.TestRecords.TestRecords>> ListTestRecordsAsync(global::Tillor.Queries.AutomationsListTestRecordsQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O620, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Automations.TestRecords.TestRecordsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.Automations.TestRecords.TestRecordsRequestBuilder.TestRecordsRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O621, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Automations.TestRecords.TestRecordsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.Automations.TestRecords.TestRecordsRequestBuilder.TestRecordsRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Fetch Automation Request Sample
@@ -7685,7 +7705,7 @@ public sealed partial class AutomationsResource
     /// Sends a request step's GET to its outside address once, so the editor can offer the fields of the answer. Nothing is stored; other methods and Tillor API requests are refused. Needs automations:write.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Automations.RequestSample.RequestSamplePostResponse> FetchRequestSampleAsync(global::Tillor.Generated.Orgs.Item.Automations.RequestSample.RequestSamplePostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O621, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Automations.RequestSample.RequestSampleRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O622, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Automations.RequestSample.RequestSampleRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Load Automation Test Context
@@ -7693,7 +7713,7 @@ public sealed partial class AutomationsResource
     /// Builds the data a run would start with for the chosen records, so a test run can use real data. Reads only; nothing is sent, created or changed. Needs automations:write.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Automations.TestContext.TestContextPostResponse> LoadTestContextAsync(global::Tillor.Generated.Orgs.Item.Automations.TestContext.TestContextPostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O622, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Automations.TestContext.TestContextRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O623, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Automations.TestContext.TestContextRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The automationHooks resource.</summary>
@@ -7709,7 +7729,7 @@ public sealed partial class AutomationHooksResource
     /// Starts an enabled automation with an incoming-webhook trigger. The JSON body and query string become the variables body and query. The address itself is the secret; a wrong or revoked address returns 404. When the trigger ignores repeats, a repeat returns accepted with duplicate true and does not start another run. A call that is missing the configured idempotency key returns 400.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.AutomationHooks.Item.Item.WithTokenPostResponse> ReceiveAutomationWebhookAsync(string id, string token, UntypedNode body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O623, new[] { id, token }, (a, p) => new global::Tillor.Generated.Orgs.Item.AutomationHooks.Item.Item.WithTokenItemRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O624, new[] { id, token }, (a, p) => new global::Tillor.Generated.Orgs.Item.AutomationHooks.Item.Item.WithTokenItemRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The automationRuns resource.</summary>
@@ -7725,7 +7745,7 @@ public sealed partial class AutomationRunsResource
     /// Lists automation runs with what each step did; filter by automationId. Needs automations:read (viewing) or automations:write (changing).
     /// </summary>
     public Task<Page<global::Tillor.Generated.Orgs.Item.AutomationRuns.AutomationRunsGetResponse_items>> PageAsync(global::Tillor.Queries.AutomationRunsListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.AutomationRuns.AutomationRunsRequestBuilder, global::Tillor.Generated.Orgs.Item.AutomationRuns.AutomationRunsRequestBuilder.AutomationRunsRequestBuilderGetQueryParameters, global::Tillor.Queries.AutomationRunsListQuery, global::Tillor.Generated.Orgs.Item.AutomationRuns.AutomationRunsGetResponse, global::Tillor.Generated.Orgs.Item.AutomationRuns.AutomationRunsGetResponse_items>(Ops.O624, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.AutomationRuns.AutomationRunsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.AutomationRuns.AutomationRunsRequestBuilder, global::Tillor.Generated.Orgs.Item.AutomationRuns.AutomationRunsRequestBuilder.AutomationRunsRequestBuilderGetQueryParameters, global::Tillor.Queries.AutomationRunsListQuery, global::Tillor.Generated.Orgs.Item.AutomationRuns.AutomationRunsGetResponse, global::Tillor.Generated.Orgs.Item.AutomationRuns.AutomationRunsGetResponse_items>(Ops.O625, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.AutomationRuns.AutomationRunsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 
     /// <summary>
     /// List Automation Runs
@@ -7733,7 +7753,7 @@ public sealed partial class AutomationRunsResource
     /// Lists automation runs with what each step did; filter by automationId. Needs automations:read (viewing) or automations:write (changing).
     /// </summary>
     public IAsyncEnumerable<global::Tillor.Generated.Orgs.Item.AutomationRuns.AutomationRunsGetResponse_items> IterateAsync(global::Tillor.Queries.AutomationRunsListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.AutomationRuns.AutomationRunsRequestBuilder, global::Tillor.Generated.Orgs.Item.AutomationRuns.AutomationRunsRequestBuilder.AutomationRunsRequestBuilderGetQueryParameters, global::Tillor.Queries.AutomationRunsListQuery, global::Tillor.Generated.Orgs.Item.AutomationRuns.AutomationRunsGetResponse, global::Tillor.Generated.Orgs.Item.AutomationRuns.AutomationRunsGetResponse_items>(Ops.O624, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.AutomationRuns.AutomationRunsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.AutomationRuns.AutomationRunsRequestBuilder, global::Tillor.Generated.Orgs.Item.AutomationRuns.AutomationRunsRequestBuilder.AutomationRunsRequestBuilderGetQueryParameters, global::Tillor.Queries.AutomationRunsListQuery, global::Tillor.Generated.Orgs.Item.AutomationRuns.AutomationRunsGetResponse, global::Tillor.Generated.Orgs.Item.AutomationRuns.AutomationRunsGetResponse_items>(Ops.O625, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.AutomationRuns.AutomationRunsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 }
 
 /// <summary>The automationVersions resource.</summary>
@@ -7749,7 +7769,7 @@ public sealed partial class AutomationVersionsResource
     /// Lists earlier versions of an automation's flow, newest first, with who saved each and how many steps changed. Needs automations:read (viewing) or automations:write (changing).
     /// </summary>
     public async Task<List<global::Tillor.Generated.Orgs.Item.Automations.Item.Versions.Versions>> ListAsync(string automationId, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O625, new[] { automationId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Automations.Item.Versions.VersionsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O626, new[] { automationId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Automations.Item.Versions.VersionsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Get Automation Version
@@ -7757,7 +7777,7 @@ public sealed partial class AutomationVersionsResource
     /// Gets the flow of an automation as it was saved in one earlier version. Needs automations:read (viewing) or automations:write (changing).
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Automations.Item.Versions.Item.WithVersionGetResponse> GetAsync(string automationId, string versionId, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O626, new[] { automationId, versionId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Automations.Item.Versions.Item.WithVersionItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O627, new[] { automationId, versionId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Automations.Item.Versions.Item.WithVersionItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The printer resource.</summary>
@@ -7773,7 +7793,7 @@ public sealed partial class PrinterResource
     /// Prints a PDF from a URL to the organization's printer.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Printer.PrintPdf.PrintPdfPostResponse> PrintPdfAsync(global::Tillor.Generated.Orgs.Item.Printer.PrintPdf.PrintPdfPostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O627, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Printer.PrintPdf.PrintPdfRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O628, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Printer.PrintPdf.PrintPdfRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The printQueue resource.</summary>
@@ -7789,7 +7809,7 @@ public sealed partial class PrintQueueResource
     /// Lists print queue jobs with pagination, filtering, and sorting. Use status and type filters to monitor pending, processing, completed, or failed jobs.
     /// </summary>
     public Task<Page<global::Tillor.Generated.Models.PrintQueueJobWithRelations>> PageAsync(global::Tillor.Queries.PrintQueueListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.PrintQueue.PrintQueueRequestBuilder, global::Tillor.Generated.Orgs.Item.PrintQueue.PrintQueueRequestBuilder.PrintQueueRequestBuilderGetQueryParameters, global::Tillor.Queries.PrintQueueListQuery, global::Tillor.Generated.Orgs.Item.PrintQueue.PrintQueueGetResponse, global::Tillor.Generated.Models.PrintQueueJobWithRelations>(Ops.O628, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.PrintQueue.PrintQueueRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.PrintQueue.PrintQueueRequestBuilder, global::Tillor.Generated.Orgs.Item.PrintQueue.PrintQueueRequestBuilder.PrintQueueRequestBuilderGetQueryParameters, global::Tillor.Queries.PrintQueueListQuery, global::Tillor.Generated.Orgs.Item.PrintQueue.PrintQueueGetResponse, global::Tillor.Generated.Models.PrintQueueJobWithRelations>(Ops.O629, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.PrintQueue.PrintQueueRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 
     /// <summary>
     /// List print queue jobs
@@ -7797,7 +7817,7 @@ public sealed partial class PrintQueueResource
     /// Lists print queue jobs with pagination, filtering, and sorting. Use status and type filters to monitor pending, processing, completed, or failed jobs.
     /// </summary>
     public IAsyncEnumerable<global::Tillor.Generated.Models.PrintQueueJobWithRelations> IterateAsync(global::Tillor.Queries.PrintQueueListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.PrintQueue.PrintQueueRequestBuilder, global::Tillor.Generated.Orgs.Item.PrintQueue.PrintQueueRequestBuilder.PrintQueueRequestBuilderGetQueryParameters, global::Tillor.Queries.PrintQueueListQuery, global::Tillor.Generated.Orgs.Item.PrintQueue.PrintQueueGetResponse, global::Tillor.Generated.Models.PrintQueueJobWithRelations>(Ops.O628, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.PrintQueue.PrintQueueRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.PrintQueue.PrintQueueRequestBuilder, global::Tillor.Generated.Orgs.Item.PrintQueue.PrintQueueRequestBuilder.PrintQueueRequestBuilderGetQueryParameters, global::Tillor.Queries.PrintQueueListQuery, global::Tillor.Generated.Orgs.Item.PrintQueue.PrintQueueGetResponse, global::Tillor.Generated.Models.PrintQueueJobWithRelations>(Ops.O629, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.PrintQueue.PrintQueueRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 
     /// <summary>
     /// Get print queue control state
@@ -7805,7 +7825,7 @@ public sealed partial class PrintQueueResource
     /// Returns whether printing is paused for the organization, and until when. While paused, instant and delayed print jobs stay queued and are not processed.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.PrintQueue.Control.ControlGetResponse> GetControlAsync(RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O629, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.PrintQueue.Control.ControlRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O630, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.PrintQueue.Control.ControlRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Pause or resume printing
@@ -7813,7 +7833,7 @@ public sealed partial class PrintQueueResource
     /// Pauses printing for a duration (15m, 1h, 4h, 6h, 1d, or until resumed) or resumes it. Jobs keep queueing while paused. Timed pauses schedule a flush when they expire; resuming flushes due jobs immediately.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.PrintQueue.Pause.PausePostResponse> SetPausedAsync(global::Tillor.Generated.Orgs.Item.PrintQueue.Pause.PausePostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O630, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.PrintQueue.Pause.PauseRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O631, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.PrintQueue.Pause.PauseRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Get print queue job
@@ -7821,7 +7841,7 @@ public sealed partial class PrintQueueResource
     /// Retrieves a print queue job by its ID.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.PrintQueueJobWithRelations> GetAsync(string id, global::Tillor.Queries.PrintQueueGetQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O631, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.PrintQueue.Item.PrintQueueItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.PrintQueue.Item.PrintQueueItemRequestBuilder.PrintQueueItemRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O632, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.PrintQueue.Item.PrintQueueItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.PrintQueue.Item.PrintQueueItemRequestBuilder.PrintQueueItemRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Retry failed print queue job
@@ -7829,7 +7849,7 @@ public sealed partial class PrintQueueResource
     /// Resets a failed print queue job to pending, clears attempt count and last error, and triggers a queue flush.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.PrintQueueJobWithRelationsForCancel> RetryAsync(string id, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O632, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.PrintQueue.Item.Retry.RetryRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O633, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.PrintQueue.Item.Retry.RetryRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Cancel print queue job
@@ -7837,7 +7857,7 @@ public sealed partial class PrintQueueResource
     /// Cancels a pending, scheduled, or failed print queue job so it will not be printed.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.PrintQueueJobWithRelationsForCancel> CancelAsync(string id, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O633, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.PrintQueue.Item.Cancel.CancelRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O634, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.PrintQueue.Item.Cancel.CancelRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Force print queue flush
@@ -7845,7 +7865,7 @@ public sealed partial class PrintQueueResource
     /// Promotes all scheduled print queue jobs to pending (due now), then schedules an immediate background run to process pending and due jobs for the organization. No-ops while printing is paused.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.PrintQueue.Flush.FlushPostResponse> FlushAsync(global::Tillor.Generated.Orgs.Item.PrintQueue.Flush.FlushPostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O634, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.PrintQueue.Flush.FlushRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O635, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.PrintQueue.Flush.FlushRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The misc resource.</summary>
@@ -7859,13 +7879,13 @@ public sealed partial class MiscResource
     /// Send image to display (testing)
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Misc.Display.SendImage.SendImagePostResponse> SendImageAsync(global::Tillor.Generated.Orgs.Item.Misc.Display.SendImage.SendImagePostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O635, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Misc.Display.SendImage.SendImageRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O636, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Misc.Display.SendImage.SendImageRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Send PDF to display (testing)
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Misc.Display.SendPdf.SendPdfPostResponse> SendPdfAsync(global::Tillor.Generated.Orgs.Item.Misc.Display.SendPdf.SendPdfPostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O636, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Misc.Display.SendPdf.SendPdfRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O637, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Misc.Display.SendPdf.SendPdfRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Get current iPad display state
@@ -7873,7 +7893,7 @@ public sealed partial class MiscResource
     /// Returns what should currently be shown on the on-site iPad (PDF, image, or nothing). Used by the display device to re-sync after reconnecting, so a stale receipt is cleared or an active one restored even if a realtime event was missed during the disconnect.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Misc.Display.Current.CurrentGetResponse> GetCurrentDisplayAsync(RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O637, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Misc.Display.Current.CurrentRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O638, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Misc.Display.Current.CurrentRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The organizationSettings resource.</summary>
@@ -7892,7 +7912,7 @@ public sealed partial class OrganizationSettingsResource
     /// Returns organization settings for the current organization. Requires organization:settings:read or organization:settings:write.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.DeleteWalletPassBackground> GetAsync(RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O638, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O639, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Update organization settings
@@ -7900,7 +7920,7 @@ public sealed partial class OrganizationSettingsResource
     /// Partially updates organization settings. Requires organization:settings:write; `terrainTariffFormula` also requires terrain-tariff:write.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.DeleteWalletPassBackground> UpdateAsync(global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O639, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsRequestBuilder(p, a), (b, c, ct) => b.PatchAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O640, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsRequestBuilder(p, a), (b, c, ct) => b.PatchAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Get organization feature flags
@@ -7908,7 +7928,7 @@ public sealed partial class OrganizationSettingsResource
     /// Returns the feature flags enabled for the current organization. Available to every organization member; flags are managed by Tillor super-admins.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.OrganizationSettings.FeatureFlags.FeatureFlagsGetResponse> GetFeatureFlagsAsync(RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O640, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.OrganizationSettings.FeatureFlags.FeatureFlagsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O641, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.OrganizationSettings.FeatureFlags.FeatureFlagsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Get the allowed VAT rates
@@ -7916,7 +7936,7 @@ public sealed partial class OrganizationSettingsResource
     /// Returns the VAT percentages products and invoice lines of the current organization may use. Available to every organization member, since product forms need them; they are edited through PATCH /organization-settings.
     /// </summary>
     public async Task<List<double?>> GetValidTaxPercentagesAsync(RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O641, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.OrganizationSettings.TaxPercentages.TaxPercentagesRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O642, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.OrganizationSettings.TaxPercentages.TaxPercentagesRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Get the terrain tariff formula
@@ -7924,7 +7944,7 @@ public sealed partial class OrganizationSettingsResource
     /// Returns the TypeScript formula that calculates a terrain's annual tariff. Available to every organization member, since occupation prices derive from it; it is edited through PATCH /organization-settings.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.OrganizationSettings.TerrainTariffFormula.TerrainTariffFormulaGetResponse> GetTerrainTariffFormulaAsync(RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O642, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.OrganizationSettings.TerrainTariffFormula.TerrainTariffFormulaRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O643, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.OrganizationSettings.TerrainTariffFormula.TerrainTariffFormulaRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// List opening hours for a date or range
@@ -7932,7 +7952,7 @@ public sealed partial class OrganizationSettingsResource
     /// Resolves published opening hours for one civil date (`date`) or an inclusive range (`from` and `to`, max 366 days). Omit the dates to use today in the organization timezone. Exceptions override seasonal periods, which override the regular weekly hours. Public holidays overlapping the range are included (`holidays` and `items[].holiday`). Optional `languageIsoCode` localizes holiday names. Requires organization:settings:read or organization:settings:write.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.OrganizationSettings.OpeningHours.OpeningHoursGetResponse> ListOpeningHoursAsync(global::Tillor.Queries.OrganizationSettingsListOpeningHoursQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O643, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.OrganizationSettings.OpeningHours.OpeningHoursRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.OrganizationSettings.OpeningHours.OpeningHoursRequestBuilder.OpeningHoursRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O644, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.OrganizationSettings.OpeningHours.OpeningHoursRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.OrganizationSettings.OpeningHours.OpeningHoursRequestBuilder.OpeningHoursRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Get the opening hours overview
@@ -7940,7 +7960,7 @@ public sealed partial class OrganizationSettingsResource
     /// Everything a website needs to show opening hours: the regular week and every seasonal period as weekly schedules (`schedules`, the one that applies today marked `current`), and the dates from today through the next six days that deviate from their weekly schedule (`upcoming`): an exception that changes the hours, or a public holiday the park is open on. An exception that matches the normal hours, such as closed on an already closed Sunday, is not listed. Optional `languageIsoCode` localizes holiday names. Requires organization:settings:read or organization:settings:write.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.OrganizationSettings.OpeningHours.Overview.OverviewGetResponse> GetOpeningHoursOverviewAsync(global::Tillor.Queries.OrganizationSettingsGetOpeningHoursOverviewQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O644, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.OrganizationSettings.OpeningHours.Overview.OverviewRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.OrganizationSettings.OpeningHours.Overview.OverviewRequestBuilder.OverviewRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O645, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.OrganizationSettings.OpeningHours.Overview.OverviewRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.OrganizationSettings.OpeningHours.Overview.OverviewRequestBuilder.OverviewRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The walletPassBackground resource.</summary>
@@ -7956,7 +7976,7 @@ public sealed partial class OrganizationSettingsWalletPassBackgroundResource
     /// Returns whether a custom Apple Wallet Poster Generic background is configured.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.OrganizationSettings.WalletPassBackground.WalletPassBackgroundGetResponse> GetAsync(RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O645, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.OrganizationSettings.WalletPassBackground.WalletPassBackgroundRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O646, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.OrganizationSettings.WalletPassBackground.WalletPassBackgroundRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Upload wallet pass background
@@ -7964,7 +7984,7 @@ public sealed partial class OrganizationSettingsWalletPassBackgroundResource
     /// Uploads a custom background image for Apple Wallet Poster Generic passes (JPEG, PNG, or WebP). Large images are downscaled server-side to a 4× @3x master before storage.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.DeleteWalletPassBackground> UploadAsync(MultipartInput body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O646, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.OrganizationSettings.WalletPassBackground.WalletPassBackgroundRequestBuilder(p, a), (b, c, ct) => b.PostAsync(ClientContext.Multipart(body), c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O647, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.OrganizationSettings.WalletPassBackground.WalletPassBackgroundRequestBuilder(p, a), (b, c, ct) => b.PostAsync(ClientContext.Multipart(body), c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Remove wallet pass background
@@ -7972,7 +7992,7 @@ public sealed partial class OrganizationSettingsWalletPassBackgroundResource
     /// Removes the custom Apple Wallet background and restores the default gradient.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.DeleteWalletPassBackground> DeleteAsync(global::Tillor.Generated.Orgs.Item.OrganizationSettings.WalletPassBackground.WalletPassBackgroundDeleteRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O647, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.OrganizationSettings.WalletPassBackground.WalletPassBackgroundRequestBuilder(p, a), (b, c, ct) => b.DeleteAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O648, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.OrganizationSettings.WalletPassBackground.WalletPassBackgroundRequestBuilder(p, a), (b, c, ct) => b.DeleteAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Wallet pass background preview
@@ -7980,7 +8000,7 @@ public sealed partial class OrganizationSettingsWalletPassBackgroundResource
     /// Returns the uploaded Apple Wallet background image for settings preview.
     /// </summary>
     public async Task<Stream> GetPreviewAsync(RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O648, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.OrganizationSettings.WalletPassBackground.Preview.PreviewRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O649, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.OrganizationSettings.WalletPassBackground.Preview.PreviewRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The admisol resource.</summary>
@@ -7996,7 +8016,7 @@ public sealed partial class AdmisolResource
     /// Retrieves a list of open customer documents (invoices) from Admisol.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Admisol.CustOpenDocs.CustOpenDocsGetResponse> ListCustomerOpenDocumentsAsync(RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O649, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Admisol.CustOpenDocs.CustOpenDocsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O650, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Admisol.CustOpenDocs.CustOpenDocsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The notifications resource.</summary>
@@ -8012,7 +8032,7 @@ public sealed partial class NotificationsResource
     /// Lists notification deliveries with pagination, filtering, sorting, and includes. Use overviewAttemptFilter for card-specific status scopes, deliveryChannel to filter by channel (EMAIL, SMS, POST, WHATSAPP, PUSH), and include for relations.
     /// </summary>
     public Task<Page<global::Tillor.Generated.Models.NotificationDeliveryWithRelations>> PageAsync(global::Tillor.Queries.NotificationsListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.Notifications.NotificationsRequestBuilder, global::Tillor.Generated.Orgs.Item.Notifications.NotificationsRequestBuilder.NotificationsRequestBuilderGetQueryParameters, global::Tillor.Queries.NotificationsListQuery, global::Tillor.Generated.Orgs.Item.Notifications.NotificationsGetResponse, global::Tillor.Generated.Models.NotificationDeliveryWithRelations>(Ops.O650, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Notifications.NotificationsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.Notifications.NotificationsRequestBuilder, global::Tillor.Generated.Orgs.Item.Notifications.NotificationsRequestBuilder.NotificationsRequestBuilderGetQueryParameters, global::Tillor.Queries.NotificationsListQuery, global::Tillor.Generated.Orgs.Item.Notifications.NotificationsGetResponse, global::Tillor.Generated.Models.NotificationDeliveryWithRelations>(Ops.O651, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Notifications.NotificationsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 
     /// <summary>
     /// List Notification Deliveries
@@ -8020,7 +8040,7 @@ public sealed partial class NotificationsResource
     /// Lists notification deliveries with pagination, filtering, sorting, and includes. Use overviewAttemptFilter for card-specific status scopes, deliveryChannel to filter by channel (EMAIL, SMS, POST, WHATSAPP, PUSH), and include for relations.
     /// </summary>
     public IAsyncEnumerable<global::Tillor.Generated.Models.NotificationDeliveryWithRelations> IterateAsync(global::Tillor.Queries.NotificationsListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.Notifications.NotificationsRequestBuilder, global::Tillor.Generated.Orgs.Item.Notifications.NotificationsRequestBuilder.NotificationsRequestBuilderGetQueryParameters, global::Tillor.Queries.NotificationsListQuery, global::Tillor.Generated.Orgs.Item.Notifications.NotificationsGetResponse, global::Tillor.Generated.Models.NotificationDeliveryWithRelations>(Ops.O650, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Notifications.NotificationsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.Notifications.NotificationsRequestBuilder, global::Tillor.Generated.Orgs.Item.Notifications.NotificationsRequestBuilder.NotificationsRequestBuilderGetQueryParameters, global::Tillor.Queries.NotificationsListQuery, global::Tillor.Generated.Orgs.Item.Notifications.NotificationsGetResponse, global::Tillor.Generated.Models.NotificationDeliveryWithRelations>(Ops.O651, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Notifications.NotificationsRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 
     /// <summary>
     /// Get Notification Delivery
@@ -8028,7 +8048,7 @@ public sealed partial class NotificationsResource
     /// Retrieves a notification delivery by its ID. Use include for relations.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.NotificationDeliveryWithRelations> GetAsync(string id, global::Tillor.Queries.NotificationsGetQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O651, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Notifications.Item.NotificationsItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.Notifications.Item.NotificationsItemRequestBuilder.NotificationsItemRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O652, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Notifications.Item.NotificationsItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.Notifications.Item.NotificationsItemRequestBuilder.NotificationsItemRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Register External Notification
@@ -8036,7 +8056,7 @@ public sealed partial class NotificationsResource
     /// Registers a notification that your own system already sent (e.g. an email to a customer) so staff can see it in Tillor. Tillor does not send anything. Idempotent on externalSource + externalReference: repeating the call returns the existing notification. Read registered notifications with GET /notifications?source=EXTERNAL. Requires the notifications:external:write permission.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.NotificationDeliveryWithRelationsForCreateExternalNotification> CreateExternalAsync(global::Tillor.Generated.Orgs.Item.Notifications.External.ExternalPostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O652, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Notifications.External.ExternalRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O653, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Notifications.External.ExternalRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Delete External Notification
@@ -8044,7 +8064,7 @@ public sealed partial class NotificationsResource
     /// Permanently deletes an externally registered notification. Only notifications you registered yourself, unless you hold notifications:external:manage-others. Notifications sent by Tillor cannot be deleted.
     /// </summary>
     public async Task<Stream> DeleteExternalAsync(string id, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O653, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Notifications.External.Item.ExternalItemRequestBuilder(p, a), (b, c, ct) => b.DeleteAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O654, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Notifications.External.Item.ExternalItemRequestBuilder(p, a), (b, c, ct) => b.DeleteAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Update External Notification
@@ -8052,7 +8072,7 @@ public sealed partial class NotificationsResource
     /// Updates the status, timestamps or content of an externally registered notification. Only notifications you registered yourself, unless you hold notifications:external:manage-others. Notifications sent by Tillor cannot be changed.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.NotificationDeliveryWithRelationsForCreateExternalNotification> UpdateExternalAsync(string id, global::Tillor.Generated.Orgs.Item.Notifications.External.Item.ExternalPatchRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O654, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Notifications.External.Item.ExternalItemRequestBuilder(p, a), (b, c, ct) => b.PatchAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O655, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.Notifications.External.Item.ExternalItemRequestBuilder(p, a), (b, c, ct) => b.PatchAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The notificationInbox resource.</summary>
@@ -8068,7 +8088,7 @@ public sealed partial class NotificationInboxResource
     /// Lists the notifications sent to the caller, newest first, one item per notification whatever the number of channels. Pass unread=true for unread items only.
     /// </summary>
     public Task<Page<global::Tillor.Generated.Orgs.Item.NotificationInbox.NotificationInboxGetResponse_items>> PageAsync(global::Tillor.Queries.NotificationInboxListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.NotificationInbox.NotificationInboxRequestBuilder, global::Tillor.Generated.Orgs.Item.NotificationInbox.NotificationInboxRequestBuilder.NotificationInboxRequestBuilderGetQueryParameters, global::Tillor.Queries.NotificationInboxListQuery, global::Tillor.Generated.Orgs.Item.NotificationInbox.NotificationInboxGetResponse, global::Tillor.Generated.Orgs.Item.NotificationInbox.NotificationInboxGetResponse_items>(Ops.O655, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.NotificationInbox.NotificationInboxRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.NotificationInbox.NotificationInboxRequestBuilder, global::Tillor.Generated.Orgs.Item.NotificationInbox.NotificationInboxRequestBuilder.NotificationInboxRequestBuilderGetQueryParameters, global::Tillor.Queries.NotificationInboxListQuery, global::Tillor.Generated.Orgs.Item.NotificationInbox.NotificationInboxGetResponse, global::Tillor.Generated.Orgs.Item.NotificationInbox.NotificationInboxGetResponse_items>(Ops.O656, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.NotificationInbox.NotificationInboxRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 
     /// <summary>
     /// List Notification Inbox Items
@@ -8076,7 +8096,7 @@ public sealed partial class NotificationInboxResource
     /// Lists the notifications sent to the caller, newest first, one item per notification whatever the number of channels. Pass unread=true for unread items only.
     /// </summary>
     public IAsyncEnumerable<global::Tillor.Generated.Orgs.Item.NotificationInbox.NotificationInboxGetResponse_items> IterateAsync(global::Tillor.Queries.NotificationInboxListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.NotificationInbox.NotificationInboxRequestBuilder, global::Tillor.Generated.Orgs.Item.NotificationInbox.NotificationInboxRequestBuilder.NotificationInboxRequestBuilderGetQueryParameters, global::Tillor.Queries.NotificationInboxListQuery, global::Tillor.Generated.Orgs.Item.NotificationInbox.NotificationInboxGetResponse, global::Tillor.Generated.Orgs.Item.NotificationInbox.NotificationInboxGetResponse_items>(Ops.O655, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.NotificationInbox.NotificationInboxRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.NotificationInbox.NotificationInboxRequestBuilder, global::Tillor.Generated.Orgs.Item.NotificationInbox.NotificationInboxRequestBuilder.NotificationInboxRequestBuilderGetQueryParameters, global::Tillor.Queries.NotificationInboxListQuery, global::Tillor.Generated.Orgs.Item.NotificationInbox.NotificationInboxGetResponse, global::Tillor.Generated.Orgs.Item.NotificationInbox.NotificationInboxGetResponse_items>(Ops.O656, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.NotificationInbox.NotificationInboxRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 
     /// <summary>
     /// Count Unread Notification Inbox Items
@@ -8084,7 +8104,7 @@ public sealed partial class NotificationInboxResource
     /// Returns how many notifications sent to the caller they have not read yet.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.NotificationInbox.UnreadCount.UnreadCountGetResponse> GetUnreadCountAsync(RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O656, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.NotificationInbox.UnreadCount.UnreadCountRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O657, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.NotificationInbox.UnreadCount.UnreadCountRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Get Notification Inbox Item
@@ -8092,7 +8112,7 @@ public sealed partial class NotificationInboxResource
     /// Retrieves one notification sent to the caller, with the email that was sent for it when there is one.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.NotificationInbox.Item.NotificationInboxGetResponse> GetAsync(string id, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O657, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.NotificationInbox.Item.NotificationInboxItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O658, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.NotificationInbox.Item.NotificationInboxItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Mark Notification Inbox Items Read
@@ -8100,7 +8120,7 @@ public sealed partial class NotificationInboxResource
     /// Marks the given notifications of the caller as read, or every unread one when ids is null.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.NotificationInbox.MarkRead.MarkReadPostResponse> MarkReadAsync(global::Tillor.Generated.Orgs.Item.NotificationInbox.MarkRead.MarkReadPostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O658, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.NotificationInbox.MarkRead.MarkReadRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O659, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.NotificationInbox.MarkRead.MarkReadRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Mark Notification Inbox Items Unread
@@ -8108,7 +8128,7 @@ public sealed partial class NotificationInboxResource
     /// Marks the given notifications of the caller as unread again.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.NotificationInbox.MarkUnread.MarkUnreadPostResponse> MarkUnreadAsync(global::Tillor.Generated.Orgs.Item.NotificationInbox.MarkUnread.MarkUnreadPostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O659, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.NotificationInbox.MarkUnread.MarkUnreadRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O660, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.NotificationInbox.MarkUnread.MarkUnreadRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The emailNotificationDeliveries resource.</summary>
@@ -8124,7 +8144,7 @@ public sealed partial class EmailNotificationDeliveriesResource
     /// Lists email notification deliveries with pagination, filtering, sorting, and includes. Use include for relations.
     /// </summary>
     public Task<Page<global::Tillor.Generated.Models.EmailNotificationDeliveryWithNotificationDelivery>> PageAsync(global::Tillor.Queries.EmailNotificationDeliveriesListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.EmailNotificationDeliveries.EmailNotificationDeliveriesRequestBuilder, global::Tillor.Generated.Orgs.Item.EmailNotificationDeliveries.EmailNotificationDeliveriesRequestBuilder.EmailNotificationDeliveriesRequestBuilderGetQueryParameters, global::Tillor.Queries.EmailNotificationDeliveriesListQuery, global::Tillor.Generated.Orgs.Item.EmailNotificationDeliveries.EmailNotificationDeliveriesGetResponse, global::Tillor.Generated.Models.EmailNotificationDeliveryWithNotificationDelivery>(Ops.O660, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.EmailNotificationDeliveries.EmailNotificationDeliveriesRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.EmailNotificationDeliveries.EmailNotificationDeliveriesRequestBuilder, global::Tillor.Generated.Orgs.Item.EmailNotificationDeliveries.EmailNotificationDeliveriesRequestBuilder.EmailNotificationDeliveriesRequestBuilderGetQueryParameters, global::Tillor.Queries.EmailNotificationDeliveriesListQuery, global::Tillor.Generated.Orgs.Item.EmailNotificationDeliveries.EmailNotificationDeliveriesGetResponse, global::Tillor.Generated.Models.EmailNotificationDeliveryWithNotificationDelivery>(Ops.O661, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.EmailNotificationDeliveries.EmailNotificationDeliveriesRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 
     /// <summary>
     /// List Email Notification Deliveries
@@ -8132,7 +8152,7 @@ public sealed partial class EmailNotificationDeliveriesResource
     /// Lists email notification deliveries with pagination, filtering, sorting, and includes. Use include for relations.
     /// </summary>
     public IAsyncEnumerable<global::Tillor.Generated.Models.EmailNotificationDeliveryWithNotificationDelivery> IterateAsync(global::Tillor.Queries.EmailNotificationDeliveriesListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.EmailNotificationDeliveries.EmailNotificationDeliveriesRequestBuilder, global::Tillor.Generated.Orgs.Item.EmailNotificationDeliveries.EmailNotificationDeliveriesRequestBuilder.EmailNotificationDeliveriesRequestBuilderGetQueryParameters, global::Tillor.Queries.EmailNotificationDeliveriesListQuery, global::Tillor.Generated.Orgs.Item.EmailNotificationDeliveries.EmailNotificationDeliveriesGetResponse, global::Tillor.Generated.Models.EmailNotificationDeliveryWithNotificationDelivery>(Ops.O660, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.EmailNotificationDeliveries.EmailNotificationDeliveriesRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.EmailNotificationDeliveries.EmailNotificationDeliveriesRequestBuilder, global::Tillor.Generated.Orgs.Item.EmailNotificationDeliveries.EmailNotificationDeliveriesRequestBuilder.EmailNotificationDeliveriesRequestBuilderGetQueryParameters, global::Tillor.Queries.EmailNotificationDeliveriesListQuery, global::Tillor.Generated.Orgs.Item.EmailNotificationDeliveries.EmailNotificationDeliveriesGetResponse, global::Tillor.Generated.Models.EmailNotificationDeliveryWithNotificationDelivery>(Ops.O661, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.EmailNotificationDeliveries.EmailNotificationDeliveriesRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 
     /// <summary>
     /// Get Email Notification Delivery
@@ -8140,7 +8160,7 @@ public sealed partial class EmailNotificationDeliveriesResource
     /// Retrieves an email notification delivery by its ID. Use include for relations.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.EmailNotificationDeliveryWithNotificationDelivery> GetAsync(string id, global::Tillor.Queries.EmailNotificationDeliveriesGetQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O661, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.EmailNotificationDeliveries.Item.EmailNotificationDeliveriesItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.EmailNotificationDeliveries.Item.EmailNotificationDeliveriesItemRequestBuilder.EmailNotificationDeliveriesItemRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O662, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.EmailNotificationDeliveries.Item.EmailNotificationDeliveriesItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.EmailNotificationDeliveries.Item.EmailNotificationDeliveriesItemRequestBuilder.EmailNotificationDeliveriesItemRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Get Email Notification Delivery Attachment URL
@@ -8148,7 +8168,7 @@ public sealed partial class EmailNotificationDeliveriesResource
     /// Returns a short-lived download URL for an attachment of a sent email. Links to stored files are signed again on every call, so they keep working after the link in the email expired.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.EmailNotificationDeliveries.Item.Attachments.Item.Url.UrlGetResponse> GetAttachmentUrlAsync(string id, string index, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O662, new[] { id, index }, (a, p) => new global::Tillor.Generated.Orgs.Item.EmailNotificationDeliveries.Item.Attachments.Item.Url.UrlRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O663, new[] { id, index }, (a, p) => new global::Tillor.Generated.Orgs.Item.EmailNotificationDeliveries.Item.Attachments.Item.Url.UrlRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The smsNotificationDeliveries resource.</summary>
@@ -8164,7 +8184,7 @@ public sealed partial class SmsNotificationDeliveriesResource
     /// Lists SMS notification deliveries with pagination, filtering, sorting, and includes. Use include for relations.
     /// </summary>
     public Task<Page<global::Tillor.Generated.Models.SmsNotificationDeliveryWithNotificationDelivery>> PageAsync(global::Tillor.Queries.SmsNotificationDeliveriesListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.SmsNotificationDeliveries.SmsNotificationDeliveriesRequestBuilder, global::Tillor.Generated.Orgs.Item.SmsNotificationDeliveries.SmsNotificationDeliveriesRequestBuilder.SmsNotificationDeliveriesRequestBuilderGetQueryParameters, global::Tillor.Queries.SmsNotificationDeliveriesListQuery, global::Tillor.Generated.Orgs.Item.SmsNotificationDeliveries.SmsNotificationDeliveriesGetResponse, global::Tillor.Generated.Models.SmsNotificationDeliveryWithNotificationDelivery>(Ops.O663, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.SmsNotificationDeliveries.SmsNotificationDeliveriesRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.SmsNotificationDeliveries.SmsNotificationDeliveriesRequestBuilder, global::Tillor.Generated.Orgs.Item.SmsNotificationDeliveries.SmsNotificationDeliveriesRequestBuilder.SmsNotificationDeliveriesRequestBuilderGetQueryParameters, global::Tillor.Queries.SmsNotificationDeliveriesListQuery, global::Tillor.Generated.Orgs.Item.SmsNotificationDeliveries.SmsNotificationDeliveriesGetResponse, global::Tillor.Generated.Models.SmsNotificationDeliveryWithNotificationDelivery>(Ops.O664, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.SmsNotificationDeliveries.SmsNotificationDeliveriesRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 
     /// <summary>
     /// List SMS Notification Deliveries
@@ -8172,7 +8192,7 @@ public sealed partial class SmsNotificationDeliveriesResource
     /// Lists SMS notification deliveries with pagination, filtering, sorting, and includes. Use include for relations.
     /// </summary>
     public IAsyncEnumerable<global::Tillor.Generated.Models.SmsNotificationDeliveryWithNotificationDelivery> IterateAsync(global::Tillor.Queries.SmsNotificationDeliveriesListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.SmsNotificationDeliveries.SmsNotificationDeliveriesRequestBuilder, global::Tillor.Generated.Orgs.Item.SmsNotificationDeliveries.SmsNotificationDeliveriesRequestBuilder.SmsNotificationDeliveriesRequestBuilderGetQueryParameters, global::Tillor.Queries.SmsNotificationDeliveriesListQuery, global::Tillor.Generated.Orgs.Item.SmsNotificationDeliveries.SmsNotificationDeliveriesGetResponse, global::Tillor.Generated.Models.SmsNotificationDeliveryWithNotificationDelivery>(Ops.O663, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.SmsNotificationDeliveries.SmsNotificationDeliveriesRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.SmsNotificationDeliveries.SmsNotificationDeliveriesRequestBuilder, global::Tillor.Generated.Orgs.Item.SmsNotificationDeliveries.SmsNotificationDeliveriesRequestBuilder.SmsNotificationDeliveriesRequestBuilderGetQueryParameters, global::Tillor.Queries.SmsNotificationDeliveriesListQuery, global::Tillor.Generated.Orgs.Item.SmsNotificationDeliveries.SmsNotificationDeliveriesGetResponse, global::Tillor.Generated.Models.SmsNotificationDeliveryWithNotificationDelivery>(Ops.O664, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.SmsNotificationDeliveries.SmsNotificationDeliveriesRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 
     /// <summary>
     /// Get SMS Notification Delivery
@@ -8180,7 +8200,7 @@ public sealed partial class SmsNotificationDeliveriesResource
     /// Retrieves an SMS notification delivery by its ID. Use include for relations.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.SmsNotificationDeliveryWithNotificationDelivery> GetAsync(string id, global::Tillor.Queries.SmsNotificationDeliveriesGetQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O664, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.SmsNotificationDeliveries.Item.SmsNotificationDeliveriesItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.SmsNotificationDeliveries.Item.SmsNotificationDeliveriesItemRequestBuilder.SmsNotificationDeliveriesItemRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O665, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.SmsNotificationDeliveries.Item.SmsNotificationDeliveriesItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.SmsNotificationDeliveries.Item.SmsNotificationDeliveriesItemRequestBuilder.SmsNotificationDeliveriesItemRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The whatsappNotificationDeliveries resource.</summary>
@@ -8196,7 +8216,7 @@ public sealed partial class WhatsappNotificationDeliveriesResource
     /// Lists WhatsApp notification deliveries with pagination, filtering, sorting, and includes. Use include for relations.
     /// </summary>
     public Task<Page<global::Tillor.Generated.Models.WhatsAppNotificationDeliveryWithNotificationDelivery>> PageAsync(global::Tillor.Queries.WhatsappNotificationDeliveriesListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.WhatsappNotificationDeliveries.WhatsappNotificationDeliveriesRequestBuilder, global::Tillor.Generated.Orgs.Item.WhatsappNotificationDeliveries.WhatsappNotificationDeliveriesRequestBuilder.WhatsappNotificationDeliveriesRequestBuilderGetQueryParameters, global::Tillor.Queries.WhatsappNotificationDeliveriesListQuery, global::Tillor.Generated.Orgs.Item.WhatsappNotificationDeliveries.WhatsappNotificationDeliveriesGetResponse, global::Tillor.Generated.Models.WhatsAppNotificationDeliveryWithNotificationDelivery>(Ops.O665, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.WhatsappNotificationDeliveries.WhatsappNotificationDeliveriesRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.WhatsappNotificationDeliveries.WhatsappNotificationDeliveriesRequestBuilder, global::Tillor.Generated.Orgs.Item.WhatsappNotificationDeliveries.WhatsappNotificationDeliveriesRequestBuilder.WhatsappNotificationDeliveriesRequestBuilderGetQueryParameters, global::Tillor.Queries.WhatsappNotificationDeliveriesListQuery, global::Tillor.Generated.Orgs.Item.WhatsappNotificationDeliveries.WhatsappNotificationDeliveriesGetResponse, global::Tillor.Generated.Models.WhatsAppNotificationDeliveryWithNotificationDelivery>(Ops.O666, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.WhatsappNotificationDeliveries.WhatsappNotificationDeliveriesRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 
     /// <summary>
     /// List WhatsApp Notification Deliveries
@@ -8204,7 +8224,7 @@ public sealed partial class WhatsappNotificationDeliveriesResource
     /// Lists WhatsApp notification deliveries with pagination, filtering, sorting, and includes. Use include for relations.
     /// </summary>
     public IAsyncEnumerable<global::Tillor.Generated.Models.WhatsAppNotificationDeliveryWithNotificationDelivery> IterateAsync(global::Tillor.Queries.WhatsappNotificationDeliveriesListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.WhatsappNotificationDeliveries.WhatsappNotificationDeliveriesRequestBuilder, global::Tillor.Generated.Orgs.Item.WhatsappNotificationDeliveries.WhatsappNotificationDeliveriesRequestBuilder.WhatsappNotificationDeliveriesRequestBuilderGetQueryParameters, global::Tillor.Queries.WhatsappNotificationDeliveriesListQuery, global::Tillor.Generated.Orgs.Item.WhatsappNotificationDeliveries.WhatsappNotificationDeliveriesGetResponse, global::Tillor.Generated.Models.WhatsAppNotificationDeliveryWithNotificationDelivery>(Ops.O665, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.WhatsappNotificationDeliveries.WhatsappNotificationDeliveriesRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.WhatsappNotificationDeliveries.WhatsappNotificationDeliveriesRequestBuilder, global::Tillor.Generated.Orgs.Item.WhatsappNotificationDeliveries.WhatsappNotificationDeliveriesRequestBuilder.WhatsappNotificationDeliveriesRequestBuilderGetQueryParameters, global::Tillor.Queries.WhatsappNotificationDeliveriesListQuery, global::Tillor.Generated.Orgs.Item.WhatsappNotificationDeliveries.WhatsappNotificationDeliveriesGetResponse, global::Tillor.Generated.Models.WhatsAppNotificationDeliveryWithNotificationDelivery>(Ops.O666, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.WhatsappNotificationDeliveries.WhatsappNotificationDeliveriesRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 
     /// <summary>
     /// Get WhatsApp Notification Delivery
@@ -8212,7 +8232,7 @@ public sealed partial class WhatsappNotificationDeliveriesResource
     /// Retrieves a WhatsApp notification delivery by its ID. Use include for relations.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.WhatsAppNotificationDeliveryWithNotificationDelivery> GetAsync(string id, global::Tillor.Queries.WhatsappNotificationDeliveriesGetQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O666, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.WhatsappNotificationDeliveries.Item.WhatsappNotificationDeliveriesItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.WhatsappNotificationDeliveries.Item.WhatsappNotificationDeliveriesItemRequestBuilder.WhatsappNotificationDeliveriesItemRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O667, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.WhatsappNotificationDeliveries.Item.WhatsappNotificationDeliveriesItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.WhatsappNotificationDeliveries.Item.WhatsappNotificationDeliveriesItemRequestBuilder.WhatsappNotificationDeliveriesItemRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The pushNotificationDeliveries resource.</summary>
@@ -8228,7 +8248,7 @@ public sealed partial class PushNotificationDeliveriesResource
     /// Lists push notification deliveries with pagination, filtering, sorting, and includes. Use include for relations.
     /// </summary>
     public Task<Page<global::Tillor.Generated.Models.PushNotificationDeliveryWithNotificationDelivery>> PageAsync(global::Tillor.Queries.PushNotificationDeliveriesListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.PushNotificationDeliveries.PushNotificationDeliveriesRequestBuilder, global::Tillor.Generated.Orgs.Item.PushNotificationDeliveries.PushNotificationDeliveriesRequestBuilder.PushNotificationDeliveriesRequestBuilderGetQueryParameters, global::Tillor.Queries.PushNotificationDeliveriesListQuery, global::Tillor.Generated.Orgs.Item.PushNotificationDeliveries.PushNotificationDeliveriesGetResponse, global::Tillor.Generated.Models.PushNotificationDeliveryWithNotificationDelivery>(Ops.O667, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.PushNotificationDeliveries.PushNotificationDeliveriesRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.PageAsync<global::Tillor.Generated.Orgs.Item.PushNotificationDeliveries.PushNotificationDeliveriesRequestBuilder, global::Tillor.Generated.Orgs.Item.PushNotificationDeliveries.PushNotificationDeliveriesRequestBuilder.PushNotificationDeliveriesRequestBuilderGetQueryParameters, global::Tillor.Queries.PushNotificationDeliveriesListQuery, global::Tillor.Generated.Orgs.Item.PushNotificationDeliveries.PushNotificationDeliveriesGetResponse, global::Tillor.Generated.Models.PushNotificationDeliveryWithNotificationDelivery>(Ops.O668, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.PushNotificationDeliveries.PushNotificationDeliveriesRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 
     /// <summary>
     /// List Push Notification Deliveries
@@ -8236,7 +8256,7 @@ public sealed partial class PushNotificationDeliveriesResource
     /// Lists push notification deliveries with pagination, filtering, sorting, and includes. Use include for relations.
     /// </summary>
     public IAsyncEnumerable<global::Tillor.Generated.Models.PushNotificationDeliveryWithNotificationDelivery> IterateAsync(global::Tillor.Queries.PushNotificationDeliveriesListQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.PushNotificationDeliveries.PushNotificationDeliveriesRequestBuilder, global::Tillor.Generated.Orgs.Item.PushNotificationDeliveries.PushNotificationDeliveriesRequestBuilder.PushNotificationDeliveriesRequestBuilderGetQueryParameters, global::Tillor.Queries.PushNotificationDeliveriesListQuery, global::Tillor.Generated.Orgs.Item.PushNotificationDeliveries.PushNotificationDeliveriesGetResponse, global::Tillor.Generated.Models.PushNotificationDeliveryWithNotificationDelivery>(Ops.O667, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.PushNotificationDeliveries.PushNotificationDeliveriesRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
+        => _ctx.IterateAsync<global::Tillor.Generated.Orgs.Item.PushNotificationDeliveries.PushNotificationDeliveriesRequestBuilder, global::Tillor.Generated.Orgs.Item.PushNotificationDeliveries.PushNotificationDeliveriesRequestBuilder.PushNotificationDeliveriesRequestBuilderGetQueryParameters, global::Tillor.Queries.PushNotificationDeliveriesListQuery, global::Tillor.Generated.Orgs.Item.PushNotificationDeliveries.PushNotificationDeliveriesGetResponse, global::Tillor.Generated.Models.PushNotificationDeliveryWithNotificationDelivery>(Ops.O668, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.PushNotificationDeliveries.PushNotificationDeliveriesRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), r => r.Items, r => r.Meta, options, request, cancellationToken);
 
     /// <summary>
     /// Get Push Notification Delivery
@@ -8244,7 +8264,7 @@ public sealed partial class PushNotificationDeliveriesResource
     /// Retrieves a push notification delivery by its ID. Use include for relations.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.PushNotificationDeliveryWithNotificationDelivery> GetAsync(string id, global::Tillor.Queries.PushNotificationDeliveriesGetQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O668, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.PushNotificationDeliveries.Item.PushNotificationDeliveriesItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.PushNotificationDeliveries.Item.PushNotificationDeliveriesItemRequestBuilder.PushNotificationDeliveriesItemRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O669, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.PushNotificationDeliveries.Item.PushNotificationDeliveriesItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.PushNotificationDeliveries.Item.PushNotificationDeliveriesItemRequestBuilder.PushNotificationDeliveriesItemRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
 
     /// <summary>
     /// Resend Push Notification Delivery
@@ -8252,7 +8272,7 @@ public sealed partial class PushNotificationDeliveriesResource
     /// Sends a new push attempt to the original recipient's current subscriptions.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.PushNotificationDeliveries.Item.Resend.ResendPostResponse> ResendAsync(string id, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O669, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.PushNotificationDeliveries.Item.Resend.ResendRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O670, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.PushNotificationDeliveries.Item.Resend.ResendRequestBuilder(p, a), (b, c, ct) => b.PostAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The postNotificationDeliveries resource.</summary>
@@ -8268,7 +8288,7 @@ public sealed partial class PostNotificationDeliveriesResource
     /// Returns a signed preview URL for the immutable PDF snapshot that was sent by post.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.PostNotificationDeliveries.Item.PdfPreview.PdfPreviewGetResponse> GetPdfPreviewAsync(string id, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O670, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.PostNotificationDeliveries.Item.PdfPreview.PdfPreviewRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O671, new[] { id }, (a, p) => new global::Tillor.Generated.Orgs.Item.PostNotificationDeliveries.Item.PdfPreview.PdfPreviewRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 }
 
 /// <summary>The post resource.</summary>
@@ -8284,6 +8304,6 @@ public sealed partial class PostResource
     /// Returns Pingen postage quotes for a destination country: standard post cost and, when available, the extra cost for registered mail with receipt confirmation.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Post.RegisteredQuote.RegisteredQuoteGetResponse> GetRegisteredQuoteAsync(global::Tillor.Queries.PostGetRegisteredQuoteQuery? options = null, RequestOptions? request = null, CancellationToken cancellationToken = default)
-        => (await _ctx.SendAsync(Ops.O671, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Post.RegisteredQuote.RegisteredQuoteRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.Post.RegisteredQuote.RegisteredQuoteRequestBuilder.RegisteredQuoteRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
+        => (await _ctx.SendAsync(Ops.O672, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Post.RegisteredQuote.RegisteredQuoteRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (global::Tillor.Generated.Orgs.Item.Post.RegisteredQuote.RegisteredQuoteRequestBuilder.RegisteredQuoteRequestBuilderGetQueryParameters?)null, options, request, cancellationToken).ConfigureAwait(false))!;
 }
 }

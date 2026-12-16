@@ -16,6 +16,16 @@ namespace Tillor.Generated.Orgs.Item.NfcTags.Item.TopUp
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>The amount property</summary>
         public double? Amount { get; set; }
+        /// <summary>The method property</summary>
+        public global::Tillor.Generated.Orgs.Item.NfcTags.Item.TopUp.TopUpPostRequestBody_method? Method { get; set; }
+        /// <summary>The topupId property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? TopupId { get; set; }
+#nullable restore
+#else
+        public string TopupId { get; set; }
+#endif
         /// <summary>The verificationCode property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -50,6 +60,8 @@ namespace Tillor.Generated.Orgs.Item.NfcTags.Item.TopUp
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "amount", n => { Amount = n.GetDoubleValue(); } },
+                { "method", n => { Method = n.GetEnumValue<global::Tillor.Generated.Orgs.Item.NfcTags.Item.TopUp.TopUpPostRequestBody_method>(); } },
+                { "topupId", n => { TopupId = n.GetStringValue(); } },
                 { "verificationCode", n => { VerificationCode = n.GetStringValue(); } },
             };
         }
@@ -61,6 +73,8 @@ namespace Tillor.Generated.Orgs.Item.NfcTags.Item.TopUp
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteDoubleValue("amount", Amount);
+            writer.WriteEnumValue<global::Tillor.Generated.Orgs.Item.NfcTags.Item.TopUp.TopUpPostRequestBody_method>("method", Method);
+            writer.WriteStringValue("topupId", TopupId);
             writer.WriteStringValue("verificationCode", VerificationCode);
             writer.WriteAdditionalData(AdditionalData);
         }

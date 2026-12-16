@@ -9,6 +9,7 @@ using System.Threading.Tasks;
 using System.Threading;
 using System;
 using Tillor.Generated.Models;
+using Tillor.Generated.Orgs.Item.NfcTags.Item.TopUp.Item;
 namespace Tillor.Generated.Orgs.Item.NfcTags.Item.TopUp
 {
     /// <summary>
@@ -17,6 +18,18 @@ namespace Tillor.Generated.Orgs.Item.NfcTags.Item.TopUp
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class TopUpRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>Gets an item from the Tillor.Generated.orgs.item.nfcTags.item.topUp.item collection</summary>
+        /// <param name="position">Unique identifier of the item</param>
+        /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.NfcTags.Item.TopUp.Item.WithPaymentItemRequestBuilder"/></returns>
+        public global::Tillor.Generated.Orgs.Item.NfcTags.Item.TopUp.Item.WithPaymentItemRequestBuilder this[string position]
+        {
+            get
+            {
+                var urlTplParams = new Dictionary<string, object>(PathParameters);
+                urlTplParams.Add("paymentId", position);
+                return new global::Tillor.Generated.Orgs.Item.NfcTags.Item.TopUp.Item.WithPaymentItemRequestBuilder(urlTplParams, RequestAdapter);
+            }
+        }
         /// <summary>
         /// Instantiates a new <see cref="global::Tillor.Generated.Orgs.Item.NfcTags.Item.TopUp.TopUpRequestBuilder"/> and sets the default values.
         /// </summary>
@@ -34,9 +47,9 @@ namespace Tillor.Generated.Orgs.Item.NfcTags.Item.TopUp
         {
         }
         /// <summary>
-        /// Creates an invoice for topping up an NFC tag.
+        /// Creates the online payment for a top-up of an NFC tag, for whoever holds the tag&apos;s verification code: the provider page to open, and a QR code or app link when the method allows finishing in place. No invoice exists until the payment is paid; then the top-up is invoiced and the tag credited. Repeating a request with the same topupId returns the first payment.
         /// </summary>
-        /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.NfcTags.Item.TopUp.TopUpRequestBuilder.TopUpPostResponse"/></returns>
+        /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.NfcTags.Item.TopUp.TopUpPostResponse"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -53,11 +66,11 @@ namespace Tillor.Generated.Orgs.Item.NfcTags.Item.TopUp
         /// <exception cref="global::Tillor.Generated.Models.TillorError">When receiving a 503 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Tillor.Generated.Orgs.Item.NfcTags.Item.TopUp.TopUpRequestBuilder.TopUpPostResponse?> PostAsync(global::Tillor.Generated.Orgs.Item.NfcTags.Item.TopUp.TopUpPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Tillor.Generated.Orgs.Item.NfcTags.Item.TopUp.TopUpPostResponse?> PostAsync(global::Tillor.Generated.Orgs.Item.NfcTags.Item.TopUp.TopUpPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Tillor.Generated.Orgs.Item.NfcTags.Item.TopUp.TopUpRequestBuilder.TopUpPostResponse> PostAsync(global::Tillor.Generated.Orgs.Item.NfcTags.Item.TopUp.TopUpPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Tillor.Generated.Orgs.Item.NfcTags.Item.TopUp.TopUpPostResponse> PostAsync(global::Tillor.Generated.Orgs.Item.NfcTags.Item.TopUp.TopUpPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
@@ -76,10 +89,10 @@ namespace Tillor.Generated.Orgs.Item.NfcTags.Item.TopUp
                 { "500", global::Tillor.Generated.Models.TillorError.CreateFromDiscriminatorValue },
                 { "503", global::Tillor.Generated.Models.TillorError.CreateFromDiscriminatorValue },
             };
-            return await RequestAdapter.SendAsync<global::Tillor.Generated.Orgs.Item.NfcTags.Item.TopUp.TopUpRequestBuilder.TopUpPostResponse>(requestInfo, global::Tillor.Generated.Orgs.Item.NfcTags.Item.TopUp.TopUpRequestBuilder.TopUpPostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+            return await RequestAdapter.SendAsync<global::Tillor.Generated.Orgs.Item.NfcTags.Item.TopUp.TopUpPostResponse>(requestInfo, global::Tillor.Generated.Orgs.Item.NfcTags.Item.TopUp.TopUpPostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Creates an invoice for topping up an NFC tag.
+        /// Creates the online payment for a top-up of an NFC tag, for whoever holds the tag&apos;s verification code: the provider page to open, and a QR code or app link when the method allows finishing in place. No invoice exists until the payment is paid; then the top-up is invoiced and the tag credited. Repeating a request with the same topupId returns the first payment.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
@@ -108,63 +121,6 @@ namespace Tillor.Generated.Orgs.Item.NfcTags.Item.TopUp
         public global::Tillor.Generated.Orgs.Item.NfcTags.Item.TopUp.TopUpRequestBuilder WithUrl(string rawUrl)
         {
             return new global::Tillor.Generated.Orgs.Item.NfcTags.Item.TopUp.TopUpRequestBuilder(rawUrl, RequestAdapter);
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.NfcTags.Item.TopUp.TopUpPostResponseMember1"/>, <see cref="global::Tillor.Generated.Orgs.Item.NfcTags.Item.TopUp.TopUpPostResponseMember2"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class TopUpPostResponse : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.NfcTags.Item.TopUp.TopUpPostResponseMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.NfcTags.Item.TopUp.TopUpPostResponseMember1? TopUpPostResponseMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.NfcTags.Item.TopUp.TopUpPostResponseMember1 TopUpPostResponseMember1 { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.NfcTags.Item.TopUp.TopUpPostResponseMember2"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.NfcTags.Item.TopUp.TopUpPostResponseMember2? TopUpPostResponseMember2 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.NfcTags.Item.TopUp.TopUpPostResponseMember2 TopUpPostResponseMember2 { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.NfcTags.Item.TopUp.TopUpRequestBuilder.TopUpPostResponse"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.NfcTags.Item.TopUp.TopUpRequestBuilder.TopUpPostResponse CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.NfcTags.Item.TopUp.TopUpRequestBuilder.TopUpPostResponse();
-                result.TopUpPostResponseMember1 = new global::Tillor.Generated.Orgs.Item.NfcTags.Item.TopUp.TopUpPostResponseMember1();
-                result.TopUpPostResponseMember2 = new global::Tillor.Generated.Orgs.Item.NfcTags.Item.TopUp.TopUpPostResponseMember2();
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(TopUpPostResponseMember1 != null || TopUpPostResponseMember2 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(TopUpPostResponseMember1, TopUpPostResponseMember2);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.NfcTags.Item.TopUp.TopUpPostResponseMember1>(null, TopUpPostResponseMember1, TopUpPostResponseMember2);
-            }
         }
     }
 }

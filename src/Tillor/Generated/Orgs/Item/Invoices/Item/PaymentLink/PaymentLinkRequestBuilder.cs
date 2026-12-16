@@ -34,7 +34,7 @@ namespace Tillor.Generated.Orgs.Item.Invoices.Item.PaymentLink
         {
         }
         /// <summary>
-        /// Creates a payment link for an invoice.
+        /// Returns the link to the invoice&apos;s payment page, where the customer picks a method in Tillor&apos;s checkout. Pass amount for a part payment; without it the link asks for the whole open balance. Pass method to skip the checkout: the payment is created at once and the link goes straight to the payment provider for that method.
         /// </summary>
         /// <returns>A <see cref="string"/></returns>
         /// <param name="body">The request body</param>
@@ -79,7 +79,7 @@ namespace Tillor.Generated.Orgs.Item.Invoices.Item.PaymentLink
             return await RequestAdapter.SendPrimitiveAsync<string>(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Creates a payment link for an invoice.
+        /// Returns the link to the invoice&apos;s payment page, where the customer picks a method in Tillor&apos;s checkout. Pass amount for a part payment; without it the link asks for the whole open balance. Pass method to skip the checkout: the payment is created at once and the link goes straight to the payment provider for that method.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

@@ -66210,6 +66210,102 @@
           }
         }
       },
+      "CONFLICT_745ecb": {
+        "description": "Possible causes:\n- `INVALID_INVOICE_STATE`: Cannot book invoice {id}: expected state bookable invoice (non-zero total or has items), but found invoice with total {amountTotal} and {itemCount} items\n- `INVALID_INVOICE_STATE`: Cannot book invoice {id}: expected state CONCEPT, but found {status}\n- `INVALID_INVOICE_STATE`: Cannot replace invoice {id}: expected state MUTABLE, but found {status}\n- `INVOICE_LEDGER_BALANCE_EXCEEDED`: This would take the customer's balance on ledger {…} below zero.\n- `NFC_TAG_WITHOUT_CUSTOMER`: NfcTag {id} is in invalid state: expected Customer needed, got NFC_TAG_WITHOUT_CUSTOMER: no customer assigned",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ConflictError"
+            },
+            "examples": {
+              "INVALID_INVOICE_STATE": {
+                "summary": "Cannot book invoice {id}: expected state bookable invoice (non-zero total or has items), but found invoice with total {amountTotal} and {itemCount} items",
+                "value": {
+                  "defined": true,
+                  "code": "CONFLICT",
+                  "status": 409,
+                  "message": "Cannot book invoice {id}: expected state bookable invoice (non-zero total or has items), but found invoice with total {amountTotal} and {itemCount} items",
+                  "data": {
+                    "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                    "spanId": "00f067aa0ba902b7",
+                    "domainCode": "INVALID_INVOICE_STATE"
+                  }
+                }
+              },
+              "INVALID_INVOICE_STATE-2": {
+                "summary": "Cannot book invoice {id}: expected state CONCEPT, but found {status}",
+                "value": {
+                  "defined": true,
+                  "code": "CONFLICT",
+                  "status": 409,
+                  "message": "Cannot book invoice {id}: expected state CONCEPT, but found {status}",
+                  "data": {
+                    "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                    "spanId": "00f067aa0ba902b7",
+                    "domainCode": "INVALID_INVOICE_STATE"
+                  }
+                }
+              },
+              "INVALID_INVOICE_STATE-3": {
+                "summary": "Cannot replace invoice {id}: expected state MUTABLE, but found {status}",
+                "value": {
+                  "defined": true,
+                  "code": "CONFLICT",
+                  "status": 409,
+                  "message": "Cannot replace invoice {id}: expected state MUTABLE, but found {status}",
+                  "data": {
+                    "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                    "spanId": "00f067aa0ba902b7",
+                    "domainCode": "INVALID_INVOICE_STATE"
+                  }
+                }
+              },
+              "INVOICE_LEDGER_BALANCE_EXCEEDED": {
+                "summary": "This would take the customer's balance on ledger {…} below zero.",
+                "value": {
+                  "defined": true,
+                  "code": "CONFLICT",
+                  "status": 409,
+                  "message": "This would take the customer's balance on ledger {…} below zero.",
+                  "data": {
+                    "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                    "spanId": "00f067aa0ba902b7",
+                    "domainCode": "INVOICE_LEDGER_BALANCE_EXCEEDED"
+                  }
+                }
+              },
+              "NFC_TAG_WITHOUT_CUSTOMER": {
+                "summary": "NfcTag {id} is in invalid state: expected Customer needed, got NFC_TAG_WITHOUT_CUSTOMER: no customer assigned",
+                "value": {
+                  "defined": true,
+                  "code": "CONFLICT",
+                  "status": 409,
+                  "message": "NfcTag {id} is in invalid state: expected Customer needed, got NFC_TAG_WITHOUT_CUSTOMER: no customer assigned",
+                  "data": {
+                    "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                    "spanId": "00f067aa0ba902b7",
+                    "domainCode": "NFC_TAG_WITHOUT_CUSTOMER"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "headers": {
+          "RateLimit-Limit": {
+            "$ref": "#/components/headers/RateLimitLimit"
+          },
+          "RateLimit-Remaining": {
+            "$ref": "#/components/headers/RateLimitRemaining"
+          },
+          "RateLimit-Reset": {
+            "$ref": "#/components/headers/RateLimitReset"
+          },
+          "RateLimit-Policy": {
+            "$ref": "#/components/headers/RateLimitPolicy"
+          }
+        }
+      },
       "CONFLICT_2bf92e": {
         "description": "Possible causes:\n- `INVALID_INVOICE_STATE`: Cannot generate personal URL invoice {invoiceId}: expected state BOOKED, but found {status}",
         "content": {
@@ -68969,6 +69065,60 @@
                 }
               },
               "NFC_TAG_NOT_FOUND-3": {
+                "summary": "NfcTag with ID \"{tagId}\" not found",
+                "value": {
+                  "defined": true,
+                  "code": "NOT_FOUND",
+                  "status": 404,
+                  "message": "NfcTag with ID \"{tagId}\" not found",
+                  "data": {
+                    "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                    "spanId": "00f067aa0ba902b7",
+                    "domainCode": "NFC_TAG_NOT_FOUND"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "headers": {
+          "RateLimit-Limit": {
+            "$ref": "#/components/headers/RateLimitLimit"
+          },
+          "RateLimit-Remaining": {
+            "$ref": "#/components/headers/RateLimitRemaining"
+          },
+          "RateLimit-Reset": {
+            "$ref": "#/components/headers/RateLimitReset"
+          },
+          "RateLimit-Policy": {
+            "$ref": "#/components/headers/RateLimitPolicy"
+          }
+        }
+      },
+      "NOT_FOUND_18b0b8": {
+        "description": "Possible causes:\n- `NFC_TAG_NOT_FOUND`: NfcTag with ID \"{id}\" not found\n- `NFC_TAG_NOT_FOUND`: NfcTag with ID \"{tagId}\" not found",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/TillorError"
+            },
+            "examples": {
+              "NFC_TAG_NOT_FOUND": {
+                "summary": "NfcTag with ID \"{id}\" not found",
+                "value": {
+                  "defined": true,
+                  "code": "NOT_FOUND",
+                  "status": 404,
+                  "message": "NfcTag with ID \"{id}\" not found",
+                  "data": {
+                    "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                    "spanId": "00f067aa0ba902b7",
+                    "domainCode": "NFC_TAG_NOT_FOUND"
+                  }
+                }
+              },
+              "NFC_TAG_NOT_FOUND-2": {
                 "summary": "NfcTag with ID \"{tagId}\" not found",
                 "value": {
                   "defined": true,
@@ -136125,58 +136275,7 @@
             "$ref": "#/components/responses/FORBIDDEN"
           },
           "404": {
-            "description": "Possible causes:\n- `NFC_TAG_NOT_FOUND`: NfcTag with ID \"{id}\" not found\n- `NFC_TAG_NOT_FOUND`: NfcTag with ID \"{tagId}\" not found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/TillorError"
-                },
-                "examples": {
-                  "NFC_TAG_NOT_FOUND": {
-                    "summary": "NfcTag with ID \"{id}\" not found",
-                    "value": {
-                      "defined": true,
-                      "code": "NOT_FOUND",
-                      "status": 404,
-                      "message": "NfcTag with ID \"{id}\" not found",
-                      "data": {
-                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
-                        "spanId": "00f067aa0ba902b7",
-                        "domainCode": "NFC_TAG_NOT_FOUND"
-                      }
-                    }
-                  },
-                  "NFC_TAG_NOT_FOUND-2": {
-                    "summary": "NfcTag with ID \"{tagId}\" not found",
-                    "value": {
-                      "defined": true,
-                      "code": "NOT_FOUND",
-                      "status": 404,
-                      "message": "NfcTag with ID \"{tagId}\" not found",
-                      "data": {
-                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
-                        "spanId": "00f067aa0ba902b7",
-                        "domainCode": "NFC_TAG_NOT_FOUND"
-                      }
-                    }
-                  }
-                }
-              }
-            },
-            "headers": {
-              "RateLimit-Limit": {
-                "$ref": "#/components/headers/RateLimitLimit"
-              },
-              "RateLimit-Remaining": {
-                "$ref": "#/components/headers/RateLimitRemaining"
-              },
-              "RateLimit-Reset": {
-                "$ref": "#/components/headers/RateLimitReset"
-              },
-              "RateLimit-Policy": {
-                "$ref": "#/components/headers/RateLimitPolicy"
-              }
-            }
+            "$ref": "#/components/responses/NOT_FOUND_18b0b8"
           },
           "409": {
             "$ref": "#/components/responses/CONFLICT_0dd8e5"
@@ -137987,100 +138086,7 @@
             "$ref": "#/components/responses/NOT_FOUND_90c271"
           },
           "409": {
-            "description": "Possible causes:\n- `INVALID_INVOICE_STATE`: Cannot book invoice {id}: expected state bookable invoice (non-zero total or has items), but found invoice with total {amountTotal} and {itemCount} items\n- `INVALID_INVOICE_STATE`: Cannot book invoice {id}: expected state CONCEPT, but found {status}\n- `INVALID_INVOICE_STATE`: Cannot replace invoice {id}: expected state MUTABLE, but found {status}\n- `INVOICE_LEDGER_BALANCE_EXCEEDED`: This would take the customer's balance on ledger {…} below zero.\n- `NFC_TAG_WITHOUT_CUSTOMER`: NfcTag {id} is in invalid state: expected Customer needed, got NFC_TAG_WITHOUT_CUSTOMER: no customer assigned",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ConflictError"
-                },
-                "examples": {
-                  "INVALID_INVOICE_STATE": {
-                    "summary": "Cannot book invoice {id}: expected state bookable invoice (non-zero total or has items), but found invoice with total {amountTotal} and {itemCount} items",
-                    "value": {
-                      "defined": true,
-                      "code": "CONFLICT",
-                      "status": 409,
-                      "message": "Cannot book invoice {id}: expected state bookable invoice (non-zero total or has items), but found invoice with total {amountTotal} and {itemCount} items",
-                      "data": {
-                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
-                        "spanId": "00f067aa0ba902b7",
-                        "domainCode": "INVALID_INVOICE_STATE"
-                      }
-                    }
-                  },
-                  "INVALID_INVOICE_STATE-2": {
-                    "summary": "Cannot book invoice {id}: expected state CONCEPT, but found {status}",
-                    "value": {
-                      "defined": true,
-                      "code": "CONFLICT",
-                      "status": 409,
-                      "message": "Cannot book invoice {id}: expected state CONCEPT, but found {status}",
-                      "data": {
-                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
-                        "spanId": "00f067aa0ba902b7",
-                        "domainCode": "INVALID_INVOICE_STATE"
-                      }
-                    }
-                  },
-                  "INVALID_INVOICE_STATE-3": {
-                    "summary": "Cannot replace invoice {id}: expected state MUTABLE, but found {status}",
-                    "value": {
-                      "defined": true,
-                      "code": "CONFLICT",
-                      "status": 409,
-                      "message": "Cannot replace invoice {id}: expected state MUTABLE, but found {status}",
-                      "data": {
-                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
-                        "spanId": "00f067aa0ba902b7",
-                        "domainCode": "INVALID_INVOICE_STATE"
-                      }
-                    }
-                  },
-                  "INVOICE_LEDGER_BALANCE_EXCEEDED": {
-                    "summary": "This would take the customer's balance on ledger {…} below zero.",
-                    "value": {
-                      "defined": true,
-                      "code": "CONFLICT",
-                      "status": 409,
-                      "message": "This would take the customer's balance on ledger {…} below zero.",
-                      "data": {
-                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
-                        "spanId": "00f067aa0ba902b7",
-                        "domainCode": "INVOICE_LEDGER_BALANCE_EXCEEDED"
-                      }
-                    }
-                  },
-                  "NFC_TAG_WITHOUT_CUSTOMER": {
-                    "summary": "NfcTag {id} is in invalid state: expected Customer needed, got NFC_TAG_WITHOUT_CUSTOMER: no customer assigned",
-                    "value": {
-                      "defined": true,
-                      "code": "CONFLICT",
-                      "status": 409,
-                      "message": "NfcTag {id} is in invalid state: expected Customer needed, got NFC_TAG_WITHOUT_CUSTOMER: no customer assigned",
-                      "data": {
-                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
-                        "spanId": "00f067aa0ba902b7",
-                        "domainCode": "NFC_TAG_WITHOUT_CUSTOMER"
-                      }
-                    }
-                  }
-                }
-              }
-            },
-            "headers": {
-              "RateLimit-Limit": {
-                "$ref": "#/components/headers/RateLimitLimit"
-              },
-              "RateLimit-Remaining": {
-                "$ref": "#/components/headers/RateLimitRemaining"
-              },
-              "RateLimit-Reset": {
-                "$ref": "#/components/headers/RateLimitReset"
-              },
-              "RateLimit-Policy": {
-                "$ref": "#/components/headers/RateLimitPolicy"
-              }
-            }
+            "$ref": "#/components/responses/CONFLICT_745ecb"
           },
           "410": {
             "$ref": "#/components/responses/GONE"
@@ -138307,9 +138313,9 @@
     },
     "/orgs/{organizationId}/nfc-tags/{nfcTagId}/top-up": {
       "post": {
-        "operationId": "modifiedOrganizationRouters.nfcTagSelfService.createTopUpInvoice",
-        "summary": "Create Top-up Invoice",
-        "description": "Creates an invoice for topping up an NFC tag.",
+        "operationId": "modifiedOrganizationRouters.nfcTagSelfService.startTopUpCheckout",
+        "summary": "Start NFC Tag Top-up Checkout",
+        "description": "Creates the online payment for a top-up of an NFC tag, for whoever holds the tag's verification code: the provider page to open, and a QR code or app link when the method allows finishing in place. No invoice exists until the payment is paid; then the top-up is invoiced and the tag credited. Repeating a request with the same topupId returns the first payment.",
         "tags": [
           "nfc-tags"
         ],
@@ -138322,7 +138328,8 @@
             "in": "path",
             "required": true,
             "schema": {
-              "type": "string"
+              "type": "string",
+              "minLength": 1
             }
           }
         ],
@@ -138333,16 +138340,88 @@
               "schema": {
                 "type": "object",
                 "properties": {
-                  "amount": {
-                    "type": "number"
-                  },
                   "verificationCode": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "topupId": {
+                    "type": "string",
+                    "minLength": 8,
+                    "maxLength": 64
+                  },
+                  "amount": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "method": {
+                    "enum": [
+                      "UNKNOWN",
+                      "ACH",
+                      "APPLE_PAY",
+                      "BACS",
+                      "BANCONTACT",
+                      "BANK_TRANSFER",
+                      "PONTO_BANK_TRANSFER",
+                      "ENABLE_BANKING_BANK_TRANSFER",
+                      "INTERNAL_TRANSFER",
+                      "CASH",
+                      "CREDITCARD",
+                      "EPS",
+                      "GIFT_CARD",
+                      "GIROPAY",
+                      "GOOGLE_PAY",
+                      "IDEAL",
+                      "KLARNA",
+                      "MASTERCARD",
+                      "MEASTRO",
+                      "PAYPAL",
+                      "POINT_OF_SALE",
+                      "SEPA",
+                      "SOFORT",
+                      "SWIFT",
+                      "VISA",
+                      "VPAY",
+                      "VOUCHER",
+                      "PAY_BY_BANK",
+                      "AMERICAN_EXPRESS",
+                      "CARTA_SI",
+                      "CARTE_BLEUE",
+                      "DANKORT",
+                      "DINERS_CLUB",
+                      "DISCOVER",
+                      "JCB",
+                      "LASER",
+                      "UNIONPAY",
+                      "ALMA",
+                      "BANCOMATPAY",
+                      "BILLIE",
+                      "BILLINK",
+                      "BLIK",
+                      "RIVERTY",
+                      "SATISPAY",
+                      "SWISH",
+                      "TRUSTLY",
+                      "TWINT",
+                      "MBWAY",
+                      "MULTIBANCO",
+                      "PAYCONIQ",
+                      "BIZUM",
+                      "KLARNA_SLICE_IT",
+                      "MOBILEPAY",
+                      "VIPPS",
+                      "WERO",
+                      "PAYSAFECARD",
+                      "PRZELEWY24",
+                      "CARTES_BANCAIRES",
+                      "OTHERS"
+                    ],
                     "type": "string"
                   }
                 },
                 "required": [
-                  "amount",
-                  "verificationCode"
+                  "verificationCode",
+                  "topupId",
+                  "amount"
                 ]
               }
             }
@@ -138354,228 +138433,42 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "anyOf": [
-                    {
-                      "properties": {
-                        "amountOutstanding": {
-                          "type": "number"
-                        },
-                        "amountPaid": {
-                          "type": "number"
-                        },
-                        "amountSubtotal": {
-                          "type": "number"
-                        },
-                        "amountTax": {
-                          "type": "number"
-                        },
-                        "amountTotal": {
-                          "type": "number"
-                        },
-                        "bookedById": {
-                          "type": [
-                            "string",
-                            "null"
-                          ]
-                        },
-                        "createdAt": {
-                          "format": "date-time",
-                          "type": "string"
-                        },
-                        "currency": {
-                          "type": "string"
-                        },
-                        "customerId": {
-                          "type": "string"
-                        },
-                        "displayId": {
-                          "type": "string"
-                        },
-                        "dueDate": {
-                          "format": "date-time",
-                          "type": "string"
-                        },
-                        "excludeFromAutomatedReminders": {
-                          "type": "boolean"
-                        },
-                        "excludeFromAutomatedRemindersUntil": {
-                          "format": "date-time",
-                          "type": [
-                            "string",
-                            "null"
-                          ]
-                        },
-                        "id": {
-                          "type": "string"
-                        },
-                        "internalNote": {
-                          "type": [
-                            "string",
-                            "null"
-                          ]
-                        },
-                        "invoice": {
-                          "type": "null"
-                        },
-                        "invoiceDate": {
-                          "format": "date-time",
-                          "type": "string"
-                        },
-                        "mandateCollectionScheduledAt": {
-                          "format": "date-time",
-                          "type": [
-                            "string",
-                            "null"
-                          ]
-                        },
-                        "mandateId": {
-                          "type": [
-                            "string",
-                            "null"
-                          ]
-                        },
-                        "note": {
-                          "type": [
-                            "string",
-                            "null"
-                          ]
-                        },
-                        "originalDisplayId": {
-                          "type": [
-                            "string",
-                            "null"
-                          ]
-                        },
-                        "paidDate": {
-                          "format": "date-time",
-                          "type": [
-                            "string",
-                            "null"
-                          ]
-                        },
-                        "paymentLink": {
-                          "type": "string"
-                        },
-                        "paymentStatus": {
-                          "enum": [
-                            "PAID",
-                            "PARTIALLY_PAID",
-                            "PENDING",
-                            "UNPAID"
-                          ],
-                          "type": "string"
-                        },
-                        "peppolDocumentId": {
-                          "type": [
-                            "string",
-                            "null"
-                          ]
-                        },
-                        "peppolProvider": {
-                          "enum": [
-                            "RECOMMAND",
-                            "SCRADA",
-                            null
-                          ],
-                          "type": [
-                            "string",
-                            "null"
-                          ]
-                        },
-                        "peppolUblFolder": {
-                          "type": [
-                            "string",
-                            "null"
-                          ]
-                        },
-                        "peppolUblKey": {
-                          "type": [
-                            "string",
-                            "null"
-                          ]
-                        },
-                        "reversedFromInvoiceId": {
-                          "type": [
-                            "string",
-                            "null"
-                          ]
-                        },
-                        "status": {
-                          "enum": [
-                            "BOOKED",
-                            "DRAFT"
-                          ],
-                          "type": "string"
-                        },
-                        "structuredCommunication": {
-                          "type": [
-                            "string",
-                            "null"
-                          ]
-                        },
-                        "type": {
-                          "enum": [
-                            "CREDIT_NOTE",
-                            "INVOICE"
-                          ],
-                          "type": "string"
-                        },
-                        "updatedAt": {
-                          "format": "date-time",
-                          "type": "string"
-                        }
-                      },
-                      "required": [
-                        "amountOutstanding",
-                        "amountPaid",
-                        "amountSubtotal",
-                        "amountTax",
-                        "amountTotal",
-                        "bookedById",
-                        "createdAt",
-                        "currency",
-                        "customerId",
-                        "displayId",
-                        "dueDate",
-                        "excludeFromAutomatedReminders",
-                        "excludeFromAutomatedRemindersUntil",
-                        "id",
-                        "internalNote",
-                        "invoiceDate",
-                        "mandateCollectionScheduledAt",
-                        "mandateId",
-                        "note",
-                        "originalDisplayId",
-                        "paidDate",
-                        "paymentLink",
-                        "paymentStatus",
-                        "peppolDocumentId",
-                        "peppolProvider",
-                        "peppolUblFolder",
-                        "peppolUblKey",
-                        "reversedFromInvoiceId",
-                        "status",
-                        "structuredCommunication",
-                        "type",
-                        "updatedAt"
-                      ],
-                      "type": "object"
+                  "type": "object",
+                  "properties": {
+                    "paymentId": {
+                      "type": "string"
                     },
-                    {
+                    "paymentUrl": {
+                      "type": "string"
+                    },
+                    "returnUrl": {
+                      "type": "string"
+                    },
+                    "qrCode": {
+                      "type": "object",
                       "properties": {
-                        "invoice": {
-                          "$ref": "#/components/schemas/InvoiceWithItems"
-                        },
-                        "paymentLink": {
+                        "src": {
                           "type": "string"
+                        },
+                        "width": {
+                          "type": "number"
+                        },
+                        "height": {
+                          "type": "number"
                         }
                       },
                       "required": [
-                        "invoice",
-                        "paymentLink"
-                      ],
-                      "type": "object"
+                        "src"
+                      ]
+                    },
+                    "mobileAppUrl": {
+                      "type": "string"
                     }
+                  },
+                  "required": [
+                    "paymentId",
+                    "paymentUrl",
+                    "returnUrl"
                   ]
                 }
               }
@@ -138596,7 +138489,7 @@
             }
           },
           "400": {
-            "description": "Possible causes:\n- Amount {amount} is not within the outstanding {amountOutstanding} of invoice {invoiceId}\n- An invoice line under a VAT regime without VAT (reverse charge, export, exempt) must carry 0%\n- Base number cannot exceed 10 digits\n- Base number must contain only digits\n- Invoice {id} has {existingRootLineCount} line(s); replacing them with an empty list requires confirmLineRemoval: true. If you just created or changed this invoice, read it again before replacing it.\n- Invoice {id} has {invoicedBatches} invoiced consumption batch(es) but the new line list has no meter-consumption line; pass confirmLineRemoval: true or mark the batches as not invoiced first.\n- Invoice cannot accept payments\n- Invoice has no customer\n- Mandate does not belong to this customer\n- Mandate is not active\n- Part amount {partAmount} is not within the outstanding {amountOutstanding} of invoice {invoiceId}\n- Raw structured communication must be 12 digits (10 base + 2 control)\n- `INVOICE_ITEM_PARENT_INVALID`: An invoice line cannot be its own parent\n- `INVOICE_ITEM_PARENT_INVALID`: Duplicate invoice line ids in replace payload\n- `INVOICE_ITEM_PARENT_INVALID`: Invalid parent line reference\n- `INVOICE_ITEM_PARENT_INVALID`: Invoice lines contain a parent cycle\n- `INVOICE_ITEM_PARENT_INVALID`: Parent line must appear earlier in the invoice item list than its children\n- `INVOICE_ITEM_PARENT_INVALID`: parentItemId must reference another line in the same invoice replace payload\n- `INVOICE_ITEM_PARENT_INVALID`: parentItemListIndex is out of range\n- `INVOICE_ITEM_PARENT_INVALID`: parentItemListIndex references a line that was removed while resolving invoice bundles\n- `INVOICE_ITEM_PARENT_INVALID`: Use either parentItemListIndex or parentItemId, not both\n- `INVALID_TAX_RATE`: Invalid tax rate provided: {taxPercentage}\n- `INVOICE_BOOKING_CREDIT_EXCEEDS_INVOICED`: A credit line gives back more than invoice {displayId} holds (price, VAT, period or what is left of it after earlier credits).\n- `INVOICE_BOOKING_EXTEND_PRODUCT_MISMATCH`: An extension line bills terrain {terrainId} with a product its occupation is not billed with (see Product for extension invoices on the occupation).\n- `INVOICE_BOOKING_INCOMPLETE_ACCESS_METHOD`: Choose an access method type (and license plate for LPR) on every create-access-method line before booking.\n- `INVOICE_BOOKING_INCOMPLETE_CONTACT_DETAILS`: Fill in the required contact details on every contact-details line before booking.\n- `INVOICE_BOOKING_INCOMPLETE_PERIOD`: Complete start and end dates on every period and extend-occupation line before booking.\n- `INVOICE_BOOKING_MANDATE_MAXIMUM_EXCEEDED`: This invoice exceeds the coupled mandate maximum amount and cannot be booked.\n- `INVOICE_BOOKING_OFFER_ONLY`: This invoice extends a terrain the customer does not occupy (offer only) and cannot be booked.\n- `INVOICE_BOOKING_PREVENTED_BY_PRODUCT_ACTION`: This concept invoice contains a prevent-booking line and cannot be booked as a final invoice.\n- `INVOICE_BOOKING_TAX_REGIME_REQUIRES_VAT_NUMBER`: This VAT regime (reverse charge, co-contractor, intra-community supply) needs the customer's VAT number: add it to the customer before booking.\n- `INVOICE_BUNDLE_STEP_FORMULA_ERROR`: The bundle step formula failed for {subject}: {error}\n- `INVOICE_CURRENCY_MISMATCH`: Invoices of this organization are in {currency}, not {currency}\n- `NFC_TOP_UP_AMOUNT_TOO_SMALL`: NFC_TOP_UP_AMOUNT_TOO_SMALL: {requestedAmount} rounds to 0 at 0.05\n- `NFC_TOP_UP_PRODUCT_NOT_CONFIGURED`: NFC_TOP_UP_PRODUCT_MISSING: no product has the NFC top-up action",
+            "description": "Possible causes:\n- This top-up is no longer open: start a new one\n- `NFC_TOP_UP_AMOUNT_TOO_SMALL`: NFC_TOP_UP_AMOUNT_TOO_SMALL: {amount} rounds to 0 at 0.05",
             "content": {
               "application/json": {
                 "schema": {
@@ -138604,515 +138497,31 @@
                 },
                 "examples": {
                   "bad_request-1": {
-                    "summary": "Amount {amount} is not within the outstanding {amountOutstanding} of invoice {invoiceId}",
+                    "summary": "This top-up is no longer open: start a new one",
                     "value": {
                       "defined": true,
                       "code": "BAD_REQUEST",
                       "status": 400,
-                      "message": "Amount {amount} is not within the outstanding {amountOutstanding} of invoice {invoiceId}",
+                      "message": "This top-up is no longer open: start a new one",
                       "data": {
                         "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
                         "spanId": "00f067aa0ba902b7",
-                        "issues": "Amount {amount} is not within the outstanding {amountOutstanding} of invoice {invoiceId}"
-                      }
-                    }
-                  },
-                  "bad_request-2": {
-                    "summary": "An invoice line under a VAT regime without VAT (reverse charge, export, exempt) must carry 0%",
-                    "value": {
-                      "defined": true,
-                      "code": "BAD_REQUEST",
-                      "status": 400,
-                      "message": "An invoice line under a VAT regime without VAT (reverse charge, export, exempt) must carry 0%",
-                      "data": {
-                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
-                        "spanId": "00f067aa0ba902b7",
-                        "issues": "An invoice line under a VAT regime without VAT (reverse charge, export, exempt) must carry 0%"
-                      }
-                    }
-                  },
-                  "bad_request-3": {
-                    "summary": "Base number cannot exceed 10 digits",
-                    "value": {
-                      "defined": true,
-                      "code": "BAD_REQUEST",
-                      "status": 400,
-                      "message": "Base number cannot exceed 10 digits",
-                      "data": {
-                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
-                        "spanId": "00f067aa0ba902b7",
-                        "issues": "Base number cannot exceed 10 digits"
-                      }
-                    }
-                  },
-                  "bad_request-4": {
-                    "summary": "Base number must contain only digits",
-                    "value": {
-                      "defined": true,
-                      "code": "BAD_REQUEST",
-                      "status": 400,
-                      "message": "Base number must contain only digits",
-                      "data": {
-                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
-                        "spanId": "00f067aa0ba902b7",
-                        "issues": "Base number must contain only digits"
-                      }
-                    }
-                  },
-                  "bad_request-5": {
-                    "summary": "Invoice {id} has {existingRootLineCount} line(s); replacing them with an empty list requires confirmLineRemoval: true. If you just created or changed this invoice, read it again before replacing it.",
-                    "value": {
-                      "defined": true,
-                      "code": "BAD_REQUEST",
-                      "status": 400,
-                      "message": "Invoice {id} has {existingRootLineCount} line(s); replacing them with an empty list requires confirmLineRemoval: true. If you just created or changed this invoice, read it again before replacing it.",
-                      "data": {
-                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
-                        "spanId": "00f067aa0ba902b7",
-                        "issues": "Invoice {id} has {existingRootLineCount} line(s); replacing them with an empty list requires confirmLineRemoval: true. If you just created or changed this invoice, read it again before replacing it."
-                      }
-                    }
-                  },
-                  "bad_request-6": {
-                    "summary": "Invoice {id} has {invoicedBatches} invoiced consumption batch(es) but the new line list has no meter-consumption line; pass confirmLineRemoval: true or mark the batches as not invoiced first.",
-                    "value": {
-                      "defined": true,
-                      "code": "BAD_REQUEST",
-                      "status": 400,
-                      "message": "Invoice {id} has {invoicedBatches} invoiced consumption batch(es) but the new line list has no meter-consumption line; pass confirmLineRemoval: true or mark the batches as not invoiced first.",
-                      "data": {
-                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
-                        "spanId": "00f067aa0ba902b7",
-                        "issues": "Invoice {id} has {invoicedBatches} invoiced consumption batch(es) but the new line list has no meter-consumption line; pass confirmLineRemoval: true or mark the batches as not invoiced first."
-                      }
-                    }
-                  },
-                  "bad_request-7": {
-                    "summary": "Invoice cannot accept payments",
-                    "value": {
-                      "defined": true,
-                      "code": "BAD_REQUEST",
-                      "status": 400,
-                      "message": "Invoice cannot accept payments",
-                      "data": {
-                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
-                        "spanId": "00f067aa0ba902b7",
-                        "issues": "Invoice cannot accept payments"
-                      }
-                    }
-                  },
-                  "bad_request-8": {
-                    "summary": "Invoice has no customer",
-                    "value": {
-                      "defined": true,
-                      "code": "BAD_REQUEST",
-                      "status": 400,
-                      "message": "Invoice has no customer",
-                      "data": {
-                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
-                        "spanId": "00f067aa0ba902b7",
-                        "issues": "Invoice has no customer"
-                      }
-                    }
-                  },
-                  "bad_request-9": {
-                    "summary": "Mandate does not belong to this customer",
-                    "value": {
-                      "defined": true,
-                      "code": "BAD_REQUEST",
-                      "status": 400,
-                      "message": "Mandate does not belong to this customer",
-                      "data": {
-                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
-                        "spanId": "00f067aa0ba902b7",
-                        "issues": "Mandate does not belong to this customer"
-                      }
-                    }
-                  },
-                  "bad_request-10": {
-                    "summary": "Mandate is not active",
-                    "value": {
-                      "defined": true,
-                      "code": "BAD_REQUEST",
-                      "status": 400,
-                      "message": "Mandate is not active",
-                      "data": {
-                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
-                        "spanId": "00f067aa0ba902b7",
-                        "issues": "Mandate is not active"
-                      }
-                    }
-                  },
-                  "bad_request-11": {
-                    "summary": "Part amount {partAmount} is not within the outstanding {amountOutstanding} of invoice {invoiceId}",
-                    "value": {
-                      "defined": true,
-                      "code": "BAD_REQUEST",
-                      "status": 400,
-                      "message": "Part amount {partAmount} is not within the outstanding {amountOutstanding} of invoice {invoiceId}",
-                      "data": {
-                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
-                        "spanId": "00f067aa0ba902b7",
-                        "issues": "Part amount {partAmount} is not within the outstanding {amountOutstanding} of invoice {invoiceId}"
-                      }
-                    }
-                  },
-                  "bad_request-12": {
-                    "summary": "Raw structured communication must be 12 digits (10 base + 2 control)",
-                    "value": {
-                      "defined": true,
-                      "code": "BAD_REQUEST",
-                      "status": 400,
-                      "message": "Raw structured communication must be 12 digits (10 base + 2 control)",
-                      "data": {
-                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
-                        "spanId": "00f067aa0ba902b7",
-                        "issues": "Raw structured communication must be 12 digits (10 base + 2 control)"
-                      }
-                    }
-                  },
-                  "INVOICE_ITEM_PARENT_INVALID": {
-                    "summary": "An invoice line cannot be its own parent",
-                    "value": {
-                      "defined": true,
-                      "code": "BAD_REQUEST",
-                      "status": 400,
-                      "message": "An invoice line cannot be its own parent",
-                      "data": {
-                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
-                        "spanId": "00f067aa0ba902b7",
-                        "issues": "An invoice line cannot be its own parent",
-                        "domainCode": "INVOICE_ITEM_PARENT_INVALID"
-                      }
-                    }
-                  },
-                  "INVOICE_ITEM_PARENT_INVALID-2": {
-                    "summary": "Duplicate invoice line ids in replace payload",
-                    "value": {
-                      "defined": true,
-                      "code": "BAD_REQUEST",
-                      "status": 400,
-                      "message": "Duplicate invoice line ids in replace payload",
-                      "data": {
-                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
-                        "spanId": "00f067aa0ba902b7",
-                        "issues": "Duplicate invoice line ids in replace payload",
-                        "domainCode": "INVOICE_ITEM_PARENT_INVALID"
-                      }
-                    }
-                  },
-                  "INVOICE_ITEM_PARENT_INVALID-3": {
-                    "summary": "Invalid parent line reference",
-                    "value": {
-                      "defined": true,
-                      "code": "BAD_REQUEST",
-                      "status": 400,
-                      "message": "Invalid parent line reference",
-                      "data": {
-                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
-                        "spanId": "00f067aa0ba902b7",
-                        "issues": "Invalid parent line reference",
-                        "domainCode": "INVOICE_ITEM_PARENT_INVALID"
-                      }
-                    }
-                  },
-                  "INVOICE_ITEM_PARENT_INVALID-4": {
-                    "summary": "Invoice lines contain a parent cycle",
-                    "value": {
-                      "defined": true,
-                      "code": "BAD_REQUEST",
-                      "status": 400,
-                      "message": "Invoice lines contain a parent cycle",
-                      "data": {
-                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
-                        "spanId": "00f067aa0ba902b7",
-                        "issues": "Invoice lines contain a parent cycle",
-                        "domainCode": "INVOICE_ITEM_PARENT_INVALID"
-                      }
-                    }
-                  },
-                  "INVOICE_ITEM_PARENT_INVALID-5": {
-                    "summary": "Parent line must appear earlier in the invoice item list than its children",
-                    "value": {
-                      "defined": true,
-                      "code": "BAD_REQUEST",
-                      "status": 400,
-                      "message": "Parent line must appear earlier in the invoice item list than its children",
-                      "data": {
-                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
-                        "spanId": "00f067aa0ba902b7",
-                        "issues": "Parent line must appear earlier in the invoice item list than its children",
-                        "domainCode": "INVOICE_ITEM_PARENT_INVALID"
-                      }
-                    }
-                  },
-                  "INVOICE_ITEM_PARENT_INVALID-6": {
-                    "summary": "parentItemId must reference another line in the same invoice replace payload",
-                    "value": {
-                      "defined": true,
-                      "code": "BAD_REQUEST",
-                      "status": 400,
-                      "message": "parentItemId must reference another line in the same invoice replace payload",
-                      "data": {
-                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
-                        "spanId": "00f067aa0ba902b7",
-                        "issues": "parentItemId must reference another line in the same invoice replace payload",
-                        "domainCode": "INVOICE_ITEM_PARENT_INVALID"
-                      }
-                    }
-                  },
-                  "INVOICE_ITEM_PARENT_INVALID-7": {
-                    "summary": "parentItemListIndex is out of range",
-                    "value": {
-                      "defined": true,
-                      "code": "BAD_REQUEST",
-                      "status": 400,
-                      "message": "parentItemListIndex is out of range",
-                      "data": {
-                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
-                        "spanId": "00f067aa0ba902b7",
-                        "issues": "parentItemListIndex is out of range",
-                        "domainCode": "INVOICE_ITEM_PARENT_INVALID"
-                      }
-                    }
-                  },
-                  "INVOICE_ITEM_PARENT_INVALID-8": {
-                    "summary": "parentItemListIndex references a line that was removed while resolving invoice bundles",
-                    "value": {
-                      "defined": true,
-                      "code": "BAD_REQUEST",
-                      "status": 400,
-                      "message": "parentItemListIndex references a line that was removed while resolving invoice bundles",
-                      "data": {
-                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
-                        "spanId": "00f067aa0ba902b7",
-                        "issues": "parentItemListIndex references a line that was removed while resolving invoice bundles",
-                        "domainCode": "INVOICE_ITEM_PARENT_INVALID"
-                      }
-                    }
-                  },
-                  "INVOICE_ITEM_PARENT_INVALID-9": {
-                    "summary": "Use either parentItemListIndex or parentItemId, not both",
-                    "value": {
-                      "defined": true,
-                      "code": "BAD_REQUEST",
-                      "status": 400,
-                      "message": "Use either parentItemListIndex or parentItemId, not both",
-                      "data": {
-                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
-                        "spanId": "00f067aa0ba902b7",
-                        "issues": "Use either parentItemListIndex or parentItemId, not both",
-                        "domainCode": "INVOICE_ITEM_PARENT_INVALID"
-                      }
-                    }
-                  },
-                  "INVALID_TAX_RATE": {
-                    "summary": "Invalid tax rate provided: {taxPercentage}",
-                    "value": {
-                      "defined": true,
-                      "code": "BAD_REQUEST",
-                      "status": 400,
-                      "message": "Invalid tax rate provided: {taxPercentage}",
-                      "data": {
-                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
-                        "spanId": "00f067aa0ba902b7",
-                        "issues": "Invalid tax rate provided: {taxPercentage}",
-                        "domainCode": "INVALID_TAX_RATE"
-                      }
-                    }
-                  },
-                  "INVOICE_BOOKING_CREDIT_EXCEEDS_INVOICED": {
-                    "summary": "A credit line gives back more than invoice {displayId} holds (price, VAT, period or what is left of it after earlier credits).",
-                    "value": {
-                      "defined": true,
-                      "code": "BAD_REQUEST",
-                      "status": 400,
-                      "message": "A credit line gives back more than invoice {displayId} holds (price, VAT, period or what is left of it after earlier credits).",
-                      "data": {
-                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
-                        "spanId": "00f067aa0ba902b7",
-                        "issues": "A credit line gives back more than invoice {displayId} holds (price, VAT, period or what is left of it after earlier credits).",
-                        "domainCode": "INVOICE_BOOKING_CREDIT_EXCEEDS_INVOICED"
-                      }
-                    }
-                  },
-                  "INVOICE_BOOKING_EXTEND_PRODUCT_MISMATCH": {
-                    "summary": "An extension line bills terrain {terrainId} with a product its occupation is not billed with (see Product for extension invoices on the occupation).",
-                    "value": {
-                      "defined": true,
-                      "code": "BAD_REQUEST",
-                      "status": 400,
-                      "message": "An extension line bills terrain {terrainId} with a product its occupation is not billed with (see Product for extension invoices on the occupation).",
-                      "data": {
-                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
-                        "spanId": "00f067aa0ba902b7",
-                        "issues": "An extension line bills terrain {terrainId} with a product its occupation is not billed with (see Product for extension invoices on the occupation).",
-                        "domainCode": "INVOICE_BOOKING_EXTEND_PRODUCT_MISMATCH"
-                      }
-                    }
-                  },
-                  "INVOICE_BOOKING_INCOMPLETE_ACCESS_METHOD": {
-                    "summary": "Choose an access method type (and license plate for LPR) on every create-access-method line before booking.",
-                    "value": {
-                      "defined": true,
-                      "code": "BAD_REQUEST",
-                      "status": 400,
-                      "message": "Choose an access method type (and license plate for LPR) on every create-access-method line before booking.",
-                      "data": {
-                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
-                        "spanId": "00f067aa0ba902b7",
-                        "issues": "Choose an access method type (and license plate for LPR) on every create-access-method line before booking.",
-                        "domainCode": "INVOICE_BOOKING_INCOMPLETE_ACCESS_METHOD"
-                      }
-                    }
-                  },
-                  "INVOICE_BOOKING_INCOMPLETE_CONTACT_DETAILS": {
-                    "summary": "Fill in the required contact details on every contact-details line before booking.",
-                    "value": {
-                      "defined": true,
-                      "code": "BAD_REQUEST",
-                      "status": 400,
-                      "message": "Fill in the required contact details on every contact-details line before booking.",
-                      "data": {
-                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
-                        "spanId": "00f067aa0ba902b7",
-                        "issues": "Fill in the required contact details on every contact-details line before booking.",
-                        "domainCode": "INVOICE_BOOKING_INCOMPLETE_CONTACT_DETAILS"
-                      }
-                    }
-                  },
-                  "INVOICE_BOOKING_INCOMPLETE_PERIOD": {
-                    "summary": "Complete start and end dates on every period and extend-occupation line before booking.",
-                    "value": {
-                      "defined": true,
-                      "code": "BAD_REQUEST",
-                      "status": 400,
-                      "message": "Complete start and end dates on every period and extend-occupation line before booking.",
-                      "data": {
-                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
-                        "spanId": "00f067aa0ba902b7",
-                        "issues": "Complete start and end dates on every period and extend-occupation line before booking.",
-                        "domainCode": "INVOICE_BOOKING_INCOMPLETE_PERIOD"
-                      }
-                    }
-                  },
-                  "INVOICE_BOOKING_MANDATE_MAXIMUM_EXCEEDED": {
-                    "summary": "This invoice exceeds the coupled mandate maximum amount and cannot be booked.",
-                    "value": {
-                      "defined": true,
-                      "code": "BAD_REQUEST",
-                      "status": 400,
-                      "message": "This invoice exceeds the coupled mandate maximum amount and cannot be booked.",
-                      "data": {
-                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
-                        "spanId": "00f067aa0ba902b7",
-                        "issues": "This invoice exceeds the coupled mandate maximum amount and cannot be booked.",
-                        "domainCode": "INVOICE_BOOKING_MANDATE_MAXIMUM_EXCEEDED"
-                      }
-                    }
-                  },
-                  "INVOICE_BOOKING_OFFER_ONLY": {
-                    "summary": "This invoice extends a terrain the customer does not occupy (offer only) and cannot be booked.",
-                    "value": {
-                      "defined": true,
-                      "code": "BAD_REQUEST",
-                      "status": 400,
-                      "message": "This invoice extends a terrain the customer does not occupy (offer only) and cannot be booked.",
-                      "data": {
-                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
-                        "spanId": "00f067aa0ba902b7",
-                        "issues": "This invoice extends a terrain the customer does not occupy (offer only) and cannot be booked.",
-                        "domainCode": "INVOICE_BOOKING_OFFER_ONLY"
-                      }
-                    }
-                  },
-                  "INVOICE_BOOKING_PREVENTED_BY_PRODUCT_ACTION": {
-                    "summary": "This concept invoice contains a prevent-booking line and cannot be booked as a final invoice.",
-                    "value": {
-                      "defined": true,
-                      "code": "BAD_REQUEST",
-                      "status": 400,
-                      "message": "This concept invoice contains a prevent-booking line and cannot be booked as a final invoice.",
-                      "data": {
-                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
-                        "spanId": "00f067aa0ba902b7",
-                        "issues": "This concept invoice contains a prevent-booking line and cannot be booked as a final invoice.",
-                        "domainCode": "INVOICE_BOOKING_PREVENTED_BY_PRODUCT_ACTION"
-                      }
-                    }
-                  },
-                  "INVOICE_BOOKING_TAX_REGIME_REQUIRES_VAT_NUMBER": {
-                    "summary": "This VAT regime (reverse charge, co-contractor, intra-community supply) needs the customer's VAT number: add it to the customer before booking.",
-                    "value": {
-                      "defined": true,
-                      "code": "BAD_REQUEST",
-                      "status": 400,
-                      "message": "This VAT regime (reverse charge, co-contractor, intra-community supply) needs the customer's VAT number: add it to the customer before booking.",
-                      "data": {
-                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
-                        "spanId": "00f067aa0ba902b7",
-                        "issues": "This VAT regime (reverse charge, co-contractor, intra-community supply) needs the customer's VAT number: add it to the customer before booking.",
-                        "domainCode": "INVOICE_BOOKING_TAX_REGIME_REQUIRES_VAT_NUMBER"
-                      }
-                    }
-                  },
-                  "INVOICE_BUNDLE_STEP_FORMULA_ERROR": {
-                    "summary": "The bundle step formula failed for {subject}: {error}",
-                    "value": {
-                      "defined": true,
-                      "code": "BAD_REQUEST",
-                      "status": 400,
-                      "message": "The bundle step formula failed for {subject}: {error}",
-                      "data": {
-                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
-                        "spanId": "00f067aa0ba902b7",
-                        "issues": "The bundle step formula failed for {subject}: {error}",
-                        "domainCode": "INVOICE_BUNDLE_STEP_FORMULA_ERROR"
-                      }
-                    }
-                  },
-                  "INVOICE_CURRENCY_MISMATCH": {
-                    "summary": "Invoices of this organization are in {currency}, not {currency}",
-                    "value": {
-                      "defined": true,
-                      "code": "BAD_REQUEST",
-                      "status": 400,
-                      "message": "Invoices of this organization are in {currency}, not {currency}",
-                      "data": {
-                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
-                        "spanId": "00f067aa0ba902b7",
-                        "issues": "Invoices of this organization are in {currency}, not {currency}",
-                        "domainCode": "INVOICE_CURRENCY_MISMATCH"
+                        "issues": "This top-up is no longer open: start a new one"
                       }
                     }
                   },
                   "NFC_TOP_UP_AMOUNT_TOO_SMALL": {
-                    "summary": "NFC_TOP_UP_AMOUNT_TOO_SMALL: {requestedAmount} rounds to 0 at 0.05",
+                    "summary": "NFC_TOP_UP_AMOUNT_TOO_SMALL: {amount} rounds to 0 at 0.05",
                     "value": {
                       "defined": true,
                       "code": "BAD_REQUEST",
                       "status": 400,
-                      "message": "NFC_TOP_UP_AMOUNT_TOO_SMALL: {requestedAmount} rounds to 0 at 0.05",
+                      "message": "NFC_TOP_UP_AMOUNT_TOO_SMALL: {amount} rounds to 0 at 0.05",
                       "data": {
                         "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
                         "spanId": "00f067aa0ba902b7",
-                        "issues": "NFC_TOP_UP_AMOUNT_TOO_SMALL: {requestedAmount} rounds to 0 at 0.05",
+                        "issues": "NFC_TOP_UP_AMOUNT_TOO_SMALL: {amount} rounds to 0 at 0.05",
                         "domainCode": "NFC_TOP_UP_AMOUNT_TOO_SMALL"
-                      }
-                    }
-                  },
-                  "NFC_TOP_UP_PRODUCT_NOT_CONFIGURED": {
-                    "summary": "NFC_TOP_UP_PRODUCT_MISSING: no product has the NFC top-up action",
-                    "value": {
-                      "defined": true,
-                      "code": "BAD_REQUEST",
-                      "status": 400,
-                      "message": "NFC_TOP_UP_PRODUCT_MISSING: no product has the NFC top-up action",
-                      "data": {
-                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
-                        "spanId": "00f067aa0ba902b7",
-                        "issues": "NFC_TOP_UP_PRODUCT_MISSING: no product has the NFC top-up action",
-                        "domainCode": "NFC_TOP_UP_PRODUCT_NOT_CONFIGURED"
                       }
                     }
                   }
@@ -139141,176 +138550,52 @@
             "$ref": "#/components/responses/FORBIDDEN"
           },
           "404": {
-            "description": "Possible causes:\n- `INVOICE_NOT_FOUND`: Invoice with ID \"{id}\" not found\n- `INVOICE_NOT_FOUND`: Invoice with ID \"{invoiceId}\" not found\n- `MANDATE_NOT_FOUND`: Mandate with ID \"{mandateId}\" not found\n- `NFC_TAG_NOT_FOUND`: NfcTag with ID \"{id}\" not found\n- `NFC_TAG_NOT_FOUND`: NfcTag with ID \"{tagId}\" not found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/TillorError"
-                },
-                "examples": {
-                  "INVOICE_NOT_FOUND": {
-                    "summary": "Invoice with ID \"{id}\" not found",
-                    "value": {
-                      "defined": true,
-                      "code": "NOT_FOUND",
-                      "status": 404,
-                      "message": "Invoice with ID \"{id}\" not found",
-                      "data": {
-                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
-                        "spanId": "00f067aa0ba902b7",
-                        "domainCode": "INVOICE_NOT_FOUND"
-                      }
-                    }
-                  },
-                  "INVOICE_NOT_FOUND-2": {
-                    "summary": "Invoice with ID \"{invoiceId}\" not found",
-                    "value": {
-                      "defined": true,
-                      "code": "NOT_FOUND",
-                      "status": 404,
-                      "message": "Invoice with ID \"{invoiceId}\" not found",
-                      "data": {
-                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
-                        "spanId": "00f067aa0ba902b7",
-                        "domainCode": "INVOICE_NOT_FOUND"
-                      }
-                    }
-                  },
-                  "MANDATE_NOT_FOUND": {
-                    "summary": "Mandate with ID \"{mandateId}\" not found",
-                    "value": {
-                      "defined": true,
-                      "code": "NOT_FOUND",
-                      "status": 404,
-                      "message": "Mandate with ID \"{mandateId}\" not found",
-                      "data": {
-                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
-                        "spanId": "00f067aa0ba902b7",
-                        "domainCode": "MANDATE_NOT_FOUND"
-                      }
-                    }
-                  },
-                  "NFC_TAG_NOT_FOUND": {
-                    "summary": "NfcTag with ID \"{id}\" not found",
-                    "value": {
-                      "defined": true,
-                      "code": "NOT_FOUND",
-                      "status": 404,
-                      "message": "NfcTag with ID \"{id}\" not found",
-                      "data": {
-                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
-                        "spanId": "00f067aa0ba902b7",
-                        "domainCode": "NFC_TAG_NOT_FOUND"
-                      }
-                    }
-                  },
-                  "NFC_TAG_NOT_FOUND-2": {
-                    "summary": "NfcTag with ID \"{tagId}\" not found",
-                    "value": {
-                      "defined": true,
-                      "code": "NOT_FOUND",
-                      "status": 404,
-                      "message": "NfcTag with ID \"{tagId}\" not found",
-                      "data": {
-                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
-                        "spanId": "00f067aa0ba902b7",
-                        "domainCode": "NFC_TAG_NOT_FOUND"
-                      }
-                    }
-                  }
-                }
-              }
-            },
-            "headers": {
-              "RateLimit-Limit": {
-                "$ref": "#/components/headers/RateLimitLimit"
-              },
-              "RateLimit-Remaining": {
-                "$ref": "#/components/headers/RateLimitRemaining"
-              },
-              "RateLimit-Reset": {
-                "$ref": "#/components/headers/RateLimitReset"
-              },
-              "RateLimit-Policy": {
-                "$ref": "#/components/headers/RateLimitPolicy"
-              }
-            }
+            "$ref": "#/components/responses/NOT_FOUND_18b0b8"
           },
           "409": {
-            "description": "Possible causes:\n- `INVALID_INVOICE_STATE`: Cannot book invoice {id}: expected state bookable invoice (non-zero total or has items), but found invoice with total {amountTotal} and {itemCount} items\n- `INVALID_INVOICE_STATE`: Cannot book invoice {id}: expected state CONCEPT, but found {status}\n- `INVALID_INVOICE_STATE`: Cannot generate personal URL invoice {invoiceId}: expected state BOOKED, but found {status}\n- `INVALID_INVOICE_STATE`: Cannot replace invoice {id}: expected state MUTABLE, but found {status}\n- `INVOICE_LEDGER_BALANCE_EXCEEDED`: This would take the customer's balance on ledger {…} below zero.\n- `NFC_ONLINE_TOP_UP_UNAVAILABLE`: NFC_ONLINE_TOP_UP_UNAVAILABLE: {reason}\n- `NFC_TAG_WITHOUT_CUSTOMER`: NfcTag {tagId} is in invalid state: expected Customer needed, got NFC_TAG_WITHOUT_CUSTOMER: no customer assigned\n- NfcTag {id} is in invalid state: expected Customer needed, got No customer assigned",
+            "description": "Possible causes:\n- Concurrent NFC transaction could not be serialized; retry with the same idempotency key\n- Provision the NFC card before topping it up\n- This top-up id belongs to another top-up\n- `NFC_ONLINE_TOP_UP_UNAVAILABLE`: NFC_ONLINE_TOP_UP_UNAVAILABLE: {reason}\n- `NFC_TAG_WITHOUT_CUSTOMER`: NfcTag {id} is in invalid state: expected Customer needed, got NFC_TAG_WITHOUT_CUSTOMER: no customer assigned\n- `NFC_TAG_WITHOUT_CUSTOMER`: NfcTag {tagId} is in invalid state: expected Customer needed, got NFC_TAG_WITHOUT_CUSTOMER: no customer assigned",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ConflictError"
                 },
                 "examples": {
-                  "INVALID_INVOICE_STATE": {
-                    "summary": "Cannot book invoice {id}: expected state bookable invoice (non-zero total or has items), but found invoice with total {amountTotal} and {itemCount} items",
+                  "conflict-1": {
+                    "summary": "Concurrent NFC transaction could not be serialized; retry with the same idempotency key",
                     "value": {
                       "defined": true,
                       "code": "CONFLICT",
                       "status": 409,
-                      "message": "Cannot book invoice {id}: expected state bookable invoice (non-zero total or has items), but found invoice with total {amountTotal} and {itemCount} items",
+                      "message": "Concurrent NFC transaction could not be serialized; retry with the same idempotency key",
                       "data": {
                         "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
-                        "spanId": "00f067aa0ba902b7",
-                        "domainCode": "INVALID_INVOICE_STATE"
+                        "spanId": "00f067aa0ba902b7"
                       }
                     }
                   },
-                  "INVALID_INVOICE_STATE-2": {
-                    "summary": "Cannot book invoice {id}: expected state CONCEPT, but found {status}",
+                  "conflict-2": {
+                    "summary": "Provision the NFC card before topping it up",
                     "value": {
                       "defined": true,
                       "code": "CONFLICT",
                       "status": 409,
-                      "message": "Cannot book invoice {id}: expected state CONCEPT, but found {status}",
+                      "message": "Provision the NFC card before topping it up",
                       "data": {
                         "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
-                        "spanId": "00f067aa0ba902b7",
-                        "domainCode": "INVALID_INVOICE_STATE"
+                        "spanId": "00f067aa0ba902b7"
                       }
                     }
                   },
-                  "INVALID_INVOICE_STATE-3": {
-                    "summary": "Cannot generate personal URL invoice {invoiceId}: expected state BOOKED, but found {status}",
+                  "conflict-3": {
+                    "summary": "This top-up id belongs to another top-up",
                     "value": {
                       "defined": true,
                       "code": "CONFLICT",
                       "status": 409,
-                      "message": "Cannot generate personal URL invoice {invoiceId}: expected state BOOKED, but found {status}",
+                      "message": "This top-up id belongs to another top-up",
                       "data": {
                         "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
-                        "spanId": "00f067aa0ba902b7",
-                        "domainCode": "INVALID_INVOICE_STATE"
-                      }
-                    }
-                  },
-                  "INVALID_INVOICE_STATE-4": {
-                    "summary": "Cannot replace invoice {id}: expected state MUTABLE, but found {status}",
-                    "value": {
-                      "defined": true,
-                      "code": "CONFLICT",
-                      "status": 409,
-                      "message": "Cannot replace invoice {id}: expected state MUTABLE, but found {status}",
-                      "data": {
-                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
-                        "spanId": "00f067aa0ba902b7",
-                        "domainCode": "INVALID_INVOICE_STATE"
-                      }
-                    }
-                  },
-                  "INVOICE_LEDGER_BALANCE_EXCEEDED": {
-                    "summary": "This would take the customer's balance on ledger {…} below zero.",
-                    "value": {
-                      "defined": true,
-                      "code": "CONFLICT",
-                      "status": 409,
-                      "message": "This would take the customer's balance on ledger {…} below zero.",
-                      "data": {
-                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
-                        "spanId": "00f067aa0ba902b7",
-                        "domainCode": "INVOICE_LEDGER_BALANCE_EXCEEDED"
+                        "spanId": "00f067aa0ba902b7"
                       }
                     }
                   },
@@ -139329,6 +138614,20 @@
                     }
                   },
                   "NFC_TAG_WITHOUT_CUSTOMER": {
+                    "summary": "NfcTag {id} is in invalid state: expected Customer needed, got NFC_TAG_WITHOUT_CUSTOMER: no customer assigned",
+                    "value": {
+                      "defined": true,
+                      "code": "CONFLICT",
+                      "status": 409,
+                      "message": "NfcTag {id} is in invalid state: expected Customer needed, got NFC_TAG_WITHOUT_CUSTOMER: no customer assigned",
+                      "data": {
+                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                        "spanId": "00f067aa0ba902b7",
+                        "domainCode": "NFC_TAG_WITHOUT_CUSTOMER"
+                      }
+                    }
+                  },
+                  "NFC_TAG_WITHOUT_CUSTOMER-2": {
                     "summary": "NfcTag {tagId} is in invalid state: expected Customer needed, got NFC_TAG_WITHOUT_CUSTOMER: no customer assigned",
                     "value": {
                       "defined": true,
@@ -139339,19 +138638,6 @@
                         "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
                         "spanId": "00f067aa0ba902b7",
                         "domainCode": "NFC_TAG_WITHOUT_CUSTOMER"
-                      }
-                    }
-                  },
-                  "conflict-8": {
-                    "summary": "NfcTag {id} is in invalid state: expected Customer needed, got No customer assigned",
-                    "value": {
-                      "defined": true,
-                      "code": "CONFLICT",
-                      "status": 409,
-                      "message": "NfcTag {id} is in invalid state: expected Customer needed, got No customer assigned",
-                      "data": {
-                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
-                        "spanId": "00f067aa0ba902b7"
                       }
                     }
                   }
@@ -139397,8 +138683,239 @@
           "permissions": []
         },
         "x-tillor-sdk": {
-          "resource": "nfcTags",
-          "method": "createTopUpInvoice"
+          "resource": "nfcTagTopUp",
+          "method": "startCheckout"
+        }
+      }
+    },
+    "/orgs/{organizationId}/nfc-tags/{nfcTagId}/top-up/{paymentId}": {
+      "get": {
+        "operationId": "modifiedOrganizationRouters.nfcTagSelfService.getTopUpCheckoutState",
+        "summary": "Get NFC Tag Top-up Checkout State",
+        "description": "Where a top-up payment stands: open, pending at the provider, settled (paid, invoiced and credited) or failed.",
+        "tags": [
+          "nfc-tags"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/PathOrganizationId"
+          },
+          {
+            "name": "nfcTagId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "paymentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "verificationCode",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "allowEmptyValue": true,
+            "allowReserved": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "state": {
+                      "enum": [
+                        "open",
+                        "pending",
+                        "settled",
+                        "failed"
+                      ],
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "state"
+                  ]
+                }
+              }
+            },
+            "headers": {
+              "RateLimit-Limit": {
+                "$ref": "#/components/headers/RateLimitLimit"
+              },
+              "RateLimit-Remaining": {
+                "$ref": "#/components/headers/RateLimitRemaining"
+              },
+              "RateLimit-Reset": {
+                "$ref": "#/components/headers/RateLimitReset"
+              },
+              "RateLimit-Policy": {
+                "$ref": "#/components/headers/RateLimitPolicy"
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BAD_REQUEST_65870a"
+          },
+          "401": {
+            "$ref": "#/components/responses/UNAUTHORIZED"
+          },
+          "403": {
+            "$ref": "#/components/responses/FORBIDDEN"
+          },
+          "404": {
+            "description": "Possible causes:\n- Mollie profile not found\n- `INVOICE_NOT_FOUND`: Invoice with ID \"{id}\" not found\n- `INVOICE_NOT_FOUND`: Invoice with ID \"{invoiceId}\" not found\n- `MANDATE_NOT_FOUND`: Mandate with ID \"{mandateId}\" not found\n- `NFC_TAG_NOT_FOUND`: NfcTag with ID \"{nfcTagId}\" not found\n- `PAYMENT_NOT_FOUND`: Payment with ID \"{paymentId}\" not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TillorError"
+                },
+                "examples": {
+                  "not_found-1": {
+                    "summary": "Mollie profile not found",
+                    "value": {
+                      "defined": true,
+                      "code": "NOT_FOUND",
+                      "status": 404,
+                      "message": "Mollie profile not found",
+                      "data": {
+                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                        "spanId": "00f067aa0ba902b7"
+                      }
+                    }
+                  },
+                  "INVOICE_NOT_FOUND": {
+                    "summary": "Invoice with ID \"{id}\" not found",
+                    "value": {
+                      "defined": true,
+                      "code": "NOT_FOUND",
+                      "status": 404,
+                      "message": "Invoice with ID \"{id}\" not found",
+                      "data": {
+                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                        "spanId": "00f067aa0ba902b7",
+                        "domainCode": "INVOICE_NOT_FOUND"
+                      }
+                    }
+                  },
+                  "INVOICE_NOT_FOUND-2": {
+                    "summary": "Invoice with ID \"{invoiceId}\" not found",
+                    "value": {
+                      "defined": true,
+                      "code": "NOT_FOUND",
+                      "status": 404,
+                      "message": "Invoice with ID \"{invoiceId}\" not found",
+                      "data": {
+                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                        "spanId": "00f067aa0ba902b7",
+                        "domainCode": "INVOICE_NOT_FOUND"
+                      }
+                    }
+                  },
+                  "MANDATE_NOT_FOUND": {
+                    "summary": "Mandate with ID \"{mandateId}\" not found",
+                    "value": {
+                      "defined": true,
+                      "code": "NOT_FOUND",
+                      "status": 404,
+                      "message": "Mandate with ID \"{mandateId}\" not found",
+                      "data": {
+                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                        "spanId": "00f067aa0ba902b7",
+                        "domainCode": "MANDATE_NOT_FOUND"
+                      }
+                    }
+                  },
+                  "NFC_TAG_NOT_FOUND": {
+                    "summary": "NfcTag with ID \"{nfcTagId}\" not found",
+                    "value": {
+                      "defined": true,
+                      "code": "NOT_FOUND",
+                      "status": 404,
+                      "message": "NfcTag with ID \"{nfcTagId}\" not found",
+                      "data": {
+                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                        "spanId": "00f067aa0ba902b7",
+                        "domainCode": "NFC_TAG_NOT_FOUND"
+                      }
+                    }
+                  },
+                  "PAYMENT_NOT_FOUND": {
+                    "summary": "Payment with ID \"{paymentId}\" not found",
+                    "value": {
+                      "defined": true,
+                      "code": "NOT_FOUND",
+                      "status": 404,
+                      "message": "Payment with ID \"{paymentId}\" not found",
+                      "data": {
+                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                        "spanId": "00f067aa0ba902b7",
+                        "domainCode": "PAYMENT_NOT_FOUND"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "headers": {
+              "RateLimit-Limit": {
+                "$ref": "#/components/headers/RateLimitLimit"
+              },
+              "RateLimit-Remaining": {
+                "$ref": "#/components/headers/RateLimitRemaining"
+              },
+              "RateLimit-Reset": {
+                "$ref": "#/components/headers/RateLimitReset"
+              },
+              "RateLimit-Policy": {
+                "$ref": "#/components/headers/RateLimitPolicy"
+              }
+            }
+          },
+          "409": {
+            "$ref": "#/components/responses/CONFLICT_745ecb"
+          },
+          "410": {
+            "$ref": "#/components/responses/GONE"
+          },
+          "416": {
+            "$ref": "#/components/responses/RANGE_NOT_SATISFIABLE"
+          },
+          "422": {
+            "$ref": "#/components/responses/UNPROCESSABLE_CONTENT"
+          },
+          "429": {
+            "$ref": "#/components/responses/TOO_MANY_REQUESTS"
+          },
+          "500": {
+            "$ref": "#/components/responses/INTERNAL_SERVER_ERROR"
+          },
+          "503": {
+            "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
+          }
+        },
+        "x-tillor-access": {
+          "access": "public",
+          "permissions": []
+        },
+        "x-tillor-sdk": {
+          "resource": "nfcTagTopUp",
+          "method": "getCheckoutState"
         }
       }
     },
@@ -234657,7 +234174,7 @@
       "post": {
         "operationId": "modifiedOrganizationRouters.invoicePayment.createPaymentLink",
         "summary": "Create Payment Link",
-        "description": "Creates a payment link for an invoice.",
+        "description": "Returns the link to the invoice's payment page, where the customer picks a method in Tillor's checkout. Pass amount for a part payment; without it the link asks for the whole open balance. Pass method to skip the checkout: the payment is created at once and the link goes straight to the payment provider for that method.",
         "tags": [
           "invoices"
         ],
@@ -234675,14 +234192,15 @@
           }
         ],
         "requestBody": {
-          "required": true,
+          "required": false,
           "content": {
             "application/json": {
               "schema": {
                 "type": "object",
                 "properties": {
                   "amount": {
-                    "type": "number"
+                    "type": "number",
+                    "exclusiveMinimum": 0
                   },
                   "method": {
                     "enum": [
@@ -234748,10 +234266,7 @@
                     ],
                     "type": "string"
                   }
-                },
-                "required": [
-                  "amount"
-                ]
+                }
               }
             }
           }
@@ -234782,7 +234297,7 @@
             }
           },
           "400": {
-            "description": "Possible causes:\n- Invoice cannot accept payments\n- Invoice has no customer\n- Part amount {partAmount} is not within the outstanding {amountOutstanding} of invoice {invoiceId}",
+            "description": "Possible causes:\n- Amount {amount} is not within the outstanding {amountOutstanding} of invoice {invoiceId}\n- Invoice cannot accept payments\n- Invoice has no customer\n- Part amount {partAmount} is not within the outstanding {amountOutstanding} of invoice {invoiceId}",
             "content": {
               "application/json": {
                 "schema": {
@@ -234790,6 +234305,20 @@
                 },
                 "examples": {
                   "bad_request-1": {
+                    "summary": "Amount {amount} is not within the outstanding {amountOutstanding} of invoice {invoiceId}",
+                    "value": {
+                      "defined": true,
+                      "code": "BAD_REQUEST",
+                      "status": 400,
+                      "message": "Amount {amount} is not within the outstanding {amountOutstanding} of invoice {invoiceId}",
+                      "data": {
+                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                        "spanId": "00f067aa0ba902b7",
+                        "issues": "Amount {amount} is not within the outstanding {amountOutstanding} of invoice {invoiceId}"
+                      }
+                    }
+                  },
+                  "bad_request-2": {
                     "summary": "Invoice cannot accept payments",
                     "value": {
                       "defined": true,
@@ -234803,7 +234332,7 @@
                       }
                     }
                   },
-                  "bad_request-2": {
+                  "bad_request-3": {
                     "summary": "Invoice has no customer",
                     "value": {
                       "defined": true,
@@ -234817,7 +234346,7 @@
                       }
                     }
                   },
-                  "bad_request-3": {
+                  "bad_request-4": {
                     "summary": "Part amount {partAmount} is not within the outstanding {amountOutstanding} of invoice {invoiceId}",
                     "value": {
                       "defined": true,

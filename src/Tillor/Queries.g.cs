@@ -3565,6 +3565,20 @@ public sealed class CustomerNfcTagsListQuery : ITillorQuery
     }
 }
 
+/// <summary>Query parameters of <c>nfcTagTopUp.getCheckoutState</c>.</summary>
+public sealed class NfcTagTopUpGetCheckoutStateQuery : ITillorQuery
+{
+    /// <summary>
+    /// Accepts: string.
+    /// </summary>
+    public string? VerificationCode { get; set; }
+
+    IEnumerable<KeyValuePair<string, object?>> ITillorQuery.Parameters()
+    {
+        yield return new("verificationCode", VerificationCode);
+    }
+}
+
 /// <summary>Query parameters of <c>nfcTagTransactions.list</c>.</summary>
 public sealed class NfcTagTransactionsListQuery : ITillorQuery
 {

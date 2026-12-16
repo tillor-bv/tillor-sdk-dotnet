@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.0 (2026-12-16)
+
+- Sync with API spec 235cabddd10b (info.version 1.0.0).
+- Breaking: 6 change(s) found by oasdiff and in the SDK names, e.g. POST /orgs/{organizationId}/invoices/{invoiceId}/payment-link: the `amount` request property's exclusiveMinimum was set to `0.00`.
+- Added: GET /orgs/{organizationId}/nfc-tags/{nfcTagId}/top-up/{paymentId}.
+
 ## 0.5.0 (2026-12-16)
 
 - Sync with API spec 51932578898f (info.version 1.0.0).
