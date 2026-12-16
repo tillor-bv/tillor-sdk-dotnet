@@ -4,11 +4,13 @@ name: 🔄 Sync with the API spec and release
 #   - unchanged and the current version is released: stop;
 #   - changed: regenerate with the pinned Kiota, bump the version (0.x: minor when oasdiff finds a
 #     breaking change, else patch), add a CHANGELOG entry, build and test, commit
-#     "sync with API spec <hash>", tag vX.Y.Z, push, publish;
-#   - the current version has no tag yet (first release): build, test, tag, push, publish;
-#   - tagged but its publish did not finish (no Forgejo release for the tag): publish that tag again.
-# Missing secrets fail the job before anything is committed, tagged or published; a failing build
-# or test leaves no tag. A Forgejo release on the tag marks a finished publish.
+#     "sync with API spec <hash>", tag vX.Y.Z, push, create the Forgejo release;
+#   - the current version has no tag yet (first release): build, test, tag, push, create the release.
+# Publishing to NuGet is not done here: the push mirror carries the tag to
+# github.com/tillor-bv/tillor-sdk-dotnet, where .github/workflows/publish.yml publishes it with
+# trusted publishing (OIDC). To publish a tag again, run that workflow by hand with the tag. The
+# Forgejo release marks a tagged release, not whether nuget.org has it. No secrets are read; a
+# failing build or test leaves no tag.
 on:
   schedule:
     - cron: "17 * * * *"
@@ -56,31 +58,11 @@ jobs:
             mode=sync
           elif [ "$TAGGED" = "false" ]; then
             mode=first
-          elif ! curl -fsS -o /dev/null -H "Authorization: token ${FORGEJO_TOKEN}" "${FORGEJO_API}/repos/${GITHUB_REPOSITORY}/releases/tags/v${VERSION}"; then
-            mode=retry
           else
             mode=none
           fi
           echo "mode=$mode" >> "$GITHUB_OUTPUT"
           echo "Mode: $mode (spec changed: $CHANGED, v$VERSION tagged: $TAGGED)"
-
-      - name: Check the publish secrets before changing anything
-        if: steps.decide.outputs.mode != 'none'
-        env:
-          NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
-        run: |
-          missing=""
-          for name in NUGET_API_KEY; do
-            [ -n "${!name}" ] || missing="$missing $name"
-          done
-          if [ -n "$missing" ]; then
-            echo "::error::Repo secret(s) not set:$missing. Nothing was committed, tagged or published."
-            exit 1
-          fi
-
-      - name: Check out the tag to publish again
-        if: steps.decide.outputs.mode == 'retry'
-        run: git checkout -q "v${{ steps.plan.outputs.version }}"
 
       - name: Regenerate, bump the version and add a changelog entry
         id: apply
@@ -112,22 +94,7 @@ jobs:
             git push origin "refs/tags/v${VERSION}"
           fi
 
-      - name: Publish
-        if: steps.decide.outputs.mode != 'none'
-        env:
-          VERSION: ${{ steps.apply.outputs.version || steps.plan.outputs.version }}
-          NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
-        run: |
-          dotnet pack src/Tillor -c Release -o out
-          set -o pipefail
-          if ! dotnet nuget push "out/*.nupkg" --api-key "${NUGET_API_KEY}" --source https://api.nuget.org/v3/index.json --skip-duplicate 2>&1 | tee "$RUNNER_TEMP/nuget.log"; then
-            if grep -qiE '40[13]|unauthorized|forbidden|api key' "$RUNNER_TEMP/nuget.log"; then
-              echo "::error::NUGET_API_KEY expired/invalid: create a new nuget.org key with push rights for the package Tillor and update the repo secret."
-            fi
-            exit 1
-          fi
-
-      - name: Mark the release as published
+      - name: Create the Forgejo release
         if: steps.decide.outputs.mode != 'none'
         env:
           VERSION: ${{ steps.apply.outputs.version || steps.plan.outputs.version }}
