@@ -48,13 +48,21 @@ if (command === "plan") {
   const removed = [...before].filter((k) => !after.has(k));
 
   const breaking = await breakingChanges(committedPath, livePath);
-  // oasdiff ignores x-tillor-sdk, but its redirect mode changes what a method returns (bytes or a URL).
-  const modeOf = (ops) => new Map(ops.map((o) => [o.key, o.locationRedirect ? "location" : o.fileRedirect ? "follow" : "none"]));
-  const modesBefore = modeOf(buildOperations(committed));
-  const modeChanges = [...modeOf(buildOperations(live))].filter(([k, m]) => modesBefore.has(k) && modesBefore.get(k) !== m);
-  if (modeChanges.length) {
-    breaking.count += modeChanges.length;
-    breaking.summary ||= `${modeChanges[0][0]} now returns ${modeChanges[0][1] === "location" ? "the redirect URL" : "a different result"}`;
+  // oasdiff ignores x-tillor-sdk, yet it decides the SDK surface: a renamed or moved method
+  // (resource/method) and a changed redirect mode (bytes or a URL) break callers.
+  const surface = (ops) =>
+    new Map(ops.map((o) => [`${o.httpMethod.toUpperCase()} ${o.path}`, { key: o.key, mode: o.locationRedirect ? "location" : o.fileRedirect ? "follow" : "none" }]));
+  const surfaceBefore = surface(buildOperations(committed));
+  const sdkChanges = [];
+  for (const [op, now] of surface(buildOperations(live))) {
+    const was = surfaceBefore.get(op);
+    if (!was) continue;
+    if (was.key !== now.key) sdkChanges.push(`${was.key} is now ${now.key}`);
+    else if (was.mode !== now.mode) sdkChanges.push(`${now.key} now returns ${now.mode === "location" ? "the redirect URL" : "a different result"}`);
+  }
+  if (sdkChanges.length) {
+    breaking.count += sdkChanges.length;
+    breaking.summary ||= sdkChanges[0];
   }
   execFileSync(process.execPath, [join(here, "generate.mjs"), "--lang", lang, "--spec", livePath], { cwd: root, stdio: "inherit" });
   // 0.x: a breaking change bumps the minor version, anything else the patch version.
@@ -67,7 +75,7 @@ if (command === "plan") {
     `## ${version} (${new Date().toISOString().slice(0, 10)})`,
     "",
     `- Sync with API spec ${hash} (info.version ${live.info?.version ?? "unknown"}).`,
-    ...(breaking.count > 0 ? [`- Breaking: ${breaking.count} change(s) found by oasdiff${breaking.summary ? `, e.g. ${breaking.summary}` : ""}.`] : []),
+    ...(breaking.count > 0 ? [`- Breaking: ${breaking.count} change(s) found by oasdiff and in the SDK names${breaking.summary ? `, e.g. ${breaking.summary}` : ""}.`] : []),
     ...(added.length ? [`- Added: ${added.slice(0, 10).join(", ")}${added.length > 10 ? ` and ${added.length - 10} more` : ""}.`] : []),
     ...(removed.length ? [`- Removed: ${removed.slice(0, 10).join(", ")}${removed.length > 10 ? ` and ${removed.length - 10} more` : ""}.`] : []),
     "",

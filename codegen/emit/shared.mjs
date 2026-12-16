@@ -71,6 +71,19 @@ export function checkNames(tree) {
     }
   };
   visit(tree);
+  // Class names join the path (`booking.promoCodes` and a top-level `bookingPromoCodes` both give
+  // BookingPromoCodes); Java and PHP write one file per class, so a clash would drop one silently.
+  const classes = new Map();
+  const collect = (node, path) => {
+    for (const [name, child] of node.children) {
+      const p = [...path, name];
+      const cls = p.map(pascal).join("");
+      if (classes.has(cls)) problems.push(`resources "${classes.get(cls)}" and "${p.join(".")}" both become ${cls}`);
+      else classes.set(cls, p.join("."));
+      collect(child, p);
+    }
+  };
+  collect(tree, []);
   if (problems.length) throw new Error(problems.join("\n"));
 }
 
