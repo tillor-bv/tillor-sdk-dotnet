@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.0 (2026-12-16)
+
+- Sync with API spec fbc82412b2ce (info.version 1.0.0).
+- Breaking: 3 change(s) found by oasdiff, e.g. walletPass.downloadAccessMethodGoogle now returns the redirect URL.
+
 ## 0.3.1 (2026-12-16)
 
 - Security: with the default `SocketsHttpHandler`, a file redirect (`Documents.GetPdfAsync`, `GetDownloadAsync`) sent the `X-Api-Key` header to the storage host as well, because the handler followed the redirect itself. The SDK now turns `AllowAutoRedirect` off on a `SocketsHttpHandler` or `HttpClientHandler`, so its own redirect handling keeps credentials on the API host.

@@ -244757,15 +244757,16 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "redirect": "location",
+          "resource": "walletPass",
+          "method": "downloadAccessMethodGoogle"
+        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
             "access-control:write"
           ]
-        },
-        "x-tillor-sdk": {
-          "resource": "walletPass",
-          "method": "downloadAccessMethodGoogle"
         }
       }
     },
@@ -245583,13 +245584,14 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "redirect": "location",
+          "resource": "walletPass",
+          "method": "downloadAccessMethodGooglePublic"
+        },
         "x-tillor-access": {
           "access": "public",
           "permissions": []
-        },
-        "x-tillor-sdk": {
-          "resource": "walletPass",
-          "method": "downloadAccessMethodGooglePublic"
         }
       }
     },
@@ -246352,13 +246354,14 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
+        "x-tillor-sdk": {
+          "redirect": "location",
+          "resource": "walletPass",
+          "method": "saveNfcTagGooglePublic"
+        },
         "x-tillor-access": {
           "access": "public",
           "permissions": []
-        },
-        "x-tillor-sdk": {
-          "resource": "walletPass",
-          "method": "saveNfcTagGooglePublic"
         }
       }
     },
