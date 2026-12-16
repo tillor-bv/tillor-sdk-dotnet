@@ -76,7 +76,9 @@ export function emit({ ops, root, target }) {
       if (query) params.push(`options?: ${query}`);
       params.push(`request?: RequestOptions`);
       const bodyArg = op.kiota.hasBody ? (multipart ? "await this.ctx.multipart(body), " : "body, ") : "";
-      const run = `${multipart ? "async " : ""}(b, c) => b.${op.httpMethod}(${bodyArg}c)`;
+      const run = op.fileRedirect
+        ? `(b, c) => this.ctx.file(b.to${pascal(op.httpMethod)}RequestInformation(${bodyArg}c), ${g}.${op.builder.name}RequestsMetadata.${op.httpMethod}?.errorMappings)`
+        : `${multipart ? "async " : ""}(b, c) => b.${op.httpMethod}(${bodyArg}c)`;
       const q = query ? "options" : "undefined";
       const names = methodNames(op);
       const doc = docLines(op);
@@ -95,7 +97,7 @@ export function emit({ ops, root, target }) {
         lines.push(`    return this.ctx.iterate(OPS[${idx}], ${pathValues}, ${build}, ${run}, ${q}, request);`);
         lines.push(`  }`);
       } else {
-        lines.push(``, ...jsdoc());
+        lines.push(``, ...jsdoc(op.fileRedirect ? [`@returns The file the API redirects to. Credentials are not sent to its host.`] : []));
         lines.push(`  ${names.call}(${params.join(", ")}) {`);
         lines.push(`    return this.ctx.send(OPS[${idx}], ${pathValues}, ${build}, ${run}, ${q}, request);`);
         lines.push(`  }`);

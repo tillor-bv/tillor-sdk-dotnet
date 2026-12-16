@@ -88,8 +88,9 @@ await tillor.Payments.CreateAsync(body, new RequestOptions { IdempotencyKey = Gu
 
 > The Tillor API does not deduplicate on `Idempotency-Key` yet. Passing one makes the SDK retry a POST or PATCH, so a request that reached the server before the connection dropped can run twice. Only pass it where a duplicate is harmless.
 
-Credentials go only to the API's own host, never to the host a redirect points at (signed
-download URLs).
+An operation the API answers with a redirect (a document's PDF or download) follows it and returns
+the file: `await using var pdf = await tillor.Documents.GetPdfAsync(documentId); // Stream`. Credentials go only to the API's own host, never to the host a
+redirect points at (signed download URLs).
 
 ## How this SDK is made
 

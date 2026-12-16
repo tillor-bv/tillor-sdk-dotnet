@@ -117,6 +117,11 @@ export function buildOperations(spec) {
         !!okSchema?.properties?.meta);
 
     const body = op.requestBody ? Object.keys(ref(spec, op.requestBody).content ?? {})[0] : undefined;
+    const codes = Object.keys(op.responses ?? {});
+    const errors = codes
+      .filter((c) => /^[45]/.test(c))
+      .map((c) => [c, ref(spec, op.responses[c])?.content?.["application/json"]?.schema?.$ref?.split("/").pop()])
+      .filter(([, schema]) => schema);
 
     ops.push({
       key,
@@ -130,6 +135,9 @@ export function buildOperations(spec) {
       bodyMediaType: body,
       responseMediaTypes: okMedia,
       binaryResponse: okMedia.length > 0 && !okMedia.includes("application/json"),
+      // A redirect and no 2xx: the facade follows the Location and returns the file it points at.
+      fileRedirect: !ok && codes.some((c) => /^3/.test(c)),
+      errors,
       paginated,
       idempotent: IDEMPOTENT.has(method),
       acceptsIdempotencyKey: idempotencyHeader,

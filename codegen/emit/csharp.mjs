@@ -80,7 +80,10 @@ export function emit({ ops, root, target }) {
       const values = op.pathParams.length ? `new[] { ${op.pathParams.map(param).join(", ")} }` : "Array.Empty<string>()";
       const build = `(a, p) => new ${op.builder.fqn}(p, a)`;
       const bodyArg = k.hasBody ? (multipart ? "ClientContext.Multipart(body), " : "body, ") : "";
-      const run = `(b, c, ct) => b.${pascal(op.httpMethod)}Async(${bodyArg}c, ct)`;
+      const errorMap = `new Dictionary<string, ParsableFactory<IParsable>> { ${op.errors.map(([code, schema]) => `{ "${code}", global::${target.namespace}.Models.${schema}.CreateFromDiscriminatorValue }`).join(", ")} }`;
+      const run = op.fileRedirect
+        ? `(b, c, ct) => _ctx.FileAsync(b.To${pascal(op.httpMethod)}RequestInformation(${bodyArg}c), ${errorMap}, ct)`
+        : `(b, c, ct) => b.${pascal(op.httpMethod)}Async(${bodyArg}c, ct)`;
       const q = k.query ? "options" : `(${query}?)null`;
       const names = methodNames(op);
       const doc = docLines(op);
@@ -93,6 +96,10 @@ export function emit({ ops, root, target }) {
         L.push(`        => _ctx.PageAsync${generic}(Ops.${id}, ${values}, ${build}, ${run}, r => r.Items, r => r.Meta, ${q}, request, cancellationToken);`);
         L.push(``, ...summary, `    public IAsyncEnumerable<${item}> ${pascal(names.iterate)}Async(${args.join(", ")})`);
         L.push(`        => _ctx.IterateAsync${generic}(Ops.${id}, ${values}, ${build}, ${run}, r => r.Items, r => r.Meta, ${q}, request, cancellationToken);`);
+      } else if (op.fileRedirect) {
+        const fileSummary = [...summary.slice(0, summary.indexOf(`    /// </summary>`) + 1), `    /// <returns>The file the API redirects to. Credentials are not sent to its host.</returns>`, ...summary.slice(summary.indexOf(`    /// </summary>`) + 1)];
+        L.push(``, ...fileSummary, `    public async Task<Stream> ${pascal(names.call)}Async(${args.join(", ")})`);
+        L.push(`        => (await _ctx.SendAsync(Ops.${id}, ${values}, ${build}, ${run}, ${q}, request, cancellationToken).ConfigureAwait(false))!;`);
       } else if (k.returns) {
         const valueType = VALUE_TYPES.has(k.returns);
         const ret = valueType ? `${k.returns}?` : k.returns;

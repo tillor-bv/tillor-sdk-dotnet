@@ -109,7 +109,10 @@ export function emit({ ops, root, target }) {
       const configure = k.query
         ? `rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters);${op.paginated ? ` if (page != null) rc.queryParameters.page = ${pageSet};` : ""} }`
         : `rc -> c.accept(rc)`;
-      const call = k.returns
+      const errorMap = `ClientContext.errors(${op.errors.map(([code, schema]) => `"${code}", (com.microsoft.kiota.serialization.ParsableFactory<?>) ${target.namespace}.models.${schema}::createFromDiscriminatorValue`).join(", ")})`;
+      const call = op.fileRedirect
+        ? `(b, c, page) -> ctx.file(b.to${pascal(op.httpMethod)}RequestInformation(${kiotaBody}${configure}), ${errorMap})`
+        : k.returns
         ? `(b, c, page) -> b.${op.httpMethod}(${kiotaBody}${configure})`
         : `(b, c, page) -> { b.${op.httpMethod}(${kiotaBody}${configure}); return null; }`;
       const names = methodNames(op);
@@ -117,7 +120,8 @@ export function emit({ ops, root, target }) {
       const full = [...pathArgs, ...bodyArg, ...queryArg, "RequestOptions request"].join(", ");
       const overloads = (name, ret, body) => {
         const out = [];
-        out.push(``, ...javadoc(doc), ...(op.deprecated ? [`    @Deprecated`] : []), `    public ${ret} ${safe(name)}(${full}) {`, `        ${body}`, `    }`);
+        const fileDoc = op.fileRedirect ? [...doc, "@return The file the API redirects to. Credentials are not sent to its host."] : doc;
+        out.push(``, ...javadoc(fileDoc), ...(op.deprecated ? [`    @Deprecated`] : []), `    public ${ret} ${safe(name)}(${full}) {`, `        ${body}`, `    }`);
         if (k.query) {
           out.push(``, ...javadoc(doc), `    public ${ret} ${safe(name)}(${[...pathArgs, ...bodyArg, ...queryArg].join(", ")}) {`, `        ${ret === "void" ? "" : "return "}${safe(name)}(${callArgs(true, false)});`, `    }`);
         }
@@ -130,8 +134,8 @@ export function emit({ ops, root, target }) {
         L.push(...overloads(names.page, `eu.tillor.sdk.Page<${item}>`, `return ctx.page(Ops.${id}, ${tail}`));
         L.push(...overloads(names.iterate, `eu.tillor.sdk.PageIterable<${item}>`, `return ctx.iterate(Ops.${id}, ${tail}`));
       } else {
-        const ret = k.returns ?? "void";
-        L.push(...overloads(names.call, ret, `${k.returns ? "return " : ""}ctx.send(Ops.${id}, ${values}, ${build}, ${call}, request);`));
+        const ret = op.fileRedirect ? "java.io.InputStream" : k.returns ?? "void";
+        L.push(...overloads(names.call, ret, `${ret !== "void" ? "return " : ""}ctx.send(Ops.${id}, ${values}, ${build}, ${call}, request);`));
       }
     }
     L.push(`}`, ``);

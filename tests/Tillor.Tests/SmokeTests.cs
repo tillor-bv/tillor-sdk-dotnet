@@ -244,13 +244,15 @@ public sealed class SmokeTests : IDisposable
     }
 
     [Fact]
-    public async Task Never_sends_credentials_to_the_host_a_redirect_points_at()
+    public async Task Follows_a_redirect_to_the_file_without_sending_credentials_to_its_host()
     {
         using var storage = new MockServer();
-        storage.Handler = _ => (200, "\"ok\"", null);
+        storage.Handler = _ => (200, "%PDF-1.7", null);
         _server.Handler = _ => (307, "", new() { ["Location"] = storage.BaseUrl + "/doc_1.pdf?sig=abc" });
         var tillor = new TillorClient(new TillorOptions { AccessToken = "secret_token", Organization = "o", BaseUrl = new Uri(_server.BaseUrl), Retry = Fast });
-        try { await tillor.Documents.GetPdfAsync("doc_1"); } catch (TillorException) { }
+        await using var file = await tillor.Documents.GetPdfAsync("doc_1");
+        using var reader = new StreamReader(file);
+        Assert.Equal("%PDF-1.7", await reader.ReadToEndAsync());
         Assert.Equal("Bearer secret_token", Assert.Single(_server.Requests).Headers["Authorization"]);
         var hop = Assert.Single(storage.Requests);
         Assert.Null(hop.Headers["Authorization"]);

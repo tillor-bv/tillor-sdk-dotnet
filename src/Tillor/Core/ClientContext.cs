@@ -6,6 +6,7 @@ using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Threading.Tasks;
 using Microsoft.Kiota.Abstractions;
+using Microsoft.Kiota.Abstractions.Serialization;
 
 namespace Tillor;
 
@@ -169,6 +170,10 @@ internal sealed class ClientContext
         }
         return (pathParameters, Configure, org);
     }
+
+    /// <summary>Sends a request the API answers with a redirect and returns the file at its Location (the handler follows it).</summary>
+    public async Task<Stream> FileAsync(RequestInformation info, Dictionary<string, ParsableFactory<IParsable>> errorMapping, CancellationToken cancellationToken)
+        => await Adapter.SendPrimitiveAsync<Stream>(info, errorMapping, cancellationToken).ConfigureAwait(false) ?? Stream.Null;
 
     public async Task<TResult> SendAsync<TBuilder, TQuery, TResult>(
         OperationMeta meta, string[] pathValues,
