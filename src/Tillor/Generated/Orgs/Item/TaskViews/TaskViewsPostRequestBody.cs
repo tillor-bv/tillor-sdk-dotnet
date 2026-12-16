@@ -15,13 +15,7 @@ namespace Tillor.Generated.Orgs.Item.TaskViews
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>The color property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Tillor.Generated.Orgs.Item.TaskViews.TaskViewsPostRequestBody.TaskViewsPostRequestBody_color? Color { get; set; }
-#nullable restore
-#else
-        public global::Tillor.Generated.Orgs.Item.TaskViews.TaskViewsPostRequestBody.TaskViewsPostRequestBody_color Color { get; set; }
-#endif
+        public global::Tillor.Generated.Orgs.Item.TaskViews.TaskViewsPostRequestBody_color? Color { get; set; }
         /// <summary>The definition property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -33,18 +27,18 @@ namespace Tillor.Generated.Orgs.Item.TaskViews
         /// <summary>The description property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.TaskViews.TaskViewsPostRequestBody.TaskViewsPostRequestBody_description? Description { get; set; }
+        public string? Description { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.TaskViews.TaskViewsPostRequestBody.TaskViewsPostRequestBody_description Description { get; set; }
+        public string Description { get; set; }
 #endif
         /// <summary>The icon property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.TaskViews.TaskViewsPostRequestBody.TaskViewsPostRequestBody_icon? Icon { get; set; }
+        public string? Icon { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.TaskViews.TaskViewsPostRequestBody.TaskViewsPostRequestBody_icon Icon { get; set; }
+        public string Icon { get; set; }
 #endif
         /// <summary>The kind property</summary>
         public global::Tillor.Generated.Orgs.Item.TaskViews.TaskViewsPostRequestBody_kind? Kind { get; set; }
@@ -109,10 +103,10 @@ namespace Tillor.Generated.Orgs.Item.TaskViews
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "color", n => { Color = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.TaskViews.TaskViewsPostRequestBody.TaskViewsPostRequestBody_color>(global::Tillor.Generated.Orgs.Item.TaskViews.TaskViewsPostRequestBody.TaskViewsPostRequestBody_color.CreateFromDiscriminatorValue); } },
+                { "color", n => { Color = n.GetEnumValue<global::Tillor.Generated.Orgs.Item.TaskViews.TaskViewsPostRequestBody_color>(); } },
                 { "definition", n => { Definition = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.TaskViews.TaskViewsPostRequestBody_definition>(global::Tillor.Generated.Orgs.Item.TaskViews.TaskViewsPostRequestBody_definition.CreateFromDiscriminatorValue); } },
-                { "description", n => { Description = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.TaskViews.TaskViewsPostRequestBody.TaskViewsPostRequestBody_description>(global::Tillor.Generated.Orgs.Item.TaskViews.TaskViewsPostRequestBody.TaskViewsPostRequestBody_description.CreateFromDiscriminatorValue); } },
-                { "icon", n => { Icon = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.TaskViews.TaskViewsPostRequestBody.TaskViewsPostRequestBody_icon>(global::Tillor.Generated.Orgs.Item.TaskViews.TaskViewsPostRequestBody.TaskViewsPostRequestBody_icon.CreateFromDiscriminatorValue); } },
+                { "description", n => { Description = n.GetStringValue(); } },
+                { "icon", n => { Icon = n.GetStringValue(); } },
                 { "kind", n => { Kind = n.GetEnumValue<global::Tillor.Generated.Orgs.Item.TaskViews.TaskViewsPostRequestBody_kind>(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "scope", n => { Scope = n.GetEnumValue<global::Tillor.Generated.Orgs.Item.TaskViews.TaskViewsPostRequestBody_scope>(); } },
@@ -128,10 +122,10 @@ namespace Tillor.Generated.Orgs.Item.TaskViews
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.TaskViews.TaskViewsPostRequestBody.TaskViewsPostRequestBody_color>("color", Color);
+            writer.WriteEnumValue<global::Tillor.Generated.Orgs.Item.TaskViews.TaskViewsPostRequestBody_color>("color", Color);
             writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.TaskViews.TaskViewsPostRequestBody_definition>("definition", Definition);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.TaskViews.TaskViewsPostRequestBody.TaskViewsPostRequestBody_description>("description", Description);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.TaskViews.TaskViewsPostRequestBody.TaskViewsPostRequestBody_icon>("icon", Icon);
+            writer.WriteStringValue("description", Description);
+            writer.WriteStringValue("icon", Icon);
             writer.WriteEnumValue<global::Tillor.Generated.Orgs.Item.TaskViews.TaskViewsPostRequestBody_kind>("kind", Kind);
             writer.WriteStringValue("name", Name);
             writer.WriteEnumValue<global::Tillor.Generated.Orgs.Item.TaskViews.TaskViewsPostRequestBody_scope>("scope", Scope);
@@ -139,210 +133,6 @@ namespace Tillor.Generated.Orgs.Item.TaskViews
             writer.WriteCollectionOfPrimitiveValues<string>("sharedWithIds", SharedWithIds);
             writer.WriteCollectionOfPrimitiveValues<string>("taskIds", TaskIds);
             writer.WriteAdditionalData(AdditionalData);
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.TaskViews.TaskViewsPostRequestBody_colorMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class TaskViewsPostRequestBody_color : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.TaskViews.TaskViewsPostRequestBody_colorMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.TaskViews.TaskViewsPostRequestBody_colorMember1? TaskViewsPostRequestBodyColorMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.TaskViews.TaskViewsPostRequestBody_colorMember1 TaskViewsPostRequestBodyColorMember1 { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.TaskViews.TaskViewsPostRequestBody.TaskViewsPostRequestBody_color"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.TaskViews.TaskViewsPostRequestBody.TaskViewsPostRequestBody_color CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.TaskViews.TaskViewsPostRequestBody.TaskViewsPostRequestBody_color();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                else {
-                    result.TaskViewsPostRequestBodyColorMember1 = new global::Tillor.Generated.Orgs.Item.TaskViews.TaskViewsPostRequestBody_colorMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(TaskViewsPostRequestBodyColorMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(TaskViewsPostRequestBodyColorMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.TaskViews.TaskViewsPostRequestBody_colorMember1>(null, TaskViewsPostRequestBodyColorMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.TaskViews.TaskViewsPostRequestBody_descriptionMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class TaskViewsPostRequestBody_description : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.TaskViews.TaskViewsPostRequestBody_descriptionMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.TaskViews.TaskViewsPostRequestBody_descriptionMember1? TaskViewsPostRequestBodyDescriptionMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.TaskViews.TaskViewsPostRequestBody_descriptionMember1 TaskViewsPostRequestBodyDescriptionMember1 { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.TaskViews.TaskViewsPostRequestBody.TaskViewsPostRequestBody_description"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.TaskViews.TaskViewsPostRequestBody.TaskViewsPostRequestBody_description CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.TaskViews.TaskViewsPostRequestBody.TaskViewsPostRequestBody_description();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                else {
-                    result.TaskViewsPostRequestBodyDescriptionMember1 = new global::Tillor.Generated.Orgs.Item.TaskViews.TaskViewsPostRequestBody_descriptionMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(TaskViewsPostRequestBodyDescriptionMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(TaskViewsPostRequestBodyDescriptionMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.TaskViews.TaskViewsPostRequestBody_descriptionMember1>(null, TaskViewsPostRequestBodyDescriptionMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.TaskViews.TaskViewsPostRequestBody_iconMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class TaskViewsPostRequestBody_icon : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.TaskViews.TaskViewsPostRequestBody_iconMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.TaskViews.TaskViewsPostRequestBody_iconMember1? TaskViewsPostRequestBodyIconMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.TaskViews.TaskViewsPostRequestBody_iconMember1 TaskViewsPostRequestBodyIconMember1 { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.TaskViews.TaskViewsPostRequestBody.TaskViewsPostRequestBody_icon"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.TaskViews.TaskViewsPostRequestBody.TaskViewsPostRequestBody_icon CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.TaskViews.TaskViewsPostRequestBody.TaskViewsPostRequestBody_icon();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                else {
-                    result.TaskViewsPostRequestBodyIconMember1 = new global::Tillor.Generated.Orgs.Item.TaskViews.TaskViewsPostRequestBody_iconMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(TaskViewsPostRequestBodyIconMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(TaskViewsPostRequestBodyIconMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.TaskViews.TaskViewsPostRequestBody_iconMember1>(null, TaskViewsPostRequestBodyIconMember1);
-                }
-            }
         }
     }
 }

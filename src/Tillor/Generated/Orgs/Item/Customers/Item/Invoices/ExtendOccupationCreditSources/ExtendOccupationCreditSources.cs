@@ -21,10 +21,10 @@ namespace Tillor.Generated.Orgs.Item.Customers.Item.Invoices.ExtendOccupationCre
         /// <summary>The billingPeriod property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.Customers.Item.Invoices.ExtendOccupationCreditSources.ExtendOccupationCreditSources.ExtendOccupationCreditSources_billingPeriod? BillingPeriod { get; set; }
+        public global::Tillor.Generated.Orgs.Item.Customers.Item.Invoices.ExtendOccupationCreditSources.ExtendOccupationCreditSources_billingPeriod? BillingPeriod { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.Customers.Item.Invoices.ExtendOccupationCreditSources.ExtendOccupationCreditSources.ExtendOccupationCreditSources_billingPeriod BillingPeriod { get; set; }
+        public global::Tillor.Generated.Orgs.Item.Customers.Item.Invoices.ExtendOccupationCreditSources.ExtendOccupationCreditSources_billingPeriod BillingPeriod { get; set; }
 #endif
         /// <summary>The creditedAmountTotal property</summary>
         public double? CreditedAmountTotal { get; set; }
@@ -33,10 +33,10 @@ namespace Tillor.Generated.Orgs.Item.Customers.Item.Invoices.ExtendOccupationCre
         /// <summary>The description property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.Customers.Item.Invoices.ExtendOccupationCreditSources.ExtendOccupationCreditSources.ExtendOccupationCreditSources_description? Description { get; set; }
+        public string? Description { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.Customers.Item.Invoices.ExtendOccupationCreditSources.ExtendOccupationCreditSources.ExtendOccupationCreditSources_description Description { get; set; }
+        public string Description { get; set; }
 #endif
         /// <summary>The endDate property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -117,10 +117,10 @@ namespace Tillor.Generated.Orgs.Item.Customers.Item.Invoices.ExtendOccupationCre
             {
                 { "amountPerUnitWithTax", n => { AmountPerUnitWithTax = n.GetDoubleValue(); } },
                 { "amountTotal", n => { AmountTotal = n.GetDoubleValue(); } },
-                { "billingPeriod", n => { BillingPeriod = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Customers.Item.Invoices.ExtendOccupationCreditSources.ExtendOccupationCreditSources.ExtendOccupationCreditSources_billingPeriod>(global::Tillor.Generated.Orgs.Item.Customers.Item.Invoices.ExtendOccupationCreditSources.ExtendOccupationCreditSources.ExtendOccupationCreditSources_billingPeriod.CreateFromDiscriminatorValue); } },
+                { "billingPeriod", n => { BillingPeriod = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Customers.Item.Invoices.ExtendOccupationCreditSources.ExtendOccupationCreditSources_billingPeriod>(global::Tillor.Generated.Orgs.Item.Customers.Item.Invoices.ExtendOccupationCreditSources.ExtendOccupationCreditSources_billingPeriod.CreateFromDiscriminatorValue); } },
                 { "creditedAmountTotal", n => { CreditedAmountTotal = n.GetDoubleValue(); } },
                 { "creditedQuantity", n => { CreditedQuantity = n.GetDoubleValue(); } },
-                { "description", n => { Description = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Customers.Item.Invoices.ExtendOccupationCreditSources.ExtendOccupationCreditSources.ExtendOccupationCreditSources_description>(global::Tillor.Generated.Orgs.Item.Customers.Item.Invoices.ExtendOccupationCreditSources.ExtendOccupationCreditSources.ExtendOccupationCreditSources_description.CreateFromDiscriminatorValue); } },
+                { "description", n => { Description = n.GetStringValue(); } },
                 { "endDate", n => { EndDate = n.GetStringValue(); } },
                 { "invoiceDate", n => { InvoiceDate = n.GetDateTimeOffsetValue(); } },
                 { "invoiceDisplayId", n => { InvoiceDisplayId = n.GetStringValue(); } },
@@ -143,10 +143,10 @@ namespace Tillor.Generated.Orgs.Item.Customers.Item.Invoices.ExtendOccupationCre
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteDoubleValue("amountPerUnitWithTax", AmountPerUnitWithTax);
             writer.WriteDoubleValue("amountTotal", AmountTotal);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Customers.Item.Invoices.ExtendOccupationCreditSources.ExtendOccupationCreditSources.ExtendOccupationCreditSources_billingPeriod>("billingPeriod", BillingPeriod);
+            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Customers.Item.Invoices.ExtendOccupationCreditSources.ExtendOccupationCreditSources_billingPeriod>("billingPeriod", BillingPeriod);
             writer.WriteDoubleValue("creditedAmountTotal", CreditedAmountTotal);
             writer.WriteDoubleValue("creditedQuantity", CreditedQuantity);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Customers.Item.Invoices.ExtendOccupationCreditSources.ExtendOccupationCreditSources.ExtendOccupationCreditSources_description>("description", Description);
+            writer.WriteStringValue("description", Description);
             writer.WriteStringValue("endDate", EndDate);
             writer.WriteDateTimeOffsetValue("invoiceDate", InvoiceDate);
             writer.WriteStringValue("invoiceDisplayId", InvoiceDisplayId);
@@ -159,131 +159,6 @@ namespace Tillor.Generated.Orgs.Item.Customers.Item.Invoices.ExtendOccupationCre
             writer.WriteDoubleValue("taxPercentage", TaxPercentage);
             writer.WriteEnumValue<global::Tillor.Generated.Orgs.Item.Customers.Item.Invoices.ExtendOccupationCreditSources.ExtendOccupationCreditSources_taxRegime>("taxRegime", TaxRegime);
             writer.WriteAdditionalData(AdditionalData);
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.Customers.Item.Invoices.ExtendOccupationCreditSources.ExtendOccupationCreditSources_billingPeriodMember1"/>, <see cref="global::Tillor.Generated.Orgs.Item.Customers.Item.Invoices.ExtendOccupationCreditSources.ExtendOccupationCreditSources_billingPeriodMember2"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class ExtendOccupationCreditSources_billingPeriod : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Customers.Item.Invoices.ExtendOccupationCreditSources.ExtendOccupationCreditSources_billingPeriodMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Customers.Item.Invoices.ExtendOccupationCreditSources.ExtendOccupationCreditSources_billingPeriodMember1? ExtendOccupationCreditSourcesBillingPeriodMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Customers.Item.Invoices.ExtendOccupationCreditSources.ExtendOccupationCreditSources_billingPeriodMember1 ExtendOccupationCreditSourcesBillingPeriodMember1 { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Customers.Item.Invoices.ExtendOccupationCreditSources.ExtendOccupationCreditSources_billingPeriodMember2"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Customers.Item.Invoices.ExtendOccupationCreditSources.ExtendOccupationCreditSources_billingPeriodMember2? ExtendOccupationCreditSourcesBillingPeriodMember2 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Customers.Item.Invoices.ExtendOccupationCreditSources.ExtendOccupationCreditSources_billingPeriodMember2 ExtendOccupationCreditSourcesBillingPeriodMember2 { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Customers.Item.Invoices.ExtendOccupationCreditSources.ExtendOccupationCreditSources.ExtendOccupationCreditSources_billingPeriod"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.Customers.Item.Invoices.ExtendOccupationCreditSources.ExtendOccupationCreditSources.ExtendOccupationCreditSources_billingPeriod CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.Customers.Item.Invoices.ExtendOccupationCreditSources.ExtendOccupationCreditSources.ExtendOccupationCreditSources_billingPeriod();
-                result.ExtendOccupationCreditSourcesBillingPeriodMember1 = new global::Tillor.Generated.Orgs.Item.Customers.Item.Invoices.ExtendOccupationCreditSources.ExtendOccupationCreditSources_billingPeriodMember1();
-                result.ExtendOccupationCreditSourcesBillingPeriodMember2 = new global::Tillor.Generated.Orgs.Item.Customers.Item.Invoices.ExtendOccupationCreditSources.ExtendOccupationCreditSources_billingPeriodMember2();
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(ExtendOccupationCreditSourcesBillingPeriodMember1 != null || ExtendOccupationCreditSourcesBillingPeriodMember2 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(ExtendOccupationCreditSourcesBillingPeriodMember1, ExtendOccupationCreditSourcesBillingPeriodMember2);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Customers.Item.Invoices.ExtendOccupationCreditSources.ExtendOccupationCreditSources_billingPeriodMember1>(null, ExtendOccupationCreditSourcesBillingPeriodMember1, ExtendOccupationCreditSourcesBillingPeriodMember2);
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.Customers.Item.Invoices.ExtendOccupationCreditSources.ExtendOccupationCreditSources_descriptionMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class ExtendOccupationCreditSources_description : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Customers.Item.Invoices.ExtendOccupationCreditSources.ExtendOccupationCreditSources_descriptionMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Customers.Item.Invoices.ExtendOccupationCreditSources.ExtendOccupationCreditSources_descriptionMember1? ExtendOccupationCreditSourcesDescriptionMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Customers.Item.Invoices.ExtendOccupationCreditSources.ExtendOccupationCreditSources_descriptionMember1 ExtendOccupationCreditSourcesDescriptionMember1 { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Customers.Item.Invoices.ExtendOccupationCreditSources.ExtendOccupationCreditSources.ExtendOccupationCreditSources_description"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.Customers.Item.Invoices.ExtendOccupationCreditSources.ExtendOccupationCreditSources.ExtendOccupationCreditSources_description CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.Customers.Item.Invoices.ExtendOccupationCreditSources.ExtendOccupationCreditSources.ExtendOccupationCreditSources_description();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                else {
-                    result.ExtendOccupationCreditSourcesDescriptionMember1 = new global::Tillor.Generated.Orgs.Item.Customers.Item.Invoices.ExtendOccupationCreditSources.ExtendOccupationCreditSources_descriptionMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(ExtendOccupationCreditSourcesDescriptionMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(ExtendOccupationCreditSourcesDescriptionMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Customers.Item.Invoices.ExtendOccupationCreditSources.ExtendOccupationCreditSources_descriptionMember1>(null, ExtendOccupationCreditSourcesDescriptionMember1);
-                }
-            }
         }
     }
 }

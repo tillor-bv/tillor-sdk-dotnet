@@ -37,10 +37,10 @@ namespace Tillor.Generated.Orgs.Item.OrganizationSettings.OpeningHours.Overview
         /// <summary>Yearly recurring range of a period; null for regular.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.OrganizationSettings.OpeningHours.Overview.OverviewGetResponse_schedules.OverviewGetResponse_schedules_range? Range { get; set; }
+        public global::Tillor.Generated.Orgs.Item.OrganizationSettings.OpeningHours.Overview.OverviewGetResponse_schedules_range? Range { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.OrganizationSettings.OpeningHours.Overview.OverviewGetResponse_schedules.OverviewGetResponse_schedules_range Range { get; set; }
+        public global::Tillor.Generated.Orgs.Item.OrganizationSettings.OpeningHours.Overview.OverviewGetResponse_schedules_range Range { get; set; }
 #endif
         /// <summary>The weekdays property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -79,7 +79,7 @@ namespace Tillor.Generated.Orgs.Item.OrganizationSettings.OpeningHours.Overview
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "kind", n => { Kind = n.GetEnumValue<global::Tillor.Generated.Orgs.Item.OrganizationSettings.OpeningHours.Overview.OverviewGetResponse_schedules_kind>(); } },
                 { "label", n => { Label = n.GetStringValue(); } },
-                { "range", n => { Range = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.OrganizationSettings.OpeningHours.Overview.OverviewGetResponse_schedules.OverviewGetResponse_schedules_range>(global::Tillor.Generated.Orgs.Item.OrganizationSettings.OpeningHours.Overview.OverviewGetResponse_schedules.OverviewGetResponse_schedules_range.CreateFromDiscriminatorValue); } },
+                { "range", n => { Range = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.OrganizationSettings.OpeningHours.Overview.OverviewGetResponse_schedules_range>(global::Tillor.Generated.Orgs.Item.OrganizationSettings.OpeningHours.Overview.OverviewGetResponse_schedules_range.CreateFromDiscriminatorValue); } },
                 { "weekdays", n => { Weekdays = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.OrganizationSettings.OpeningHours.Overview.OverviewGetResponse_schedules_weekdays>(global::Tillor.Generated.Orgs.Item.OrganizationSettings.OpeningHours.Overview.OverviewGetResponse_schedules_weekdays.CreateFromDiscriminatorValue); } },
             };
         }
@@ -94,66 +94,9 @@ namespace Tillor.Generated.Orgs.Item.OrganizationSettings.OpeningHours.Overview
             writer.WriteStringValue("id", Id);
             writer.WriteEnumValue<global::Tillor.Generated.Orgs.Item.OrganizationSettings.OpeningHours.Overview.OverviewGetResponse_schedules_kind>("kind", Kind);
             writer.WriteStringValue("label", Label);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.OrganizationSettings.OpeningHours.Overview.OverviewGetResponse_schedules.OverviewGetResponse_schedules_range>("range", Range);
+            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.OrganizationSettings.OpeningHours.Overview.OverviewGetResponse_schedules_range>("range", Range);
             writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.OrganizationSettings.OpeningHours.Overview.OverviewGetResponse_schedules_weekdays>("weekdays", Weekdays);
             writer.WriteAdditionalData(AdditionalData);
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.OrganizationSettings.OpeningHours.Overview.OverviewGetResponse_schedules_rangeMember1"/>, <see cref="global::Tillor.Generated.Orgs.Item.OrganizationSettings.OpeningHours.Overview.OverviewGetResponse_schedules_rangeMember2"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class OverviewGetResponse_schedules_range : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.OrganizationSettings.OpeningHours.Overview.OverviewGetResponse_schedules_rangeMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.OrganizationSettings.OpeningHours.Overview.OverviewGetResponse_schedules_rangeMember1? OverviewGetResponseSchedulesRangeMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.OrganizationSettings.OpeningHours.Overview.OverviewGetResponse_schedules_rangeMember1 OverviewGetResponseSchedulesRangeMember1 { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.OrganizationSettings.OpeningHours.Overview.OverviewGetResponse_schedules_rangeMember2"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.OrganizationSettings.OpeningHours.Overview.OverviewGetResponse_schedules_rangeMember2? OverviewGetResponseSchedulesRangeMember2 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.OrganizationSettings.OpeningHours.Overview.OverviewGetResponse_schedules_rangeMember2 OverviewGetResponseSchedulesRangeMember2 { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.OrganizationSettings.OpeningHours.Overview.OverviewGetResponse_schedules.OverviewGetResponse_schedules_range"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.OrganizationSettings.OpeningHours.Overview.OverviewGetResponse_schedules.OverviewGetResponse_schedules_range CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.OrganizationSettings.OpeningHours.Overview.OverviewGetResponse_schedules.OverviewGetResponse_schedules_range();
-                result.OverviewGetResponseSchedulesRangeMember1 = new global::Tillor.Generated.Orgs.Item.OrganizationSettings.OpeningHours.Overview.OverviewGetResponse_schedules_rangeMember1();
-                result.OverviewGetResponseSchedulesRangeMember2 = new global::Tillor.Generated.Orgs.Item.OrganizationSettings.OpeningHours.Overview.OverviewGetResponse_schedules_rangeMember2();
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(OverviewGetResponseSchedulesRangeMember1 != null || OverviewGetResponseSchedulesRangeMember2 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(OverviewGetResponseSchedulesRangeMember1, OverviewGetResponseSchedulesRangeMember2);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.OrganizationSettings.OpeningHours.Overview.OverviewGetResponse_schedules_rangeMember1>(null, OverviewGetResponseSchedulesRangeMember1, OverviewGetResponseSchedulesRangeMember2);
-            }
         }
     }
 }

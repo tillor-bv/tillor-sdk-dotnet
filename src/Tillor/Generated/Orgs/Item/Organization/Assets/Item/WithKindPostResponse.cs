@@ -25,34 +25,34 @@ namespace Tillor.Generated.Orgs.Item.Organization.Assets.Item
         /// <summary>The address property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_address? Address { get; set; }
+        public string? Address { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_address Address { get; set; }
+        public string Address { get; set; }
 #endif
         /// <summary>The backgroundImage property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_backgroundImage? BackgroundImage { get; set; }
+        public string? BackgroundImage { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_backgroundImage BackgroundImage { get; set; }
+        public string BackgroundImage { get; set; }
 #endif
         /// <summary>The bic property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_bic? Bic { get; set; }
+        public string? Bic { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_bic Bic { get; set; }
+        public string Bic { get; set; }
 #endif
         /// <summary>The city property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_city? City { get; set; }
+        public string? City { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_city City { get; set; }
+        public string City { get; set; }
 #endif
         /// <summary>The country property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -73,18 +73,18 @@ namespace Tillor.Generated.Orgs.Item.Organization.Assets.Item
         /// <summary>The email property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_email? Email { get; set; }
+        public string? Email { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_email Email { get; set; }
+        public string Email { get; set; }
 #endif
         /// <summary>The iban property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_iban? Iban { get; set; }
+        public string? Iban { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_iban Iban { get; set; }
+        public string Iban { get; set; }
 #endif
         /// <summary>The id property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -97,18 +97,18 @@ namespace Tillor.Generated.Orgs.Item.Organization.Assets.Item
         /// <summary>The legalForm property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_legalForm? LegalForm { get; set; }
+        public string? LegalForm { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_legalForm LegalForm { get; set; }
+        public string LegalForm { get; set; }
 #endif
         /// <summary>The legalName property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_legalName? LegalName { get; set; }
+        public string? LegalName { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_legalName LegalName { get; set; }
+        public string LegalName { get; set; }
 #endif
         /// <summary>The locale property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -121,10 +121,10 @@ namespace Tillor.Generated.Orgs.Item.Organization.Assets.Item
         /// <summary>The logo property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_logo? Logo { get; set; }
+        public string? Logo { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_logo Logo { get; set; }
+        public string Logo { get; set; }
 #endif
         /// <summary>The maintenanceMode property</summary>
         public bool? MaintenanceMode { get; set; }
@@ -139,42 +139,42 @@ namespace Tillor.Generated.Orgs.Item.Organization.Assets.Item
         /// <summary>The phone property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_phone? Phone { get; set; }
+        public string? Phone { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_phone Phone { get; set; }
+        public string Phone { get; set; }
 #endif
         /// <summary>The supportEmail property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_supportEmail? SupportEmail { get; set; }
+        public string? SupportEmail { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_supportEmail SupportEmail { get; set; }
+        public string SupportEmail { get; set; }
 #endif
         /// <summary>The vatNumber property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_vatNumber? VatNumber { get; set; }
+        public string? VatNumber { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_vatNumber VatNumber { get; set; }
+        public string VatNumber { get; set; }
 #endif
         /// <summary>The website property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_website? Website { get; set; }
+        public string? Website { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_website Website { get; set; }
+        public string Website { get; set; }
 #endif
         /// <summary>The zipCode property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_zipCode? ZipCode { get; set; }
+        public string? ZipCode { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_zipCode ZipCode { get; set; }
+        public string ZipCode { get; set; }
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse"/> and sets the default values.
@@ -202,26 +202,26 @@ namespace Tillor.Generated.Orgs.Item.Organization.Assets.Item
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "accountantEmails", n => { AccountantEmails = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
-                { "address", n => { Address = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_address>(global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_address.CreateFromDiscriminatorValue); } },
-                { "backgroundImage", n => { BackgroundImage = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_backgroundImage>(global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_backgroundImage.CreateFromDiscriminatorValue); } },
-                { "bic", n => { Bic = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_bic>(global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_bic.CreateFromDiscriminatorValue); } },
-                { "city", n => { City = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_city>(global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_city.CreateFromDiscriminatorValue); } },
+                { "address", n => { Address = n.GetStringValue(); } },
+                { "backgroundImage", n => { BackgroundImage = n.GetStringValue(); } },
+                { "bic", n => { Bic = n.GetStringValue(); } },
+                { "city", n => { City = n.GetStringValue(); } },
                 { "country", n => { Country = n.GetStringValue(); } },
                 { "currency", n => { Currency = n.GetStringValue(); } },
-                { "email", n => { Email = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_email>(global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_email.CreateFromDiscriminatorValue); } },
-                { "iban", n => { Iban = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_iban>(global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_iban.CreateFromDiscriminatorValue); } },
+                { "email", n => { Email = n.GetStringValue(); } },
+                { "iban", n => { Iban = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
-                { "legalForm", n => { LegalForm = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_legalForm>(global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_legalForm.CreateFromDiscriminatorValue); } },
-                { "legalName", n => { LegalName = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_legalName>(global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_legalName.CreateFromDiscriminatorValue); } },
+                { "legalForm", n => { LegalForm = n.GetStringValue(); } },
+                { "legalName", n => { LegalName = n.GetStringValue(); } },
                 { "locale", n => { Locale = n.GetStringValue(); } },
-                { "logo", n => { Logo = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_logo>(global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_logo.CreateFromDiscriminatorValue); } },
+                { "logo", n => { Logo = n.GetStringValue(); } },
                 { "maintenanceMode", n => { MaintenanceMode = n.GetBoolValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
-                { "phone", n => { Phone = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_phone>(global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_phone.CreateFromDiscriminatorValue); } },
-                { "supportEmail", n => { SupportEmail = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_supportEmail>(global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_supportEmail.CreateFromDiscriminatorValue); } },
-                { "vatNumber", n => { VatNumber = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_vatNumber>(global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_vatNumber.CreateFromDiscriminatorValue); } },
-                { "website", n => { Website = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_website>(global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_website.CreateFromDiscriminatorValue); } },
-                { "zipCode", n => { ZipCode = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_zipCode>(global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_zipCode.CreateFromDiscriminatorValue); } },
+                { "phone", n => { Phone = n.GetStringValue(); } },
+                { "supportEmail", n => { SupportEmail = n.GetStringValue(); } },
+                { "vatNumber", n => { VatNumber = n.GetStringValue(); } },
+                { "website", n => { Website = n.GetStringValue(); } },
+                { "zipCode", n => { ZipCode = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -232,979 +232,27 @@ namespace Tillor.Generated.Orgs.Item.Organization.Assets.Item
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfPrimitiveValues<string>("accountantEmails", AccountantEmails);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_address>("address", Address);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_backgroundImage>("backgroundImage", BackgroundImage);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_bic>("bic", Bic);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_city>("city", City);
+            writer.WriteStringValue("address", Address);
+            writer.WriteStringValue("backgroundImage", BackgroundImage);
+            writer.WriteStringValue("bic", Bic);
+            writer.WriteStringValue("city", City);
             writer.WriteStringValue("country", Country);
             writer.WriteStringValue("currency", Currency);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_email>("email", Email);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_iban>("iban", Iban);
+            writer.WriteStringValue("email", Email);
+            writer.WriteStringValue("iban", Iban);
             writer.WriteStringValue("id", Id);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_legalForm>("legalForm", LegalForm);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_legalName>("legalName", LegalName);
+            writer.WriteStringValue("legalForm", LegalForm);
+            writer.WriteStringValue("legalName", LegalName);
             writer.WriteStringValue("locale", Locale);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_logo>("logo", Logo);
+            writer.WriteStringValue("logo", Logo);
             writer.WriteBoolValue("maintenanceMode", MaintenanceMode);
             writer.WriteStringValue("name", Name);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_phone>("phone", Phone);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_supportEmail>("supportEmail", SupportEmail);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_vatNumber>("vatNumber", VatNumber);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_website>("website", Website);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_zipCode>("zipCode", ZipCode);
+            writer.WriteStringValue("phone", Phone);
+            writer.WriteStringValue("supportEmail", SupportEmail);
+            writer.WriteStringValue("vatNumber", VatNumber);
+            writer.WriteStringValue("website", Website);
+            writer.WriteStringValue("zipCode", ZipCode);
             writer.WriteAdditionalData(AdditionalData);
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse_addressMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class WithKindPostResponse_address : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse_addressMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse_addressMember1? WithKindPostResponseAddressMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse_addressMember1 WithKindPostResponseAddressMember1 { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_address"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_address CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_address();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                else {
-                    result.WithKindPostResponseAddressMember1 = new global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse_addressMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(WithKindPostResponseAddressMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(WithKindPostResponseAddressMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse_addressMember1>(null, WithKindPostResponseAddressMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse_backgroundImageMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class WithKindPostResponse_backgroundImage : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse_backgroundImageMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse_backgroundImageMember1? WithKindPostResponseBackgroundImageMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse_backgroundImageMember1 WithKindPostResponseBackgroundImageMember1 { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_backgroundImage"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_backgroundImage CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_backgroundImage();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                else {
-                    result.WithKindPostResponseBackgroundImageMember1 = new global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse_backgroundImageMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(WithKindPostResponseBackgroundImageMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(WithKindPostResponseBackgroundImageMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse_backgroundImageMember1>(null, WithKindPostResponseBackgroundImageMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse_bicMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class WithKindPostResponse_bic : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse_bicMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse_bicMember1? WithKindPostResponseBicMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse_bicMember1 WithKindPostResponseBicMember1 { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_bic"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_bic CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_bic();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                else {
-                    result.WithKindPostResponseBicMember1 = new global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse_bicMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(WithKindPostResponseBicMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(WithKindPostResponseBicMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse_bicMember1>(null, WithKindPostResponseBicMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse_cityMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class WithKindPostResponse_city : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse_cityMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse_cityMember1? WithKindPostResponseCityMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse_cityMember1 WithKindPostResponseCityMember1 { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_city"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_city CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_city();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                else {
-                    result.WithKindPostResponseCityMember1 = new global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse_cityMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(WithKindPostResponseCityMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(WithKindPostResponseCityMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse_cityMember1>(null, WithKindPostResponseCityMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse_emailMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class WithKindPostResponse_email : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse_emailMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse_emailMember1? WithKindPostResponseEmailMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse_emailMember1 WithKindPostResponseEmailMember1 { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_email"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_email CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_email();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                else {
-                    result.WithKindPostResponseEmailMember1 = new global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse_emailMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(WithKindPostResponseEmailMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(WithKindPostResponseEmailMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse_emailMember1>(null, WithKindPostResponseEmailMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse_ibanMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class WithKindPostResponse_iban : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse_ibanMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse_ibanMember1? WithKindPostResponseIbanMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse_ibanMember1 WithKindPostResponseIbanMember1 { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_iban"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_iban CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_iban();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                else {
-                    result.WithKindPostResponseIbanMember1 = new global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse_ibanMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(WithKindPostResponseIbanMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(WithKindPostResponseIbanMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse_ibanMember1>(null, WithKindPostResponseIbanMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse_legalFormMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class WithKindPostResponse_legalForm : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse_legalFormMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse_legalFormMember1? WithKindPostResponseLegalFormMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse_legalFormMember1 WithKindPostResponseLegalFormMember1 { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_legalForm"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_legalForm CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_legalForm();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                else {
-                    result.WithKindPostResponseLegalFormMember1 = new global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse_legalFormMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(WithKindPostResponseLegalFormMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(WithKindPostResponseLegalFormMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse_legalFormMember1>(null, WithKindPostResponseLegalFormMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse_legalNameMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class WithKindPostResponse_legalName : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse_legalNameMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse_legalNameMember1? WithKindPostResponseLegalNameMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse_legalNameMember1 WithKindPostResponseLegalNameMember1 { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_legalName"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_legalName CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_legalName();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                else {
-                    result.WithKindPostResponseLegalNameMember1 = new global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse_legalNameMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(WithKindPostResponseLegalNameMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(WithKindPostResponseLegalNameMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse_legalNameMember1>(null, WithKindPostResponseLegalNameMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse_logoMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class WithKindPostResponse_logo : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse_logoMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse_logoMember1? WithKindPostResponseLogoMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse_logoMember1 WithKindPostResponseLogoMember1 { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_logo"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_logo CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_logo();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                else {
-                    result.WithKindPostResponseLogoMember1 = new global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse_logoMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(WithKindPostResponseLogoMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(WithKindPostResponseLogoMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse_logoMember1>(null, WithKindPostResponseLogoMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse_phoneMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class WithKindPostResponse_phone : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse_phoneMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse_phoneMember1? WithKindPostResponsePhoneMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse_phoneMember1 WithKindPostResponsePhoneMember1 { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_phone"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_phone CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_phone();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                else {
-                    result.WithKindPostResponsePhoneMember1 = new global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse_phoneMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(WithKindPostResponsePhoneMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(WithKindPostResponsePhoneMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse_phoneMember1>(null, WithKindPostResponsePhoneMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse_supportEmailMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class WithKindPostResponse_supportEmail : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse_supportEmailMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse_supportEmailMember1? WithKindPostResponseSupportEmailMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse_supportEmailMember1 WithKindPostResponseSupportEmailMember1 { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_supportEmail"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_supportEmail CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_supportEmail();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                else {
-                    result.WithKindPostResponseSupportEmailMember1 = new global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse_supportEmailMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(WithKindPostResponseSupportEmailMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(WithKindPostResponseSupportEmailMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse_supportEmailMember1>(null, WithKindPostResponseSupportEmailMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse_vatNumberMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class WithKindPostResponse_vatNumber : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse_vatNumberMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse_vatNumberMember1? WithKindPostResponseVatNumberMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse_vatNumberMember1 WithKindPostResponseVatNumberMember1 { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_vatNumber"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_vatNumber CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_vatNumber();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                else {
-                    result.WithKindPostResponseVatNumberMember1 = new global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse_vatNumberMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(WithKindPostResponseVatNumberMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(WithKindPostResponseVatNumberMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse_vatNumberMember1>(null, WithKindPostResponseVatNumberMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse_websiteMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class WithKindPostResponse_website : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse_websiteMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse_websiteMember1? WithKindPostResponseWebsiteMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse_websiteMember1 WithKindPostResponseWebsiteMember1 { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_website"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_website CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_website();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                else {
-                    result.WithKindPostResponseWebsiteMember1 = new global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse_websiteMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(WithKindPostResponseWebsiteMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(WithKindPostResponseWebsiteMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse_websiteMember1>(null, WithKindPostResponseWebsiteMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse_zipCodeMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class WithKindPostResponse_zipCode : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse_zipCodeMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse_zipCodeMember1? WithKindPostResponseZipCodeMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse_zipCodeMember1 WithKindPostResponseZipCodeMember1 { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_zipCode"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_zipCode CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse.WithKindPostResponse_zipCode();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                else {
-                    result.WithKindPostResponseZipCodeMember1 = new global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse_zipCodeMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(WithKindPostResponseZipCodeMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(WithKindPostResponseZipCodeMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindPostResponse_zipCodeMember1>(null, WithKindPostResponseZipCodeMember1);
-                }
-            }
         }
     }
 }

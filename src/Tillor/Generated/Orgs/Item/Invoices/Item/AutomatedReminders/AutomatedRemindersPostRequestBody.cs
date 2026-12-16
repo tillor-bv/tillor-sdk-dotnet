@@ -18,13 +18,7 @@ namespace Tillor.Generated.Orgs.Item.Invoices.Item.AutomatedReminders
         /// <summary>The excludeFromAutomatedReminders property</summary>
         public bool? ExcludeFromAutomatedReminders { get; set; }
         /// <summary>The excludeFromAutomatedRemindersUntil property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Tillor.Generated.Orgs.Item.Invoices.Item.AutomatedReminders.AutomatedRemindersPostRequestBody.AutomatedRemindersPostRequestBody_excludeFromAutomatedRemindersUntil? ExcludeFromAutomatedRemindersUntil { get; set; }
-#nullable restore
-#else
-        public global::Tillor.Generated.Orgs.Item.Invoices.Item.AutomatedReminders.AutomatedRemindersPostRequestBody.AutomatedRemindersPostRequestBody_excludeFromAutomatedRemindersUntil ExcludeFromAutomatedRemindersUntil { get; set; }
-#endif
+        public Date? ExcludeFromAutomatedRemindersUntil { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Tillor.Generated.Orgs.Item.Invoices.Item.AutomatedReminders.AutomatedRemindersPostRequestBody"/> and sets the default values.
         /// </summary>
@@ -51,7 +45,7 @@ namespace Tillor.Generated.Orgs.Item.Invoices.Item.AutomatedReminders
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "excludeFromAutomatedReminders", n => { ExcludeFromAutomatedReminders = n.GetBoolValue(); } },
-                { "excludeFromAutomatedRemindersUntil", n => { ExcludeFromAutomatedRemindersUntil = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Invoices.Item.AutomatedReminders.AutomatedRemindersPostRequestBody.AutomatedRemindersPostRequestBody_excludeFromAutomatedRemindersUntil>(global::Tillor.Generated.Orgs.Item.Invoices.Item.AutomatedReminders.AutomatedRemindersPostRequestBody.AutomatedRemindersPostRequestBody_excludeFromAutomatedRemindersUntil.CreateFromDiscriminatorValue); } },
+                { "excludeFromAutomatedRemindersUntil", n => { ExcludeFromAutomatedRemindersUntil = n.GetDateValue(); } },
             };
         }
         /// <summary>
@@ -62,70 +56,8 @@ namespace Tillor.Generated.Orgs.Item.Invoices.Item.AutomatedReminders
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteBoolValue("excludeFromAutomatedReminders", ExcludeFromAutomatedReminders);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Invoices.Item.AutomatedReminders.AutomatedRemindersPostRequestBody.AutomatedRemindersPostRequestBody_excludeFromAutomatedRemindersUntil>("excludeFromAutomatedRemindersUntil", ExcludeFromAutomatedRemindersUntil);
+            writer.WriteDateValue("excludeFromAutomatedRemindersUntil", ExcludeFromAutomatedRemindersUntil);
             writer.WriteAdditionalData(AdditionalData);
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="Date"/>, <see cref="global::Tillor.Generated.Orgs.Item.Invoices.Item.AutomatedReminders.AutomatedRemindersPostRequestBody_excludeFromAutomatedRemindersUntilMember1"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class AutomatedRemindersPostRequestBody_excludeFromAutomatedRemindersUntil : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Invoices.Item.AutomatedReminders.AutomatedRemindersPostRequestBody_excludeFromAutomatedRemindersUntilMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Invoices.Item.AutomatedReminders.AutomatedRemindersPostRequestBody_excludeFromAutomatedRemindersUntilMember1? AutomatedRemindersPostRequestBodyExcludeFromAutomatedRemindersUntilMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Invoices.Item.AutomatedReminders.AutomatedRemindersPostRequestBody_excludeFromAutomatedRemindersUntilMember1 AutomatedRemindersPostRequestBodyExcludeFromAutomatedRemindersUntilMember1 { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="Date"/></summary>
-            public Date? DateOnly { get; set; }
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Invoices.Item.AutomatedReminders.AutomatedRemindersPostRequestBody.AutomatedRemindersPostRequestBody_excludeFromAutomatedRemindersUntil"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.Invoices.Item.AutomatedReminders.AutomatedRemindersPostRequestBody.AutomatedRemindersPostRequestBody_excludeFromAutomatedRemindersUntil CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.Invoices.Item.AutomatedReminders.AutomatedRemindersPostRequestBody.AutomatedRemindersPostRequestBody_excludeFromAutomatedRemindersUntil();
-                if(parseNode.GetDateValue() is Date dateOnlyValue)
-                {
-                    result.DateOnly = dateOnlyValue;
-                }
-                else {
-                    result.AutomatedRemindersPostRequestBodyExcludeFromAutomatedRemindersUntilMember1 = new global::Tillor.Generated.Orgs.Item.Invoices.Item.AutomatedReminders.AutomatedRemindersPostRequestBody_excludeFromAutomatedRemindersUntilMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(AutomatedRemindersPostRequestBodyExcludeFromAutomatedRemindersUntilMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(AutomatedRemindersPostRequestBodyExcludeFromAutomatedRemindersUntilMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(DateOnly != null)
-                {
-                    writer.WriteDateValue(null, DateOnly);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Invoices.Item.AutomatedReminders.AutomatedRemindersPostRequestBody_excludeFromAutomatedRemindersUntilMember1>(null, AutomatedRemindersPostRequestBodyExcludeFromAutomatedRemindersUntilMember1);
-                }
-            }
         }
     }
 }

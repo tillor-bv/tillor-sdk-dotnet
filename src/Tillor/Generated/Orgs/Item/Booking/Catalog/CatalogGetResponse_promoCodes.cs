@@ -15,13 +15,7 @@ namespace Tillor.Generated.Orgs.Item.Booking.Catalog
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>The amount property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes.CatalogGetResponse_promoCodes_amount? Amount { get; set; }
-#nullable restore
-#else
-        public global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes.CatalogGetResponse_promoCodes_amount Amount { get; set; }
-#endif
+        public double? Amount { get; set; }
         /// <summary>The appliesToExtras property</summary>
         public bool? AppliesToExtras { get; set; }
         /// <summary>The appliesToTouristTax property</summary>
@@ -45,10 +39,10 @@ namespace Tillor.Generated.Orgs.Item.Booking.Catalog
         /// <summary>The description property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes.CatalogGetResponse_promoCodes_description? Description { get; set; }
+        public string? Description { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes.CatalogGetResponse_promoCodes_description Description { get; set; }
+        public string Description { get; set; }
 #endif
         /// <summary>The enabled property</summary>
         public bool? Enabled { get; set; }
@@ -63,54 +57,30 @@ namespace Tillor.Generated.Orgs.Item.Booking.Catalog
         public string Id { get; set; }
 #endif
         /// <summary>The maxNights property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes.CatalogGetResponse_promoCodes_maxNights? MaxNights { get; set; }
-#nullable restore
-#else
-        public global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes.CatalogGetResponse_promoCodes_maxNights MaxNights { get; set; }
-#endif
+        public int? MaxNights { get; set; }
         /// <summary>The maxUses property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes.CatalogGetResponse_promoCodes_maxUses? MaxUses { get; set; }
-#nullable restore
-#else
-        public global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes.CatalogGetResponse_promoCodes_maxUses MaxUses { get; set; }
-#endif
+        public int? MaxUses { get; set; }
         /// <summary>The maxUsesPerCustomer property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes.CatalogGetResponse_promoCodes_maxUsesPerCustomer? MaxUsesPerCustomer { get; set; }
-#nullable restore
-#else
-        public global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes.CatalogGetResponse_promoCodes_maxUsesPerCustomer MaxUsesPerCustomer { get; set; }
-#endif
+        public int? MaxUsesPerCustomer { get; set; }
         /// <summary>The minNights property</summary>
         public int? MinNights { get; set; }
         /// <summary>The percentage property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes.CatalogGetResponse_promoCodes_percentage? Percentage { get; set; }
-#nullable restore
-#else
-        public global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes.CatalogGetResponse_promoCodes_percentage Percentage { get; set; }
-#endif
+        public double? Percentage { get; set; }
         /// <summary>The stayFrom property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes.CatalogGetResponse_promoCodes_stayFrom? StayFrom { get; set; }
+        public string? StayFrom { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes.CatalogGetResponse_promoCodes_stayFrom StayFrom { get; set; }
+        public string StayFrom { get; set; }
 #endif
         /// <summary>The stayTo property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes.CatalogGetResponse_promoCodes_stayTo? StayTo { get; set; }
+        public string? StayTo { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes.CatalogGetResponse_promoCodes_stayTo StayTo { get; set; }
+        public string StayTo { get; set; }
 #endif
         /// <summary>The terrainTypeIds property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -125,18 +95,18 @@ namespace Tillor.Generated.Orgs.Item.Booking.Catalog
         /// <summary>The validFrom property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes.CatalogGetResponse_promoCodes_validFrom? ValidFrom { get; set; }
+        public string? ValidFrom { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes.CatalogGetResponse_promoCodes_validFrom ValidFrom { get; set; }
+        public string ValidFrom { get; set; }
 #endif
         /// <summary>The validTo property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes.CatalogGetResponse_promoCodes_validTo? ValidTo { get; set; }
+        public string? ValidTo { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes.CatalogGetResponse_promoCodes_validTo ValidTo { get; set; }
+        public string ValidTo { get; set; }
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes"/> and sets the default values.
@@ -163,26 +133,26 @@ namespace Tillor.Generated.Orgs.Item.Booking.Catalog
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "amount", n => { Amount = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes.CatalogGetResponse_promoCodes_amount>(global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes.CatalogGetResponse_promoCodes_amount.CreateFromDiscriminatorValue); } },
+                { "amount", n => { Amount = n.GetDoubleValue(); } },
                 { "appliesToExtras", n => { AppliesToExtras = n.GetBoolValue(); } },
                 { "appliesToTouristTax", n => { AppliesToTouristTax = n.GetBoolValue(); } },
                 { "checkInWeekdays", n => { CheckInWeekdays = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
                 { "code", n => { Code = n.GetStringValue(); } },
-                { "description", n => { Description = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes.CatalogGetResponse_promoCodes_description>(global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes.CatalogGetResponse_promoCodes_description.CreateFromDiscriminatorValue); } },
+                { "description", n => { Description = n.GetStringValue(); } },
                 { "enabled", n => { Enabled = n.GetBoolValue(); } },
                 { "firstBookingOnly", n => { FirstBookingOnly = n.GetBoolValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
-                { "maxNights", n => { MaxNights = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes.CatalogGetResponse_promoCodes_maxNights>(global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes.CatalogGetResponse_promoCodes_maxNights.CreateFromDiscriminatorValue); } },
-                { "maxUses", n => { MaxUses = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes.CatalogGetResponse_promoCodes_maxUses>(global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes.CatalogGetResponse_promoCodes_maxUses.CreateFromDiscriminatorValue); } },
-                { "maxUsesPerCustomer", n => { MaxUsesPerCustomer = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes.CatalogGetResponse_promoCodes_maxUsesPerCustomer>(global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes.CatalogGetResponse_promoCodes_maxUsesPerCustomer.CreateFromDiscriminatorValue); } },
+                { "maxNights", n => { MaxNights = n.GetIntValue(); } },
+                { "maxUses", n => { MaxUses = n.GetIntValue(); } },
+                { "maxUsesPerCustomer", n => { MaxUsesPerCustomer = n.GetIntValue(); } },
                 { "minNights", n => { MinNights = n.GetIntValue(); } },
-                { "percentage", n => { Percentage = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes.CatalogGetResponse_promoCodes_percentage>(global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes.CatalogGetResponse_promoCodes_percentage.CreateFromDiscriminatorValue); } },
-                { "stayFrom", n => { StayFrom = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes.CatalogGetResponse_promoCodes_stayFrom>(global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes.CatalogGetResponse_promoCodes_stayFrom.CreateFromDiscriminatorValue); } },
-                { "stayTo", n => { StayTo = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes.CatalogGetResponse_promoCodes_stayTo>(global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes.CatalogGetResponse_promoCodes_stayTo.CreateFromDiscriminatorValue); } },
+                { "percentage", n => { Percentage = n.GetDoubleValue(); } },
+                { "stayFrom", n => { StayFrom = n.GetStringValue(); } },
+                { "stayTo", n => { StayTo = n.GetStringValue(); } },
                 { "terrainTypeIds", n => { TerrainTypeIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "uses", n => { Uses = n.GetIntValue(); } },
-                { "validFrom", n => { ValidFrom = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes.CatalogGetResponse_promoCodes_validFrom>(global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes.CatalogGetResponse_promoCodes_validFrom.CreateFromDiscriminatorValue); } },
-                { "validTo", n => { ValidTo = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes.CatalogGetResponse_promoCodes_validTo>(global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes.CatalogGetResponse_promoCodes_validTo.CreateFromDiscriminatorValue); } },
+                { "validFrom", n => { ValidFrom = n.GetStringValue(); } },
+                { "validTo", n => { ValidTo = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -192,677 +162,27 @@ namespace Tillor.Generated.Orgs.Item.Booking.Catalog
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes.CatalogGetResponse_promoCodes_amount>("amount", Amount);
+            writer.WriteDoubleValue("amount", Amount);
             writer.WriteBoolValue("appliesToExtras", AppliesToExtras);
             writer.WriteBoolValue("appliesToTouristTax", AppliesToTouristTax);
             writer.WriteCollectionOfPrimitiveValues<int?>("checkInWeekdays", CheckInWeekdays);
             writer.WriteStringValue("code", Code);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes.CatalogGetResponse_promoCodes_description>("description", Description);
+            writer.WriteStringValue("description", Description);
             writer.WriteBoolValue("enabled", Enabled);
             writer.WriteBoolValue("firstBookingOnly", FirstBookingOnly);
             writer.WriteStringValue("id", Id);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes.CatalogGetResponse_promoCodes_maxNights>("maxNights", MaxNights);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes.CatalogGetResponse_promoCodes_maxUses>("maxUses", MaxUses);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes.CatalogGetResponse_promoCodes_maxUsesPerCustomer>("maxUsesPerCustomer", MaxUsesPerCustomer);
+            writer.WriteIntValue("maxNights", MaxNights);
+            writer.WriteIntValue("maxUses", MaxUses);
+            writer.WriteIntValue("maxUsesPerCustomer", MaxUsesPerCustomer);
             writer.WriteIntValue("minNights", MinNights);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes.CatalogGetResponse_promoCodes_percentage>("percentage", Percentage);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes.CatalogGetResponse_promoCodes_stayFrom>("stayFrom", StayFrom);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes.CatalogGetResponse_promoCodes_stayTo>("stayTo", StayTo);
+            writer.WriteDoubleValue("percentage", Percentage);
+            writer.WriteStringValue("stayFrom", StayFrom);
+            writer.WriteStringValue("stayTo", StayTo);
             writer.WriteCollectionOfPrimitiveValues<string>("terrainTypeIds", TerrainTypeIds);
             writer.WriteIntValue("uses", Uses);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes.CatalogGetResponse_promoCodes_validFrom>("validFrom", ValidFrom);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes.CatalogGetResponse_promoCodes_validTo>("validTo", ValidTo);
+            writer.WriteStringValue("validFrom", ValidFrom);
+            writer.WriteStringValue("validTo", ValidTo);
             writer.WriteAdditionalData(AdditionalData);
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="double"/>, <see cref="global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes_amountMember1"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class CatalogGetResponse_promoCodes_amount : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes_amountMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes_amountMember1? CatalogGetResponsePromoCodesAmountMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes_amountMember1 CatalogGetResponsePromoCodesAmountMember1 { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="double"/></summary>
-            public double? Double { get; set; }
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes.CatalogGetResponse_promoCodes_amount"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes.CatalogGetResponse_promoCodes_amount CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes.CatalogGetResponse_promoCodes_amount();
-                if(parseNode.GetDoubleValue() is double doubleValue)
-                {
-                    result.Double = doubleValue;
-                }
-                else {
-                    result.CatalogGetResponsePromoCodesAmountMember1 = new global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes_amountMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(CatalogGetResponsePromoCodesAmountMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(CatalogGetResponsePromoCodesAmountMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(Double != null)
-                {
-                    writer.WriteDoubleValue(null, Double);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes_amountMember1>(null, CatalogGetResponsePromoCodesAmountMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes_descriptionMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class CatalogGetResponse_promoCodes_description : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes_descriptionMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes_descriptionMember1? CatalogGetResponsePromoCodesDescriptionMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes_descriptionMember1 CatalogGetResponsePromoCodesDescriptionMember1 { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes.CatalogGetResponse_promoCodes_description"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes.CatalogGetResponse_promoCodes_description CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes.CatalogGetResponse_promoCodes_description();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                else {
-                    result.CatalogGetResponsePromoCodesDescriptionMember1 = new global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes_descriptionMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(CatalogGetResponsePromoCodesDescriptionMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(CatalogGetResponsePromoCodesDescriptionMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes_descriptionMember1>(null, CatalogGetResponsePromoCodesDescriptionMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes_maxNightsMember1"/>, <see cref="int"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class CatalogGetResponse_promoCodes_maxNights : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes_maxNightsMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes_maxNightsMember1? CatalogGetResponsePromoCodesMaxNightsMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes_maxNightsMember1 CatalogGetResponsePromoCodesMaxNightsMember1 { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="int"/></summary>
-            public int? Integer { get; set; }
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes.CatalogGetResponse_promoCodes_maxNights"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes.CatalogGetResponse_promoCodes_maxNights CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes.CatalogGetResponse_promoCodes_maxNights();
-                if(parseNode.GetIntValue() is int integerValue)
-                {
-                    result.Integer = integerValue;
-                }
-                else {
-                    result.CatalogGetResponsePromoCodesMaxNightsMember1 = new global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes_maxNightsMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(CatalogGetResponsePromoCodesMaxNightsMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(CatalogGetResponsePromoCodesMaxNightsMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(Integer != null)
-                {
-                    writer.WriteIntValue(null, Integer);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes_maxNightsMember1>(null, CatalogGetResponsePromoCodesMaxNightsMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes_maxUsesMember1"/>, <see cref="int"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class CatalogGetResponse_promoCodes_maxUses : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes_maxUsesMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes_maxUsesMember1? CatalogGetResponsePromoCodesMaxUsesMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes_maxUsesMember1 CatalogGetResponsePromoCodesMaxUsesMember1 { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="int"/></summary>
-            public int? Integer { get; set; }
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes.CatalogGetResponse_promoCodes_maxUses"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes.CatalogGetResponse_promoCodes_maxUses CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes.CatalogGetResponse_promoCodes_maxUses();
-                if(parseNode.GetIntValue() is int integerValue)
-                {
-                    result.Integer = integerValue;
-                }
-                else {
-                    result.CatalogGetResponsePromoCodesMaxUsesMember1 = new global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes_maxUsesMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(CatalogGetResponsePromoCodesMaxUsesMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(CatalogGetResponsePromoCodesMaxUsesMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(Integer != null)
-                {
-                    writer.WriteIntValue(null, Integer);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes_maxUsesMember1>(null, CatalogGetResponsePromoCodesMaxUsesMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes_maxUsesPerCustomerMember1"/>, <see cref="int"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class CatalogGetResponse_promoCodes_maxUsesPerCustomer : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes_maxUsesPerCustomerMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes_maxUsesPerCustomerMember1? CatalogGetResponsePromoCodesMaxUsesPerCustomerMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes_maxUsesPerCustomerMember1 CatalogGetResponsePromoCodesMaxUsesPerCustomerMember1 { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="int"/></summary>
-            public int? Integer { get; set; }
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes.CatalogGetResponse_promoCodes_maxUsesPerCustomer"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes.CatalogGetResponse_promoCodes_maxUsesPerCustomer CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes.CatalogGetResponse_promoCodes_maxUsesPerCustomer();
-                if(parseNode.GetIntValue() is int integerValue)
-                {
-                    result.Integer = integerValue;
-                }
-                else {
-                    result.CatalogGetResponsePromoCodesMaxUsesPerCustomerMember1 = new global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes_maxUsesPerCustomerMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(CatalogGetResponsePromoCodesMaxUsesPerCustomerMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(CatalogGetResponsePromoCodesMaxUsesPerCustomerMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(Integer != null)
-                {
-                    writer.WriteIntValue(null, Integer);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes_maxUsesPerCustomerMember1>(null, CatalogGetResponsePromoCodesMaxUsesPerCustomerMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="double"/>, <see cref="global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes_percentageMember1"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class CatalogGetResponse_promoCodes_percentage : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes_percentageMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes_percentageMember1? CatalogGetResponsePromoCodesPercentageMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes_percentageMember1 CatalogGetResponsePromoCodesPercentageMember1 { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="double"/></summary>
-            public double? Double { get; set; }
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes.CatalogGetResponse_promoCodes_percentage"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes.CatalogGetResponse_promoCodes_percentage CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes.CatalogGetResponse_promoCodes_percentage();
-                if(parseNode.GetDoubleValue() is double doubleValue)
-                {
-                    result.Double = doubleValue;
-                }
-                else {
-                    result.CatalogGetResponsePromoCodesPercentageMember1 = new global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes_percentageMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(CatalogGetResponsePromoCodesPercentageMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(CatalogGetResponsePromoCodesPercentageMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(Double != null)
-                {
-                    writer.WriteDoubleValue(null, Double);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes_percentageMember1>(null, CatalogGetResponsePromoCodesPercentageMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes_stayFromMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class CatalogGetResponse_promoCodes_stayFrom : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes_stayFromMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes_stayFromMember1? CatalogGetResponsePromoCodesStayFromMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes_stayFromMember1 CatalogGetResponsePromoCodesStayFromMember1 { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes.CatalogGetResponse_promoCodes_stayFrom"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes.CatalogGetResponse_promoCodes_stayFrom CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes.CatalogGetResponse_promoCodes_stayFrom();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                else {
-                    result.CatalogGetResponsePromoCodesStayFromMember1 = new global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes_stayFromMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(CatalogGetResponsePromoCodesStayFromMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(CatalogGetResponsePromoCodesStayFromMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes_stayFromMember1>(null, CatalogGetResponsePromoCodesStayFromMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes_stayToMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class CatalogGetResponse_promoCodes_stayTo : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes_stayToMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes_stayToMember1? CatalogGetResponsePromoCodesStayToMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes_stayToMember1 CatalogGetResponsePromoCodesStayToMember1 { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes.CatalogGetResponse_promoCodes_stayTo"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes.CatalogGetResponse_promoCodes_stayTo CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes.CatalogGetResponse_promoCodes_stayTo();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                else {
-                    result.CatalogGetResponsePromoCodesStayToMember1 = new global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes_stayToMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(CatalogGetResponsePromoCodesStayToMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(CatalogGetResponsePromoCodesStayToMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes_stayToMember1>(null, CatalogGetResponsePromoCodesStayToMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes_validFromMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class CatalogGetResponse_promoCodes_validFrom : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes_validFromMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes_validFromMember1? CatalogGetResponsePromoCodesValidFromMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes_validFromMember1 CatalogGetResponsePromoCodesValidFromMember1 { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes.CatalogGetResponse_promoCodes_validFrom"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes.CatalogGetResponse_promoCodes_validFrom CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes.CatalogGetResponse_promoCodes_validFrom();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                else {
-                    result.CatalogGetResponsePromoCodesValidFromMember1 = new global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes_validFromMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(CatalogGetResponsePromoCodesValidFromMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(CatalogGetResponsePromoCodesValidFromMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes_validFromMember1>(null, CatalogGetResponsePromoCodesValidFromMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes_validToMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class CatalogGetResponse_promoCodes_validTo : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes_validToMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes_validToMember1? CatalogGetResponsePromoCodesValidToMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes_validToMember1 CatalogGetResponsePromoCodesValidToMember1 { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes.CatalogGetResponse_promoCodes_validTo"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes.CatalogGetResponse_promoCodes_validTo CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes.CatalogGetResponse_promoCodes_validTo();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                else {
-                    result.CatalogGetResponsePromoCodesValidToMember1 = new global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes_validToMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(CatalogGetResponsePromoCodesValidToMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(CatalogGetResponsePromoCodesValidToMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_promoCodes_validToMember1>(null, CatalogGetResponsePromoCodesValidToMember1);
-                }
-            }
         }
     }
 }

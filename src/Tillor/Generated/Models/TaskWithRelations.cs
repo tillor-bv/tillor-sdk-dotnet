@@ -221,10 +221,10 @@ namespace Tillor.Generated.Models
         /// <summary>The metadata property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Models.TaskWithRelations.TaskWithRelations_metadata? Metadata { get; set; }
+        public global::Tillor.Generated.Models.TaskWithRelations_metadata? Metadata { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Models.TaskWithRelations.TaskWithRelations_metadata Metadata { get; set; }
+        public global::Tillor.Generated.Models.TaskWithRelations_metadata Metadata { get; set; }
 #endif
         /// <summary>The meters property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -393,7 +393,7 @@ namespace Tillor.Generated.Models
                 { "inboxThreads", n => { InboxThreads = n.GetCollectionOfObjectValues<global::Tillor.Generated.Models.TaskInboxThreads>(global::Tillor.Generated.Models.TaskInboxThreads.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "invoices", n => { Invoices = n.GetCollectionOfObjectValues<global::Tillor.Generated.Models.TaskWithRelations_invoices>(global::Tillor.Generated.Models.TaskWithRelations_invoices.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "labels", n => { Labels = n.GetCollectionOfObjectValues<global::Tillor.Generated.Models.TaskWithRelations_labels>(global::Tillor.Generated.Models.TaskWithRelations_labels.CreateFromDiscriminatorValue)?.AsList(); } },
-                { "metadata", n => { Metadata = n.GetObjectValue<global::Tillor.Generated.Models.TaskWithRelations.TaskWithRelations_metadata>(global::Tillor.Generated.Models.TaskWithRelations.TaskWithRelations_metadata.CreateFromDiscriminatorValue); } },
+                { "metadata", n => { Metadata = n.GetObjectValue<global::Tillor.Generated.Models.TaskWithRelations_metadata>(global::Tillor.Generated.Models.TaskWithRelations_metadata.CreateFromDiscriminatorValue); } },
                 { "meters", n => { Meters = n.GetCollectionOfObjectValues<global::Tillor.Generated.Models.TaskWithRelations_meters>(global::Tillor.Generated.Models.TaskWithRelations_meters.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "parent", n => { Parent = n.GetObjectValue<global::Tillor.Generated.Models.TaskWithRelations_parent>(global::Tillor.Generated.Models.TaskWithRelations_parent.CreateFromDiscriminatorValue); } },
@@ -453,7 +453,7 @@ namespace Tillor.Generated.Models
             writer.WriteCollectionOfObjectValues<global::Tillor.Generated.Models.TaskInboxThreads>("inboxThreads", InboxThreads);
             writer.WriteCollectionOfObjectValues<global::Tillor.Generated.Models.TaskWithRelations_invoices>("invoices", Invoices);
             writer.WriteCollectionOfObjectValues<global::Tillor.Generated.Models.TaskWithRelations_labels>("labels", Labels);
-            writer.WriteObjectValue<global::Tillor.Generated.Models.TaskWithRelations.TaskWithRelations_metadata>("metadata", Metadata);
+            writer.WriteObjectValue<global::Tillor.Generated.Models.TaskWithRelations_metadata>("metadata", Metadata);
             writer.WriteCollectionOfObjectValues<global::Tillor.Generated.Models.TaskWithRelations_meters>("meters", Meters);
             writer.WriteStringValue("name", Name);
             writer.WriteObjectValue<global::Tillor.Generated.Models.TaskWithRelations_parent>("parent", Parent);
@@ -475,63 +475,6 @@ namespace Tillor.Generated.Models
             writer.WriteCollectionOfObjectValues<global::Tillor.Generated.Models.TaskViewTaskWithView>("viewMemberships", ViewMemberships);
             writer.WriteCollectionOfObjectValues<global::Tillor.Generated.Models.TaskVoipCalls>("voipCalls", VoipCalls);
             writer.WriteAdditionalData(AdditionalData);
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Models.TaskWithRelations_metadataMember1"/>, <see cref="global::Tillor.Generated.Models.TaskWithRelations_metadataMember2"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class TaskWithRelations_metadata : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Models.TaskWithRelations_metadataMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Models.TaskWithRelations_metadataMember1? TaskWithRelationsMetadataMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Models.TaskWithRelations_metadataMember1 TaskWithRelationsMetadataMember1 { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Models.TaskWithRelations_metadataMember2"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Models.TaskWithRelations_metadataMember2? TaskWithRelationsMetadataMember2 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Models.TaskWithRelations_metadataMember2 TaskWithRelationsMetadataMember2 { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Models.TaskWithRelations.TaskWithRelations_metadata"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Models.TaskWithRelations.TaskWithRelations_metadata CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Models.TaskWithRelations.TaskWithRelations_metadata();
-                result.TaskWithRelationsMetadataMember1 = new global::Tillor.Generated.Models.TaskWithRelations_metadataMember1();
-                result.TaskWithRelationsMetadataMember2 = new global::Tillor.Generated.Models.TaskWithRelations_metadataMember2();
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(TaskWithRelationsMetadataMember1 != null || TaskWithRelationsMetadataMember2 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(TaskWithRelationsMetadataMember1, TaskWithRelationsMetadataMember2);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                writer.WriteObjectValue<global::Tillor.Generated.Models.TaskWithRelations_metadataMember1>(null, TaskWithRelationsMetadataMember1, TaskWithRelationsMetadataMember2);
-            }
         }
     }
 }

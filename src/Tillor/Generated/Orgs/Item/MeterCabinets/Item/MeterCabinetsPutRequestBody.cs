@@ -17,10 +17,10 @@ namespace Tillor.Generated.Orgs.Item.MeterCabinets.Item
         /// <summary>The description property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.MeterCabinets.Item.MeterCabinetsPutRequestBody.MeterCabinetsPutRequestBody_description? Description { get; set; }
+        public string? Description { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.MeterCabinets.Item.MeterCabinetsPutRequestBody.MeterCabinetsPutRequestBody_description Description { get; set; }
+        public string Description { get; set; }
 #endif
         /// <summary>The name property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -33,10 +33,10 @@ namespace Tillor.Generated.Orgs.Item.MeterCabinets.Item
         /// <summary>The terrainId property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.MeterCabinets.Item.MeterCabinetsPutRequestBody.MeterCabinetsPutRequestBody_terrainId? TerrainId { get; set; }
+        public string? TerrainId { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.MeterCabinets.Item.MeterCabinetsPutRequestBody.MeterCabinetsPutRequestBody_terrainId TerrainId { get; set; }
+        public string TerrainId { get; set; }
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Tillor.Generated.Orgs.Item.MeterCabinets.Item.MeterCabinetsPutRequestBody"/> and sets the default values.
@@ -63,9 +63,9 @@ namespace Tillor.Generated.Orgs.Item.MeterCabinets.Item
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "description", n => { Description = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.MeterCabinets.Item.MeterCabinetsPutRequestBody.MeterCabinetsPutRequestBody_description>(global::Tillor.Generated.Orgs.Item.MeterCabinets.Item.MeterCabinetsPutRequestBody.MeterCabinetsPutRequestBody_description.CreateFromDiscriminatorValue); } },
+                { "description", n => { Description = n.GetStringValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
-                { "terrainId", n => { TerrainId = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.MeterCabinets.Item.MeterCabinetsPutRequestBody.MeterCabinetsPutRequestBody_terrainId>(global::Tillor.Generated.Orgs.Item.MeterCabinets.Item.MeterCabinetsPutRequestBody.MeterCabinetsPutRequestBody_terrainId.CreateFromDiscriminatorValue); } },
+                { "terrainId", n => { TerrainId = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -75,146 +75,10 @@ namespace Tillor.Generated.Orgs.Item.MeterCabinets.Item
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.MeterCabinets.Item.MeterCabinetsPutRequestBody.MeterCabinetsPutRequestBody_description>("description", Description);
+            writer.WriteStringValue("description", Description);
             writer.WriteStringValue("name", Name);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.MeterCabinets.Item.MeterCabinetsPutRequestBody.MeterCabinetsPutRequestBody_terrainId>("terrainId", TerrainId);
+            writer.WriteStringValue("terrainId", TerrainId);
             writer.WriteAdditionalData(AdditionalData);
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.MeterCabinets.Item.MeterCabinetsPutRequestBody_descriptionMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class MeterCabinetsPutRequestBody_description : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.MeterCabinets.Item.MeterCabinetsPutRequestBody_descriptionMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.MeterCabinets.Item.MeterCabinetsPutRequestBody_descriptionMember1? MeterCabinetsPutRequestBodyDescriptionMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.MeterCabinets.Item.MeterCabinetsPutRequestBody_descriptionMember1 MeterCabinetsPutRequestBodyDescriptionMember1 { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.MeterCabinets.Item.MeterCabinetsPutRequestBody.MeterCabinetsPutRequestBody_description"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.MeterCabinets.Item.MeterCabinetsPutRequestBody.MeterCabinetsPutRequestBody_description CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.MeterCabinets.Item.MeterCabinetsPutRequestBody.MeterCabinetsPutRequestBody_description();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                else {
-                    result.MeterCabinetsPutRequestBodyDescriptionMember1 = new global::Tillor.Generated.Orgs.Item.MeterCabinets.Item.MeterCabinetsPutRequestBody_descriptionMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(MeterCabinetsPutRequestBodyDescriptionMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(MeterCabinetsPutRequestBodyDescriptionMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.MeterCabinets.Item.MeterCabinetsPutRequestBody_descriptionMember1>(null, MeterCabinetsPutRequestBodyDescriptionMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.MeterCabinets.Item.MeterCabinetsPutRequestBody_terrainIdMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class MeterCabinetsPutRequestBody_terrainId : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.MeterCabinets.Item.MeterCabinetsPutRequestBody_terrainIdMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.MeterCabinets.Item.MeterCabinetsPutRequestBody_terrainIdMember1? MeterCabinetsPutRequestBodyTerrainIdMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.MeterCabinets.Item.MeterCabinetsPutRequestBody_terrainIdMember1 MeterCabinetsPutRequestBodyTerrainIdMember1 { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.MeterCabinets.Item.MeterCabinetsPutRequestBody.MeterCabinetsPutRequestBody_terrainId"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.MeterCabinets.Item.MeterCabinetsPutRequestBody.MeterCabinetsPutRequestBody_terrainId CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.MeterCabinets.Item.MeterCabinetsPutRequestBody.MeterCabinetsPutRequestBody_terrainId();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                else {
-                    result.MeterCabinetsPutRequestBodyTerrainIdMember1 = new global::Tillor.Generated.Orgs.Item.MeterCabinets.Item.MeterCabinetsPutRequestBody_terrainIdMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(MeterCabinetsPutRequestBodyTerrainIdMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(MeterCabinetsPutRequestBodyTerrainIdMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.MeterCabinets.Item.MeterCabinetsPutRequestBody_terrainIdMember1>(null, MeterCabinetsPutRequestBodyTerrainIdMember1);
-                }
-            }
         }
     }
 }

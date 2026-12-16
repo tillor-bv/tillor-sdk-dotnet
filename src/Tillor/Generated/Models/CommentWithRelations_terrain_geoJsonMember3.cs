@@ -14,13 +14,13 @@ namespace Tillor.Generated.Models
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The features property</summary>
+        /// <summary>The coordinates property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Tillor.Generated.Models.CommentWithRelations_terrain_geoJsonMember3_features>? Features { get; set; }
+        public global::System.Text.Json.JsonElement? Coordinates { get; set; }
 #nullable restore
 #else
-        public List<global::Tillor.Generated.Models.CommentWithRelations_terrain_geoJsonMember3_features> Features { get; set; }
+        public global::System.Text.Json.JsonElement? Coordinates { get; set; }
 #endif
         /// <summary>The type property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -55,7 +55,7 @@ namespace Tillor.Generated.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "features", n => { Features = n.GetCollectionOfObjectValues<global::Tillor.Generated.Models.CommentWithRelations_terrain_geoJsonMember3_features>(global::Tillor.Generated.Models.CommentWithRelations_terrain_geoJsonMember3_features.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "coordinates", n => { Coordinates = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "type", n => { Type = n.GetStringValue(); } },
             };
         }
@@ -66,7 +66,7 @@ namespace Tillor.Generated.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteCollectionOfObjectValues<global::Tillor.Generated.Models.CommentWithRelations_terrain_geoJsonMember3_features>("features", Features);
+            writer.WriteObjectValue<UntypedNode>("coordinates", global::Tillor.TillorJson.ToNode(Coordinates));
             writer.WriteStringValue("type", Type);
             writer.WriteAdditionalData(AdditionalData);
         }

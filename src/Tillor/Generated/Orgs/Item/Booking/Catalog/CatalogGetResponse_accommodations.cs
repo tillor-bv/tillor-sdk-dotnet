@@ -23,13 +23,7 @@ namespace Tillor.Generated.Orgs.Item.Booking.Catalog
         public List<string> Amenities { get; set; }
 #endif
         /// <summary>The basePricePerNight property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_accommodations.CatalogGetResponse_accommodations_basePricePerNight? BasePricePerNight { get; set; }
-#nullable restore
-#else
-        public global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_accommodations.CatalogGetResponse_accommodations_basePricePerNight BasePricePerNight { get; set; }
-#endif
+        public double? BasePricePerNight { get; set; }
         /// <summary>The bookableOnline property</summary>
         public bool? BookableOnline { get; set; }
         /// <summary>The color property</summary>
@@ -59,21 +53,9 @@ namespace Tillor.Generated.Orgs.Item.Booking.Catalog
         /// <summary>The includedPersons property</summary>
         public int? IncludedPersons { get; set; }
         /// <summary>The maxNights property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_accommodations.CatalogGetResponse_accommodations_maxNights? MaxNights { get; set; }
-#nullable restore
-#else
-        public global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_accommodations.CatalogGetResponse_accommodations_maxNights MaxNights { get; set; }
-#endif
+        public int? MaxNights { get; set; }
         /// <summary>The maxPersons property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_accommodations.CatalogGetResponse_accommodations_maxPersons? MaxPersons { get; set; }
-#nullable restore
-#else
-        public global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_accommodations.CatalogGetResponse_accommodations_maxPersons MaxPersons { get; set; }
-#endif
+        public int? MaxPersons { get; set; }
         /// <summary>The minNights property</summary>
         public int? MinNights { get; set; }
         /// <summary>The name property</summary>
@@ -93,10 +75,10 @@ namespace Tillor.Generated.Orgs.Item.Booking.Catalog
         /// <summary>The publicDescription property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_accommodations.CatalogGetResponse_accommodations_publicDescription? PublicDescription { get; set; }
+        public string? PublicDescription { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_accommodations.CatalogGetResponse_accommodations_publicDescription PublicDescription { get; set; }
+        public string PublicDescription { get; set; }
 #endif
         /// <summary>The sortOrder property</summary>
         public int? SortOrder { get; set; }
@@ -130,20 +112,20 @@ namespace Tillor.Generated.Orgs.Item.Booking.Catalog
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "amenities", n => { Amenities = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
-                { "basePricePerNight", n => { BasePricePerNight = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_accommodations.CatalogGetResponse_accommodations_basePricePerNight>(global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_accommodations.CatalogGetResponse_accommodations_basePricePerNight.CreateFromDiscriminatorValue); } },
+                { "basePricePerNight", n => { BasePricePerNight = n.GetDoubleValue(); } },
                 { "bookableOnline", n => { BookableOnline = n.GetBoolValue(); } },
                 { "color", n => { Color = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "imageUrls", n => { ImageUrls = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "includedPersons", n => { IncludedPersons = n.GetIntValue(); } },
-                { "maxNights", n => { MaxNights = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_accommodations.CatalogGetResponse_accommodations_maxNights>(global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_accommodations.CatalogGetResponse_accommodations_maxNights.CreateFromDiscriminatorValue); } },
-                { "maxPersons", n => { MaxPersons = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_accommodations.CatalogGetResponse_accommodations_maxPersons>(global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_accommodations.CatalogGetResponse_accommodations_maxPersons.CreateFromDiscriminatorValue); } },
+                { "maxNights", n => { MaxNights = n.GetIntValue(); } },
+                { "maxPersons", n => { MaxPersons = n.GetIntValue(); } },
                 { "minNights", n => { MinNights = n.GetIntValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "pricePerAdultPerNight", n => { PricePerAdultPerNight = n.GetDoubleValue(); } },
                 { "pricePerAnimalPerNight", n => { PricePerAnimalPerNight = n.GetDoubleValue(); } },
                 { "pricePerChildPerNight", n => { PricePerChildPerNight = n.GetDoubleValue(); } },
-                { "publicDescription", n => { PublicDescription = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_accommodations.CatalogGetResponse_accommodations_publicDescription>(global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_accommodations.CatalogGetResponse_accommodations_publicDescription.CreateFromDiscriminatorValue); } },
+                { "publicDescription", n => { PublicDescription = n.GetStringValue(); } },
                 { "sortOrder", n => { SortOrder = n.GetIntValue(); } },
                 { "taxPercentage", n => { TaxPercentage = n.GetDoubleValue(); } },
                 { "unitCount", n => { UnitCount = n.GetIntValue(); } },
@@ -157,278 +139,24 @@ namespace Tillor.Generated.Orgs.Item.Booking.Catalog
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfPrimitiveValues<string>("amenities", Amenities);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_accommodations.CatalogGetResponse_accommodations_basePricePerNight>("basePricePerNight", BasePricePerNight);
+            writer.WriteDoubleValue("basePricePerNight", BasePricePerNight);
             writer.WriteBoolValue("bookableOnline", BookableOnline);
             writer.WriteStringValue("color", Color);
             writer.WriteStringValue("id", Id);
             writer.WriteCollectionOfPrimitiveValues<string>("imageUrls", ImageUrls);
             writer.WriteIntValue("includedPersons", IncludedPersons);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_accommodations.CatalogGetResponse_accommodations_maxNights>("maxNights", MaxNights);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_accommodations.CatalogGetResponse_accommodations_maxPersons>("maxPersons", MaxPersons);
+            writer.WriteIntValue("maxNights", MaxNights);
+            writer.WriteIntValue("maxPersons", MaxPersons);
             writer.WriteIntValue("minNights", MinNights);
             writer.WriteStringValue("name", Name);
             writer.WriteDoubleValue("pricePerAdultPerNight", PricePerAdultPerNight);
             writer.WriteDoubleValue("pricePerAnimalPerNight", PricePerAnimalPerNight);
             writer.WriteDoubleValue("pricePerChildPerNight", PricePerChildPerNight);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_accommodations.CatalogGetResponse_accommodations_publicDescription>("publicDescription", PublicDescription);
+            writer.WriteStringValue("publicDescription", PublicDescription);
             writer.WriteIntValue("sortOrder", SortOrder);
             writer.WriteDoubleValue("taxPercentage", TaxPercentage);
             writer.WriteIntValue("unitCount", UnitCount);
             writer.WriteAdditionalData(AdditionalData);
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="double"/>, <see cref="global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_accommodations_basePricePerNightMember1"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class CatalogGetResponse_accommodations_basePricePerNight : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_accommodations_basePricePerNightMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_accommodations_basePricePerNightMember1? CatalogGetResponseAccommodationsBasePricePerNightMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_accommodations_basePricePerNightMember1 CatalogGetResponseAccommodationsBasePricePerNightMember1 { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="double"/></summary>
-            public double? Double { get; set; }
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_accommodations.CatalogGetResponse_accommodations_basePricePerNight"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_accommodations.CatalogGetResponse_accommodations_basePricePerNight CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_accommodations.CatalogGetResponse_accommodations_basePricePerNight();
-                if(parseNode.GetDoubleValue() is double doubleValue)
-                {
-                    result.Double = doubleValue;
-                }
-                else {
-                    result.CatalogGetResponseAccommodationsBasePricePerNightMember1 = new global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_accommodations_basePricePerNightMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(CatalogGetResponseAccommodationsBasePricePerNightMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(CatalogGetResponseAccommodationsBasePricePerNightMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(Double != null)
-                {
-                    writer.WriteDoubleValue(null, Double);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_accommodations_basePricePerNightMember1>(null, CatalogGetResponseAccommodationsBasePricePerNightMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_accommodations_maxNightsMember1"/>, <see cref="int"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class CatalogGetResponse_accommodations_maxNights : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_accommodations_maxNightsMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_accommodations_maxNightsMember1? CatalogGetResponseAccommodationsMaxNightsMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_accommodations_maxNightsMember1 CatalogGetResponseAccommodationsMaxNightsMember1 { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="int"/></summary>
-            public int? Integer { get; set; }
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_accommodations.CatalogGetResponse_accommodations_maxNights"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_accommodations.CatalogGetResponse_accommodations_maxNights CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_accommodations.CatalogGetResponse_accommodations_maxNights();
-                if(parseNode.GetIntValue() is int integerValue)
-                {
-                    result.Integer = integerValue;
-                }
-                else {
-                    result.CatalogGetResponseAccommodationsMaxNightsMember1 = new global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_accommodations_maxNightsMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(CatalogGetResponseAccommodationsMaxNightsMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(CatalogGetResponseAccommodationsMaxNightsMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(Integer != null)
-                {
-                    writer.WriteIntValue(null, Integer);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_accommodations_maxNightsMember1>(null, CatalogGetResponseAccommodationsMaxNightsMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_accommodations_maxPersonsMember1"/>, <see cref="int"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class CatalogGetResponse_accommodations_maxPersons : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_accommodations_maxPersonsMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_accommodations_maxPersonsMember1? CatalogGetResponseAccommodationsMaxPersonsMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_accommodations_maxPersonsMember1 CatalogGetResponseAccommodationsMaxPersonsMember1 { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="int"/></summary>
-            public int? Integer { get; set; }
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_accommodations.CatalogGetResponse_accommodations_maxPersons"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_accommodations.CatalogGetResponse_accommodations_maxPersons CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_accommodations.CatalogGetResponse_accommodations_maxPersons();
-                if(parseNode.GetIntValue() is int integerValue)
-                {
-                    result.Integer = integerValue;
-                }
-                else {
-                    result.CatalogGetResponseAccommodationsMaxPersonsMember1 = new global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_accommodations_maxPersonsMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(CatalogGetResponseAccommodationsMaxPersonsMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(CatalogGetResponseAccommodationsMaxPersonsMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(Integer != null)
-                {
-                    writer.WriteIntValue(null, Integer);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_accommodations_maxPersonsMember1>(null, CatalogGetResponseAccommodationsMaxPersonsMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_accommodations_publicDescriptionMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class CatalogGetResponse_accommodations_publicDescription : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_accommodations_publicDescriptionMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_accommodations_publicDescriptionMember1? CatalogGetResponseAccommodationsPublicDescriptionMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_accommodations_publicDescriptionMember1 CatalogGetResponseAccommodationsPublicDescriptionMember1 { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_accommodations.CatalogGetResponse_accommodations_publicDescription"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_accommodations.CatalogGetResponse_accommodations_publicDescription CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_accommodations.CatalogGetResponse_accommodations_publicDescription();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                else {
-                    result.CatalogGetResponseAccommodationsPublicDescriptionMember1 = new global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_accommodations_publicDescriptionMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(CatalogGetResponseAccommodationsPublicDescriptionMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(CatalogGetResponseAccommodationsPublicDescriptionMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Booking.Catalog.CatalogGetResponse_accommodations_publicDescriptionMember1>(null, CatalogGetResponseAccommodationsPublicDescriptionMember1);
-                }
-            }
         }
     }
 }

@@ -25,18 +25,18 @@ namespace Tillor.Generated.Orgs.Item.Controllers.Item
         /// <summary>The internetConnectionWifiPassword property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody_settings.ControllersPutRequestBody_settings_internetConnectionWifiPassword? InternetConnectionWifiPassword { get; set; }
+        public string? InternetConnectionWifiPassword { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody_settings.ControllersPutRequestBody_settings_internetConnectionWifiPassword InternetConnectionWifiPassword { get; set; }
+        public string InternetConnectionWifiPassword { get; set; }
 #endif
         /// <summary>The internetConnectionWifiSsid property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody_settings.ControllersPutRequestBody_settings_internetConnectionWifiSsid? InternetConnectionWifiSsid { get; set; }
+        public string? InternetConnectionWifiSsid { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody_settings.ControllersPutRequestBody_settings_internetConnectionWifiSsid InternetConnectionWifiSsid { get; set; }
+        public string InternetConnectionWifiSsid { get; set; }
 #endif
         /// <summary>The ioReadOnly property</summary>
         public bool? IoReadOnly { get; set; }
@@ -51,29 +51,17 @@ namespace Tillor.Generated.Orgs.Item.Controllers.Item
         /// <summary>The targetVersion property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody_settings.ControllersPutRequestBody_settings_targetVersion? TargetVersion { get; set; }
+        public string? TargetVersion { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody_settings.ControllersPutRequestBody_settings_targetVersion TargetVersion { get; set; }
+        public string TargetVersion { get; set; }
 #endif
         /// <summary>The updateFrequency property</summary>
         public global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody_settings_updateFrequency? UpdateFrequency { get; set; }
         /// <summary>The updatePeriodFrom property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody_settings.ControllersPutRequestBody_settings_updatePeriodFrom? UpdatePeriodFrom { get; set; }
-#nullable restore
-#else
-        public global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody_settings.ControllersPutRequestBody_settings_updatePeriodFrom UpdatePeriodFrom { get; set; }
-#endif
+        public DateTimeOffset? UpdatePeriodFrom { get; set; }
         /// <summary>The updatePeriodTo property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody_settings.ControllersPutRequestBody_settings_updatePeriodTo? UpdatePeriodTo { get; set; }
-#nullable restore
-#else
-        public global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody_settings.ControllersPutRequestBody_settings_updatePeriodTo UpdatePeriodTo { get; set; }
-#endif
+        public DateTimeOffset? UpdatePeriodTo { get; set; }
         /// <summary>The wifiNetworks property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -111,17 +99,17 @@ namespace Tillor.Generated.Orgs.Item.Controllers.Item
                 { "aclEnabled", n => { AclEnabled = n.GetBoolValue(); } },
                 { "aclPriority", n => { AclPriority = n.GetEnumValue<global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody_settings_aclPriority>(); } },
                 { "internetConnectionPreference", n => { InternetConnectionPreference = n.GetEnumValue<global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody_settings_internetConnectionPreference>(); } },
-                { "internetConnectionWifiPassword", n => { InternetConnectionWifiPassword = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody_settings.ControllersPutRequestBody_settings_internetConnectionWifiPassword>(global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody_settings.ControllersPutRequestBody_settings_internetConnectionWifiPassword.CreateFromDiscriminatorValue); } },
-                { "internetConnectionWifiSsid", n => { InternetConnectionWifiSsid = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody_settings.ControllersPutRequestBody_settings_internetConnectionWifiSsid>(global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody_settings.ControllersPutRequestBody_settings_internetConnectionWifiSsid.CreateFromDiscriminatorValue); } },
+                { "internetConnectionWifiPassword", n => { InternetConnectionWifiPassword = n.GetStringValue(); } },
+                { "internetConnectionWifiSsid", n => { InternetConnectionWifiSsid = n.GetStringValue(); } },
                 { "ioReadOnly", n => { IoReadOnly = n.GetBoolValue(); } },
                 { "relayPort", n => { RelayPort = n.GetIntValue(); } },
                 { "relayType", n => { RelayType = n.GetEnumValue<global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody_settings_relayType>(); } },
                 { "skipOtaUpdates", n => { SkipOtaUpdates = n.GetBoolValue(); } },
                 { "startRelayMs", n => { StartRelayMs = n.GetIntValue(); } },
-                { "targetVersion", n => { TargetVersion = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody_settings.ControllersPutRequestBody_settings_targetVersion>(global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody_settings.ControllersPutRequestBody_settings_targetVersion.CreateFromDiscriminatorValue); } },
+                { "targetVersion", n => { TargetVersion = n.GetStringValue(); } },
                 { "updateFrequency", n => { UpdateFrequency = n.GetEnumValue<global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody_settings_updateFrequency>(); } },
-                { "updatePeriodFrom", n => { UpdatePeriodFrom = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody_settings.ControllersPutRequestBody_settings_updatePeriodFrom>(global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody_settings.ControllersPutRequestBody_settings_updatePeriodFrom.CreateFromDiscriminatorValue); } },
-                { "updatePeriodTo", n => { UpdatePeriodTo = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody_settings.ControllersPutRequestBody_settings_updatePeriodTo>(global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody_settings.ControllersPutRequestBody_settings_updatePeriodTo.CreateFromDiscriminatorValue); } },
+                { "updatePeriodFrom", n => { UpdatePeriodFrom = n.GetDateTimeOffsetValue(); } },
+                { "updatePeriodTo", n => { UpdatePeriodTo = n.GetDateTimeOffsetValue(); } },
                 { "wifiNetworks", n => { WifiNetworks = n.GetCollectionOfObjectValues<global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody_settings_wifiNetworks>(global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody_settings_wifiNetworks.CreateFromDiscriminatorValue)?.AsList(); } },
             };
         }
@@ -136,347 +124,19 @@ namespace Tillor.Generated.Orgs.Item.Controllers.Item
             writer.WriteBoolValue("aclEnabled", AclEnabled);
             writer.WriteEnumValue<global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody_settings_aclPriority>("aclPriority", AclPriority);
             writer.WriteEnumValue<global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody_settings_internetConnectionPreference>("internetConnectionPreference", InternetConnectionPreference);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody_settings.ControllersPutRequestBody_settings_internetConnectionWifiPassword>("internetConnectionWifiPassword", InternetConnectionWifiPassword);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody_settings.ControllersPutRequestBody_settings_internetConnectionWifiSsid>("internetConnectionWifiSsid", InternetConnectionWifiSsid);
+            writer.WriteStringValue("internetConnectionWifiPassword", InternetConnectionWifiPassword);
+            writer.WriteStringValue("internetConnectionWifiSsid", InternetConnectionWifiSsid);
             writer.WriteBoolValue("ioReadOnly", IoReadOnly);
             writer.WriteIntValue("relayPort", RelayPort);
             writer.WriteEnumValue<global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody_settings_relayType>("relayType", RelayType);
             writer.WriteBoolValue("skipOtaUpdates", SkipOtaUpdates);
             writer.WriteIntValue("startRelayMs", StartRelayMs);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody_settings.ControllersPutRequestBody_settings_targetVersion>("targetVersion", TargetVersion);
+            writer.WriteStringValue("targetVersion", TargetVersion);
             writer.WriteEnumValue<global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody_settings_updateFrequency>("updateFrequency", UpdateFrequency);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody_settings.ControllersPutRequestBody_settings_updatePeriodFrom>("updatePeriodFrom", UpdatePeriodFrom);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody_settings.ControllersPutRequestBody_settings_updatePeriodTo>("updatePeriodTo", UpdatePeriodTo);
+            writer.WriteDateTimeOffsetValue("updatePeriodFrom", UpdatePeriodFrom);
+            writer.WriteDateTimeOffsetValue("updatePeriodTo", UpdatePeriodTo);
             writer.WriteCollectionOfObjectValues<global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody_settings_wifiNetworks>("wifiNetworks", WifiNetworks);
             writer.WriteAdditionalData(AdditionalData);
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody_settings_internetConnectionWifiPasswordMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class ControllersPutRequestBody_settings_internetConnectionWifiPassword : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody_settings_internetConnectionWifiPasswordMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody_settings_internetConnectionWifiPasswordMember1? ControllersPutRequestBodySettingsInternetConnectionWifiPasswordMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody_settings_internetConnectionWifiPasswordMember1 ControllersPutRequestBodySettingsInternetConnectionWifiPasswordMember1 { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody_settings.ControllersPutRequestBody_settings_internetConnectionWifiPassword"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody_settings.ControllersPutRequestBody_settings_internetConnectionWifiPassword CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody_settings.ControllersPutRequestBody_settings_internetConnectionWifiPassword();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                else {
-                    result.ControllersPutRequestBodySettingsInternetConnectionWifiPasswordMember1 = new global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody_settings_internetConnectionWifiPasswordMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(ControllersPutRequestBodySettingsInternetConnectionWifiPasswordMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(ControllersPutRequestBodySettingsInternetConnectionWifiPasswordMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody_settings_internetConnectionWifiPasswordMember1>(null, ControllersPutRequestBodySettingsInternetConnectionWifiPasswordMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody_settings_internetConnectionWifiSsidMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class ControllersPutRequestBody_settings_internetConnectionWifiSsid : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody_settings_internetConnectionWifiSsidMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody_settings_internetConnectionWifiSsidMember1? ControllersPutRequestBodySettingsInternetConnectionWifiSsidMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody_settings_internetConnectionWifiSsidMember1 ControllersPutRequestBodySettingsInternetConnectionWifiSsidMember1 { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody_settings.ControllersPutRequestBody_settings_internetConnectionWifiSsid"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody_settings.ControllersPutRequestBody_settings_internetConnectionWifiSsid CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody_settings.ControllersPutRequestBody_settings_internetConnectionWifiSsid();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                else {
-                    result.ControllersPutRequestBodySettingsInternetConnectionWifiSsidMember1 = new global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody_settings_internetConnectionWifiSsidMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(ControllersPutRequestBodySettingsInternetConnectionWifiSsidMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(ControllersPutRequestBodySettingsInternetConnectionWifiSsidMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody_settings_internetConnectionWifiSsidMember1>(null, ControllersPutRequestBodySettingsInternetConnectionWifiSsidMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody_settings_targetVersionMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class ControllersPutRequestBody_settings_targetVersion : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody_settings_targetVersionMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody_settings_targetVersionMember1? ControllersPutRequestBodySettingsTargetVersionMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody_settings_targetVersionMember1 ControllersPutRequestBodySettingsTargetVersionMember1 { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody_settings.ControllersPutRequestBody_settings_targetVersion"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody_settings.ControllersPutRequestBody_settings_targetVersion CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody_settings.ControllersPutRequestBody_settings_targetVersion();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                else {
-                    result.ControllersPutRequestBodySettingsTargetVersionMember1 = new global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody_settings_targetVersionMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(ControllersPutRequestBodySettingsTargetVersionMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(ControllersPutRequestBodySettingsTargetVersionMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody_settings_targetVersionMember1>(null, ControllersPutRequestBodySettingsTargetVersionMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="DateTimeOffset"/>, <see cref="global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody_settings_updatePeriodFromMember1"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class ControllersPutRequestBody_settings_updatePeriodFrom : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody_settings_updatePeriodFromMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody_settings_updatePeriodFromMember1? ControllersPutRequestBodySettingsUpdatePeriodFromMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody_settings_updatePeriodFromMember1 ControllersPutRequestBodySettingsUpdatePeriodFromMember1 { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="DateTimeOffset"/></summary>
-            public DateTimeOffset? DateTimeOffset { get; set; }
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody_settings.ControllersPutRequestBody_settings_updatePeriodFrom"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody_settings.ControllersPutRequestBody_settings_updatePeriodFrom CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody_settings.ControllersPutRequestBody_settings_updatePeriodFrom();
-                if(parseNode.GetDateTimeOffsetValue() is DateTimeOffset dateTimeOffsetValue)
-                {
-                    result.DateTimeOffset = dateTimeOffsetValue;
-                }
-                else {
-                    result.ControllersPutRequestBodySettingsUpdatePeriodFromMember1 = new global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody_settings_updatePeriodFromMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(ControllersPutRequestBodySettingsUpdatePeriodFromMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(ControllersPutRequestBodySettingsUpdatePeriodFromMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(DateTimeOffset != null)
-                {
-                    writer.WriteDateTimeOffsetValue(null, DateTimeOffset);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody_settings_updatePeriodFromMember1>(null, ControllersPutRequestBodySettingsUpdatePeriodFromMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="DateTimeOffset"/>, <see cref="global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody_settings_updatePeriodToMember1"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class ControllersPutRequestBody_settings_updatePeriodTo : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody_settings_updatePeriodToMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody_settings_updatePeriodToMember1? ControllersPutRequestBodySettingsUpdatePeriodToMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody_settings_updatePeriodToMember1 ControllersPutRequestBodySettingsUpdatePeriodToMember1 { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="DateTimeOffset"/></summary>
-            public DateTimeOffset? DateTimeOffset { get; set; }
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody_settings.ControllersPutRequestBody_settings_updatePeriodTo"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody_settings.ControllersPutRequestBody_settings_updatePeriodTo CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody_settings.ControllersPutRequestBody_settings_updatePeriodTo();
-                if(parseNode.GetDateTimeOffsetValue() is DateTimeOffset dateTimeOffsetValue)
-                {
-                    result.DateTimeOffset = dateTimeOffsetValue;
-                }
-                else {
-                    result.ControllersPutRequestBodySettingsUpdatePeriodToMember1 = new global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody_settings_updatePeriodToMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(ControllersPutRequestBodySettingsUpdatePeriodToMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(ControllersPutRequestBodySettingsUpdatePeriodToMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(DateTimeOffset != null)
-                {
-                    writer.WriteDateTimeOffsetValue(null, DateTimeOffset);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody_settings_updatePeriodToMember1>(null, ControllersPutRequestBodySettingsUpdatePeriodToMember1);
-                }
-            }
         }
     }
 }

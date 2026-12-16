@@ -15,19 +15,13 @@ namespace Tillor.Generated.Orgs.Item.OrganizationSettings
         /// <summary>The accessPointLocation property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody.OrganizationSettingsPatchRequestBody_accessPointLocation? AccessPointLocation { get; set; }
+        public global::System.Text.Json.JsonElement? AccessPointLocation { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody.OrganizationSettingsPatchRequestBody_accessPointLocation AccessPointLocation { get; set; }
+        public global::System.Text.Json.JsonElement? AccessPointLocation { get; set; }
 #endif
         /// <summary>The autoGenerateUtilityInvoicesMinimumAmount property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody.OrganizationSettingsPatchRequestBody_autoGenerateUtilityInvoicesMinimumAmount? AutoGenerateUtilityInvoicesMinimumAmount { get; set; }
-#nullable restore
-#else
-        public global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody.OrganizationSettingsPatchRequestBody_autoGenerateUtilityInvoicesMinimumAmount AutoGenerateUtilityInvoicesMinimumAmount { get; set; }
-#endif
+        public double? AutoGenerateUtilityInvoicesMinimumAmount { get; set; }
         /// <summary>The autoPrintIdentityDocumentScanOnLink property</summary>
         public bool? AutoPrintIdentityDocumentScanOnLink { get; set; }
         /// <summary>The autoPrintInvoiceOnPaid property</summary>
@@ -97,10 +91,10 @@ namespace Tillor.Generated.Orgs.Item.OrganizationSettings
         /// <summary>The nfcTopUpProductId property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody.OrganizationSettingsPatchRequestBody_nfcTopUpProductId? NfcTopUpProductId { get; set; }
+        public string? NfcTopUpProductId { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody.OrganizationSettingsPatchRequestBody_nfcTopUpProductId NfcTopUpProductId { get; set; }
+        public string NfcTopUpProductId { get; set; }
 #endif
         /// <summary>The occupationRentPeriods property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -147,13 +141,7 @@ namespace Tillor.Generated.Orgs.Item.OrganizationSettings
         public global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody.OrganizationSettingsPatchRequestBody_printerIp PrinterIp { get; set; }
 #endif
         /// <summary>The printingPausedUntil property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody.OrganizationSettingsPatchRequestBody_printingPausedUntil? PrintingPausedUntil { get; set; }
-#nullable restore
-#else
-        public global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody.OrganizationSettingsPatchRequestBody_printingPausedUntil PrintingPausedUntil { get; set; }
-#endif
+        public DateTimeOffset? PrintingPausedUntil { get; set; }
         /// <summary>The secondaryColor property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -226,8 +214,8 @@ namespace Tillor.Generated.Orgs.Item.OrganizationSettings
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "accessPointLocation", n => { AccessPointLocation = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody.OrganizationSettingsPatchRequestBody_accessPointLocation>(global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody.OrganizationSettingsPatchRequestBody_accessPointLocation.CreateFromDiscriminatorValue); } },
-                { "autoGenerateUtilityInvoicesMinimumAmount", n => { AutoGenerateUtilityInvoicesMinimumAmount = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody.OrganizationSettingsPatchRequestBody_autoGenerateUtilityInvoicesMinimumAmount>(global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody.OrganizationSettingsPatchRequestBody_autoGenerateUtilityInvoicesMinimumAmount.CreateFromDiscriminatorValue); } },
+                { "accessPointLocation", n => { AccessPointLocation = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
+                { "autoGenerateUtilityInvoicesMinimumAmount", n => { AutoGenerateUtilityInvoicesMinimumAmount = n.GetDoubleValue(); } },
                 { "autoPrintIdentityDocumentScanOnLink", n => { AutoPrintIdentityDocumentScanOnLink = n.GetBoolValue(); } },
                 { "autoPrintInvoiceOnPaid", n => { AutoPrintInvoiceOnPaid = n.GetBoolValue(); } },
                 { "cashPaymentMaxAmount", n => { CashPaymentMaxAmount = n.GetIntValue(); } },
@@ -246,7 +234,7 @@ namespace Tillor.Generated.Orgs.Item.OrganizationSettings
                 { "lprExitGraceEnabled", n => { LprExitGraceEnabled = n.GetBoolValue(); } },
                 { "mapBearing", n => { MapBearing = n.GetDoubleValue(); } },
                 { "mapCenter", n => { MapCenter = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
-                { "nfcTopUpProductId", n => { NfcTopUpProductId = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody.OrganizationSettingsPatchRequestBody_nfcTopUpProductId>(global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody.OrganizationSettingsPatchRequestBody_nfcTopUpProductId.CreateFromDiscriminatorValue); } },
+                { "nfcTopUpProductId", n => { NfcTopUpProductId = n.GetStringValue(); } },
                 { "occupationRentPeriods", n => { OccupationRentPeriods = n.GetCollectionOfObjectValues<global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody_occupationRentPeriods>(global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody_occupationRentPeriods.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "openingHoursSchedule", n => { OpeningHoursSchedule = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody_openingHoursSchedule>(global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody_openingHoursSchedule.CreateFromDiscriminatorValue); } },
                 { "pdfPrintingEnabled", n => { PdfPrintingEnabled = n.GetBoolValue(); } },
@@ -254,7 +242,7 @@ namespace Tillor.Generated.Orgs.Item.OrganizationSettings
                 { "primaryColor", n => { PrimaryColor = n.GetStringValue(); } },
                 { "printCutoffSchedule", n => { PrintCutoffSchedule = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody_printCutoffSchedule>(global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody_printCutoffSchedule.CreateFromDiscriminatorValue); } },
                 { "printerIp", n => { PrinterIp = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody.OrganizationSettingsPatchRequestBody_printerIp>(global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody.OrganizationSettingsPatchRequestBody_printerIp.CreateFromDiscriminatorValue); } },
-                { "printingPausedUntil", n => { PrintingPausedUntil = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody.OrganizationSettingsPatchRequestBody_printingPausedUntil>(global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody.OrganizationSettingsPatchRequestBody_printingPausedUntil.CreateFromDiscriminatorValue); } },
+                { "printingPausedUntil", n => { PrintingPausedUntil = n.GetDateTimeOffsetValue(); } },
                 { "secondaryColor", n => { SecondaryColor = n.GetStringValue(); } },
                 { "showOthersPaymentMethod", n => { ShowOthersPaymentMethod = n.GetBoolValue(); } },
                 { "terrainTariffFormula", n => { TerrainTariffFormula = n.GetStringValue(); } },
@@ -273,8 +261,8 @@ namespace Tillor.Generated.Orgs.Item.OrganizationSettings
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody.OrganizationSettingsPatchRequestBody_accessPointLocation>("accessPointLocation", AccessPointLocation);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody.OrganizationSettingsPatchRequestBody_autoGenerateUtilityInvoicesMinimumAmount>("autoGenerateUtilityInvoicesMinimumAmount", AutoGenerateUtilityInvoicesMinimumAmount);
+            writer.WriteObjectValue<UntypedNode>("accessPointLocation", global::Tillor.TillorJson.ToNode(AccessPointLocation));
+            writer.WriteDoubleValue("autoGenerateUtilityInvoicesMinimumAmount", AutoGenerateUtilityInvoicesMinimumAmount);
             writer.WriteBoolValue("autoPrintIdentityDocumentScanOnLink", AutoPrintIdentityDocumentScanOnLink);
             writer.WriteBoolValue("autoPrintInvoiceOnPaid", AutoPrintInvoiceOnPaid);
             writer.WriteIntValue("cashPaymentMaxAmount", CashPaymentMaxAmount);
@@ -293,7 +281,7 @@ namespace Tillor.Generated.Orgs.Item.OrganizationSettings
             writer.WriteBoolValue("lprExitGraceEnabled", LprExitGraceEnabled);
             writer.WriteDoubleValue("mapBearing", MapBearing);
             writer.WriteObjectValue<UntypedNode>("mapCenter", global::Tillor.TillorJson.ToNode(MapCenter));
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody.OrganizationSettingsPatchRequestBody_nfcTopUpProductId>("nfcTopUpProductId", NfcTopUpProductId);
+            writer.WriteStringValue("nfcTopUpProductId", NfcTopUpProductId);
             writer.WriteCollectionOfObjectValues<global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody_occupationRentPeriods>("occupationRentPeriods", OccupationRentPeriods);
             writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody_openingHoursSchedule>("openingHoursSchedule", OpeningHoursSchedule);
             writer.WriteBoolValue("pdfPrintingEnabled", PdfPrintingEnabled);
@@ -301,7 +289,7 @@ namespace Tillor.Generated.Orgs.Item.OrganizationSettings
             writer.WriteStringValue("primaryColor", PrimaryColor);
             writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody_printCutoffSchedule>("printCutoffSchedule", PrintCutoffSchedule);
             writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody.OrganizationSettingsPatchRequestBody_printerIp>("printerIp", PrinterIp);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody.OrganizationSettingsPatchRequestBody_printingPausedUntil>("printingPausedUntil", PrintingPausedUntil);
+            writer.WriteDateTimeOffsetValue("printingPausedUntil", PrintingPausedUntil);
             writer.WriteStringValue("secondaryColor", SecondaryColor);
             writer.WriteBoolValue("showOthersPaymentMethod", ShowOthersPaymentMethod);
             writer.WriteStringValue("terrainTariffFormula", TerrainTariffFormula);
@@ -313,138 +301,11 @@ namespace Tillor.Generated.Orgs.Item.OrganizationSettings
             writer.WriteDoubleValue("walletPassBackgroundFocusY", WalletPassBackgroundFocusY);
         }
         /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody_accessPointLocationMember1"/>, <see cref="global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody_accessPointLocationMember2"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class OrganizationSettingsPatchRequestBody_accessPointLocation : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody_accessPointLocationMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody_accessPointLocationMember1? OrganizationSettingsPatchRequestBodyAccessPointLocationMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody_accessPointLocationMember1 OrganizationSettingsPatchRequestBodyAccessPointLocationMember1 { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody_accessPointLocationMember2"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody_accessPointLocationMember2? OrganizationSettingsPatchRequestBodyAccessPointLocationMember2 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody_accessPointLocationMember2 OrganizationSettingsPatchRequestBodyAccessPointLocationMember2 { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody.OrganizationSettingsPatchRequestBody_accessPointLocation"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody.OrganizationSettingsPatchRequestBody_accessPointLocation CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody.OrganizationSettingsPatchRequestBody_accessPointLocation();
-                result.OrganizationSettingsPatchRequestBodyAccessPointLocationMember1 = new global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody_accessPointLocationMember1();
-                result.OrganizationSettingsPatchRequestBodyAccessPointLocationMember2 = new global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody_accessPointLocationMember2();
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(OrganizationSettingsPatchRequestBodyAccessPointLocationMember1 != null || OrganizationSettingsPatchRequestBodyAccessPointLocationMember2 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(OrganizationSettingsPatchRequestBodyAccessPointLocationMember1, OrganizationSettingsPatchRequestBodyAccessPointLocationMember2);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody_accessPointLocationMember1>(null, OrganizationSettingsPatchRequestBodyAccessPointLocationMember1, OrganizationSettingsPatchRequestBodyAccessPointLocationMember2);
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="double"/>, <see cref="global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody_autoGenerateUtilityInvoicesMinimumAmountMember1"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class OrganizationSettingsPatchRequestBody_autoGenerateUtilityInvoicesMinimumAmount : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="double"/></summary>
-            public double? Double { get; set; }
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody_autoGenerateUtilityInvoicesMinimumAmountMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody_autoGenerateUtilityInvoicesMinimumAmountMember1? OrganizationSettingsPatchRequestBodyAutoGenerateUtilityInvoicesMinimumAmountMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody_autoGenerateUtilityInvoicesMinimumAmountMember1 OrganizationSettingsPatchRequestBodyAutoGenerateUtilityInvoicesMinimumAmountMember1 { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody.OrganizationSettingsPatchRequestBody_autoGenerateUtilityInvoicesMinimumAmount"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody.OrganizationSettingsPatchRequestBody_autoGenerateUtilityInvoicesMinimumAmount CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody.OrganizationSettingsPatchRequestBody_autoGenerateUtilityInvoicesMinimumAmount();
-                if(parseNode.GetDoubleValue() is double doubleValue)
-                {
-                    result.Double = doubleValue;
-                }
-                else {
-                    result.OrganizationSettingsPatchRequestBodyAutoGenerateUtilityInvoicesMinimumAmountMember1 = new global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody_autoGenerateUtilityInvoicesMinimumAmountMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(OrganizationSettingsPatchRequestBodyAutoGenerateUtilityInvoicesMinimumAmountMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(OrganizationSettingsPatchRequestBodyAutoGenerateUtilityInvoicesMinimumAmountMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(Double != null)
-                {
-                    writer.WriteDoubleValue(null, Double);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody_autoGenerateUtilityInvoicesMinimumAmountMember1>(null, OrganizationSettingsPatchRequestBodyAutoGenerateUtilityInvoicesMinimumAmountMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody_emailFromMember1"/>, <see cref="string"/>
+        /// Composed type wrapper for classes <see cref="string"/>
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class OrganizationSettingsPatchRequestBody_emailFrom : IComposedTypeWrapper, IParsable
         {
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody_emailFromMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody_emailFromMember1? OrganizationSettingsPatchRequestBodyEmailFromMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody_emailFromMember1 OrganizationSettingsPatchRequestBodyEmailFromMember1 { get; set; }
-#endif
             /// <summary>Composed type representation for type <see cref="string"/></summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -466,9 +327,6 @@ namespace Tillor.Generated.Orgs.Item.OrganizationSettings
                 {
                     result.String = stringValue;
                 }
-                else {
-                    result.OrganizationSettingsPatchRequestBodyEmailFromMember1 = new global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody_emailFromMember1();
-                }
                 return result;
             }
             /// <summary>
@@ -477,10 +335,6 @@ namespace Tillor.Generated.Orgs.Item.OrganizationSettings
             /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
             public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
             {
-                if(OrganizationSettingsPatchRequestBodyEmailFromMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(OrganizationSettingsPatchRequestBodyEmailFromMember1);
-                }
                 return new Dictionary<string, Action<IParseNode>>();
             }
             /// <summary>
@@ -494,93 +348,14 @@ namespace Tillor.Generated.Orgs.Item.OrganizationSettings
                 {
                     writer.WriteStringValue(null, String);
                 }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody_emailFromMember1>(null, OrganizationSettingsPatchRequestBodyEmailFromMember1);
-                }
             }
         }
         /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody_nfcTopUpProductIdMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class OrganizationSettingsPatchRequestBody_nfcTopUpProductId : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody_nfcTopUpProductIdMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody_nfcTopUpProductIdMember1? OrganizationSettingsPatchRequestBodyNfcTopUpProductIdMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody_nfcTopUpProductIdMember1 OrganizationSettingsPatchRequestBodyNfcTopUpProductIdMember1 { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody.OrganizationSettingsPatchRequestBody_nfcTopUpProductId"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody.OrganizationSettingsPatchRequestBody_nfcTopUpProductId CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody.OrganizationSettingsPatchRequestBody_nfcTopUpProductId();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                else {
-                    result.OrganizationSettingsPatchRequestBodyNfcTopUpProductIdMember1 = new global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody_nfcTopUpProductIdMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(OrganizationSettingsPatchRequestBodyNfcTopUpProductIdMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(OrganizationSettingsPatchRequestBodyNfcTopUpProductIdMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody_nfcTopUpProductIdMember1>(null, OrganizationSettingsPatchRequestBodyNfcTopUpProductIdMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody_printerIpMember1"/>, <see cref="string"/>
+        /// Composed type wrapper for classes <see cref="string"/>
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class OrganizationSettingsPatchRequestBody_printerIp : IComposedTypeWrapper, IParsable
         {
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody_printerIpMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody_printerIpMember1? OrganizationSettingsPatchRequestBodyPrinterIpMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody_printerIpMember1 OrganizationSettingsPatchRequestBodyPrinterIpMember1 { get; set; }
-#endif
             /// <summary>Composed type representation for type <see cref="string"/></summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -602,9 +377,6 @@ namespace Tillor.Generated.Orgs.Item.OrganizationSettings
                 {
                     result.String = stringValue;
                 }
-                else {
-                    result.OrganizationSettingsPatchRequestBodyPrinterIpMember1 = new global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody_printerIpMember1();
-                }
                 return result;
             }
             /// <summary>
@@ -613,10 +385,6 @@ namespace Tillor.Generated.Orgs.Item.OrganizationSettings
             /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
             public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
             {
-                if(OrganizationSettingsPatchRequestBodyPrinterIpMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(OrganizationSettingsPatchRequestBodyPrinterIpMember1);
-                }
                 return new Dictionary<string, Action<IParseNode>>();
             }
             /// <summary>
@@ -630,87 +398,14 @@ namespace Tillor.Generated.Orgs.Item.OrganizationSettings
                 {
                     writer.WriteStringValue(null, String);
                 }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody_printerIpMember1>(null, OrganizationSettingsPatchRequestBodyPrinterIpMember1);
-                }
             }
         }
         /// <summary>
-        /// Composed type wrapper for classes <see cref="DateTimeOffset"/>, <see cref="global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody_printingPausedUntilMember1"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class OrganizationSettingsPatchRequestBody_printingPausedUntil : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="DateTimeOffset"/></summary>
-            public DateTimeOffset? DateTimeOffset { get; set; }
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody_printingPausedUntilMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody_printingPausedUntilMember1? OrganizationSettingsPatchRequestBodyPrintingPausedUntilMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody_printingPausedUntilMember1 OrganizationSettingsPatchRequestBodyPrintingPausedUntilMember1 { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody.OrganizationSettingsPatchRequestBody_printingPausedUntil"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody.OrganizationSettingsPatchRequestBody_printingPausedUntil CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody.OrganizationSettingsPatchRequestBody_printingPausedUntil();
-                if(parseNode.GetDateTimeOffsetValue() is DateTimeOffset dateTimeOffsetValue)
-                {
-                    result.DateTimeOffset = dateTimeOffsetValue;
-                }
-                else {
-                    result.OrganizationSettingsPatchRequestBodyPrintingPausedUntilMember1 = new global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody_printingPausedUntilMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(OrganizationSettingsPatchRequestBodyPrintingPausedUntilMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(OrganizationSettingsPatchRequestBodyPrintingPausedUntilMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(DateTimeOffset != null)
-                {
-                    writer.WriteDateTimeOffsetValue(null, DateTimeOffset);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody_printingPausedUntilMember1>(null, OrganizationSettingsPatchRequestBodyPrintingPausedUntilMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody_thermalPrinterIpMember1"/>, <see cref="string"/>
+        /// Composed type wrapper for classes <see cref="string"/>
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class OrganizationSettingsPatchRequestBody_thermalPrinterIp : IComposedTypeWrapper, IParsable
         {
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody_thermalPrinterIpMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody_thermalPrinterIpMember1? OrganizationSettingsPatchRequestBodyThermalPrinterIpMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody_thermalPrinterIpMember1 OrganizationSettingsPatchRequestBodyThermalPrinterIpMember1 { get; set; }
-#endif
             /// <summary>Composed type representation for type <see cref="string"/></summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -732,9 +427,6 @@ namespace Tillor.Generated.Orgs.Item.OrganizationSettings
                 {
                     result.String = stringValue;
                 }
-                else {
-                    result.OrganizationSettingsPatchRequestBodyThermalPrinterIpMember1 = new global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody_thermalPrinterIpMember1();
-                }
                 return result;
             }
             /// <summary>
@@ -743,10 +435,6 @@ namespace Tillor.Generated.Orgs.Item.OrganizationSettings
             /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
             public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
             {
-                if(OrganizationSettingsPatchRequestBodyThermalPrinterIpMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(OrganizationSettingsPatchRequestBodyThermalPrinterIpMember1);
-                }
                 return new Dictionary<string, Action<IParseNode>>();
             }
             /// <summary>
@@ -759,9 +447,6 @@ namespace Tillor.Generated.Orgs.Item.OrganizationSettings
                 if(String != null)
                 {
                     writer.WriteStringValue(null, String);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody_thermalPrinterIpMember1>(null, OrganizationSettingsPatchRequestBodyThermalPrinterIpMember1);
                 }
             }
         }

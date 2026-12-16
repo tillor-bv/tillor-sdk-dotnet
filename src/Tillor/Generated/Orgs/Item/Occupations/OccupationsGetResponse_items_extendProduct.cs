@@ -60,10 +60,10 @@ namespace Tillor.Generated.Orgs.Item.Occupations
         /// <summary>The metadata property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items_extendProduct.OccupationsGetResponse_items_extendProduct_metadata? Metadata { get; set; }
+        public global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items_extendProduct_metadata? Metadata { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items_extendProduct.OccupationsGetResponse_items_extendProduct_metadata Metadata { get; set; }
+        public global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items_extendProduct_metadata Metadata { get; set; }
 #endif
         /// <summary>The name property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -113,7 +113,7 @@ namespace Tillor.Generated.Orgs.Item.Occupations
                 { "guardCustomerLedgerBalance", n => { GuardCustomerLedgerBalance = n.GetBoolValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "ledger", n => { Ledger = n.GetDoubleValue(); } },
-                { "metadata", n => { Metadata = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items_extendProduct.OccupationsGetResponse_items_extendProduct_metadata>(global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items_extendProduct.OccupationsGetResponse_items_extendProduct_metadata.CreateFromDiscriminatorValue); } },
+                { "metadata", n => { Metadata = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items_extendProduct_metadata>(global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items_extendProduct_metadata.CreateFromDiscriminatorValue); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "taxPercentage", n => { TaxPercentage = n.GetDoubleValue(); } },
                 { "taxRegime", n => { TaxRegime = n.GetEnumValue<global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items_extendProduct_taxRegime>(); } },
@@ -136,69 +136,12 @@ namespace Tillor.Generated.Orgs.Item.Occupations
             writer.WriteBoolValue("guardCustomerLedgerBalance", GuardCustomerLedgerBalance);
             writer.WriteStringValue("id", Id);
             writer.WriteDoubleValue("ledger", Ledger);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items_extendProduct.OccupationsGetResponse_items_extendProduct_metadata>("metadata", Metadata);
+            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items_extendProduct_metadata>("metadata", Metadata);
             writer.WriteStringValue("name", Name);
             writer.WriteDoubleValue("taxPercentage", TaxPercentage);
             writer.WriteEnumValue<global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items_extendProduct_taxRegime>("taxRegime", TaxRegime);
             writer.WriteDateTimeOffsetValue("updatedAt", UpdatedAt);
             writer.WriteAdditionalData(AdditionalData);
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items_extendProduct_metadataMember1"/>, <see cref="global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items_extendProduct_metadataMember2"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class OccupationsGetResponse_items_extendProduct_metadata : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items_extendProduct_metadataMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items_extendProduct_metadataMember1? OccupationsGetResponseItemsExtendProductMetadataMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items_extendProduct_metadataMember1 OccupationsGetResponseItemsExtendProductMetadataMember1 { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items_extendProduct_metadataMember2"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items_extendProduct_metadataMember2? OccupationsGetResponseItemsExtendProductMetadataMember2 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items_extendProduct_metadataMember2 OccupationsGetResponseItemsExtendProductMetadataMember2 { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items_extendProduct.OccupationsGetResponse_items_extendProduct_metadata"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items_extendProduct.OccupationsGetResponse_items_extendProduct_metadata CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items_extendProduct.OccupationsGetResponse_items_extendProduct_metadata();
-                result.OccupationsGetResponseItemsExtendProductMetadataMember1 = new global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items_extendProduct_metadataMember1();
-                result.OccupationsGetResponseItemsExtendProductMetadataMember2 = new global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items_extendProduct_metadataMember2();
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(OccupationsGetResponseItemsExtendProductMetadataMember1 != null || OccupationsGetResponseItemsExtendProductMetadataMember2 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(OccupationsGetResponseItemsExtendProductMetadataMember1, OccupationsGetResponseItemsExtendProductMetadataMember2);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items_extendProduct_metadataMember1>(null, OccupationsGetResponseItemsExtendProductMetadataMember1, OccupationsGetResponseItemsExtendProductMetadataMember2);
-            }
         }
     }
 }

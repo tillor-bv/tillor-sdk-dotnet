@@ -25,52 +25,34 @@ namespace Tillor.Generated.Orgs.Item.Occupations.Item
         /// <summary>The description property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsPatchRequestBody.OccupationsPatchRequestBody_description? Description { get; set; }
+        public string? Description { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsPatchRequestBody.OccupationsPatchRequestBody_description Description { get; set; }
+        public string Description { get; set; }
 #endif
         /// <summary>The extendProductId property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsPatchRequestBody.OccupationsPatchRequestBody_extendProductId? ExtendProductId { get; set; }
+        public string? ExtendProductId { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsPatchRequestBody.OccupationsPatchRequestBody_extendProductId ExtendProductId { get; set; }
+        public string ExtendProductId { get; set; }
 #endif
         /// <summary>The invoicedUntil property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsPatchRequestBody.OccupationsPatchRequestBody_invoicedUntil? InvoicedUntil { get; set; }
-#nullable restore
-#else
-        public global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsPatchRequestBody.OccupationsPatchRequestBody_invoicedUntil InvoicedUntil { get; set; }
-#endif
+        public DateTimeOffset? InvoicedUntil { get; set; }
         /// <summary>The occupationType property</summary>
         public global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsPatchRequestBody_occupationType? OccupationType { get; set; }
         /// <summary>The paidUntil property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsPatchRequestBody.OccupationsPatchRequestBody_paidUntil? PaidUntil { get; set; }
-#nullable restore
-#else
-        public global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsPatchRequestBody.OccupationsPatchRequestBody_paidUntil PaidUntil { get; set; }
-#endif
+        public DateTimeOffset? PaidUntil { get; set; }
         /// <summary>The price property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsPatchRequestBody.OccupationsPatchRequestBody_price? Price { get; set; }
-#nullable restore
-#else
-        public global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsPatchRequestBody.OccupationsPatchRequestBody_price Price { get; set; }
-#endif
+        public double? Price { get; set; }
         /// <summary>The rentPeriod property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsPatchRequestBody.OccupationsPatchRequestBody_rentPeriod? RentPeriod { get; set; }
+        public global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsPatchRequestBody_rentPeriod? RentPeriod { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsPatchRequestBody.OccupationsPatchRequestBody_rentPeriod RentPeriod { get; set; }
+        public global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsPatchRequestBody_rentPeriod RentPeriod { get; set; }
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsPatchRequestBody"/> and sets the default values.
@@ -98,13 +80,13 @@ namespace Tillor.Generated.Orgs.Item.Occupations.Item
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "customFields", n => { CustomFields = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
-                { "description", n => { Description = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsPatchRequestBody.OccupationsPatchRequestBody_description>(global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsPatchRequestBody.OccupationsPatchRequestBody_description.CreateFromDiscriminatorValue); } },
-                { "extendProductId", n => { ExtendProductId = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsPatchRequestBody.OccupationsPatchRequestBody_extendProductId>(global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsPatchRequestBody.OccupationsPatchRequestBody_extendProductId.CreateFromDiscriminatorValue); } },
-                { "invoicedUntil", n => { InvoicedUntil = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsPatchRequestBody.OccupationsPatchRequestBody_invoicedUntil>(global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsPatchRequestBody.OccupationsPatchRequestBody_invoicedUntil.CreateFromDiscriminatorValue); } },
+                { "description", n => { Description = n.GetStringValue(); } },
+                { "extendProductId", n => { ExtendProductId = n.GetStringValue(); } },
+                { "invoicedUntil", n => { InvoicedUntil = n.GetDateTimeOffsetValue(); } },
                 { "occupationType", n => { OccupationType = n.GetEnumValue<global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsPatchRequestBody_occupationType>(); } },
-                { "paidUntil", n => { PaidUntil = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsPatchRequestBody.OccupationsPatchRequestBody_paidUntil>(global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsPatchRequestBody.OccupationsPatchRequestBody_paidUntil.CreateFromDiscriminatorValue); } },
-                { "price", n => { Price = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsPatchRequestBody.OccupationsPatchRequestBody_price>(global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsPatchRequestBody.OccupationsPatchRequestBody_price.CreateFromDiscriminatorValue); } },
-                { "rentPeriod", n => { RentPeriod = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsPatchRequestBody.OccupationsPatchRequestBody_rentPeriod>(global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsPatchRequestBody.OccupationsPatchRequestBody_rentPeriod.CreateFromDiscriminatorValue); } },
+                { "paidUntil", n => { PaidUntil = n.GetDateTimeOffsetValue(); } },
+                { "price", n => { Price = n.GetDoubleValue(); } },
+                { "rentPeriod", n => { RentPeriod = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsPatchRequestBody_rentPeriod>(global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsPatchRequestBody_rentPeriod.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -115,393 +97,14 @@ namespace Tillor.Generated.Orgs.Item.Occupations.Item
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteObjectValue<UntypedNode>("customFields", global::Tillor.TillorJson.ToNode(CustomFields));
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsPatchRequestBody.OccupationsPatchRequestBody_description>("description", Description);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsPatchRequestBody.OccupationsPatchRequestBody_extendProductId>("extendProductId", ExtendProductId);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsPatchRequestBody.OccupationsPatchRequestBody_invoicedUntil>("invoicedUntil", InvoicedUntil);
+            writer.WriteStringValue("description", Description);
+            writer.WriteStringValue("extendProductId", ExtendProductId);
+            writer.WriteDateTimeOffsetValue("invoicedUntil", InvoicedUntil);
             writer.WriteEnumValue<global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsPatchRequestBody_occupationType>("occupationType", OccupationType);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsPatchRequestBody.OccupationsPatchRequestBody_paidUntil>("paidUntil", PaidUntil);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsPatchRequestBody.OccupationsPatchRequestBody_price>("price", Price);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsPatchRequestBody.OccupationsPatchRequestBody_rentPeriod>("rentPeriod", RentPeriod);
+            writer.WriteDateTimeOffsetValue("paidUntil", PaidUntil);
+            writer.WriteDoubleValue("price", Price);
+            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsPatchRequestBody_rentPeriod>("rentPeriod", RentPeriod);
             writer.WriteAdditionalData(AdditionalData);
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsPatchRequestBody_descriptionMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class OccupationsPatchRequestBody_description : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsPatchRequestBody_descriptionMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsPatchRequestBody_descriptionMember1? OccupationsPatchRequestBodyDescriptionMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsPatchRequestBody_descriptionMember1 OccupationsPatchRequestBodyDescriptionMember1 { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsPatchRequestBody.OccupationsPatchRequestBody_description"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsPatchRequestBody.OccupationsPatchRequestBody_description CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsPatchRequestBody.OccupationsPatchRequestBody_description();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                else {
-                    result.OccupationsPatchRequestBodyDescriptionMember1 = new global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsPatchRequestBody_descriptionMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(OccupationsPatchRequestBodyDescriptionMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(OccupationsPatchRequestBodyDescriptionMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsPatchRequestBody_descriptionMember1>(null, OccupationsPatchRequestBodyDescriptionMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsPatchRequestBody_extendProductIdMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class OccupationsPatchRequestBody_extendProductId : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsPatchRequestBody_extendProductIdMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsPatchRequestBody_extendProductIdMember1? OccupationsPatchRequestBodyExtendProductIdMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsPatchRequestBody_extendProductIdMember1 OccupationsPatchRequestBodyExtendProductIdMember1 { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsPatchRequestBody.OccupationsPatchRequestBody_extendProductId"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsPatchRequestBody.OccupationsPatchRequestBody_extendProductId CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsPatchRequestBody.OccupationsPatchRequestBody_extendProductId();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                else {
-                    result.OccupationsPatchRequestBodyExtendProductIdMember1 = new global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsPatchRequestBody_extendProductIdMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(OccupationsPatchRequestBodyExtendProductIdMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(OccupationsPatchRequestBodyExtendProductIdMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsPatchRequestBody_extendProductIdMember1>(null, OccupationsPatchRequestBodyExtendProductIdMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="DateTimeOffset"/>, <see cref="global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsPatchRequestBody_invoicedUntilMember1"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class OccupationsPatchRequestBody_invoicedUntil : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="DateTimeOffset"/></summary>
-            public DateTimeOffset? DateTimeOffset { get; set; }
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsPatchRequestBody_invoicedUntilMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsPatchRequestBody_invoicedUntilMember1? OccupationsPatchRequestBodyInvoicedUntilMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsPatchRequestBody_invoicedUntilMember1 OccupationsPatchRequestBodyInvoicedUntilMember1 { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsPatchRequestBody.OccupationsPatchRequestBody_invoicedUntil"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsPatchRequestBody.OccupationsPatchRequestBody_invoicedUntil CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsPatchRequestBody.OccupationsPatchRequestBody_invoicedUntil();
-                if(parseNode.GetDateTimeOffsetValue() is DateTimeOffset dateTimeOffsetValue)
-                {
-                    result.DateTimeOffset = dateTimeOffsetValue;
-                }
-                else {
-                    result.OccupationsPatchRequestBodyInvoicedUntilMember1 = new global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsPatchRequestBody_invoicedUntilMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(OccupationsPatchRequestBodyInvoicedUntilMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(OccupationsPatchRequestBodyInvoicedUntilMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(DateTimeOffset != null)
-                {
-                    writer.WriteDateTimeOffsetValue(null, DateTimeOffset);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsPatchRequestBody_invoicedUntilMember1>(null, OccupationsPatchRequestBodyInvoicedUntilMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="DateTimeOffset"/>, <see cref="global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsPatchRequestBody_paidUntilMember1"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class OccupationsPatchRequestBody_paidUntil : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="DateTimeOffset"/></summary>
-            public DateTimeOffset? DateTimeOffset { get; set; }
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsPatchRequestBody_paidUntilMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsPatchRequestBody_paidUntilMember1? OccupationsPatchRequestBodyPaidUntilMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsPatchRequestBody_paidUntilMember1 OccupationsPatchRequestBodyPaidUntilMember1 { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsPatchRequestBody.OccupationsPatchRequestBody_paidUntil"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsPatchRequestBody.OccupationsPatchRequestBody_paidUntil CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsPatchRequestBody.OccupationsPatchRequestBody_paidUntil();
-                if(parseNode.GetDateTimeOffsetValue() is DateTimeOffset dateTimeOffsetValue)
-                {
-                    result.DateTimeOffset = dateTimeOffsetValue;
-                }
-                else {
-                    result.OccupationsPatchRequestBodyPaidUntilMember1 = new global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsPatchRequestBody_paidUntilMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(OccupationsPatchRequestBodyPaidUntilMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(OccupationsPatchRequestBodyPaidUntilMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(DateTimeOffset != null)
-                {
-                    writer.WriteDateTimeOffsetValue(null, DateTimeOffset);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsPatchRequestBody_paidUntilMember1>(null, OccupationsPatchRequestBodyPaidUntilMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="double"/>, <see cref="global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsPatchRequestBody_priceMember1"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class OccupationsPatchRequestBody_price : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="double"/></summary>
-            public double? Double { get; set; }
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsPatchRequestBody_priceMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsPatchRequestBody_priceMember1? OccupationsPatchRequestBodyPriceMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsPatchRequestBody_priceMember1 OccupationsPatchRequestBodyPriceMember1 { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsPatchRequestBody.OccupationsPatchRequestBody_price"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsPatchRequestBody.OccupationsPatchRequestBody_price CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsPatchRequestBody.OccupationsPatchRequestBody_price();
-                if(parseNode.GetDoubleValue() is double doubleValue)
-                {
-                    result.Double = doubleValue;
-                }
-                else {
-                    result.OccupationsPatchRequestBodyPriceMember1 = new global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsPatchRequestBody_priceMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(OccupationsPatchRequestBodyPriceMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(OccupationsPatchRequestBodyPriceMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(Double != null)
-                {
-                    writer.WriteDoubleValue(null, Double);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsPatchRequestBody_priceMember1>(null, OccupationsPatchRequestBodyPriceMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsPatchRequestBody_rentPeriodMember1"/>, <see cref="global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsPatchRequestBody_rentPeriodMember2"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class OccupationsPatchRequestBody_rentPeriod : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsPatchRequestBody_rentPeriodMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsPatchRequestBody_rentPeriodMember1? OccupationsPatchRequestBodyRentPeriodMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsPatchRequestBody_rentPeriodMember1 OccupationsPatchRequestBodyRentPeriodMember1 { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsPatchRequestBody_rentPeriodMember2"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsPatchRequestBody_rentPeriodMember2? OccupationsPatchRequestBodyRentPeriodMember2 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsPatchRequestBody_rentPeriodMember2 OccupationsPatchRequestBodyRentPeriodMember2 { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsPatchRequestBody.OccupationsPatchRequestBody_rentPeriod"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsPatchRequestBody.OccupationsPatchRequestBody_rentPeriod CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsPatchRequestBody.OccupationsPatchRequestBody_rentPeriod();
-                result.OccupationsPatchRequestBodyRentPeriodMember1 = new global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsPatchRequestBody_rentPeriodMember1();
-                result.OccupationsPatchRequestBodyRentPeriodMember2 = new global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsPatchRequestBody_rentPeriodMember2();
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(OccupationsPatchRequestBodyRentPeriodMember1 != null || OccupationsPatchRequestBodyRentPeriodMember2 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(OccupationsPatchRequestBodyRentPeriodMember1, OccupationsPatchRequestBodyRentPeriodMember2);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Occupations.Item.OccupationsPatchRequestBody_rentPeriodMember1>(null, OccupationsPatchRequestBodyRentPeriodMember1, OccupationsPatchRequestBodyRentPeriodMember2);
-            }
         }
     }
 }

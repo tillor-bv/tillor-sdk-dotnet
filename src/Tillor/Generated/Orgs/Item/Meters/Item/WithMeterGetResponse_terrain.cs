@@ -148,7 +148,7 @@ namespace Tillor.Generated.Orgs.Item.Meters.Item
             writer.WriteAdditionalData(AdditionalData);
         }
         /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.Meters.Item.WithMeterGetResponse_terrain_geoJsonMember1"/>, <see cref="global::Tillor.Generated.Orgs.Item.Meters.Item.WithMeterGetResponse_terrain_geoJsonMember2"/>, <see cref="global::Tillor.Generated.Orgs.Item.Meters.Item.WithMeterGetResponse_terrain_geoJsonMember3"/>, <see cref="global::Tillor.Generated.Orgs.Item.Meters.Item.WithMeterGetResponse_terrain_geoJsonMember4"/>
+        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.Meters.Item.WithMeterGetResponse_terrain_geoJsonMember1"/>, <see cref="global::Tillor.Generated.Orgs.Item.Meters.Item.WithMeterGetResponse_terrain_geoJsonMember2"/>, <see cref="global::Tillor.Generated.Orgs.Item.Meters.Item.WithMeterGetResponse_terrain_geoJsonMember3"/>, <see cref="global::Tillor.Generated.Orgs.Item.Meters.Item.WithMeterGetResponse_terrain_geoJsonMember4"/>, <see cref="global::Tillor.Generated.Orgs.Item.Meters.Item.WithMeterGetResponse_terrain_geoJsonMember5"/>, <see cref="global::Tillor.Generated.Orgs.Item.Meters.Item.WithMeterGetResponse_terrain_geoJsonMember6"/>, <see cref="global::Tillor.Generated.Orgs.Item.Meters.Item.WithMeterGetResponse_terrain_geoJsonMember7"/>, <see cref="global::Tillor.Generated.Orgs.Item.Meters.Item.WithMeterGetResponse_terrain_geoJsonMember8"/>, <see cref="global::Tillor.Generated.Orgs.Item.Meters.Item.WithMeterGetResponse_terrain_geoJsonMember9"/>
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class WithMeterGetResponse_terrain_geoJson : IComposedTypeWrapper, IParsable
@@ -185,6 +185,46 @@ namespace Tillor.Generated.Orgs.Item.Meters.Item
 #else
             public global::Tillor.Generated.Orgs.Item.Meters.Item.WithMeterGetResponse_terrain_geoJsonMember4 WithMeterGetResponseTerrainGeoJsonMember4 { get; set; }
 #endif
+            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Meters.Item.WithMeterGetResponse_terrain_geoJsonMember5"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Tillor.Generated.Orgs.Item.Meters.Item.WithMeterGetResponse_terrain_geoJsonMember5? WithMeterGetResponseTerrainGeoJsonMember5 { get; set; }
+#nullable restore
+#else
+            public global::Tillor.Generated.Orgs.Item.Meters.Item.WithMeterGetResponse_terrain_geoJsonMember5 WithMeterGetResponseTerrainGeoJsonMember5 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Meters.Item.WithMeterGetResponse_terrain_geoJsonMember6"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Tillor.Generated.Orgs.Item.Meters.Item.WithMeterGetResponse_terrain_geoJsonMember6? WithMeterGetResponseTerrainGeoJsonMember6 { get; set; }
+#nullable restore
+#else
+            public global::Tillor.Generated.Orgs.Item.Meters.Item.WithMeterGetResponse_terrain_geoJsonMember6 WithMeterGetResponseTerrainGeoJsonMember6 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Meters.Item.WithMeterGetResponse_terrain_geoJsonMember7"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Tillor.Generated.Orgs.Item.Meters.Item.WithMeterGetResponse_terrain_geoJsonMember7? WithMeterGetResponseTerrainGeoJsonMember7 { get; set; }
+#nullable restore
+#else
+            public global::Tillor.Generated.Orgs.Item.Meters.Item.WithMeterGetResponse_terrain_geoJsonMember7 WithMeterGetResponseTerrainGeoJsonMember7 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Meters.Item.WithMeterGetResponse_terrain_geoJsonMember8"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Tillor.Generated.Orgs.Item.Meters.Item.WithMeterGetResponse_terrain_geoJsonMember8? WithMeterGetResponseTerrainGeoJsonMember8 { get; set; }
+#nullable restore
+#else
+            public global::Tillor.Generated.Orgs.Item.Meters.Item.WithMeterGetResponse_terrain_geoJsonMember8 WithMeterGetResponseTerrainGeoJsonMember8 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Meters.Item.WithMeterGetResponse_terrain_geoJsonMember9"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Tillor.Generated.Orgs.Item.Meters.Item.WithMeterGetResponse_terrain_geoJsonMember9? WithMeterGetResponseTerrainGeoJsonMember9 { get; set; }
+#nullable restore
+#else
+            public global::Tillor.Generated.Orgs.Item.Meters.Item.WithMeterGetResponse_terrain_geoJsonMember9 WithMeterGetResponseTerrainGeoJsonMember9 { get; set; }
+#endif
             /// <summary>
             /// Creates a new instance of the appropriate class based on discriminator value
             /// </summary>
@@ -198,6 +238,11 @@ namespace Tillor.Generated.Orgs.Item.Meters.Item
                 result.WithMeterGetResponseTerrainGeoJsonMember2 = new global::Tillor.Generated.Orgs.Item.Meters.Item.WithMeterGetResponse_terrain_geoJsonMember2();
                 result.WithMeterGetResponseTerrainGeoJsonMember3 = new global::Tillor.Generated.Orgs.Item.Meters.Item.WithMeterGetResponse_terrain_geoJsonMember3();
                 result.WithMeterGetResponseTerrainGeoJsonMember4 = new global::Tillor.Generated.Orgs.Item.Meters.Item.WithMeterGetResponse_terrain_geoJsonMember4();
+                result.WithMeterGetResponseTerrainGeoJsonMember5 = new global::Tillor.Generated.Orgs.Item.Meters.Item.WithMeterGetResponse_terrain_geoJsonMember5();
+                result.WithMeterGetResponseTerrainGeoJsonMember6 = new global::Tillor.Generated.Orgs.Item.Meters.Item.WithMeterGetResponse_terrain_geoJsonMember6();
+                result.WithMeterGetResponseTerrainGeoJsonMember7 = new global::Tillor.Generated.Orgs.Item.Meters.Item.WithMeterGetResponse_terrain_geoJsonMember7();
+                result.WithMeterGetResponseTerrainGeoJsonMember8 = new global::Tillor.Generated.Orgs.Item.Meters.Item.WithMeterGetResponse_terrain_geoJsonMember8();
+                result.WithMeterGetResponseTerrainGeoJsonMember9 = new global::Tillor.Generated.Orgs.Item.Meters.Item.WithMeterGetResponse_terrain_geoJsonMember9();
                 return result;
             }
             /// <summary>
@@ -206,9 +251,9 @@ namespace Tillor.Generated.Orgs.Item.Meters.Item
             /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
             public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
             {
-                if(WithMeterGetResponseTerrainGeoJsonMember1 != null || WithMeterGetResponseTerrainGeoJsonMember2 != null || WithMeterGetResponseTerrainGeoJsonMember3 != null || WithMeterGetResponseTerrainGeoJsonMember4 != null)
+                if(WithMeterGetResponseTerrainGeoJsonMember1 != null || WithMeterGetResponseTerrainGeoJsonMember2 != null || WithMeterGetResponseTerrainGeoJsonMember3 != null || WithMeterGetResponseTerrainGeoJsonMember4 != null || WithMeterGetResponseTerrainGeoJsonMember5 != null || WithMeterGetResponseTerrainGeoJsonMember6 != null || WithMeterGetResponseTerrainGeoJsonMember7 != null || WithMeterGetResponseTerrainGeoJsonMember8 != null || WithMeterGetResponseTerrainGeoJsonMember9 != null)
                 {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(WithMeterGetResponseTerrainGeoJsonMember1, WithMeterGetResponseTerrainGeoJsonMember2, WithMeterGetResponseTerrainGeoJsonMember3, WithMeterGetResponseTerrainGeoJsonMember4);
+                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(WithMeterGetResponseTerrainGeoJsonMember1, WithMeterGetResponseTerrainGeoJsonMember2, WithMeterGetResponseTerrainGeoJsonMember3, WithMeterGetResponseTerrainGeoJsonMember4, WithMeterGetResponseTerrainGeoJsonMember5, WithMeterGetResponseTerrainGeoJsonMember6, WithMeterGetResponseTerrainGeoJsonMember7, WithMeterGetResponseTerrainGeoJsonMember8, WithMeterGetResponseTerrainGeoJsonMember9);
                 }
                 return new Dictionary<string, Action<IParseNode>>();
             }
@@ -219,7 +264,7 @@ namespace Tillor.Generated.Orgs.Item.Meters.Item
             public virtual void Serialize(ISerializationWriter writer)
             {
                 if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Meters.Item.WithMeterGetResponse_terrain_geoJsonMember1>(null, WithMeterGetResponseTerrainGeoJsonMember1, WithMeterGetResponseTerrainGeoJsonMember2, WithMeterGetResponseTerrainGeoJsonMember3, WithMeterGetResponseTerrainGeoJsonMember4);
+                writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Meters.Item.WithMeterGetResponse_terrain_geoJsonMember1>(null, WithMeterGetResponseTerrainGeoJsonMember1, WithMeterGetResponseTerrainGeoJsonMember2, WithMeterGetResponseTerrainGeoJsonMember3, WithMeterGetResponseTerrainGeoJsonMember4, WithMeterGetResponseTerrainGeoJsonMember5, WithMeterGetResponseTerrainGeoJsonMember6, WithMeterGetResponseTerrainGeoJsonMember7, WithMeterGetResponseTerrainGeoJsonMember8, WithMeterGetResponseTerrainGeoJsonMember9);
             }
         }
     }

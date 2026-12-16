@@ -17,10 +17,10 @@ namespace Tillor.Generated.Orgs.Item.Terrains
         /// <summary>The geometry property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::System.Text.Json.JsonElement? Geometry { get; set; }
+        public global::Tillor.Generated.Orgs.Item.Terrains.TerrainsPostRequestBody_geoJsonMember3_features.TerrainsPostRequestBody_geoJsonMember3_features_geometry? Geometry { get; set; }
 #nullable restore
 #else
-        public global::System.Text.Json.JsonElement? Geometry { get; set; }
+        public global::Tillor.Generated.Orgs.Item.Terrains.TerrainsPostRequestBody_geoJsonMember3_features.TerrainsPostRequestBody_geoJsonMember3_features_geometry Geometry { get; set; }
 #endif
         /// <summary>The id property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -71,7 +71,7 @@ namespace Tillor.Generated.Orgs.Item.Terrains
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "geometry", n => { Geometry = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
+                { "geometry", n => { Geometry = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Terrains.TerrainsPostRequestBody_geoJsonMember3_features.TerrainsPostRequestBody_geoJsonMember3_features_geometry>(global::Tillor.Generated.Orgs.Item.Terrains.TerrainsPostRequestBody_geoJsonMember3_features.TerrainsPostRequestBody_geoJsonMember3_features_geometry.CreateFromDiscriminatorValue); } },
                 { "id", n => { Id = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Terrains.TerrainsPostRequestBody_geoJsonMember3_features.TerrainsPostRequestBody_geoJsonMember3_features_id>(global::Tillor.Generated.Orgs.Item.Terrains.TerrainsPostRequestBody_geoJsonMember3_features.TerrainsPostRequestBody_geoJsonMember3_features_id.CreateFromDiscriminatorValue); } },
                 { "properties", n => { Properties = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "type", n => { Type = n.GetStringValue(); } },
@@ -84,11 +84,113 @@ namespace Tillor.Generated.Orgs.Item.Terrains
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteObjectValue<UntypedNode>("geometry", global::Tillor.TillorJson.ToNode(Geometry));
+            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Terrains.TerrainsPostRequestBody_geoJsonMember3_features.TerrainsPostRequestBody_geoJsonMember3_features_geometry>("geometry", Geometry);
             writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Terrains.TerrainsPostRequestBody_geoJsonMember3_features.TerrainsPostRequestBody_geoJsonMember3_features_id>("id", Id);
             writer.WriteObjectValue<UntypedNode>("properties", global::Tillor.TillorJson.ToNode(Properties));
             writer.WriteStringValue("type", Type);
             writer.WriteAdditionalData(AdditionalData);
+        }
+        /// <summary>
+        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.Terrains.TerrainsPostRequestBody_geoJsonMember3_features_geometryMember1"/>, <see cref="global::Tillor.Generated.Orgs.Item.Terrains.TerrainsPostRequestBody_geoJsonMember3_features_geometryMember2"/>, <see cref="global::Tillor.Generated.Orgs.Item.Terrains.TerrainsPostRequestBody_geoJsonMember3_features_geometryMember3"/>, <see cref="global::Tillor.Generated.Orgs.Item.Terrains.TerrainsPostRequestBody_geoJsonMember3_features_geometryMember4"/>, <see cref="global::Tillor.Generated.Orgs.Item.Terrains.TerrainsPostRequestBody_geoJsonMember3_features_geometryMember5"/>, <see cref="global::Tillor.Generated.Orgs.Item.Terrains.TerrainsPostRequestBody_geoJsonMember3_features_geometryMember6"/>, <see cref="global::Tillor.Generated.Orgs.Item.Terrains.TerrainsPostRequestBody_geoJsonMember3_features_geometryMember7"/>
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class TerrainsPostRequestBody_geoJsonMember3_features_geometry : IComposedTypeWrapper, IParsable
+        {
+            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Terrains.TerrainsPostRequestBody_geoJsonMember3_features_geometryMember1"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Tillor.Generated.Orgs.Item.Terrains.TerrainsPostRequestBody_geoJsonMember3_features_geometryMember1? TerrainsPostRequestBodyGeoJsonMember3FeaturesGeometryMember1 { get; set; }
+#nullable restore
+#else
+            public global::Tillor.Generated.Orgs.Item.Terrains.TerrainsPostRequestBody_geoJsonMember3_features_geometryMember1 TerrainsPostRequestBodyGeoJsonMember3FeaturesGeometryMember1 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Terrains.TerrainsPostRequestBody_geoJsonMember3_features_geometryMember2"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Tillor.Generated.Orgs.Item.Terrains.TerrainsPostRequestBody_geoJsonMember3_features_geometryMember2? TerrainsPostRequestBodyGeoJsonMember3FeaturesGeometryMember2 { get; set; }
+#nullable restore
+#else
+            public global::Tillor.Generated.Orgs.Item.Terrains.TerrainsPostRequestBody_geoJsonMember3_features_geometryMember2 TerrainsPostRequestBodyGeoJsonMember3FeaturesGeometryMember2 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Terrains.TerrainsPostRequestBody_geoJsonMember3_features_geometryMember3"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Tillor.Generated.Orgs.Item.Terrains.TerrainsPostRequestBody_geoJsonMember3_features_geometryMember3? TerrainsPostRequestBodyGeoJsonMember3FeaturesGeometryMember3 { get; set; }
+#nullable restore
+#else
+            public global::Tillor.Generated.Orgs.Item.Terrains.TerrainsPostRequestBody_geoJsonMember3_features_geometryMember3 TerrainsPostRequestBodyGeoJsonMember3FeaturesGeometryMember3 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Terrains.TerrainsPostRequestBody_geoJsonMember3_features_geometryMember4"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Tillor.Generated.Orgs.Item.Terrains.TerrainsPostRequestBody_geoJsonMember3_features_geometryMember4? TerrainsPostRequestBodyGeoJsonMember3FeaturesGeometryMember4 { get; set; }
+#nullable restore
+#else
+            public global::Tillor.Generated.Orgs.Item.Terrains.TerrainsPostRequestBody_geoJsonMember3_features_geometryMember4 TerrainsPostRequestBodyGeoJsonMember3FeaturesGeometryMember4 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Terrains.TerrainsPostRequestBody_geoJsonMember3_features_geometryMember5"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Tillor.Generated.Orgs.Item.Terrains.TerrainsPostRequestBody_geoJsonMember3_features_geometryMember5? TerrainsPostRequestBodyGeoJsonMember3FeaturesGeometryMember5 { get; set; }
+#nullable restore
+#else
+            public global::Tillor.Generated.Orgs.Item.Terrains.TerrainsPostRequestBody_geoJsonMember3_features_geometryMember5 TerrainsPostRequestBodyGeoJsonMember3FeaturesGeometryMember5 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Terrains.TerrainsPostRequestBody_geoJsonMember3_features_geometryMember6"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Tillor.Generated.Orgs.Item.Terrains.TerrainsPostRequestBody_geoJsonMember3_features_geometryMember6? TerrainsPostRequestBodyGeoJsonMember3FeaturesGeometryMember6 { get; set; }
+#nullable restore
+#else
+            public global::Tillor.Generated.Orgs.Item.Terrains.TerrainsPostRequestBody_geoJsonMember3_features_geometryMember6 TerrainsPostRequestBodyGeoJsonMember3FeaturesGeometryMember6 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Terrains.TerrainsPostRequestBody_geoJsonMember3_features_geometryMember7"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Tillor.Generated.Orgs.Item.Terrains.TerrainsPostRequestBody_geoJsonMember3_features_geometryMember7? TerrainsPostRequestBodyGeoJsonMember3FeaturesGeometryMember7 { get; set; }
+#nullable restore
+#else
+            public global::Tillor.Generated.Orgs.Item.Terrains.TerrainsPostRequestBody_geoJsonMember3_features_geometryMember7 TerrainsPostRequestBodyGeoJsonMember3FeaturesGeometryMember7 { get; set; }
+#endif
+            /// <summary>
+            /// Creates a new instance of the appropriate class based on discriminator value
+            /// </summary>
+            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Terrains.TerrainsPostRequestBody_geoJsonMember3_features.TerrainsPostRequestBody_geoJsonMember3_features_geometry"/></returns>
+            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
+            public static global::Tillor.Generated.Orgs.Item.Terrains.TerrainsPostRequestBody_geoJsonMember3_features.TerrainsPostRequestBody_geoJsonMember3_features_geometry CreateFromDiscriminatorValue(IParseNode parseNode)
+            {
+                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
+                var result = new global::Tillor.Generated.Orgs.Item.Terrains.TerrainsPostRequestBody_geoJsonMember3_features.TerrainsPostRequestBody_geoJsonMember3_features_geometry();
+                result.TerrainsPostRequestBodyGeoJsonMember3FeaturesGeometryMember1 = new global::Tillor.Generated.Orgs.Item.Terrains.TerrainsPostRequestBody_geoJsonMember3_features_geometryMember1();
+                result.TerrainsPostRequestBodyGeoJsonMember3FeaturesGeometryMember2 = new global::Tillor.Generated.Orgs.Item.Terrains.TerrainsPostRequestBody_geoJsonMember3_features_geometryMember2();
+                result.TerrainsPostRequestBodyGeoJsonMember3FeaturesGeometryMember3 = new global::Tillor.Generated.Orgs.Item.Terrains.TerrainsPostRequestBody_geoJsonMember3_features_geometryMember3();
+                result.TerrainsPostRequestBodyGeoJsonMember3FeaturesGeometryMember4 = new global::Tillor.Generated.Orgs.Item.Terrains.TerrainsPostRequestBody_geoJsonMember3_features_geometryMember4();
+                result.TerrainsPostRequestBodyGeoJsonMember3FeaturesGeometryMember5 = new global::Tillor.Generated.Orgs.Item.Terrains.TerrainsPostRequestBody_geoJsonMember3_features_geometryMember5();
+                result.TerrainsPostRequestBodyGeoJsonMember3FeaturesGeometryMember6 = new global::Tillor.Generated.Orgs.Item.Terrains.TerrainsPostRequestBody_geoJsonMember3_features_geometryMember6();
+                result.TerrainsPostRequestBodyGeoJsonMember3FeaturesGeometryMember7 = new global::Tillor.Generated.Orgs.Item.Terrains.TerrainsPostRequestBody_geoJsonMember3_features_geometryMember7();
+                return result;
+            }
+            /// <summary>
+            /// The deserialization information for the current model
+            /// </summary>
+            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
+            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
+            {
+                if(TerrainsPostRequestBodyGeoJsonMember3FeaturesGeometryMember1 != null || TerrainsPostRequestBodyGeoJsonMember3FeaturesGeometryMember2 != null || TerrainsPostRequestBodyGeoJsonMember3FeaturesGeometryMember3 != null || TerrainsPostRequestBodyGeoJsonMember3FeaturesGeometryMember4 != null || TerrainsPostRequestBodyGeoJsonMember3FeaturesGeometryMember5 != null || TerrainsPostRequestBodyGeoJsonMember3FeaturesGeometryMember6 != null || TerrainsPostRequestBodyGeoJsonMember3FeaturesGeometryMember7 != null)
+                {
+                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(TerrainsPostRequestBodyGeoJsonMember3FeaturesGeometryMember1, TerrainsPostRequestBodyGeoJsonMember3FeaturesGeometryMember2, TerrainsPostRequestBodyGeoJsonMember3FeaturesGeometryMember3, TerrainsPostRequestBodyGeoJsonMember3FeaturesGeometryMember4, TerrainsPostRequestBodyGeoJsonMember3FeaturesGeometryMember5, TerrainsPostRequestBodyGeoJsonMember3FeaturesGeometryMember6, TerrainsPostRequestBodyGeoJsonMember3FeaturesGeometryMember7);
+                }
+                return new Dictionary<string, Action<IParseNode>>();
+            }
+            /// <summary>
+            /// Serializes information the current object
+            /// </summary>
+            /// <param name="writer">Serialization writer to use to serialize this model</param>
+            public virtual void Serialize(ISerializationWriter writer)
+            {
+                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+                writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Terrains.TerrainsPostRequestBody_geoJsonMember3_features_geometryMember1>(null, TerrainsPostRequestBodyGeoJsonMember3FeaturesGeometryMember1, TerrainsPostRequestBodyGeoJsonMember3FeaturesGeometryMember2, TerrainsPostRequestBodyGeoJsonMember3FeaturesGeometryMember3, TerrainsPostRequestBodyGeoJsonMember3FeaturesGeometryMember4, TerrainsPostRequestBodyGeoJsonMember3FeaturesGeometryMember5, TerrainsPostRequestBodyGeoJsonMember3FeaturesGeometryMember6, TerrainsPostRequestBodyGeoJsonMember3FeaturesGeometryMember7);
+            }
         }
         /// <summary>
         /// Composed type wrapper for classes <see cref="double"/>, <see cref="string"/>

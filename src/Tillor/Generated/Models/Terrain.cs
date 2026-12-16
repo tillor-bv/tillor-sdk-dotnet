@@ -147,7 +147,7 @@ namespace Tillor.Generated.Models
             writer.WriteAdditionalData(AdditionalData);
         }
         /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Models.Terrain_geoJsonMember1"/>, <see cref="global::Tillor.Generated.Models.Terrain_geoJsonMember2"/>, <see cref="global::Tillor.Generated.Models.Terrain_geoJsonMember3"/>, <see cref="global::Tillor.Generated.Models.Terrain_geoJsonMember4"/>
+        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Models.Terrain_geoJsonMember1"/>, <see cref="global::Tillor.Generated.Models.Terrain_geoJsonMember2"/>, <see cref="global::Tillor.Generated.Models.Terrain_geoJsonMember3"/>, <see cref="global::Tillor.Generated.Models.Terrain_geoJsonMember4"/>, <see cref="global::Tillor.Generated.Models.Terrain_geoJsonMember5"/>, <see cref="global::Tillor.Generated.Models.Terrain_geoJsonMember6"/>, <see cref="global::Tillor.Generated.Models.Terrain_geoJsonMember7"/>, <see cref="global::Tillor.Generated.Models.Terrain_geoJsonMember8"/>, <see cref="global::Tillor.Generated.Models.Terrain_geoJsonMember9"/>
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class Terrain_geoJson : IComposedTypeWrapper, IParsable
@@ -184,6 +184,46 @@ namespace Tillor.Generated.Models
 #else
             public global::Tillor.Generated.Models.Terrain_geoJsonMember4 TerrainGeoJsonMember4 { get; set; }
 #endif
+            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Models.Terrain_geoJsonMember5"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Tillor.Generated.Models.Terrain_geoJsonMember5? TerrainGeoJsonMember5 { get; set; }
+#nullable restore
+#else
+            public global::Tillor.Generated.Models.Terrain_geoJsonMember5 TerrainGeoJsonMember5 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Models.Terrain_geoJsonMember6"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Tillor.Generated.Models.Terrain_geoJsonMember6? TerrainGeoJsonMember6 { get; set; }
+#nullable restore
+#else
+            public global::Tillor.Generated.Models.Terrain_geoJsonMember6 TerrainGeoJsonMember6 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Models.Terrain_geoJsonMember7"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Tillor.Generated.Models.Terrain_geoJsonMember7? TerrainGeoJsonMember7 { get; set; }
+#nullable restore
+#else
+            public global::Tillor.Generated.Models.Terrain_geoJsonMember7 TerrainGeoJsonMember7 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Models.Terrain_geoJsonMember8"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Tillor.Generated.Models.Terrain_geoJsonMember8? TerrainGeoJsonMember8 { get; set; }
+#nullable restore
+#else
+            public global::Tillor.Generated.Models.Terrain_geoJsonMember8 TerrainGeoJsonMember8 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Models.Terrain_geoJsonMember9"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Tillor.Generated.Models.Terrain_geoJsonMember9? TerrainGeoJsonMember9 { get; set; }
+#nullable restore
+#else
+            public global::Tillor.Generated.Models.Terrain_geoJsonMember9 TerrainGeoJsonMember9 { get; set; }
+#endif
             /// <summary>
             /// Creates a new instance of the appropriate class based on discriminator value
             /// </summary>
@@ -197,6 +237,11 @@ namespace Tillor.Generated.Models
                 result.TerrainGeoJsonMember2 = new global::Tillor.Generated.Models.Terrain_geoJsonMember2();
                 result.TerrainGeoJsonMember3 = new global::Tillor.Generated.Models.Terrain_geoJsonMember3();
                 result.TerrainGeoJsonMember4 = new global::Tillor.Generated.Models.Terrain_geoJsonMember4();
+                result.TerrainGeoJsonMember5 = new global::Tillor.Generated.Models.Terrain_geoJsonMember5();
+                result.TerrainGeoJsonMember6 = new global::Tillor.Generated.Models.Terrain_geoJsonMember6();
+                result.TerrainGeoJsonMember7 = new global::Tillor.Generated.Models.Terrain_geoJsonMember7();
+                result.TerrainGeoJsonMember8 = new global::Tillor.Generated.Models.Terrain_geoJsonMember8();
+                result.TerrainGeoJsonMember9 = new global::Tillor.Generated.Models.Terrain_geoJsonMember9();
                 return result;
             }
             /// <summary>
@@ -205,9 +250,9 @@ namespace Tillor.Generated.Models
             /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
             public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
             {
-                if(TerrainGeoJsonMember1 != null || TerrainGeoJsonMember2 != null || TerrainGeoJsonMember3 != null || TerrainGeoJsonMember4 != null)
+                if(TerrainGeoJsonMember1 != null || TerrainGeoJsonMember2 != null || TerrainGeoJsonMember3 != null || TerrainGeoJsonMember4 != null || TerrainGeoJsonMember5 != null || TerrainGeoJsonMember6 != null || TerrainGeoJsonMember7 != null || TerrainGeoJsonMember8 != null || TerrainGeoJsonMember9 != null)
                 {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(TerrainGeoJsonMember1, TerrainGeoJsonMember2, TerrainGeoJsonMember3, TerrainGeoJsonMember4);
+                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(TerrainGeoJsonMember1, TerrainGeoJsonMember2, TerrainGeoJsonMember3, TerrainGeoJsonMember4, TerrainGeoJsonMember5, TerrainGeoJsonMember6, TerrainGeoJsonMember7, TerrainGeoJsonMember8, TerrainGeoJsonMember9);
                 }
                 return new Dictionary<string, Action<IParseNode>>();
             }
@@ -218,7 +263,7 @@ namespace Tillor.Generated.Models
             public virtual void Serialize(ISerializationWriter writer)
             {
                 if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                writer.WriteObjectValue<global::Tillor.Generated.Models.Terrain_geoJsonMember1>(null, TerrainGeoJsonMember1, TerrainGeoJsonMember2, TerrainGeoJsonMember3, TerrainGeoJsonMember4);
+                writer.WriteObjectValue<global::Tillor.Generated.Models.Terrain_geoJsonMember1>(null, TerrainGeoJsonMember1, TerrainGeoJsonMember2, TerrainGeoJsonMember3, TerrainGeoJsonMember4, TerrainGeoJsonMember5, TerrainGeoJsonMember6, TerrainGeoJsonMember7, TerrainGeoJsonMember8, TerrainGeoJsonMember9);
             }
         }
     }

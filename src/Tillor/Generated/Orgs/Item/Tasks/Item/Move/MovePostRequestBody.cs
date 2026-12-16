@@ -33,28 +33,28 @@ namespace Tillor.Generated.Orgs.Item.Tasks.Item.Move
         /// <summary>The fromGroupValue property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.Tasks.Item.Move.MovePostRequestBody.MovePostRequestBody_fromGroupValue? FromGroupValue { get; set; }
+        public string? FromGroupValue { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.Tasks.Item.Move.MovePostRequestBody.MovePostRequestBody_fromGroupValue FromGroupValue { get; set; }
+        public string FromGroupValue { get; set; }
 #endif
         /// <summary>The groupBy property</summary>
         public global::Tillor.Generated.Orgs.Item.Tasks.Item.Move.MovePostRequestBody_groupBy? GroupBy { get; set; }
         /// <summary>The groupValue property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.Tasks.Item.Move.MovePostRequestBody.MovePostRequestBody_groupValue? GroupValue { get; set; }
+        public string? GroupValue { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.Tasks.Item.Move.MovePostRequestBody.MovePostRequestBody_groupValue GroupValue { get; set; }
+        public string GroupValue { get; set; }
 #endif
         /// <summary>The laneId property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.Tasks.Item.Move.MovePostRequestBody.MovePostRequestBody_laneId? LaneId { get; set; }
+        public string? LaneId { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.Tasks.Item.Move.MovePostRequestBody.MovePostRequestBody_laneId LaneId { get; set; }
+        public string LaneId { get; set; }
 #endif
         /// <summary>The orderedIds property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -102,10 +102,10 @@ namespace Tillor.Generated.Orgs.Item.Tasks.Item.Move
             {
                 { "assigneeId", n => { AssigneeId = n.GetStringValue(); } },
                 { "customerId", n => { CustomerId = n.GetStringValue(); } },
-                { "fromGroupValue", n => { FromGroupValue = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Tasks.Item.Move.MovePostRequestBody.MovePostRequestBody_fromGroupValue>(global::Tillor.Generated.Orgs.Item.Tasks.Item.Move.MovePostRequestBody.MovePostRequestBody_fromGroupValue.CreateFromDiscriminatorValue); } },
+                { "fromGroupValue", n => { FromGroupValue = n.GetStringValue(); } },
                 { "groupBy", n => { GroupBy = n.GetEnumValue<global::Tillor.Generated.Orgs.Item.Tasks.Item.Move.MovePostRequestBody_groupBy>(); } },
-                { "groupValue", n => { GroupValue = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Tasks.Item.Move.MovePostRequestBody.MovePostRequestBody_groupValue>(global::Tillor.Generated.Orgs.Item.Tasks.Item.Move.MovePostRequestBody.MovePostRequestBody_groupValue.CreateFromDiscriminatorValue); } },
-                { "laneId", n => { LaneId = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Tasks.Item.Move.MovePostRequestBody.MovePostRequestBody_laneId>(global::Tillor.Generated.Orgs.Item.Tasks.Item.Move.MovePostRequestBody.MovePostRequestBody_laneId.CreateFromDiscriminatorValue); } },
+                { "groupValue", n => { GroupValue = n.GetStringValue(); } },
+                { "laneId", n => { LaneId = n.GetStringValue(); } },
                 { "orderedIds", n => { OrderedIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "sortOrder", n => { SortOrder = n.GetIntValue(); } },
                 { "viewId", n => { ViewId = n.GetStringValue(); } },
@@ -120,218 +120,14 @@ namespace Tillor.Generated.Orgs.Item.Tasks.Item.Move
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("assigneeId", AssigneeId);
             writer.WriteStringValue("customerId", CustomerId);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Tasks.Item.Move.MovePostRequestBody.MovePostRequestBody_fromGroupValue>("fromGroupValue", FromGroupValue);
+            writer.WriteStringValue("fromGroupValue", FromGroupValue);
             writer.WriteEnumValue<global::Tillor.Generated.Orgs.Item.Tasks.Item.Move.MovePostRequestBody_groupBy>("groupBy", GroupBy);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Tasks.Item.Move.MovePostRequestBody.MovePostRequestBody_groupValue>("groupValue", GroupValue);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Tasks.Item.Move.MovePostRequestBody.MovePostRequestBody_laneId>("laneId", LaneId);
+            writer.WriteStringValue("groupValue", GroupValue);
+            writer.WriteStringValue("laneId", LaneId);
             writer.WriteCollectionOfPrimitiveValues<string>("orderedIds", OrderedIds);
             writer.WriteIntValue("sortOrder", SortOrder);
             writer.WriteStringValue("viewId", ViewId);
             writer.WriteAdditionalData(AdditionalData);
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.Tasks.Item.Move.MovePostRequestBody_fromGroupValueMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class MovePostRequestBody_fromGroupValue : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Tasks.Item.Move.MovePostRequestBody_fromGroupValueMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Tasks.Item.Move.MovePostRequestBody_fromGroupValueMember1? MovePostRequestBodyFromGroupValueMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Tasks.Item.Move.MovePostRequestBody_fromGroupValueMember1 MovePostRequestBodyFromGroupValueMember1 { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Tasks.Item.Move.MovePostRequestBody.MovePostRequestBody_fromGroupValue"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.Tasks.Item.Move.MovePostRequestBody.MovePostRequestBody_fromGroupValue CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.Tasks.Item.Move.MovePostRequestBody.MovePostRequestBody_fromGroupValue();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                else {
-                    result.MovePostRequestBodyFromGroupValueMember1 = new global::Tillor.Generated.Orgs.Item.Tasks.Item.Move.MovePostRequestBody_fromGroupValueMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(MovePostRequestBodyFromGroupValueMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(MovePostRequestBodyFromGroupValueMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Tasks.Item.Move.MovePostRequestBody_fromGroupValueMember1>(null, MovePostRequestBodyFromGroupValueMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.Tasks.Item.Move.MovePostRequestBody_groupValueMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class MovePostRequestBody_groupValue : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Tasks.Item.Move.MovePostRequestBody_groupValueMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Tasks.Item.Move.MovePostRequestBody_groupValueMember1? MovePostRequestBodyGroupValueMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Tasks.Item.Move.MovePostRequestBody_groupValueMember1 MovePostRequestBodyGroupValueMember1 { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Tasks.Item.Move.MovePostRequestBody.MovePostRequestBody_groupValue"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.Tasks.Item.Move.MovePostRequestBody.MovePostRequestBody_groupValue CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.Tasks.Item.Move.MovePostRequestBody.MovePostRequestBody_groupValue();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                else {
-                    result.MovePostRequestBodyGroupValueMember1 = new global::Tillor.Generated.Orgs.Item.Tasks.Item.Move.MovePostRequestBody_groupValueMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(MovePostRequestBodyGroupValueMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(MovePostRequestBodyGroupValueMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Tasks.Item.Move.MovePostRequestBody_groupValueMember1>(null, MovePostRequestBodyGroupValueMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.Tasks.Item.Move.MovePostRequestBody_laneIdMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class MovePostRequestBody_laneId : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Tasks.Item.Move.MovePostRequestBody_laneIdMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Tasks.Item.Move.MovePostRequestBody_laneIdMember1? MovePostRequestBodyLaneIdMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Tasks.Item.Move.MovePostRequestBody_laneIdMember1 MovePostRequestBodyLaneIdMember1 { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Tasks.Item.Move.MovePostRequestBody.MovePostRequestBody_laneId"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.Tasks.Item.Move.MovePostRequestBody.MovePostRequestBody_laneId CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.Tasks.Item.Move.MovePostRequestBody.MovePostRequestBody_laneId();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                else {
-                    result.MovePostRequestBodyLaneIdMember1 = new global::Tillor.Generated.Orgs.Item.Tasks.Item.Move.MovePostRequestBody_laneIdMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(MovePostRequestBodyLaneIdMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(MovePostRequestBodyLaneIdMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Tasks.Item.Move.MovePostRequestBody_laneIdMember1>(null, MovePostRequestBodyLaneIdMember1);
-                }
-            }
         }
     }
 }

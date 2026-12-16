@@ -108,10 +108,10 @@ namespace Tillor.Generated.Orgs.Item.Occupations
         /// <summary>The rentPeriod property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items.OccupationsGetResponse_items_rentPeriod? RentPeriod { get; set; }
+        public global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items_rentPeriod? RentPeriod { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items.OccupationsGetResponse_items_rentPeriod RentPeriod { get; set; }
+        public global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items_rentPeriod RentPeriod { get; set; }
 #endif
         /// <summary>Only in the response when the request has `include=reservation`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -187,7 +187,7 @@ namespace Tillor.Generated.Orgs.Item.Occupations
                 { "occupationType", n => { OccupationType = n.GetEnumValue<global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items_occupationType>(); } },
                 { "paidUntil", n => { PaidUntil = n.GetDateTimeOffsetValue(); } },
                 { "price", n => { Price = n.GetDoubleValue(); } },
-                { "rentPeriod", n => { RentPeriod = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items.OccupationsGetResponse_items_rentPeriod>(global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items.OccupationsGetResponse_items_rentPeriod.CreateFromDiscriminatorValue); } },
+                { "rentPeriod", n => { RentPeriod = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items_rentPeriod>(global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items_rentPeriod.CreateFromDiscriminatorValue); } },
                 { "reservation", n => { Reservation = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items_reservation>(global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items_reservation.CreateFromDiscriminatorValue); } },
                 { "reservationId", n => { ReservationId = n.GetStringValue(); } },
                 { "terrain", n => { Terrain = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items_terrain>(global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items_terrain.CreateFromDiscriminatorValue); } },
@@ -217,70 +217,13 @@ namespace Tillor.Generated.Orgs.Item.Occupations
             writer.WriteEnumValue<global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items_occupationType>("occupationType", OccupationType);
             writer.WriteDateTimeOffsetValue("paidUntil", PaidUntil);
             writer.WriteDoubleValue("price", Price);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items.OccupationsGetResponse_items_rentPeriod>("rentPeriod", RentPeriod);
+            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items_rentPeriod>("rentPeriod", RentPeriod);
             writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items_reservation>("reservation", Reservation);
             writer.WriteStringValue("reservationId", ReservationId);
             writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items_terrain>("terrain", Terrain);
             writer.WriteStringValue("terrainId", TerrainId);
             writer.WriteDateTimeOffsetValue("updatedAt", UpdatedAt);
             writer.WriteAdditionalData(AdditionalData);
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items_rentPeriodMember1"/>, <see cref="global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items_rentPeriodMember2"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class OccupationsGetResponse_items_rentPeriod : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items_rentPeriodMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items_rentPeriodMember1? OccupationsGetResponseItemsRentPeriodMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items_rentPeriodMember1 OccupationsGetResponseItemsRentPeriodMember1 { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items_rentPeriodMember2"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items_rentPeriodMember2? OccupationsGetResponseItemsRentPeriodMember2 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items_rentPeriodMember2 OccupationsGetResponseItemsRentPeriodMember2 { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items.OccupationsGetResponse_items_rentPeriod"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items.OccupationsGetResponse_items_rentPeriod CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items.OccupationsGetResponse_items_rentPeriod();
-                result.OccupationsGetResponseItemsRentPeriodMember1 = new global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items_rentPeriodMember1();
-                result.OccupationsGetResponseItemsRentPeriodMember2 = new global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items_rentPeriodMember2();
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(OccupationsGetResponseItemsRentPeriodMember1 != null || OccupationsGetResponseItemsRentPeriodMember2 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(OccupationsGetResponseItemsRentPeriodMember1, OccupationsGetResponseItemsRentPeriodMember2);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items_rentPeriodMember1>(null, OccupationsGetResponseItemsRentPeriodMember1, OccupationsGetResponseItemsRentPeriodMember2);
-            }
         }
     }
 }

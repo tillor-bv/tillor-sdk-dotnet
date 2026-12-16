@@ -25,21 +25,9 @@ namespace Tillor.Generated.Orgs.Item.NfcTags.PhysicalCheck
         public string PersonalUrl { get; set; }
 #endif
         /// <summary>The physicalBalance property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Tillor.Generated.Orgs.Item.NfcTags.PhysicalCheck.PhysicalCheckPostResponse.PhysicalCheckPostResponse_physicalBalance? PhysicalBalance { get; set; }
-#nullable restore
-#else
-        public global::Tillor.Generated.Orgs.Item.NfcTags.PhysicalCheck.PhysicalCheckPostResponse.PhysicalCheckPostResponse_physicalBalance PhysicalBalance { get; set; }
-#endif
+        public double? PhysicalBalance { get; set; }
         /// <summary>The physicalCheckedAt property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Tillor.Generated.Orgs.Item.NfcTags.PhysicalCheck.PhysicalCheckPostResponse.PhysicalCheckPostResponse_physicalCheckedAt? PhysicalCheckedAt { get; set; }
-#nullable restore
-#else
-        public global::Tillor.Generated.Orgs.Item.NfcTags.PhysicalCheck.PhysicalCheckPostResponse.PhysicalCheckPostResponse_physicalCheckedAt PhysicalCheckedAt { get; set; }
-#endif
+        public DateTimeOffset? PhysicalCheckedAt { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Tillor.Generated.Orgs.Item.NfcTags.PhysicalCheck.PhysicalCheckPostResponse"/> and sets the default values.
         /// </summary>
@@ -67,8 +55,8 @@ namespace Tillor.Generated.Orgs.Item.NfcTags.PhysicalCheck
             {
                 { "balance", n => { Balance = n.GetDoubleValue(); } },
                 { "personalUrl", n => { PersonalUrl = n.GetStringValue(); } },
-                { "physicalBalance", n => { PhysicalBalance = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.NfcTags.PhysicalCheck.PhysicalCheckPostResponse.PhysicalCheckPostResponse_physicalBalance>(global::Tillor.Generated.Orgs.Item.NfcTags.PhysicalCheck.PhysicalCheckPostResponse.PhysicalCheckPostResponse_physicalBalance.CreateFromDiscriminatorValue); } },
-                { "physicalCheckedAt", n => { PhysicalCheckedAt = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.NfcTags.PhysicalCheck.PhysicalCheckPostResponse.PhysicalCheckPostResponse_physicalCheckedAt>(global::Tillor.Generated.Orgs.Item.NfcTags.PhysicalCheck.PhysicalCheckPostResponse.PhysicalCheckPostResponse_physicalCheckedAt.CreateFromDiscriminatorValue); } },
+                { "physicalBalance", n => { PhysicalBalance = n.GetDoubleValue(); } },
+                { "physicalCheckedAt", n => { PhysicalCheckedAt = n.GetDateTimeOffsetValue(); } },
             };
         }
         /// <summary>
@@ -80,133 +68,9 @@ namespace Tillor.Generated.Orgs.Item.NfcTags.PhysicalCheck
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteDoubleValue("balance", Balance);
             writer.WriteStringValue("personalUrl", PersonalUrl);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.NfcTags.PhysicalCheck.PhysicalCheckPostResponse.PhysicalCheckPostResponse_physicalBalance>("physicalBalance", PhysicalBalance);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.NfcTags.PhysicalCheck.PhysicalCheckPostResponse.PhysicalCheckPostResponse_physicalCheckedAt>("physicalCheckedAt", PhysicalCheckedAt);
+            writer.WriteDoubleValue("physicalBalance", PhysicalBalance);
+            writer.WriteDateTimeOffsetValue("physicalCheckedAt", PhysicalCheckedAt);
             writer.WriteAdditionalData(AdditionalData);
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="double"/>, <see cref="global::Tillor.Generated.Orgs.Item.NfcTags.PhysicalCheck.PhysicalCheckPostResponse_physicalBalanceMember1"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class PhysicalCheckPostResponse_physicalBalance : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="double"/></summary>
-            public double? Double { get; set; }
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.NfcTags.PhysicalCheck.PhysicalCheckPostResponse_physicalBalanceMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.NfcTags.PhysicalCheck.PhysicalCheckPostResponse_physicalBalanceMember1? PhysicalCheckPostResponsePhysicalBalanceMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.NfcTags.PhysicalCheck.PhysicalCheckPostResponse_physicalBalanceMember1 PhysicalCheckPostResponsePhysicalBalanceMember1 { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.NfcTags.PhysicalCheck.PhysicalCheckPostResponse.PhysicalCheckPostResponse_physicalBalance"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.NfcTags.PhysicalCheck.PhysicalCheckPostResponse.PhysicalCheckPostResponse_physicalBalance CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.NfcTags.PhysicalCheck.PhysicalCheckPostResponse.PhysicalCheckPostResponse_physicalBalance();
-                if(parseNode.GetDoubleValue() is double doubleValue)
-                {
-                    result.Double = doubleValue;
-                }
-                else {
-                    result.PhysicalCheckPostResponsePhysicalBalanceMember1 = new global::Tillor.Generated.Orgs.Item.NfcTags.PhysicalCheck.PhysicalCheckPostResponse_physicalBalanceMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(PhysicalCheckPostResponsePhysicalBalanceMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(PhysicalCheckPostResponsePhysicalBalanceMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(Double != null)
-                {
-                    writer.WriteDoubleValue(null, Double);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.NfcTags.PhysicalCheck.PhysicalCheckPostResponse_physicalBalanceMember1>(null, PhysicalCheckPostResponsePhysicalBalanceMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="DateTimeOffset"/>, <see cref="global::Tillor.Generated.Orgs.Item.NfcTags.PhysicalCheck.PhysicalCheckPostResponse_physicalCheckedAtMember1"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class PhysicalCheckPostResponse_physicalCheckedAt : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="DateTimeOffset"/></summary>
-            public DateTimeOffset? DateTimeOffset { get; set; }
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.NfcTags.PhysicalCheck.PhysicalCheckPostResponse_physicalCheckedAtMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.NfcTags.PhysicalCheck.PhysicalCheckPostResponse_physicalCheckedAtMember1? PhysicalCheckPostResponsePhysicalCheckedAtMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.NfcTags.PhysicalCheck.PhysicalCheckPostResponse_physicalCheckedAtMember1 PhysicalCheckPostResponsePhysicalCheckedAtMember1 { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.NfcTags.PhysicalCheck.PhysicalCheckPostResponse.PhysicalCheckPostResponse_physicalCheckedAt"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.NfcTags.PhysicalCheck.PhysicalCheckPostResponse.PhysicalCheckPostResponse_physicalCheckedAt CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.NfcTags.PhysicalCheck.PhysicalCheckPostResponse.PhysicalCheckPostResponse_physicalCheckedAt();
-                if(parseNode.GetDateTimeOffsetValue() is DateTimeOffset dateTimeOffsetValue)
-                {
-                    result.DateTimeOffset = dateTimeOffsetValue;
-                }
-                else {
-                    result.PhysicalCheckPostResponsePhysicalCheckedAtMember1 = new global::Tillor.Generated.Orgs.Item.NfcTags.PhysicalCheck.PhysicalCheckPostResponse_physicalCheckedAtMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(PhysicalCheckPostResponsePhysicalCheckedAtMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(PhysicalCheckPostResponsePhysicalCheckedAtMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(DateTimeOffset != null)
-                {
-                    writer.WriteDateTimeOffsetValue(null, DateTimeOffset);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.NfcTags.PhysicalCheck.PhysicalCheckPostResponse_physicalCheckedAtMember1>(null, PhysicalCheckPostResponsePhysicalCheckedAtMember1);
-                }
-            }
         }
     }
 }

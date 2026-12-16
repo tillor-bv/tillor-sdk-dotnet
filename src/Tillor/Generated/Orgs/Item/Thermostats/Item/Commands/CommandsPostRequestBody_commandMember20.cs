@@ -15,13 +15,7 @@ namespace Tillor.Generated.Orgs.Item.Thermostats.Item.Commands
         /// <summary>The enabled property</summary>
         public bool? Enabled { get; set; }
         /// <summary>The tolerance property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Tillor.Generated.Orgs.Item.Thermostats.Item.Commands.CommandsPostRequestBody_commandMember20.CommandsPostRequestBody_commandMember20_tolerance? Tolerance { get; set; }
-#nullable restore
-#else
-        public global::Tillor.Generated.Orgs.Item.Thermostats.Item.Commands.CommandsPostRequestBody_commandMember20.CommandsPostRequestBody_commandMember20_tolerance Tolerance { get; set; }
-#endif
+        public double? Tolerance { get; set; }
         /// <summary>The type property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -49,7 +43,7 @@ namespace Tillor.Generated.Orgs.Item.Thermostats.Item.Commands
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "enabled", n => { Enabled = n.GetBoolValue(); } },
-                { "tolerance", n => { Tolerance = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Thermostats.Item.Commands.CommandsPostRequestBody_commandMember20.CommandsPostRequestBody_commandMember20_tolerance>(global::Tillor.Generated.Orgs.Item.Thermostats.Item.Commands.CommandsPostRequestBody_commandMember20.CommandsPostRequestBody_commandMember20_tolerance.CreateFromDiscriminatorValue); } },
+                { "tolerance", n => { Tolerance = n.GetDoubleValue(); } },
                 { "type", n => { Type = n.GetStringValue(); } },
             };
         }
@@ -61,70 +55,8 @@ namespace Tillor.Generated.Orgs.Item.Thermostats.Item.Commands
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteBoolValue("enabled", Enabled);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Thermostats.Item.Commands.CommandsPostRequestBody_commandMember20.CommandsPostRequestBody_commandMember20_tolerance>("tolerance", Tolerance);
+            writer.WriteDoubleValue("tolerance", Tolerance);
             writer.WriteStringValue("type", Type);
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="double"/>, <see cref="global::Tillor.Generated.Orgs.Item.Thermostats.Item.Commands.CommandsPostRequestBody_commandMember20_toleranceMember1"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class CommandsPostRequestBody_commandMember20_tolerance : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Thermostats.Item.Commands.CommandsPostRequestBody_commandMember20_toleranceMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Thermostats.Item.Commands.CommandsPostRequestBody_commandMember20_toleranceMember1? CommandsPostRequestBodyCommandMember20ToleranceMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Thermostats.Item.Commands.CommandsPostRequestBody_commandMember20_toleranceMember1 CommandsPostRequestBodyCommandMember20ToleranceMember1 { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="double"/></summary>
-            public double? Double { get; set; }
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Thermostats.Item.Commands.CommandsPostRequestBody_commandMember20.CommandsPostRequestBody_commandMember20_tolerance"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.Thermostats.Item.Commands.CommandsPostRequestBody_commandMember20.CommandsPostRequestBody_commandMember20_tolerance CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.Thermostats.Item.Commands.CommandsPostRequestBody_commandMember20.CommandsPostRequestBody_commandMember20_tolerance();
-                if(parseNode.GetDoubleValue() is double doubleValue)
-                {
-                    result.Double = doubleValue;
-                }
-                else {
-                    result.CommandsPostRequestBodyCommandMember20ToleranceMember1 = new global::Tillor.Generated.Orgs.Item.Thermostats.Item.Commands.CommandsPostRequestBody_commandMember20_toleranceMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(CommandsPostRequestBodyCommandMember20ToleranceMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(CommandsPostRequestBodyCommandMember20ToleranceMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(Double != null)
-                {
-                    writer.WriteDoubleValue(null, Double);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Thermostats.Item.Commands.CommandsPostRequestBody_commandMember20_toleranceMember1>(null, CommandsPostRequestBodyCommandMember20ToleranceMember1);
-                }
-            }
         }
     }
 }

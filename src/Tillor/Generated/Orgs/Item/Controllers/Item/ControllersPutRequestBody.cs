@@ -33,10 +33,10 @@ namespace Tillor.Generated.Orgs.Item.Controllers.Item
         /// <summary>The paymentPointId property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody.ControllersPutRequestBody_paymentPointId? PaymentPointId { get; set; }
+        public string? PaymentPointId { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody.ControllersPutRequestBody_paymentPointId PaymentPointId { get; set; }
+        public string PaymentPointId { get; set; }
 #endif
         /// <summary>The settings property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -49,10 +49,10 @@ namespace Tillor.Generated.Orgs.Item.Controllers.Item
         /// <summary>The tariffPlanId property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody.ControllersPutRequestBody_tariffPlanId? TariffPlanId { get; set; }
+        public string? TariffPlanId { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody.ControllersPutRequestBody_tariffPlanId TariffPlanId { get; set; }
+        public string TariffPlanId { get; set; }
 #endif
         /// <summary>The type property</summary>
         public global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody_type? Type { get; set; }
@@ -83,9 +83,9 @@ namespace Tillor.Generated.Orgs.Item.Controllers.Item
             {
                 { "controllerGroupId", n => { ControllerGroupId = n.GetStringValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
-                { "paymentPointId", n => { PaymentPointId = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody.ControllersPutRequestBody_paymentPointId>(global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody.ControllersPutRequestBody_paymentPointId.CreateFromDiscriminatorValue); } },
+                { "paymentPointId", n => { PaymentPointId = n.GetStringValue(); } },
                 { "settings", n => { Settings = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody_settings>(global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody_settings.CreateFromDiscriminatorValue); } },
-                { "tariffPlanId", n => { TariffPlanId = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody.ControllersPutRequestBody_tariffPlanId>(global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody.ControllersPutRequestBody_tariffPlanId.CreateFromDiscriminatorValue); } },
+                { "tariffPlanId", n => { TariffPlanId = n.GetStringValue(); } },
                 { "type", n => { Type = n.GetEnumValue<global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody_type>(); } },
             };
         }
@@ -98,147 +98,11 @@ namespace Tillor.Generated.Orgs.Item.Controllers.Item
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("controllerGroupId", ControllerGroupId);
             writer.WriteStringValue("name", Name);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody.ControllersPutRequestBody_paymentPointId>("paymentPointId", PaymentPointId);
+            writer.WriteStringValue("paymentPointId", PaymentPointId);
             writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody_settings>("settings", Settings);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody.ControllersPutRequestBody_tariffPlanId>("tariffPlanId", TariffPlanId);
+            writer.WriteStringValue("tariffPlanId", TariffPlanId);
             writer.WriteEnumValue<global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody_type>("type", Type);
             writer.WriteAdditionalData(AdditionalData);
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody_paymentPointIdMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class ControllersPutRequestBody_paymentPointId : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody_paymentPointIdMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody_paymentPointIdMember1? ControllersPutRequestBodyPaymentPointIdMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody_paymentPointIdMember1 ControllersPutRequestBodyPaymentPointIdMember1 { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody.ControllersPutRequestBody_paymentPointId"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody.ControllersPutRequestBody_paymentPointId CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody.ControllersPutRequestBody_paymentPointId();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                else {
-                    result.ControllersPutRequestBodyPaymentPointIdMember1 = new global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody_paymentPointIdMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(ControllersPutRequestBodyPaymentPointIdMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(ControllersPutRequestBodyPaymentPointIdMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody_paymentPointIdMember1>(null, ControllersPutRequestBodyPaymentPointIdMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody_tariffPlanIdMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class ControllersPutRequestBody_tariffPlanId : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody_tariffPlanIdMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody_tariffPlanIdMember1? ControllersPutRequestBodyTariffPlanIdMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody_tariffPlanIdMember1 ControllersPutRequestBodyTariffPlanIdMember1 { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody.ControllersPutRequestBody_tariffPlanId"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody.ControllersPutRequestBody_tariffPlanId CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody.ControllersPutRequestBody_tariffPlanId();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                else {
-                    result.ControllersPutRequestBodyTariffPlanIdMember1 = new global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody_tariffPlanIdMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(ControllersPutRequestBodyTariffPlanIdMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(ControllersPutRequestBodyTariffPlanIdMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Controllers.Item.ControllersPutRequestBody_tariffPlanIdMember1>(null, ControllersPutRequestBodyTariffPlanIdMember1);
-                }
-            }
         }
     }
 }

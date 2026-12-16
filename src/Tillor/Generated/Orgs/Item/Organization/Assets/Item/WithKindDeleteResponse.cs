@@ -25,34 +25,34 @@ namespace Tillor.Generated.Orgs.Item.Organization.Assets.Item
         /// <summary>The address property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_address? Address { get; set; }
+        public string? Address { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_address Address { get; set; }
+        public string Address { get; set; }
 #endif
         /// <summary>The backgroundImage property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_backgroundImage? BackgroundImage { get; set; }
+        public string? BackgroundImage { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_backgroundImage BackgroundImage { get; set; }
+        public string BackgroundImage { get; set; }
 #endif
         /// <summary>The bic property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_bic? Bic { get; set; }
+        public string? Bic { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_bic Bic { get; set; }
+        public string Bic { get; set; }
 #endif
         /// <summary>The city property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_city? City { get; set; }
+        public string? City { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_city City { get; set; }
+        public string City { get; set; }
 #endif
         /// <summary>The country property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -73,18 +73,18 @@ namespace Tillor.Generated.Orgs.Item.Organization.Assets.Item
         /// <summary>The email property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_email? Email { get; set; }
+        public string? Email { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_email Email { get; set; }
+        public string Email { get; set; }
 #endif
         /// <summary>The iban property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_iban? Iban { get; set; }
+        public string? Iban { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_iban Iban { get; set; }
+        public string Iban { get; set; }
 #endif
         /// <summary>The id property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -97,18 +97,18 @@ namespace Tillor.Generated.Orgs.Item.Organization.Assets.Item
         /// <summary>The legalForm property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_legalForm? LegalForm { get; set; }
+        public string? LegalForm { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_legalForm LegalForm { get; set; }
+        public string LegalForm { get; set; }
 #endif
         /// <summary>The legalName property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_legalName? LegalName { get; set; }
+        public string? LegalName { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_legalName LegalName { get; set; }
+        public string LegalName { get; set; }
 #endif
         /// <summary>The locale property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -121,10 +121,10 @@ namespace Tillor.Generated.Orgs.Item.Organization.Assets.Item
         /// <summary>The logo property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_logo? Logo { get; set; }
+        public string? Logo { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_logo Logo { get; set; }
+        public string Logo { get; set; }
 #endif
         /// <summary>The maintenanceMode property</summary>
         public bool? MaintenanceMode { get; set; }
@@ -139,42 +139,42 @@ namespace Tillor.Generated.Orgs.Item.Organization.Assets.Item
         /// <summary>The phone property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_phone? Phone { get; set; }
+        public string? Phone { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_phone Phone { get; set; }
+        public string Phone { get; set; }
 #endif
         /// <summary>The supportEmail property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_supportEmail? SupportEmail { get; set; }
+        public string? SupportEmail { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_supportEmail SupportEmail { get; set; }
+        public string SupportEmail { get; set; }
 #endif
         /// <summary>The vatNumber property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_vatNumber? VatNumber { get; set; }
+        public string? VatNumber { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_vatNumber VatNumber { get; set; }
+        public string VatNumber { get; set; }
 #endif
         /// <summary>The website property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_website? Website { get; set; }
+        public string? Website { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_website Website { get; set; }
+        public string Website { get; set; }
 #endif
         /// <summary>The zipCode property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_zipCode? ZipCode { get; set; }
+        public string? ZipCode { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_zipCode ZipCode { get; set; }
+        public string ZipCode { get; set; }
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse"/> and sets the default values.
@@ -202,26 +202,26 @@ namespace Tillor.Generated.Orgs.Item.Organization.Assets.Item
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "accountantEmails", n => { AccountantEmails = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
-                { "address", n => { Address = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_address>(global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_address.CreateFromDiscriminatorValue); } },
-                { "backgroundImage", n => { BackgroundImage = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_backgroundImage>(global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_backgroundImage.CreateFromDiscriminatorValue); } },
-                { "bic", n => { Bic = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_bic>(global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_bic.CreateFromDiscriminatorValue); } },
-                { "city", n => { City = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_city>(global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_city.CreateFromDiscriminatorValue); } },
+                { "address", n => { Address = n.GetStringValue(); } },
+                { "backgroundImage", n => { BackgroundImage = n.GetStringValue(); } },
+                { "bic", n => { Bic = n.GetStringValue(); } },
+                { "city", n => { City = n.GetStringValue(); } },
                 { "country", n => { Country = n.GetStringValue(); } },
                 { "currency", n => { Currency = n.GetStringValue(); } },
-                { "email", n => { Email = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_email>(global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_email.CreateFromDiscriminatorValue); } },
-                { "iban", n => { Iban = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_iban>(global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_iban.CreateFromDiscriminatorValue); } },
+                { "email", n => { Email = n.GetStringValue(); } },
+                { "iban", n => { Iban = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
-                { "legalForm", n => { LegalForm = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_legalForm>(global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_legalForm.CreateFromDiscriminatorValue); } },
-                { "legalName", n => { LegalName = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_legalName>(global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_legalName.CreateFromDiscriminatorValue); } },
+                { "legalForm", n => { LegalForm = n.GetStringValue(); } },
+                { "legalName", n => { LegalName = n.GetStringValue(); } },
                 { "locale", n => { Locale = n.GetStringValue(); } },
-                { "logo", n => { Logo = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_logo>(global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_logo.CreateFromDiscriminatorValue); } },
+                { "logo", n => { Logo = n.GetStringValue(); } },
                 { "maintenanceMode", n => { MaintenanceMode = n.GetBoolValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
-                { "phone", n => { Phone = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_phone>(global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_phone.CreateFromDiscriminatorValue); } },
-                { "supportEmail", n => { SupportEmail = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_supportEmail>(global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_supportEmail.CreateFromDiscriminatorValue); } },
-                { "vatNumber", n => { VatNumber = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_vatNumber>(global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_vatNumber.CreateFromDiscriminatorValue); } },
-                { "website", n => { Website = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_website>(global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_website.CreateFromDiscriminatorValue); } },
-                { "zipCode", n => { ZipCode = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_zipCode>(global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_zipCode.CreateFromDiscriminatorValue); } },
+                { "phone", n => { Phone = n.GetStringValue(); } },
+                { "supportEmail", n => { SupportEmail = n.GetStringValue(); } },
+                { "vatNumber", n => { VatNumber = n.GetStringValue(); } },
+                { "website", n => { Website = n.GetStringValue(); } },
+                { "zipCode", n => { ZipCode = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -232,979 +232,27 @@ namespace Tillor.Generated.Orgs.Item.Organization.Assets.Item
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfPrimitiveValues<string>("accountantEmails", AccountantEmails);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_address>("address", Address);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_backgroundImage>("backgroundImage", BackgroundImage);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_bic>("bic", Bic);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_city>("city", City);
+            writer.WriteStringValue("address", Address);
+            writer.WriteStringValue("backgroundImage", BackgroundImage);
+            writer.WriteStringValue("bic", Bic);
+            writer.WriteStringValue("city", City);
             writer.WriteStringValue("country", Country);
             writer.WriteStringValue("currency", Currency);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_email>("email", Email);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_iban>("iban", Iban);
+            writer.WriteStringValue("email", Email);
+            writer.WriteStringValue("iban", Iban);
             writer.WriteStringValue("id", Id);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_legalForm>("legalForm", LegalForm);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_legalName>("legalName", LegalName);
+            writer.WriteStringValue("legalForm", LegalForm);
+            writer.WriteStringValue("legalName", LegalName);
             writer.WriteStringValue("locale", Locale);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_logo>("logo", Logo);
+            writer.WriteStringValue("logo", Logo);
             writer.WriteBoolValue("maintenanceMode", MaintenanceMode);
             writer.WriteStringValue("name", Name);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_phone>("phone", Phone);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_supportEmail>("supportEmail", SupportEmail);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_vatNumber>("vatNumber", VatNumber);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_website>("website", Website);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_zipCode>("zipCode", ZipCode);
+            writer.WriteStringValue("phone", Phone);
+            writer.WriteStringValue("supportEmail", SupportEmail);
+            writer.WriteStringValue("vatNumber", VatNumber);
+            writer.WriteStringValue("website", Website);
+            writer.WriteStringValue("zipCode", ZipCode);
             writer.WriteAdditionalData(AdditionalData);
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse_addressMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class WithKindDeleteResponse_address : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse_addressMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse_addressMember1? WithKindDeleteResponseAddressMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse_addressMember1 WithKindDeleteResponseAddressMember1 { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_address"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_address CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_address();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                else {
-                    result.WithKindDeleteResponseAddressMember1 = new global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse_addressMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(WithKindDeleteResponseAddressMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(WithKindDeleteResponseAddressMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse_addressMember1>(null, WithKindDeleteResponseAddressMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse_backgroundImageMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class WithKindDeleteResponse_backgroundImage : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse_backgroundImageMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse_backgroundImageMember1? WithKindDeleteResponseBackgroundImageMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse_backgroundImageMember1 WithKindDeleteResponseBackgroundImageMember1 { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_backgroundImage"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_backgroundImage CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_backgroundImage();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                else {
-                    result.WithKindDeleteResponseBackgroundImageMember1 = new global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse_backgroundImageMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(WithKindDeleteResponseBackgroundImageMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(WithKindDeleteResponseBackgroundImageMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse_backgroundImageMember1>(null, WithKindDeleteResponseBackgroundImageMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse_bicMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class WithKindDeleteResponse_bic : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse_bicMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse_bicMember1? WithKindDeleteResponseBicMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse_bicMember1 WithKindDeleteResponseBicMember1 { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_bic"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_bic CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_bic();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                else {
-                    result.WithKindDeleteResponseBicMember1 = new global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse_bicMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(WithKindDeleteResponseBicMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(WithKindDeleteResponseBicMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse_bicMember1>(null, WithKindDeleteResponseBicMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse_cityMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class WithKindDeleteResponse_city : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse_cityMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse_cityMember1? WithKindDeleteResponseCityMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse_cityMember1 WithKindDeleteResponseCityMember1 { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_city"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_city CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_city();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                else {
-                    result.WithKindDeleteResponseCityMember1 = new global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse_cityMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(WithKindDeleteResponseCityMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(WithKindDeleteResponseCityMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse_cityMember1>(null, WithKindDeleteResponseCityMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse_emailMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class WithKindDeleteResponse_email : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse_emailMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse_emailMember1? WithKindDeleteResponseEmailMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse_emailMember1 WithKindDeleteResponseEmailMember1 { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_email"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_email CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_email();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                else {
-                    result.WithKindDeleteResponseEmailMember1 = new global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse_emailMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(WithKindDeleteResponseEmailMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(WithKindDeleteResponseEmailMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse_emailMember1>(null, WithKindDeleteResponseEmailMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse_ibanMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class WithKindDeleteResponse_iban : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse_ibanMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse_ibanMember1? WithKindDeleteResponseIbanMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse_ibanMember1 WithKindDeleteResponseIbanMember1 { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_iban"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_iban CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_iban();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                else {
-                    result.WithKindDeleteResponseIbanMember1 = new global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse_ibanMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(WithKindDeleteResponseIbanMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(WithKindDeleteResponseIbanMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse_ibanMember1>(null, WithKindDeleteResponseIbanMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse_legalFormMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class WithKindDeleteResponse_legalForm : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse_legalFormMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse_legalFormMember1? WithKindDeleteResponseLegalFormMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse_legalFormMember1 WithKindDeleteResponseLegalFormMember1 { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_legalForm"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_legalForm CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_legalForm();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                else {
-                    result.WithKindDeleteResponseLegalFormMember1 = new global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse_legalFormMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(WithKindDeleteResponseLegalFormMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(WithKindDeleteResponseLegalFormMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse_legalFormMember1>(null, WithKindDeleteResponseLegalFormMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse_legalNameMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class WithKindDeleteResponse_legalName : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse_legalNameMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse_legalNameMember1? WithKindDeleteResponseLegalNameMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse_legalNameMember1 WithKindDeleteResponseLegalNameMember1 { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_legalName"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_legalName CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_legalName();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                else {
-                    result.WithKindDeleteResponseLegalNameMember1 = new global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse_legalNameMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(WithKindDeleteResponseLegalNameMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(WithKindDeleteResponseLegalNameMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse_legalNameMember1>(null, WithKindDeleteResponseLegalNameMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse_logoMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class WithKindDeleteResponse_logo : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse_logoMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse_logoMember1? WithKindDeleteResponseLogoMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse_logoMember1 WithKindDeleteResponseLogoMember1 { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_logo"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_logo CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_logo();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                else {
-                    result.WithKindDeleteResponseLogoMember1 = new global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse_logoMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(WithKindDeleteResponseLogoMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(WithKindDeleteResponseLogoMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse_logoMember1>(null, WithKindDeleteResponseLogoMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse_phoneMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class WithKindDeleteResponse_phone : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse_phoneMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse_phoneMember1? WithKindDeleteResponsePhoneMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse_phoneMember1 WithKindDeleteResponsePhoneMember1 { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_phone"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_phone CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_phone();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                else {
-                    result.WithKindDeleteResponsePhoneMember1 = new global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse_phoneMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(WithKindDeleteResponsePhoneMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(WithKindDeleteResponsePhoneMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse_phoneMember1>(null, WithKindDeleteResponsePhoneMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse_supportEmailMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class WithKindDeleteResponse_supportEmail : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse_supportEmailMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse_supportEmailMember1? WithKindDeleteResponseSupportEmailMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse_supportEmailMember1 WithKindDeleteResponseSupportEmailMember1 { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_supportEmail"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_supportEmail CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_supportEmail();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                else {
-                    result.WithKindDeleteResponseSupportEmailMember1 = new global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse_supportEmailMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(WithKindDeleteResponseSupportEmailMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(WithKindDeleteResponseSupportEmailMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse_supportEmailMember1>(null, WithKindDeleteResponseSupportEmailMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse_vatNumberMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class WithKindDeleteResponse_vatNumber : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse_vatNumberMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse_vatNumberMember1? WithKindDeleteResponseVatNumberMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse_vatNumberMember1 WithKindDeleteResponseVatNumberMember1 { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_vatNumber"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_vatNumber CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_vatNumber();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                else {
-                    result.WithKindDeleteResponseVatNumberMember1 = new global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse_vatNumberMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(WithKindDeleteResponseVatNumberMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(WithKindDeleteResponseVatNumberMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse_vatNumberMember1>(null, WithKindDeleteResponseVatNumberMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse_websiteMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class WithKindDeleteResponse_website : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse_websiteMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse_websiteMember1? WithKindDeleteResponseWebsiteMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse_websiteMember1 WithKindDeleteResponseWebsiteMember1 { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_website"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_website CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_website();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                else {
-                    result.WithKindDeleteResponseWebsiteMember1 = new global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse_websiteMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(WithKindDeleteResponseWebsiteMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(WithKindDeleteResponseWebsiteMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse_websiteMember1>(null, WithKindDeleteResponseWebsiteMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse_zipCodeMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class WithKindDeleteResponse_zipCode : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse_zipCodeMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse_zipCodeMember1? WithKindDeleteResponseZipCodeMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse_zipCodeMember1 WithKindDeleteResponseZipCodeMember1 { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_zipCode"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_zipCode CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse.WithKindDeleteResponse_zipCode();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                else {
-                    result.WithKindDeleteResponseZipCodeMember1 = new global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse_zipCodeMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(WithKindDeleteResponseZipCodeMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(WithKindDeleteResponseZipCodeMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Assets.Item.WithKindDeleteResponse_zipCodeMember1>(null, WithKindDeleteResponseZipCodeMember1);
-                }
-            }
         }
     }
 }

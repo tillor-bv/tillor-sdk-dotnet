@@ -17,58 +17,58 @@ namespace Tillor.Generated.Orgs.Item.NativeDevices.Item
         /// <summary>The batteryLow property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesPatchRequestBody_config_sounds.NativeDevicesPatchRequestBody_config_sounds_batteryLow? BatteryLow { get; set; }
+        public string? BatteryLow { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesPatchRequestBody_config_sounds.NativeDevicesPatchRequestBody_config_sounds_batteryLow BatteryLow { get; set; }
+        public string BatteryLow { get; set; }
 #endif
         /// <summary>The birthday property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesPatchRequestBody_config_sounds.NativeDevicesPatchRequestBody_config_sounds_birthday? Birthday { get; set; }
+        public string? Birthday { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesPatchRequestBody_config_sounds.NativeDevicesPatchRequestBody_config_sounds_birthday Birthday { get; set; }
+        public string Birthday { get; set; }
 #endif
         /// <summary>The invoicePaid property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesPatchRequestBody_config_sounds.NativeDevicesPatchRequestBody_config_sounds_invoicePaid? InvoicePaid { get; set; }
+        public string? InvoicePaid { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesPatchRequestBody_config_sounds.NativeDevicesPatchRequestBody_config_sounds_invoicePaid InvoicePaid { get; set; }
+        public string InvoicePaid { get; set; }
 #endif
         /// <summary>The nfcFail property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesPatchRequestBody_config_sounds.NativeDevicesPatchRequestBody_config_sounds_nfcFail? NfcFail { get; set; }
+        public string? NfcFail { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesPatchRequestBody_config_sounds.NativeDevicesPatchRequestBody_config_sounds_nfcFail NfcFail { get; set; }
+        public string NfcFail { get; set; }
 #endif
         /// <summary>The nfcSuccess property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesPatchRequestBody_config_sounds.NativeDevicesPatchRequestBody_config_sounds_nfcSuccess? NfcSuccess { get; set; }
+        public string? NfcSuccess { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesPatchRequestBody_config_sounds.NativeDevicesPatchRequestBody_config_sounds_nfcSuccess NfcSuccess { get; set; }
+        public string NfcSuccess { get; set; }
 #endif
         /// <summary>The pdfReceived property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesPatchRequestBody_config_sounds.NativeDevicesPatchRequestBody_config_sounds_pdfReceived? PdfReceived { get; set; }
+        public string? PdfReceived { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesPatchRequestBody_config_sounds.NativeDevicesPatchRequestBody_config_sounds_pdfReceived PdfReceived { get; set; }
+        public string PdfReceived { get; set; }
 #endif
         /// <summary>The updateComplete property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesPatchRequestBody_config_sounds.NativeDevicesPatchRequestBody_config_sounds_updateComplete? UpdateComplete { get; set; }
+        public string? UpdateComplete { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesPatchRequestBody_config_sounds.NativeDevicesPatchRequestBody_config_sounds_updateComplete UpdateComplete { get; set; }
+        public string UpdateComplete { get; set; }
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesPatchRequestBody_config_sounds"/> and sets the default values.
@@ -95,13 +95,13 @@ namespace Tillor.Generated.Orgs.Item.NativeDevices.Item
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "batteryLow", n => { BatteryLow = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesPatchRequestBody_config_sounds.NativeDevicesPatchRequestBody_config_sounds_batteryLow>(global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesPatchRequestBody_config_sounds.NativeDevicesPatchRequestBody_config_sounds_batteryLow.CreateFromDiscriminatorValue); } },
-                { "birthday", n => { Birthday = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesPatchRequestBody_config_sounds.NativeDevicesPatchRequestBody_config_sounds_birthday>(global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesPatchRequestBody_config_sounds.NativeDevicesPatchRequestBody_config_sounds_birthday.CreateFromDiscriminatorValue); } },
-                { "invoicePaid", n => { InvoicePaid = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesPatchRequestBody_config_sounds.NativeDevicesPatchRequestBody_config_sounds_invoicePaid>(global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesPatchRequestBody_config_sounds.NativeDevicesPatchRequestBody_config_sounds_invoicePaid.CreateFromDiscriminatorValue); } },
-                { "nfcFail", n => { NfcFail = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesPatchRequestBody_config_sounds.NativeDevicesPatchRequestBody_config_sounds_nfcFail>(global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesPatchRequestBody_config_sounds.NativeDevicesPatchRequestBody_config_sounds_nfcFail.CreateFromDiscriminatorValue); } },
-                { "nfcSuccess", n => { NfcSuccess = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesPatchRequestBody_config_sounds.NativeDevicesPatchRequestBody_config_sounds_nfcSuccess>(global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesPatchRequestBody_config_sounds.NativeDevicesPatchRequestBody_config_sounds_nfcSuccess.CreateFromDiscriminatorValue); } },
-                { "pdfReceived", n => { PdfReceived = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesPatchRequestBody_config_sounds.NativeDevicesPatchRequestBody_config_sounds_pdfReceived>(global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesPatchRequestBody_config_sounds.NativeDevicesPatchRequestBody_config_sounds_pdfReceived.CreateFromDiscriminatorValue); } },
-                { "updateComplete", n => { UpdateComplete = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesPatchRequestBody_config_sounds.NativeDevicesPatchRequestBody_config_sounds_updateComplete>(global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesPatchRequestBody_config_sounds.NativeDevicesPatchRequestBody_config_sounds_updateComplete.CreateFromDiscriminatorValue); } },
+                { "batteryLow", n => { BatteryLow = n.GetStringValue(); } },
+                { "birthday", n => { Birthday = n.GetStringValue(); } },
+                { "invoicePaid", n => { InvoicePaid = n.GetStringValue(); } },
+                { "nfcFail", n => { NfcFail = n.GetStringValue(); } },
+                { "nfcSuccess", n => { NfcSuccess = n.GetStringValue(); } },
+                { "pdfReceived", n => { PdfReceived = n.GetStringValue(); } },
+                { "updateComplete", n => { UpdateComplete = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -111,490 +111,14 @@ namespace Tillor.Generated.Orgs.Item.NativeDevices.Item
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesPatchRequestBody_config_sounds.NativeDevicesPatchRequestBody_config_sounds_batteryLow>("batteryLow", BatteryLow);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesPatchRequestBody_config_sounds.NativeDevicesPatchRequestBody_config_sounds_birthday>("birthday", Birthday);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesPatchRequestBody_config_sounds.NativeDevicesPatchRequestBody_config_sounds_invoicePaid>("invoicePaid", InvoicePaid);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesPatchRequestBody_config_sounds.NativeDevicesPatchRequestBody_config_sounds_nfcFail>("nfcFail", NfcFail);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesPatchRequestBody_config_sounds.NativeDevicesPatchRequestBody_config_sounds_nfcSuccess>("nfcSuccess", NfcSuccess);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesPatchRequestBody_config_sounds.NativeDevicesPatchRequestBody_config_sounds_pdfReceived>("pdfReceived", PdfReceived);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesPatchRequestBody_config_sounds.NativeDevicesPatchRequestBody_config_sounds_updateComplete>("updateComplete", UpdateComplete);
+            writer.WriteStringValue("batteryLow", BatteryLow);
+            writer.WriteStringValue("birthday", Birthday);
+            writer.WriteStringValue("invoicePaid", InvoicePaid);
+            writer.WriteStringValue("nfcFail", NfcFail);
+            writer.WriteStringValue("nfcSuccess", NfcSuccess);
+            writer.WriteStringValue("pdfReceived", PdfReceived);
+            writer.WriteStringValue("updateComplete", UpdateComplete);
             writer.WriteAdditionalData(AdditionalData);
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesPatchRequestBody_config_sounds_batteryLowMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class NativeDevicesPatchRequestBody_config_sounds_batteryLow : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesPatchRequestBody_config_sounds_batteryLowMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesPatchRequestBody_config_sounds_batteryLowMember1? NativeDevicesPatchRequestBodyConfigSoundsBatteryLowMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesPatchRequestBody_config_sounds_batteryLowMember1 NativeDevicesPatchRequestBodyConfigSoundsBatteryLowMember1 { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesPatchRequestBody_config_sounds.NativeDevicesPatchRequestBody_config_sounds_batteryLow"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesPatchRequestBody_config_sounds.NativeDevicesPatchRequestBody_config_sounds_batteryLow CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesPatchRequestBody_config_sounds.NativeDevicesPatchRequestBody_config_sounds_batteryLow();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                else {
-                    result.NativeDevicesPatchRequestBodyConfigSoundsBatteryLowMember1 = new global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesPatchRequestBody_config_sounds_batteryLowMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(NativeDevicesPatchRequestBodyConfigSoundsBatteryLowMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(NativeDevicesPatchRequestBodyConfigSoundsBatteryLowMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesPatchRequestBody_config_sounds_batteryLowMember1>(null, NativeDevicesPatchRequestBodyConfigSoundsBatteryLowMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesPatchRequestBody_config_sounds_birthdayMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class NativeDevicesPatchRequestBody_config_sounds_birthday : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesPatchRequestBody_config_sounds_birthdayMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesPatchRequestBody_config_sounds_birthdayMember1? NativeDevicesPatchRequestBodyConfigSoundsBirthdayMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesPatchRequestBody_config_sounds_birthdayMember1 NativeDevicesPatchRequestBodyConfigSoundsBirthdayMember1 { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesPatchRequestBody_config_sounds.NativeDevicesPatchRequestBody_config_sounds_birthday"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesPatchRequestBody_config_sounds.NativeDevicesPatchRequestBody_config_sounds_birthday CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesPatchRequestBody_config_sounds.NativeDevicesPatchRequestBody_config_sounds_birthday();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                else {
-                    result.NativeDevicesPatchRequestBodyConfigSoundsBirthdayMember1 = new global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesPatchRequestBody_config_sounds_birthdayMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(NativeDevicesPatchRequestBodyConfigSoundsBirthdayMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(NativeDevicesPatchRequestBodyConfigSoundsBirthdayMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesPatchRequestBody_config_sounds_birthdayMember1>(null, NativeDevicesPatchRequestBodyConfigSoundsBirthdayMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesPatchRequestBody_config_sounds_invoicePaidMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class NativeDevicesPatchRequestBody_config_sounds_invoicePaid : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesPatchRequestBody_config_sounds_invoicePaidMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesPatchRequestBody_config_sounds_invoicePaidMember1? NativeDevicesPatchRequestBodyConfigSoundsInvoicePaidMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesPatchRequestBody_config_sounds_invoicePaidMember1 NativeDevicesPatchRequestBodyConfigSoundsInvoicePaidMember1 { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesPatchRequestBody_config_sounds.NativeDevicesPatchRequestBody_config_sounds_invoicePaid"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesPatchRequestBody_config_sounds.NativeDevicesPatchRequestBody_config_sounds_invoicePaid CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesPatchRequestBody_config_sounds.NativeDevicesPatchRequestBody_config_sounds_invoicePaid();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                else {
-                    result.NativeDevicesPatchRequestBodyConfigSoundsInvoicePaidMember1 = new global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesPatchRequestBody_config_sounds_invoicePaidMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(NativeDevicesPatchRequestBodyConfigSoundsInvoicePaidMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(NativeDevicesPatchRequestBodyConfigSoundsInvoicePaidMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesPatchRequestBody_config_sounds_invoicePaidMember1>(null, NativeDevicesPatchRequestBodyConfigSoundsInvoicePaidMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesPatchRequestBody_config_sounds_nfcFailMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class NativeDevicesPatchRequestBody_config_sounds_nfcFail : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesPatchRequestBody_config_sounds_nfcFailMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesPatchRequestBody_config_sounds_nfcFailMember1? NativeDevicesPatchRequestBodyConfigSoundsNfcFailMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesPatchRequestBody_config_sounds_nfcFailMember1 NativeDevicesPatchRequestBodyConfigSoundsNfcFailMember1 { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesPatchRequestBody_config_sounds.NativeDevicesPatchRequestBody_config_sounds_nfcFail"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesPatchRequestBody_config_sounds.NativeDevicesPatchRequestBody_config_sounds_nfcFail CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesPatchRequestBody_config_sounds.NativeDevicesPatchRequestBody_config_sounds_nfcFail();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                else {
-                    result.NativeDevicesPatchRequestBodyConfigSoundsNfcFailMember1 = new global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesPatchRequestBody_config_sounds_nfcFailMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(NativeDevicesPatchRequestBodyConfigSoundsNfcFailMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(NativeDevicesPatchRequestBodyConfigSoundsNfcFailMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesPatchRequestBody_config_sounds_nfcFailMember1>(null, NativeDevicesPatchRequestBodyConfigSoundsNfcFailMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesPatchRequestBody_config_sounds_nfcSuccessMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class NativeDevicesPatchRequestBody_config_sounds_nfcSuccess : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesPatchRequestBody_config_sounds_nfcSuccessMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesPatchRequestBody_config_sounds_nfcSuccessMember1? NativeDevicesPatchRequestBodyConfigSoundsNfcSuccessMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesPatchRequestBody_config_sounds_nfcSuccessMember1 NativeDevicesPatchRequestBodyConfigSoundsNfcSuccessMember1 { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesPatchRequestBody_config_sounds.NativeDevicesPatchRequestBody_config_sounds_nfcSuccess"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesPatchRequestBody_config_sounds.NativeDevicesPatchRequestBody_config_sounds_nfcSuccess CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesPatchRequestBody_config_sounds.NativeDevicesPatchRequestBody_config_sounds_nfcSuccess();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                else {
-                    result.NativeDevicesPatchRequestBodyConfigSoundsNfcSuccessMember1 = new global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesPatchRequestBody_config_sounds_nfcSuccessMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(NativeDevicesPatchRequestBodyConfigSoundsNfcSuccessMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(NativeDevicesPatchRequestBodyConfigSoundsNfcSuccessMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesPatchRequestBody_config_sounds_nfcSuccessMember1>(null, NativeDevicesPatchRequestBodyConfigSoundsNfcSuccessMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesPatchRequestBody_config_sounds_pdfReceivedMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class NativeDevicesPatchRequestBody_config_sounds_pdfReceived : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesPatchRequestBody_config_sounds_pdfReceivedMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesPatchRequestBody_config_sounds_pdfReceivedMember1? NativeDevicesPatchRequestBodyConfigSoundsPdfReceivedMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesPatchRequestBody_config_sounds_pdfReceivedMember1 NativeDevicesPatchRequestBodyConfigSoundsPdfReceivedMember1 { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesPatchRequestBody_config_sounds.NativeDevicesPatchRequestBody_config_sounds_pdfReceived"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesPatchRequestBody_config_sounds.NativeDevicesPatchRequestBody_config_sounds_pdfReceived CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesPatchRequestBody_config_sounds.NativeDevicesPatchRequestBody_config_sounds_pdfReceived();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                else {
-                    result.NativeDevicesPatchRequestBodyConfigSoundsPdfReceivedMember1 = new global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesPatchRequestBody_config_sounds_pdfReceivedMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(NativeDevicesPatchRequestBodyConfigSoundsPdfReceivedMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(NativeDevicesPatchRequestBodyConfigSoundsPdfReceivedMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesPatchRequestBody_config_sounds_pdfReceivedMember1>(null, NativeDevicesPatchRequestBodyConfigSoundsPdfReceivedMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesPatchRequestBody_config_sounds_updateCompleteMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class NativeDevicesPatchRequestBody_config_sounds_updateComplete : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesPatchRequestBody_config_sounds_updateCompleteMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesPatchRequestBody_config_sounds_updateCompleteMember1? NativeDevicesPatchRequestBodyConfigSoundsUpdateCompleteMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesPatchRequestBody_config_sounds_updateCompleteMember1 NativeDevicesPatchRequestBodyConfigSoundsUpdateCompleteMember1 { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesPatchRequestBody_config_sounds.NativeDevicesPatchRequestBody_config_sounds_updateComplete"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesPatchRequestBody_config_sounds.NativeDevicesPatchRequestBody_config_sounds_updateComplete CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesPatchRequestBody_config_sounds.NativeDevicesPatchRequestBody_config_sounds_updateComplete();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                else {
-                    result.NativeDevicesPatchRequestBodyConfigSoundsUpdateCompleteMember1 = new global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesPatchRequestBody_config_sounds_updateCompleteMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(NativeDevicesPatchRequestBodyConfigSoundsUpdateCompleteMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(NativeDevicesPatchRequestBodyConfigSoundsUpdateCompleteMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesPatchRequestBody_config_sounds_updateCompleteMember1>(null, NativeDevicesPatchRequestBodyConfigSoundsUpdateCompleteMember1);
-                }
-            }
         }
     }
 }

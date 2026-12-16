@@ -73,10 +73,10 @@ namespace Tillor.Generated.Orgs.Item.Tasks
         /// <summary>The commentId property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody.TasksPostRequestBody_commentId? CommentId { get; set; }
+        public string? CommentId { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody.TasksPostRequestBody_commentId CommentId { get; set; }
+        public string CommentId { get; set; }
 #endif
         /// <summary>The customerIds property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -97,19 +97,13 @@ namespace Tillor.Generated.Orgs.Item.Tasks
         /// <summary>The description property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody.TasksPostRequestBody_description? Description { get; set; }
+        public string? Description { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody.TasksPostRequestBody_description Description { get; set; }
+        public string Description { get; set; }
 #endif
         /// <summary>The dueDate property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody.TasksPostRequestBody_dueDate? DueDate { get; set; }
-#nullable restore
-#else
-        public global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody.TasksPostRequestBody_dueDate DueDate { get; set; }
-#endif
+        public DateTimeOffset? DueDate { get; set; }
         /// <summary>The inboxThreadIds property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -137,10 +131,10 @@ namespace Tillor.Generated.Orgs.Item.Tasks
         /// <summary>The laneId property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody.TasksPostRequestBody_laneId? LaneId { get; set; }
+        public string? LaneId { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody.TasksPostRequestBody_laneId LaneId { get; set; }
+        public string LaneId { get; set; }
 #endif
         /// <summary>The metadata property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -185,13 +179,7 @@ namespace Tillor.Generated.Orgs.Item.Tasks
         public List<string> ProductIds { get; set; }
 #endif
         /// <summary>The remindAt property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody.TasksPostRequestBody_remindAt? RemindAt { get; set; }
-#nullable restore
-#else
-        public global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody.TasksPostRequestBody_remindAt RemindAt { get; set; }
-#endif
+        public DateTimeOffset? RemindAt { get; set; }
         /// <summary>The remindByEmail property</summary>
         public bool? RemindByEmail { get; set; }
         /// <summary>The remindByPush property</summary>
@@ -199,10 +187,10 @@ namespace Tillor.Generated.Orgs.Item.Tasks
         /// <summary>The remindRrule property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody.TasksPostRequestBody_remindRrule? RemindRrule { get; set; }
+        public string? RemindRrule { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody.TasksPostRequestBody_remindRrule RemindRrule { get; set; }
+        public string RemindRrule { get; set; }
 #endif
         /// <summary>The reservationIds property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -278,25 +266,25 @@ namespace Tillor.Generated.Orgs.Item.Tasks
                 { "bankAccountTransactionIds", n => { BankAccountTransactionIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "blockedByIds", n => { BlockedByIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "blockingIds", n => { BlockingIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
-                { "commentId", n => { CommentId = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody.TasksPostRequestBody_commentId>(global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody.TasksPostRequestBody_commentId.CreateFromDiscriminatorValue); } },
+                { "commentId", n => { CommentId = n.GetStringValue(); } },
                 { "customFields", n => { CustomFields = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "customerIds", n => { CustomerIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
-                { "description", n => { Description = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody.TasksPostRequestBody_description>(global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody.TasksPostRequestBody_description.CreateFromDiscriminatorValue); } },
-                { "dueDate", n => { DueDate = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody.TasksPostRequestBody_dueDate>(global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody.TasksPostRequestBody_dueDate.CreateFromDiscriminatorValue); } },
+                { "description", n => { Description = n.GetStringValue(); } },
+                { "dueDate", n => { DueDate = n.GetDateTimeOffsetValue(); } },
                 { "inboxThreadIds", n => { InboxThreadIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "invoiceIds", n => { InvoiceIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "labelIds", n => { LabelIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
-                { "laneId", n => { LaneId = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody.TasksPostRequestBody_laneId>(global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody.TasksPostRequestBody_laneId.CreateFromDiscriminatorValue); } },
+                { "laneId", n => { LaneId = n.GetStringValue(); } },
                 { "metadata", n => { Metadata = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_metadata>(global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_metadata.CreateFromDiscriminatorValue); } },
                 { "meterIds", n => { MeterIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "parentId", n => { ParentId = n.GetStringValue(); } },
                 { "priority", n => { Priority = n.GetEnumValue<global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_priority>(); } },
                 { "productIds", n => { ProductIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
-                { "remindAt", n => { RemindAt = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody.TasksPostRequestBody_remindAt>(global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody.TasksPostRequestBody_remindAt.CreateFromDiscriminatorValue); } },
+                { "remindAt", n => { RemindAt = n.GetDateTimeOffsetValue(); } },
                 { "remindByEmail", n => { RemindByEmail = n.GetBoolValue(); } },
                 { "remindByPush", n => { RemindByPush = n.GetBoolValue(); } },
-                { "remindRrule", n => { RemindRrule = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody.TasksPostRequestBody_remindRrule>(global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody.TasksPostRequestBody_remindRrule.CreateFromDiscriminatorValue); } },
+                { "remindRrule", n => { RemindRrule = n.GetStringValue(); } },
                 { "reservationIds", n => { ReservationIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "status", n => { Status = n.GetEnumValue<global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_status>(); } },
                 { "subtasks", n => { Subtasks = n.GetCollectionOfObjectValues<global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_subtasks>(global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_subtasks.CreateFromDiscriminatorValue)?.AsList(); } },
@@ -319,25 +307,25 @@ namespace Tillor.Generated.Orgs.Item.Tasks
             writer.WriteCollectionOfPrimitiveValues<string>("bankAccountTransactionIds", BankAccountTransactionIds);
             writer.WriteCollectionOfPrimitiveValues<string>("blockedByIds", BlockedByIds);
             writer.WriteCollectionOfPrimitiveValues<string>("blockingIds", BlockingIds);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody.TasksPostRequestBody_commentId>("commentId", CommentId);
+            writer.WriteStringValue("commentId", CommentId);
             writer.WriteObjectValue<UntypedNode>("customFields", global::Tillor.TillorJson.ToNode(CustomFields));
             writer.WriteCollectionOfPrimitiveValues<string>("customerIds", CustomerIds);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody.TasksPostRequestBody_description>("description", Description);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody.TasksPostRequestBody_dueDate>("dueDate", DueDate);
+            writer.WriteStringValue("description", Description);
+            writer.WriteDateTimeOffsetValue("dueDate", DueDate);
             writer.WriteCollectionOfPrimitiveValues<string>("inboxThreadIds", InboxThreadIds);
             writer.WriteCollectionOfPrimitiveValues<string>("invoiceIds", InvoiceIds);
             writer.WriteCollectionOfPrimitiveValues<string>("labelIds", LabelIds);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody.TasksPostRequestBody_laneId>("laneId", LaneId);
+            writer.WriteStringValue("laneId", LaneId);
             writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_metadata>("metadata", Metadata);
             writer.WriteCollectionOfPrimitiveValues<string>("meterIds", MeterIds);
             writer.WriteStringValue("name", Name);
             writer.WriteStringValue("parentId", ParentId);
             writer.WriteEnumValue<global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_priority>("priority", Priority);
             writer.WriteCollectionOfPrimitiveValues<string>("productIds", ProductIds);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody.TasksPostRequestBody_remindAt>("remindAt", RemindAt);
+            writer.WriteDateTimeOffsetValue("remindAt", RemindAt);
             writer.WriteBoolValue("remindByEmail", RemindByEmail);
             writer.WriteBoolValue("remindByPush", RemindByPush);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody.TasksPostRequestBody_remindRrule>("remindRrule", RemindRrule);
+            writer.WriteStringValue("remindRrule", RemindRrule);
             writer.WriteCollectionOfPrimitiveValues<string>("reservationIds", ReservationIds);
             writer.WriteEnumValue<global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_status>("status", Status);
             writer.WriteCollectionOfObjectValues<global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_subtasks>("subtasks", Subtasks);
@@ -345,402 +333,6 @@ namespace Tillor.Generated.Orgs.Item.Tasks
             writer.WriteCollectionOfPrimitiveValues<string>("viewIds", ViewIds);
             writer.WriteCollectionOfPrimitiveValues<string>("voipCallIds", VoipCallIds);
             writer.WriteAdditionalData(AdditionalData);
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_commentIdMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class TasksPostRequestBody_commentId : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_commentIdMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_commentIdMember1? TasksPostRequestBodyCommentIdMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_commentIdMember1 TasksPostRequestBodyCommentIdMember1 { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody.TasksPostRequestBody_commentId"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody.TasksPostRequestBody_commentId CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody.TasksPostRequestBody_commentId();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                else {
-                    result.TasksPostRequestBodyCommentIdMember1 = new global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_commentIdMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(TasksPostRequestBodyCommentIdMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(TasksPostRequestBodyCommentIdMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_commentIdMember1>(null, TasksPostRequestBodyCommentIdMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_descriptionMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class TasksPostRequestBody_description : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_descriptionMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_descriptionMember1? TasksPostRequestBodyDescriptionMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_descriptionMember1 TasksPostRequestBodyDescriptionMember1 { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody.TasksPostRequestBody_description"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody.TasksPostRequestBody_description CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody.TasksPostRequestBody_description();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                else {
-                    result.TasksPostRequestBodyDescriptionMember1 = new global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_descriptionMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(TasksPostRequestBodyDescriptionMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(TasksPostRequestBodyDescriptionMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_descriptionMember1>(null, TasksPostRequestBodyDescriptionMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="DateTimeOffset"/>, <see cref="global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_dueDateMember1"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class TasksPostRequestBody_dueDate : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="DateTimeOffset"/></summary>
-            public DateTimeOffset? DateTimeOffset { get; set; }
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_dueDateMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_dueDateMember1? TasksPostRequestBodyDueDateMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_dueDateMember1 TasksPostRequestBodyDueDateMember1 { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody.TasksPostRequestBody_dueDate"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody.TasksPostRequestBody_dueDate CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody.TasksPostRequestBody_dueDate();
-                if(parseNode.GetDateTimeOffsetValue() is DateTimeOffset dateTimeOffsetValue)
-                {
-                    result.DateTimeOffset = dateTimeOffsetValue;
-                }
-                else {
-                    result.TasksPostRequestBodyDueDateMember1 = new global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_dueDateMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(TasksPostRequestBodyDueDateMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(TasksPostRequestBodyDueDateMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(DateTimeOffset != null)
-                {
-                    writer.WriteDateTimeOffsetValue(null, DateTimeOffset);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_dueDateMember1>(null, TasksPostRequestBodyDueDateMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_laneIdMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class TasksPostRequestBody_laneId : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_laneIdMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_laneIdMember1? TasksPostRequestBodyLaneIdMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_laneIdMember1 TasksPostRequestBodyLaneIdMember1 { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody.TasksPostRequestBody_laneId"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody.TasksPostRequestBody_laneId CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody.TasksPostRequestBody_laneId();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                else {
-                    result.TasksPostRequestBodyLaneIdMember1 = new global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_laneIdMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(TasksPostRequestBodyLaneIdMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(TasksPostRequestBodyLaneIdMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_laneIdMember1>(null, TasksPostRequestBodyLaneIdMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="DateTimeOffset"/>, <see cref="global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_remindAtMember1"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class TasksPostRequestBody_remindAt : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="DateTimeOffset"/></summary>
-            public DateTimeOffset? DateTimeOffset { get; set; }
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_remindAtMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_remindAtMember1? TasksPostRequestBodyRemindAtMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_remindAtMember1 TasksPostRequestBodyRemindAtMember1 { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody.TasksPostRequestBody_remindAt"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody.TasksPostRequestBody_remindAt CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody.TasksPostRequestBody_remindAt();
-                if(parseNode.GetDateTimeOffsetValue() is DateTimeOffset dateTimeOffsetValue)
-                {
-                    result.DateTimeOffset = dateTimeOffsetValue;
-                }
-                else {
-                    result.TasksPostRequestBodyRemindAtMember1 = new global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_remindAtMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(TasksPostRequestBodyRemindAtMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(TasksPostRequestBodyRemindAtMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(DateTimeOffset != null)
-                {
-                    writer.WriteDateTimeOffsetValue(null, DateTimeOffset);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_remindAtMember1>(null, TasksPostRequestBodyRemindAtMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_remindRruleMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class TasksPostRequestBody_remindRrule : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_remindRruleMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_remindRruleMember1? TasksPostRequestBodyRemindRruleMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_remindRruleMember1 TasksPostRequestBodyRemindRruleMember1 { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody.TasksPostRequestBody_remindRrule"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody.TasksPostRequestBody_remindRrule CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody.TasksPostRequestBody_remindRrule();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                else {
-                    result.TasksPostRequestBodyRemindRruleMember1 = new global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_remindRruleMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(TasksPostRequestBodyRemindRruleMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(TasksPostRequestBodyRemindRruleMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_remindRruleMember1>(null, TasksPostRequestBodyRemindRruleMember1);
-                }
-            }
         }
     }
 }

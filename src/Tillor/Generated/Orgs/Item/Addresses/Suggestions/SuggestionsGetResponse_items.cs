@@ -25,34 +25,34 @@ namespace Tillor.Generated.Orgs.Item.Addresses.Suggestions
         /// <summary>The box property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.Addresses.Suggestions.SuggestionsGetResponse_items.SuggestionsGetResponse_items_box? Box { get; set; }
+        public string? Box { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.Addresses.Suggestions.SuggestionsGetResponse_items.SuggestionsGetResponse_items_box Box { get; set; }
+        public string Box { get; set; }
 #endif
         /// <summary>The city property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.Addresses.Suggestions.SuggestionsGetResponse_items.SuggestionsGetResponse_items_city? City { get; set; }
+        public string? City { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.Addresses.Suggestions.SuggestionsGetResponse_items.SuggestionsGetResponse_items_city City { get; set; }
+        public string City { get; set; }
 #endif
         /// <summary>The countryCode property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.Addresses.Suggestions.SuggestionsGetResponse_items.SuggestionsGetResponse_items_countryCode? CountryCode { get; set; }
+        public string? CountryCode { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.Addresses.Suggestions.SuggestionsGetResponse_items.SuggestionsGetResponse_items_countryCode CountryCode { get; set; }
+        public string CountryCode { get; set; }
 #endif
         /// <summary>The houseNumber property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.Addresses.Suggestions.SuggestionsGetResponse_items.SuggestionsGetResponse_items_houseNumber? HouseNumber { get; set; }
+        public string? HouseNumber { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.Addresses.Suggestions.SuggestionsGetResponse_items.SuggestionsGetResponse_items_houseNumber HouseNumber { get; set; }
+        public string HouseNumber { get; set; }
 #endif
         /// <summary>The id property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -73,10 +73,10 @@ namespace Tillor.Generated.Orgs.Item.Addresses.Suggestions
         /// <summary>The zipCode property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.Addresses.Suggestions.SuggestionsGetResponse_items.SuggestionsGetResponse_items_zipCode? ZipCode { get; set; }
+        public string? ZipCode { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.Addresses.Suggestions.SuggestionsGetResponse_items.SuggestionsGetResponse_items_zipCode ZipCode { get; set; }
+        public string ZipCode { get; set; }
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Tillor.Generated.Orgs.Item.Addresses.Suggestions.SuggestionsGetResponse_items"/> and sets the default values.
@@ -104,13 +104,13 @@ namespace Tillor.Generated.Orgs.Item.Addresses.Suggestions
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "address", n => { Address = n.GetStringValue(); } },
-                { "box", n => { Box = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Addresses.Suggestions.SuggestionsGetResponse_items.SuggestionsGetResponse_items_box>(global::Tillor.Generated.Orgs.Item.Addresses.Suggestions.SuggestionsGetResponse_items.SuggestionsGetResponse_items_box.CreateFromDiscriminatorValue); } },
-                { "city", n => { City = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Addresses.Suggestions.SuggestionsGetResponse_items.SuggestionsGetResponse_items_city>(global::Tillor.Generated.Orgs.Item.Addresses.Suggestions.SuggestionsGetResponse_items.SuggestionsGetResponse_items_city.CreateFromDiscriminatorValue); } },
-                { "countryCode", n => { CountryCode = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Addresses.Suggestions.SuggestionsGetResponse_items.SuggestionsGetResponse_items_countryCode>(global::Tillor.Generated.Orgs.Item.Addresses.Suggestions.SuggestionsGetResponse_items.SuggestionsGetResponse_items_countryCode.CreateFromDiscriminatorValue); } },
-                { "houseNumber", n => { HouseNumber = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Addresses.Suggestions.SuggestionsGetResponse_items.SuggestionsGetResponse_items_houseNumber>(global::Tillor.Generated.Orgs.Item.Addresses.Suggestions.SuggestionsGetResponse_items.SuggestionsGetResponse_items_houseNumber.CreateFromDiscriminatorValue); } },
+                { "box", n => { Box = n.GetStringValue(); } },
+                { "city", n => { City = n.GetStringValue(); } },
+                { "countryCode", n => { CountryCode = n.GetStringValue(); } },
+                { "houseNumber", n => { HouseNumber = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "street", n => { Street = n.GetStringValue(); } },
-                { "zipCode", n => { ZipCode = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Addresses.Suggestions.SuggestionsGetResponse_items.SuggestionsGetResponse_items_zipCode>(global::Tillor.Generated.Orgs.Item.Addresses.Suggestions.SuggestionsGetResponse_items.SuggestionsGetResponse_items_zipCode.CreateFromDiscriminatorValue); } },
+                { "zipCode", n => { ZipCode = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -121,354 +121,14 @@ namespace Tillor.Generated.Orgs.Item.Addresses.Suggestions
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("address", Address);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Addresses.Suggestions.SuggestionsGetResponse_items.SuggestionsGetResponse_items_box>("box", Box);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Addresses.Suggestions.SuggestionsGetResponse_items.SuggestionsGetResponse_items_city>("city", City);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Addresses.Suggestions.SuggestionsGetResponse_items.SuggestionsGetResponse_items_countryCode>("countryCode", CountryCode);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Addresses.Suggestions.SuggestionsGetResponse_items.SuggestionsGetResponse_items_houseNumber>("houseNumber", HouseNumber);
+            writer.WriteStringValue("box", Box);
+            writer.WriteStringValue("city", City);
+            writer.WriteStringValue("countryCode", CountryCode);
+            writer.WriteStringValue("houseNumber", HouseNumber);
             writer.WriteStringValue("id", Id);
             writer.WriteStringValue("street", Street);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Addresses.Suggestions.SuggestionsGetResponse_items.SuggestionsGetResponse_items_zipCode>("zipCode", ZipCode);
+            writer.WriteStringValue("zipCode", ZipCode);
             writer.WriteAdditionalData(AdditionalData);
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.Addresses.Suggestions.SuggestionsGetResponse_items_boxMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class SuggestionsGetResponse_items_box : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Addresses.Suggestions.SuggestionsGetResponse_items_boxMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Addresses.Suggestions.SuggestionsGetResponse_items_boxMember1? SuggestionsGetResponseItemsBoxMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Addresses.Suggestions.SuggestionsGetResponse_items_boxMember1 SuggestionsGetResponseItemsBoxMember1 { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Addresses.Suggestions.SuggestionsGetResponse_items.SuggestionsGetResponse_items_box"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.Addresses.Suggestions.SuggestionsGetResponse_items.SuggestionsGetResponse_items_box CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.Addresses.Suggestions.SuggestionsGetResponse_items.SuggestionsGetResponse_items_box();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                else {
-                    result.SuggestionsGetResponseItemsBoxMember1 = new global::Tillor.Generated.Orgs.Item.Addresses.Suggestions.SuggestionsGetResponse_items_boxMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(SuggestionsGetResponseItemsBoxMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(SuggestionsGetResponseItemsBoxMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Addresses.Suggestions.SuggestionsGetResponse_items_boxMember1>(null, SuggestionsGetResponseItemsBoxMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.Addresses.Suggestions.SuggestionsGetResponse_items_cityMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class SuggestionsGetResponse_items_city : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Addresses.Suggestions.SuggestionsGetResponse_items_cityMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Addresses.Suggestions.SuggestionsGetResponse_items_cityMember1? SuggestionsGetResponseItemsCityMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Addresses.Suggestions.SuggestionsGetResponse_items_cityMember1 SuggestionsGetResponseItemsCityMember1 { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Addresses.Suggestions.SuggestionsGetResponse_items.SuggestionsGetResponse_items_city"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.Addresses.Suggestions.SuggestionsGetResponse_items.SuggestionsGetResponse_items_city CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.Addresses.Suggestions.SuggestionsGetResponse_items.SuggestionsGetResponse_items_city();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                else {
-                    result.SuggestionsGetResponseItemsCityMember1 = new global::Tillor.Generated.Orgs.Item.Addresses.Suggestions.SuggestionsGetResponse_items_cityMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(SuggestionsGetResponseItemsCityMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(SuggestionsGetResponseItemsCityMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Addresses.Suggestions.SuggestionsGetResponse_items_cityMember1>(null, SuggestionsGetResponseItemsCityMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.Addresses.Suggestions.SuggestionsGetResponse_items_countryCodeMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class SuggestionsGetResponse_items_countryCode : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Addresses.Suggestions.SuggestionsGetResponse_items_countryCodeMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Addresses.Suggestions.SuggestionsGetResponse_items_countryCodeMember1? SuggestionsGetResponseItemsCountryCodeMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Addresses.Suggestions.SuggestionsGetResponse_items_countryCodeMember1 SuggestionsGetResponseItemsCountryCodeMember1 { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Addresses.Suggestions.SuggestionsGetResponse_items.SuggestionsGetResponse_items_countryCode"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.Addresses.Suggestions.SuggestionsGetResponse_items.SuggestionsGetResponse_items_countryCode CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.Addresses.Suggestions.SuggestionsGetResponse_items.SuggestionsGetResponse_items_countryCode();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                else {
-                    result.SuggestionsGetResponseItemsCountryCodeMember1 = new global::Tillor.Generated.Orgs.Item.Addresses.Suggestions.SuggestionsGetResponse_items_countryCodeMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(SuggestionsGetResponseItemsCountryCodeMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(SuggestionsGetResponseItemsCountryCodeMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Addresses.Suggestions.SuggestionsGetResponse_items_countryCodeMember1>(null, SuggestionsGetResponseItemsCountryCodeMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.Addresses.Suggestions.SuggestionsGetResponse_items_houseNumberMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class SuggestionsGetResponse_items_houseNumber : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Addresses.Suggestions.SuggestionsGetResponse_items_houseNumberMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Addresses.Suggestions.SuggestionsGetResponse_items_houseNumberMember1? SuggestionsGetResponseItemsHouseNumberMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Addresses.Suggestions.SuggestionsGetResponse_items_houseNumberMember1 SuggestionsGetResponseItemsHouseNumberMember1 { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Addresses.Suggestions.SuggestionsGetResponse_items.SuggestionsGetResponse_items_houseNumber"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.Addresses.Suggestions.SuggestionsGetResponse_items.SuggestionsGetResponse_items_houseNumber CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.Addresses.Suggestions.SuggestionsGetResponse_items.SuggestionsGetResponse_items_houseNumber();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                else {
-                    result.SuggestionsGetResponseItemsHouseNumberMember1 = new global::Tillor.Generated.Orgs.Item.Addresses.Suggestions.SuggestionsGetResponse_items_houseNumberMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(SuggestionsGetResponseItemsHouseNumberMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(SuggestionsGetResponseItemsHouseNumberMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Addresses.Suggestions.SuggestionsGetResponse_items_houseNumberMember1>(null, SuggestionsGetResponseItemsHouseNumberMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.Addresses.Suggestions.SuggestionsGetResponse_items_zipCodeMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class SuggestionsGetResponse_items_zipCode : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Addresses.Suggestions.SuggestionsGetResponse_items_zipCodeMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Addresses.Suggestions.SuggestionsGetResponse_items_zipCodeMember1? SuggestionsGetResponseItemsZipCodeMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Addresses.Suggestions.SuggestionsGetResponse_items_zipCodeMember1 SuggestionsGetResponseItemsZipCodeMember1 { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Addresses.Suggestions.SuggestionsGetResponse_items.SuggestionsGetResponse_items_zipCode"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.Addresses.Suggestions.SuggestionsGetResponse_items.SuggestionsGetResponse_items_zipCode CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.Addresses.Suggestions.SuggestionsGetResponse_items.SuggestionsGetResponse_items_zipCode();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                else {
-                    result.SuggestionsGetResponseItemsZipCodeMember1 = new global::Tillor.Generated.Orgs.Item.Addresses.Suggestions.SuggestionsGetResponse_items_zipCodeMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(SuggestionsGetResponseItemsZipCodeMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(SuggestionsGetResponseItemsZipCodeMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Addresses.Suggestions.SuggestionsGetResponse_items_zipCodeMember1>(null, SuggestionsGetResponseItemsZipCodeMember1);
-                }
-            }
         }
     }
 }

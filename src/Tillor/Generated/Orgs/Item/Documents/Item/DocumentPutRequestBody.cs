@@ -17,10 +17,10 @@ namespace Tillor.Generated.Orgs.Item.Documents.Item
         /// <summary>The customerId property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.Documents.Item.DocumentPutRequestBody.DocumentPutRequestBody_customerId? CustomerId { get; set; }
+        public string? CustomerId { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.Documents.Item.DocumentPutRequestBody.DocumentPutRequestBody_customerId CustomerId { get; set; }
+        public string CustomerId { get; set; }
 #endif
         /// <summary>The customFields property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -33,10 +33,10 @@ namespace Tillor.Generated.Orgs.Item.Documents.Item
         /// <summary>The name property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.Documents.Item.DocumentPutRequestBody.DocumentPutRequestBody_name? Name { get; set; }
+        public string? Name { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.Documents.Item.DocumentPutRequestBody.DocumentPutRequestBody_name Name { get; set; }
+        public string Name { get; set; }
 #endif
         /// <summary>The userMetadata property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -72,8 +72,8 @@ namespace Tillor.Generated.Orgs.Item.Documents.Item
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "customFields", n => { CustomFields = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
-                { "customerId", n => { CustomerId = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Documents.Item.DocumentPutRequestBody.DocumentPutRequestBody_customerId>(global::Tillor.Generated.Orgs.Item.Documents.Item.DocumentPutRequestBody.DocumentPutRequestBody_customerId.CreateFromDiscriminatorValue); } },
-                { "name", n => { Name = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Documents.Item.DocumentPutRequestBody.DocumentPutRequestBody_name>(global::Tillor.Generated.Orgs.Item.Documents.Item.DocumentPutRequestBody.DocumentPutRequestBody_name.CreateFromDiscriminatorValue); } },
+                { "customerId", n => { CustomerId = n.GetStringValue(); } },
+                { "name", n => { Name = n.GetStringValue(); } },
                 { "userMetadata", n => { UserMetadata = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Documents.Item.DocumentPutRequestBody_userMetadata>(global::Tillor.Generated.Orgs.Item.Documents.Item.DocumentPutRequestBody_userMetadata.CreateFromDiscriminatorValue); } },
             };
         }
@@ -85,146 +85,10 @@ namespace Tillor.Generated.Orgs.Item.Documents.Item
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteObjectValue<UntypedNode>("customFields", global::Tillor.TillorJson.ToNode(CustomFields));
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Documents.Item.DocumentPutRequestBody.DocumentPutRequestBody_customerId>("customerId", CustomerId);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Documents.Item.DocumentPutRequestBody.DocumentPutRequestBody_name>("name", Name);
+            writer.WriteStringValue("customerId", CustomerId);
+            writer.WriteStringValue("name", Name);
             writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Documents.Item.DocumentPutRequestBody_userMetadata>("userMetadata", UserMetadata);
             writer.WriteAdditionalData(AdditionalData);
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.Documents.Item.DocumentPutRequestBody_customerIdMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class DocumentPutRequestBody_customerId : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Documents.Item.DocumentPutRequestBody_customerIdMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Documents.Item.DocumentPutRequestBody_customerIdMember1? DocumentPutRequestBodyCustomerIdMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Documents.Item.DocumentPutRequestBody_customerIdMember1 DocumentPutRequestBodyCustomerIdMember1 { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Documents.Item.DocumentPutRequestBody.DocumentPutRequestBody_customerId"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.Documents.Item.DocumentPutRequestBody.DocumentPutRequestBody_customerId CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.Documents.Item.DocumentPutRequestBody.DocumentPutRequestBody_customerId();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                else {
-                    result.DocumentPutRequestBodyCustomerIdMember1 = new global::Tillor.Generated.Orgs.Item.Documents.Item.DocumentPutRequestBody_customerIdMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(DocumentPutRequestBodyCustomerIdMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(DocumentPutRequestBodyCustomerIdMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Documents.Item.DocumentPutRequestBody_customerIdMember1>(null, DocumentPutRequestBodyCustomerIdMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.Documents.Item.DocumentPutRequestBody_nameMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class DocumentPutRequestBody_name : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Documents.Item.DocumentPutRequestBody_nameMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Documents.Item.DocumentPutRequestBody_nameMember1? DocumentPutRequestBodyNameMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Documents.Item.DocumentPutRequestBody_nameMember1 DocumentPutRequestBodyNameMember1 { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Documents.Item.DocumentPutRequestBody.DocumentPutRequestBody_name"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.Documents.Item.DocumentPutRequestBody.DocumentPutRequestBody_name CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.Documents.Item.DocumentPutRequestBody.DocumentPutRequestBody_name();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                else {
-                    result.DocumentPutRequestBodyNameMember1 = new global::Tillor.Generated.Orgs.Item.Documents.Item.DocumentPutRequestBody_nameMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(DocumentPutRequestBodyNameMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(DocumentPutRequestBodyNameMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Documents.Item.DocumentPutRequestBody_nameMember1>(null, DocumentPutRequestBodyNameMember1);
-                }
-            }
         }
     }
 }

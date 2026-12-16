@@ -17,30 +17,24 @@ namespace Tillor.Generated.Orgs.Item.NfcTags.RegisterProvision
         /// <summary>The balance property</summary>
         public double? Balance { get; set; }
         /// <summary>The blockedAt property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Tillor.Generated.Orgs.Item.NfcTags.RegisterProvision.RegisterProvisionPostResponse_tag.RegisterProvisionPostResponse_tag_blockedAt? BlockedAt { get; set; }
-#nullable restore
-#else
-        public global::Tillor.Generated.Orgs.Item.NfcTags.RegisterProvision.RegisterProvisionPostResponse_tag.RegisterProvisionPostResponse_tag_blockedAt BlockedAt { get; set; }
-#endif
+        public DateTimeOffset? BlockedAt { get; set; }
         /// <summary>The createdAt property</summary>
         public DateTimeOffset? CreatedAt { get; set; }
         /// <summary>The customerId property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.NfcTags.RegisterProvision.RegisterProvisionPostResponse_tag.RegisterProvisionPostResponse_tag_customerId? CustomerId { get; set; }
+        public string? CustomerId { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.NfcTags.RegisterProvision.RegisterProvisionPostResponse_tag.RegisterProvisionPostResponse_tag_customerId CustomerId { get; set; }
+        public string CustomerId { get; set; }
 #endif
         /// <summary>The displayName property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.NfcTags.RegisterProvision.RegisterProvisionPostResponse_tag.RegisterProvisionPostResponse_tag_displayName? DisplayName { get; set; }
+        public string? DisplayName { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.NfcTags.RegisterProvision.RegisterProvisionPostResponse_tag.RegisterProvisionPostResponse_tag_displayName DisplayName { get; set; }
+        public string DisplayName { get; set; }
 #endif
         /// <summary>The id property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -94,10 +88,10 @@ namespace Tillor.Generated.Orgs.Item.NfcTags.RegisterProvision
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "balance", n => { Balance = n.GetDoubleValue(); } },
-                { "blockedAt", n => { BlockedAt = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.NfcTags.RegisterProvision.RegisterProvisionPostResponse_tag.RegisterProvisionPostResponse_tag_blockedAt>(global::Tillor.Generated.Orgs.Item.NfcTags.RegisterProvision.RegisterProvisionPostResponse_tag.RegisterProvisionPostResponse_tag_blockedAt.CreateFromDiscriminatorValue); } },
+                { "blockedAt", n => { BlockedAt = n.GetDateTimeOffsetValue(); } },
                 { "createdAt", n => { CreatedAt = n.GetDateTimeOffsetValue(); } },
-                { "customerId", n => { CustomerId = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.NfcTags.RegisterProvision.RegisterProvisionPostResponse_tag.RegisterProvisionPostResponse_tag_customerId>(global::Tillor.Generated.Orgs.Item.NfcTags.RegisterProvision.RegisterProvisionPostResponse_tag.RegisterProvisionPostResponse_tag_customerId.CreateFromDiscriminatorValue); } },
-                { "displayName", n => { DisplayName = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.NfcTags.RegisterProvision.RegisterProvisionPostResponse_tag.RegisterProvisionPostResponse_tag_displayName>(global::Tillor.Generated.Orgs.Item.NfcTags.RegisterProvision.RegisterProvisionPostResponse_tag.RegisterProvisionPostResponse_tag_displayName.CreateFromDiscriminatorValue); } },
+                { "customerId", n => { CustomerId = n.GetStringValue(); } },
+                { "displayName", n => { DisplayName = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "metadata", n => { Metadata = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "uid", n => { Uid = n.GetStringValue(); } },
@@ -112,213 +106,15 @@ namespace Tillor.Generated.Orgs.Item.NfcTags.RegisterProvision
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteDoubleValue("balance", Balance);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.NfcTags.RegisterProvision.RegisterProvisionPostResponse_tag.RegisterProvisionPostResponse_tag_blockedAt>("blockedAt", BlockedAt);
+            writer.WriteDateTimeOffsetValue("blockedAt", BlockedAt);
             writer.WriteDateTimeOffsetValue("createdAt", CreatedAt);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.NfcTags.RegisterProvision.RegisterProvisionPostResponse_tag.RegisterProvisionPostResponse_tag_customerId>("customerId", CustomerId);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.NfcTags.RegisterProvision.RegisterProvisionPostResponse_tag.RegisterProvisionPostResponse_tag_displayName>("displayName", DisplayName);
+            writer.WriteStringValue("customerId", CustomerId);
+            writer.WriteStringValue("displayName", DisplayName);
             writer.WriteStringValue("id", Id);
             writer.WriteObjectValue<UntypedNode>("metadata", global::Tillor.TillorJson.ToNode(Metadata));
             writer.WriteStringValue("uid", Uid);
             writer.WriteDateTimeOffsetValue("updatedAt", UpdatedAt);
             writer.WriteAdditionalData(AdditionalData);
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="DateTimeOffset"/>, <see cref="global::Tillor.Generated.Orgs.Item.NfcTags.RegisterProvision.RegisterProvisionPostResponse_tag_blockedAtMember1"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class RegisterProvisionPostResponse_tag_blockedAt : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="DateTimeOffset"/></summary>
-            public DateTimeOffset? DateTimeOffset { get; set; }
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.NfcTags.RegisterProvision.RegisterProvisionPostResponse_tag_blockedAtMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.NfcTags.RegisterProvision.RegisterProvisionPostResponse_tag_blockedAtMember1? RegisterProvisionPostResponseTagBlockedAtMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.NfcTags.RegisterProvision.RegisterProvisionPostResponse_tag_blockedAtMember1 RegisterProvisionPostResponseTagBlockedAtMember1 { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.NfcTags.RegisterProvision.RegisterProvisionPostResponse_tag.RegisterProvisionPostResponse_tag_blockedAt"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.NfcTags.RegisterProvision.RegisterProvisionPostResponse_tag.RegisterProvisionPostResponse_tag_blockedAt CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.NfcTags.RegisterProvision.RegisterProvisionPostResponse_tag.RegisterProvisionPostResponse_tag_blockedAt();
-                if(parseNode.GetDateTimeOffsetValue() is DateTimeOffset dateTimeOffsetValue)
-                {
-                    result.DateTimeOffset = dateTimeOffsetValue;
-                }
-                else {
-                    result.RegisterProvisionPostResponseTagBlockedAtMember1 = new global::Tillor.Generated.Orgs.Item.NfcTags.RegisterProvision.RegisterProvisionPostResponse_tag_blockedAtMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(RegisterProvisionPostResponseTagBlockedAtMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(RegisterProvisionPostResponseTagBlockedAtMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(DateTimeOffset != null)
-                {
-                    writer.WriteDateTimeOffsetValue(null, DateTimeOffset);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.NfcTags.RegisterProvision.RegisterProvisionPostResponse_tag_blockedAtMember1>(null, RegisterProvisionPostResponseTagBlockedAtMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.NfcTags.RegisterProvision.RegisterProvisionPostResponse_tag_customerIdMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class RegisterProvisionPostResponse_tag_customerId : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.NfcTags.RegisterProvision.RegisterProvisionPostResponse_tag_customerIdMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.NfcTags.RegisterProvision.RegisterProvisionPostResponse_tag_customerIdMember1? RegisterProvisionPostResponseTagCustomerIdMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.NfcTags.RegisterProvision.RegisterProvisionPostResponse_tag_customerIdMember1 RegisterProvisionPostResponseTagCustomerIdMember1 { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.NfcTags.RegisterProvision.RegisterProvisionPostResponse_tag.RegisterProvisionPostResponse_tag_customerId"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.NfcTags.RegisterProvision.RegisterProvisionPostResponse_tag.RegisterProvisionPostResponse_tag_customerId CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.NfcTags.RegisterProvision.RegisterProvisionPostResponse_tag.RegisterProvisionPostResponse_tag_customerId();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                else {
-                    result.RegisterProvisionPostResponseTagCustomerIdMember1 = new global::Tillor.Generated.Orgs.Item.NfcTags.RegisterProvision.RegisterProvisionPostResponse_tag_customerIdMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(RegisterProvisionPostResponseTagCustomerIdMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(RegisterProvisionPostResponseTagCustomerIdMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.NfcTags.RegisterProvision.RegisterProvisionPostResponse_tag_customerIdMember1>(null, RegisterProvisionPostResponseTagCustomerIdMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.NfcTags.RegisterProvision.RegisterProvisionPostResponse_tag_displayNameMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class RegisterProvisionPostResponse_tag_displayName : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.NfcTags.RegisterProvision.RegisterProvisionPostResponse_tag_displayNameMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.NfcTags.RegisterProvision.RegisterProvisionPostResponse_tag_displayNameMember1? RegisterProvisionPostResponseTagDisplayNameMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.NfcTags.RegisterProvision.RegisterProvisionPostResponse_tag_displayNameMember1 RegisterProvisionPostResponseTagDisplayNameMember1 { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.NfcTags.RegisterProvision.RegisterProvisionPostResponse_tag.RegisterProvisionPostResponse_tag_displayName"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.NfcTags.RegisterProvision.RegisterProvisionPostResponse_tag.RegisterProvisionPostResponse_tag_displayName CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.NfcTags.RegisterProvision.RegisterProvisionPostResponse_tag.RegisterProvisionPostResponse_tag_displayName();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                else {
-                    result.RegisterProvisionPostResponseTagDisplayNameMember1 = new global::Tillor.Generated.Orgs.Item.NfcTags.RegisterProvision.RegisterProvisionPostResponse_tag_displayNameMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(RegisterProvisionPostResponseTagDisplayNameMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(RegisterProvisionPostResponseTagDisplayNameMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.NfcTags.RegisterProvision.RegisterProvisionPostResponse_tag_displayNameMember1>(null, RegisterProvisionPostResponseTagDisplayNameMember1);
-                }
-            }
         }
     }
 }

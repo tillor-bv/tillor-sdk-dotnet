@@ -1201,7 +1201,7 @@ public sealed partial class AccountResource
     ///
     /// Returns a user by their ID. Only returns profile data if the user shares an organization with the caller.
     /// </summary>
-    public async Task<global::Tillor.Generated.Account.User.Item.UserItemRequestBuilder.UserGetResponse> GetUserAsync(string id, RequestOptions? request = null, CancellationToken cancellationToken = default)
+    public async Task<global::Tillor.Generated.Account.User.Item.UserGetResponse> GetUserAsync(string id, RequestOptions? request = null, CancellationToken cancellationToken = default)
         => (await _ctx.SendAsync(Ops.O14, new[] { id }, (a, p) => new global::Tillor.Generated.Account.User.Item.UserItemRequestBuilder(p, a), (b, c, ct) => b.GetAsync(c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
 }
 

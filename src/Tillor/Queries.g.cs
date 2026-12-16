@@ -150,7 +150,7 @@ public sealed class TerrainsListQuery : ITillorQuery
     public global::Tillor.Generated.Orgs.Item.Terrains.GetIncludeQueryParameterType[]? Include { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? TerrainTypeId { get; set; }
 
@@ -790,27 +790,27 @@ public sealed class TasksListQuery : ITillorQuery
     public global::Tillor.Generated.Orgs.Item.Tasks.GetIncludeQueryParameterType[]? Include { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? CommentId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? ParentId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? ChosenActionId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? ActionChosenById { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? CreatedById { get; set; }
 
@@ -1624,7 +1624,7 @@ public sealed class TaskViewsListQuery : ITillorQuery
     public global::Tillor.Generated.Orgs.Item.TaskViews.GetIncludeQueryParameterType[]? Include { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? OwnerId { get; set; }
 
@@ -1966,27 +1966,27 @@ public sealed class CustomerTasksListQuery : ITillorQuery
     public global::Tillor.Generated.Orgs.Item.Customers.Item.Tasks.GetIncludeQueryParameterType[]? Include { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? CommentId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? ParentId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? ChosenActionId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? ActionChosenById { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? CreatedById { get; set; }
 
@@ -3040,7 +3040,7 @@ public sealed class NfcTagsListQuery : ITillorQuery
     public global::Tillor.Generated.Orgs.Item.NfcTags.GetIncludeQueryParameterType[]? Include { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? CustomerId { get; set; }
 
@@ -3608,12 +3608,12 @@ public sealed class NfcTagTransactionsListQuery : ITillorQuery
     public global::Tillor.Generated.Orgs.Item.NfcTagTransactions.GetIncludeQueryParameterType[]? Include { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? ControllerId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? TapId { get; set; }
 
@@ -3836,17 +3836,17 @@ public sealed class CallsListQuery : ITillorQuery
     public global::Tillor.Generated.Orgs.Item.Calls.GetIncludeQueryParameterType[]? Include { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? CustomerId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? ContactId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? CurrentTranscriptionId { get; set; }
 
@@ -4068,17 +4068,17 @@ public sealed class InboxThreadsListQuery : ITillorQuery
     public global::Tillor.Generated.Orgs.Item.Inbox.GetIncludeQueryParameterType[]? Include { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? ExternalThreadId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? CustomerId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? ContactId { get; set; }
 
@@ -4480,17 +4480,17 @@ public sealed class InboxThreadsMessagesListQuery : ITillorQuery
     public global::Tillor.Generated.Orgs.Item.Inbox.Threads.Item.Messages.GetIncludeQueryParameterType[]? Include { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? ExternalMessageId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? ReplyToMessageId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? SentByUserId { get; set; }
 
@@ -5674,27 +5674,27 @@ public sealed class InvoicesListQuery : ITillorQuery
     public global::Tillor.Generated.Orgs.Item.Invoices.GetIncludeQueryParameterType[]? Include { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? OriginalDisplayId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? ReversedFromInvoiceId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? BookedById { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? MandateId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? PeppolDocumentId { get; set; }
 
@@ -6206,17 +6206,17 @@ public sealed class InvoiceItemsListQuery : ITillorQuery
     public global::Tillor.Generated.Orgs.Item.InvoiceItems.GetIncludeQueryParameterType[]? Include { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? ProductId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? ParentItemId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? ReservationId { get; set; }
 
@@ -6452,17 +6452,17 @@ public sealed class MetersListQuery : ITillorQuery
     public global::Tillor.Generated.Orgs.Item.Meters.GetIncludeQueryParameterType[]? Include { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? TerrainId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? LastReadingId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? MeterCabinetId { get; set; }
 
@@ -6896,17 +6896,17 @@ public sealed class IntegrationAlarmsListQuery : ITillorQuery
     public global::Tillor.Generated.Orgs.Item.IntegrationAlarms.GetIncludeQueryParameterType[]? Include { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? ExternalId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? MeterId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? IcyControllerId { get; set; }
 
@@ -7032,12 +7032,12 @@ public sealed class OccupationsListQuery : ITillorQuery
     public global::Tillor.Generated.Orgs.Item.Occupations.GetIncludeQueryParameterType[]? Include { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? ReservationId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? ExtendProductId { get; set; }
 
@@ -7228,17 +7228,17 @@ public sealed class ControllersListQuery : ITillorQuery
     public global::Tillor.Generated.Orgs.Item.Controllers.GetIncludeQueryParameterType[]? Include { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? ControllerGroupId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? TariffPlanId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? PaymentPointId { get; set; }
 
@@ -8240,12 +8240,12 @@ public sealed class ThermostatsListQuery : ITillorQuery
     public global::Tillor.Generated.Orgs.Item.Thermostats.GetIncludeQueryParameterType[]? Include { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? TerrainId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? LoraApplicationId { get; set; }
 
@@ -8574,7 +8574,7 @@ public sealed class ThermostatCommandsListQuery : ITillorQuery
     public global::Tillor.Generated.Orgs.Item.Thermostats.Item.Commands.GetIncludeQueryParameterType[]? Include { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? CreatedById { get; set; }
 
@@ -8702,7 +8702,7 @@ public sealed class MeterCabinetsListQuery : ITillorQuery
     public global::Tillor.Generated.Orgs.Item.MeterCabinets.GetIncludeQueryParameterType[]? Include { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? TerrainId { get; set; }
 
@@ -8856,17 +8856,17 @@ public sealed class ReservationsListQuery : ITillorQuery
     public global::Tillor.Generated.Orgs.Item.Reservations.GetIncludeQueryParameterType[]? Include { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? PreferredTerrainId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? ReservationGroupId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? InvoiceId { get; set; }
 
@@ -9304,17 +9304,17 @@ public sealed class CustomerReservationsListQuery : ITillorQuery
     public global::Tillor.Generated.Orgs.Item.Customers.Item.Reservations.GetIncludeQueryParameterType[]? Include { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? PreferredTerrainId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? ReservationGroupId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? InvoiceId { get; set; }
 
@@ -9880,17 +9880,17 @@ public sealed class DocumentsListQuery : ITillorQuery
     public global::Tillor.Generated.Orgs.Item.Documents.GetIncludeQueryParameterType[]? Include { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? CustomerId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? ExternalId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? VersionId { get; set; }
 
@@ -10150,12 +10150,12 @@ public sealed class CustomerDocumentsListQuery : ITillorQuery
     public global::Tillor.Generated.Orgs.Item.Customers.Item.Documents.GetIncludeQueryParameterType[]? Include { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? ExternalId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? VersionId { get; set; }
 
@@ -10386,12 +10386,12 @@ public sealed class SignatureRequestsListQuery : ITillorQuery
     public global::Tillor.Generated.Orgs.Item.SignatureRequests.GetIncludeQueryParameterType[]? Include { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? SignedDocumentId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? CreatedById { get; set; }
 
@@ -10654,32 +10654,32 @@ public sealed class PaymentsListQuery : ITillorQuery
     public global::Tillor.Generated.Orgs.Item.Payments.GetIncludeQueryParameterType[]? Include { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? CreatedById { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? InvoiceId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? CustomerId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? MandateId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? PaymentReportId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? PaymentGroupId { get; set; }
 
@@ -11090,7 +11090,7 @@ public sealed class CustomerMandatesListQuery : ITillorQuery
     public global::Tillor.Generated.Orgs.Item.Customers.Item.Mandates.GetIncludeQueryParameterType[]? Include { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? SetupPaymentId { get; set; }
 
@@ -11302,27 +11302,27 @@ public sealed class MandateAgreementsListQuery : ITillorQuery
     public global::Tillor.Generated.Orgs.Item.MandateAgreements.GetIncludeQueryParameterType[]? Include { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? SignedDocumentId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? MandateId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? SetupPaymentId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? CreatedById { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? SignedOnDeviceById { get; set; }
 
@@ -11564,32 +11564,32 @@ public sealed class BankTransactionsListQuery : ITillorQuery
     public global::Tillor.Generated.Orgs.Item.BankTransactions.GetIncludeQueryParameterType[]? Include { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? ExternalId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? CreditorId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? EndToEndId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? MandateId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? PaymentReportId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? PaymentId { get; set; }
 
@@ -11756,17 +11756,17 @@ public sealed class IdentityDocumentScansListQuery : ITillorQuery
     public global::Tillor.Generated.Orgs.Item.IdentityDocumentScans.GetIncludeQueryParameterType[]? Include { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? CustomerId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? ContactId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? MatchingCustomerId { get; set; }
 
@@ -11974,22 +11974,22 @@ public sealed class AccessLogsListQuery : ITillorQuery
     public global::Tillor.Generated.Orgs.Item.AccessLogs.GetIncludeQueryParameterType[]? Include { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? CustomerId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? AccessMethodId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? AccessPointId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? MatchedLprEntryId { get; set; }
 
@@ -12588,12 +12588,12 @@ public sealed class AccessMethodsListQuery : ITillorQuery
     public global::Tillor.Generated.Orgs.Item.AccessMethods.GetIncludeQueryParameterType[]? Include { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? ReservationId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? LastAccessLogEntryId { get; set; }
 
@@ -13068,22 +13068,22 @@ public sealed class AccessOperationsListQuery : ITillorQuery
     public global::Tillor.Generated.Orgs.Item.AccessOperations.GetIncludeQueryParameterType[]? Include { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? AccessControllerId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? AccessMethodId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? TargetCustomerId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? TriggeredById { get; set; }
 
@@ -13270,17 +13270,17 @@ public sealed class VehiclePresencesListQuery : ITillorQuery
     public global::Tillor.Generated.Orgs.Item.VehiclePresences.GetIncludeQueryParameterType[]? Include { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? LastAccessPointId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? AccessMethodId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? CustomerId { get; set; }
 
@@ -13436,332 +13436,332 @@ public sealed class AuditListQuery : ITillorQuery
     public global::Tillor.Generated.Orgs.Item.Audit.GetIncludeQueryParameterType[]? Include { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? InvoiceId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? PaymentId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? PaymentReportId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? TriggeredById { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? UserId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? CustomerId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? OccupationId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? TerrainId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? MeterId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? MeterReadingId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? ReservationId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? ProductId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? TaskId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? CommentId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? OrganizationSettingsId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? OrganizationMembershipId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? NativeDeviceId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? OauthClientId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? OauthConsentId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? AccessMethodId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? ContactId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? CustomerInvoicingSettingsId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? NfcTagId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? IdentityDocumentScanId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? DocumentId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? MandateId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? SignatureRequestId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? PaymentGroupId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? ControllerId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? AccessPointId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? AccessControllerId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? OrganizationId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? OrganizationInvitationId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? ApiKeyId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? IntegrationInstallationId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? WebhookId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? AutomationId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? StaffGroupId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? TerrainTypeId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? MeterCabinetId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? ThermostatId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? ControllerGroupId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? ControllerTariffPlanId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? ControllerPaymentPointId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? CustomFieldDefinitionId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? CustomEnumId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? CustomerCommunicationSettingsId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? TaskLabelId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? InboxTagId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? TaskViewId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? CustomerLedgerOpeningBalanceId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? BookingRateId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? BookingExtraId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? BookingPromoCodeId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? BookingClosureId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? TillieKnowledgeSourceId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? TillieInstructionId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? TillieMcpServerId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? NfcTagDisplayNameId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? AuditLogId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? ActorApiKeyId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? ActorOauthClientId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? ActorImpersonatedById { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? ActorAutomationId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? ActorAutomationRunId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? OriginId { get; set; }
 
@@ -14582,327 +14582,327 @@ public sealed class CustomerEventsListQuery : ITillorQuery
     public global::Tillor.Generated.Orgs.Item.Customers.Item.Events.GetIncludeQueryParameterType[]? Include { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? InvoiceId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? PaymentId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? PaymentReportId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? TriggeredById { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? UserId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? OccupationId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? TerrainId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? MeterId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? MeterReadingId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? ReservationId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? ProductId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? TaskId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? CommentId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? OrganizationSettingsId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? OrganizationMembershipId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? NativeDeviceId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? OauthClientId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? OauthConsentId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? AccessMethodId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? ContactId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? CustomerInvoicingSettingsId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? NfcTagId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? IdentityDocumentScanId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? DocumentId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? MandateId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? SignatureRequestId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? PaymentGroupId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? ControllerId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? AccessPointId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? AccessControllerId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? OrganizationId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? OrganizationInvitationId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? ApiKeyId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? IntegrationInstallationId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? WebhookId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? AutomationId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? StaffGroupId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? TerrainTypeId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? MeterCabinetId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? ThermostatId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? ControllerGroupId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? ControllerTariffPlanId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? ControllerPaymentPointId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? CustomFieldDefinitionId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? CustomEnumId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? CustomerCommunicationSettingsId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? TaskLabelId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? InboxTagId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? TaskViewId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? CustomerLedgerOpeningBalanceId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? BookingRateId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? BookingExtraId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? BookingPromoCodeId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? BookingClosureId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? TillieKnowledgeSourceId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? TillieInstructionId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? TillieMcpServerId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? NfcTagDisplayNameId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? AuditLogId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? ActorApiKeyId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? ActorOauthClientId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? ActorImpersonatedById { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? ActorAutomationId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? ActorAutomationRunId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? OriginId { get; set; }
 
@@ -15670,37 +15670,37 @@ public sealed class AttachmentsListQuery : ITillorQuery
     public global::Tillor.Generated.Orgs.Item.Attachments.GetIncludeQueryParameterType[]? Include { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? CommentId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? TaskId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? InboxMessageId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? EventLogId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? MeterReadingId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? TillieKnowledgeSourceId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? CreatedById { get; set; }
 
@@ -15922,62 +15922,62 @@ public sealed class CommentsListQuery : ITillorQuery
     public global::Tillor.Generated.Orgs.Item.Comments.GetIncludeQueryParameterType[]? Include { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? InboundEmailId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? ResolvedById { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? CustomerId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? InvoiceId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? ReservationId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? PaymentId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? TerrainId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? MeterId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? PaymentReportId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? TaskId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? CreatedById { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? ParentId { get; set; }
 
@@ -16332,62 +16332,62 @@ public sealed class CommentsListAsTreeQuery : ITillorQuery
     public global::Tillor.Generated.Orgs.Item.Comments.Tree.GetIncludeQueryParameterType[]? Include { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? InboundEmailId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? ResolvedById { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? CustomerId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? InvoiceId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? ReservationId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? PaymentId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? TerrainId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? MeterId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? PaymentReportId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? TaskId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? CreatedById { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? ParentId { get; set; }
 
@@ -16717,42 +16717,42 @@ public sealed class CommentsListAsTreeQuery : ITillorQuery
 public sealed class CommentsGetPdfQuery : ITillorQuery
 {
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? CustomerId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? InvoiceId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? ReservationId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? PaymentId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? TerrainId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? MeterId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? PaymentReportId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? TaskId { get; set; }
 
@@ -16779,42 +16779,42 @@ public sealed class CommentsGetPdfQuery : ITillorQuery
 public sealed class CommentsPreviewPdfQuery : ITillorQuery
 {
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? CustomerId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? InvoiceId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? ReservationId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? PaymentId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? TerrainId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? MeterId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? PaymentReportId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? TaskId { get; set; }
 
@@ -16866,7 +16866,7 @@ public sealed class PaymentReportsListQuery : ITillorQuery
     public global::Tillor.Generated.Orgs.Item.PaymentReports.GetIncludeQueryParameterType[]? Include { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? MollieSettlementId { get; set; }
 
@@ -17100,7 +17100,7 @@ public sealed class PaymentGroupsListQuery : ITillorQuery
     public global::Tillor.Generated.Orgs.Item.PaymentGroups.GetIncludeQueryParameterType[]? Include { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? InvoiceId { get; set; }
 
@@ -17426,7 +17426,7 @@ public sealed class AutomationsListQuery : ITillorQuery
     public global::Tillor.Generated.Orgs.Item.Automations.GetIncludeQueryParameterType[]? Include { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? CreatedById { get; set; }
 
@@ -17656,37 +17656,37 @@ public sealed class AutomationRunsListQuery : ITillorQuery
     public global::Tillor.Generated.Orgs.Item.AutomationRuns.GetIncludeQueryParameterType[]? Include { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? SubjectId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? NextNodeId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? ParentRunId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? WaitSubjectId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? TraceId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? TriggerRunId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? WakeUpRunId { get; set; }
 
@@ -17802,32 +17802,32 @@ public sealed class PrintQueueListQuery : ITillorQuery
     public global::Tillor.Generated.Orgs.Item.PrintQueue.GetIncludeQueryParameterType[]? Include { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? InvoiceId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? PaymentReportId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? AccessMethodId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? IdentityDocumentScanId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? TaskId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? DocumentId { get; set; }
 
@@ -18074,32 +18074,32 @@ public sealed class NotificationsListQuery : ITillorQuery
     public global::Tillor.Generated.Orgs.Item.Notifications.GetIncludeQueryParameterType[]? Include { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? CreatedByApiKeyId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? CustomerId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? InvoiceId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? PaymentId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? TriggeredByUserId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? RecipientUserId { get; set; }
 
@@ -18391,27 +18391,27 @@ public sealed class NotificationInboxListQuery : ITillorQuery
     public global::Tillor.Generated.Orgs.Item.NotificationInbox.GetSortDirQueryParameterType? SortDir { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? CreatedByApiKeyId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? CustomerId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? InvoiceId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? PaymentId { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? TriggeredByUserId { get; set; }
 
@@ -18674,7 +18674,7 @@ public sealed class EmailNotificationDeliveriesListQuery : ITillorQuery
     public global::Tillor.Generated.Orgs.Item.EmailNotificationDeliveries.GetIncludeQueryParameterType[]? Include { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? ExternalId { get; set; }
 
@@ -18780,7 +18780,7 @@ public sealed class SmsNotificationDeliveriesListQuery : ITillorQuery
     public global::Tillor.Generated.Orgs.Item.SmsNotificationDeliveries.GetIncludeQueryParameterType[]? Include { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? ExternalId { get; set; }
 
@@ -18874,7 +18874,7 @@ public sealed class WhatsappNotificationDeliveriesListQuery : ITillorQuery
     public global::Tillor.Generated.Orgs.Item.WhatsappNotificationDeliveries.GetIncludeQueryParameterType[]? Include { get; set; }
 
     /// <summary>
-    /// Accepts: string | string[] | null.
+    /// Accepts: string | null | string[].
     /// </summary>
     public Filter? ExternalMessageId { get; set; }
 

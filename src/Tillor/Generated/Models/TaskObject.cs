@@ -93,10 +93,10 @@ namespace Tillor.Generated.Models
         /// <summary>The metadata property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Models.TaskObject.Task_metadata? Metadata { get; set; }
+        public global::Tillor.Generated.Models.Task_metadata? Metadata { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Models.TaskObject.Task_metadata Metadata { get; set; }
+        public global::Tillor.Generated.Models.Task_metadata Metadata { get; set; }
 #endif
         /// <summary>The name property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -177,7 +177,7 @@ namespace Tillor.Generated.Models
                 { "description", n => { Description = n.GetStringValue(); } },
                 { "dueDate", n => { DueDate = n.GetDateTimeOffsetValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
-                { "metadata", n => { Metadata = n.GetObjectValue<global::Tillor.Generated.Models.TaskObject.Task_metadata>(global::Tillor.Generated.Models.TaskObject.Task_metadata.CreateFromDiscriminatorValue); } },
+                { "metadata", n => { Metadata = n.GetObjectValue<global::Tillor.Generated.Models.Task_metadata>(global::Tillor.Generated.Models.Task_metadata.CreateFromDiscriminatorValue); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "parentId", n => { ParentId = n.GetStringValue(); } },
                 { "priority", n => { Priority = n.GetEnumValue<global::Tillor.Generated.Models.Task_priority>(); } },
@@ -212,7 +212,7 @@ namespace Tillor.Generated.Models
             writer.WriteStringValue("description", Description);
             writer.WriteDateTimeOffsetValue("dueDate", DueDate);
             writer.WriteStringValue("id", Id);
-            writer.WriteObjectValue<global::Tillor.Generated.Models.TaskObject.Task_metadata>("metadata", Metadata);
+            writer.WriteObjectValue<global::Tillor.Generated.Models.Task_metadata>("metadata", Metadata);
             writer.WriteStringValue("name", Name);
             writer.WriteStringValue("parentId", ParentId);
             writer.WriteEnumValue<global::Tillor.Generated.Models.Task_priority>("priority", Priority);
@@ -225,63 +225,6 @@ namespace Tillor.Generated.Models
             writer.WriteEnumValue<global::Tillor.Generated.Models.Task_status>("status", Status);
             writer.WriteDateTimeOffsetValue("updatedAt", UpdatedAt);
             writer.WriteAdditionalData(AdditionalData);
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Models.Task_metadataMember1"/>, <see cref="global::Tillor.Generated.Models.Task_metadataMember2"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class Task_metadata : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Models.Task_metadataMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Models.Task_metadataMember1? TaskMetadataMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Models.Task_metadataMember1 TaskMetadataMember1 { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Models.Task_metadataMember2"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Models.Task_metadataMember2? TaskMetadataMember2 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Models.Task_metadataMember2 TaskMetadataMember2 { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Models.TaskObject.Task_metadata"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Models.TaskObject.Task_metadata CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Models.TaskObject.Task_metadata();
-                result.TaskMetadataMember1 = new global::Tillor.Generated.Models.Task_metadataMember1();
-                result.TaskMetadataMember2 = new global::Tillor.Generated.Models.Task_metadataMember2();
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(TaskMetadataMember1 != null || TaskMetadataMember2 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(TaskMetadataMember1, TaskMetadataMember2);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                writer.WriteObjectValue<global::Tillor.Generated.Models.Task_metadataMember1>(null, TaskMetadataMember1, TaskMetadataMember2);
-            }
         }
     }
 }

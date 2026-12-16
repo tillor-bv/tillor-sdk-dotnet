@@ -17,10 +17,10 @@ namespace Tillor.Generated.Orgs.Item.Automations.ApiOperations
         /// <summary>The body property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.Automations.ApiOperations.ApiOperations.ApiOperations_body? Body { get; set; }
+        public string? Body { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.Automations.ApiOperations.ApiOperations.ApiOperations_body Body { get; set; }
+        public string Body { get; set; }
 #endif
         /// <summary>The bodyFields property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -97,7 +97,7 @@ namespace Tillor.Generated.Orgs.Item.Automations.ApiOperations
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "body", n => { Body = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Automations.ApiOperations.ApiOperations.ApiOperations_body>(global::Tillor.Generated.Orgs.Item.Automations.ApiOperations.ApiOperations.ApiOperations_body.CreateFromDiscriminatorValue); } },
+                { "body", n => { Body = n.GetStringValue(); } },
                 { "bodyFields", n => { BodyFields = n.GetCollectionOfObjectValues<global::Tillor.Generated.Orgs.Item.Automations.ApiOperations.ApiOperations_bodyFields>(global::Tillor.Generated.Orgs.Item.Automations.ApiOperations.ApiOperations_bodyFields.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "method", n => { Method = n.GetEnumValue<global::Tillor.Generated.Orgs.Item.Automations.ApiOperations.ApiOperations_method>(); } },
                 { "parameters", n => { Parameters = n.GetCollectionOfObjectValues<global::Tillor.Generated.Orgs.Item.Automations.ApiOperations.ApiOperations_parameters>(global::Tillor.Generated.Orgs.Item.Automations.ApiOperations.ApiOperations_parameters.CreateFromDiscriminatorValue)?.AsList(); } },
@@ -114,7 +114,7 @@ namespace Tillor.Generated.Orgs.Item.Automations.ApiOperations
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Automations.ApiOperations.ApiOperations.ApiOperations_body>("body", Body);
+            writer.WriteStringValue("body", Body);
             writer.WriteCollectionOfObjectValues<global::Tillor.Generated.Orgs.Item.Automations.ApiOperations.ApiOperations_bodyFields>("bodyFields", BodyFields);
             writer.WriteEnumValue<global::Tillor.Generated.Orgs.Item.Automations.ApiOperations.ApiOperations_method>("method", Method);
             writer.WriteCollectionOfObjectValues<global::Tillor.Generated.Orgs.Item.Automations.ApiOperations.ApiOperations_parameters>("parameters", Parameters);
@@ -123,74 +123,6 @@ namespace Tillor.Generated.Orgs.Item.Automations.ApiOperations
             writer.WriteStringValue("summary", Summary);
             writer.WriteStringValue("tag", Tag);
             writer.WriteAdditionalData(AdditionalData);
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.Automations.ApiOperations.ApiOperations_bodyMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class ApiOperations_body : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Automations.ApiOperations.ApiOperations_bodyMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Automations.ApiOperations.ApiOperations_bodyMember1? ApiOperationsBodyMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Automations.ApiOperations.ApiOperations_bodyMember1 ApiOperationsBodyMember1 { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Automations.ApiOperations.ApiOperations.ApiOperations_body"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.Automations.ApiOperations.ApiOperations.ApiOperations_body CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.Automations.ApiOperations.ApiOperations.ApiOperations_body();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                else {
-                    result.ApiOperationsBodyMember1 = new global::Tillor.Generated.Orgs.Item.Automations.ApiOperations.ApiOperations_bodyMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(ApiOperationsBodyMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(ApiOperationsBodyMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Automations.ApiOperations.ApiOperations_bodyMember1>(null, ApiOperationsBodyMember1);
-                }
-            }
         }
     }
 }

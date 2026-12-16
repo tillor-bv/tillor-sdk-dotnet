@@ -23,13 +23,7 @@ namespace Tillor.Generated.Orgs.Item.Reservations.Item.Extras
         public string BookingExtraId { get; set; }
 #endif
         /// <summary>The endsOn property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Tillor.Generated.Orgs.Item.Reservations.Item.Extras.ExtrasPostRequestBody.ExtrasPostRequestBody_endsOn? EndsOn { get; set; }
-#nullable restore
-#else
-        public global::Tillor.Generated.Orgs.Item.Reservations.Item.Extras.ExtrasPostRequestBody.ExtrasPostRequestBody_endsOn EndsOn { get; set; }
-#endif
+        public DateTimeOffset? EndsOn { get; set; }
         /// <summary>The id property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -57,13 +51,7 @@ namespace Tillor.Generated.Orgs.Item.Reservations.Item.Extras
         /// <summary>The quantity property</summary>
         public int? Quantity { get; set; }
         /// <summary>The startsOn property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Tillor.Generated.Orgs.Item.Reservations.Item.Extras.ExtrasPostRequestBody.ExtrasPostRequestBody_startsOn? StartsOn { get; set; }
-#nullable restore
-#else
-        public global::Tillor.Generated.Orgs.Item.Reservations.Item.Extras.ExtrasPostRequestBody.ExtrasPostRequestBody_startsOn StartsOn { get; set; }
-#endif
+        public DateTimeOffset? StartsOn { get; set; }
         /// <summary>The taxPercentage property</summary>
         public double? TaxPercentage { get; set; }
         /// <summary>The unit property</summary>
@@ -99,12 +87,12 @@ namespace Tillor.Generated.Orgs.Item.Reservations.Item.Extras
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "bookingExtraId", n => { BookingExtraId = n.GetStringValue(); } },
-                { "endsOn", n => { EndsOn = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Reservations.Item.Extras.ExtrasPostRequestBody.ExtrasPostRequestBody_endsOn>(global::Tillor.Generated.Orgs.Item.Reservations.Item.Extras.ExtrasPostRequestBody.ExtrasPostRequestBody_endsOn.CreateFromDiscriminatorValue); } },
+                { "endsOn", n => { EndsOn = n.GetDateTimeOffsetValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "note", n => { Note = n.GetStringValue(); } },
                 { "quantity", n => { Quantity = n.GetIntValue(); } },
-                { "startsOn", n => { StartsOn = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Reservations.Item.Extras.ExtrasPostRequestBody.ExtrasPostRequestBody_startsOn>(global::Tillor.Generated.Orgs.Item.Reservations.Item.Extras.ExtrasPostRequestBody.ExtrasPostRequestBody_startsOn.CreateFromDiscriminatorValue); } },
+                { "startsOn", n => { StartsOn = n.GetDateTimeOffsetValue(); } },
                 { "taxPercentage", n => { TaxPercentage = n.GetDoubleValue(); } },
                 { "unit", n => { Unit = n.GetEnumValue<global::Tillor.Generated.Orgs.Item.Reservations.Item.Extras.ExtrasPostRequestBody_unit>(); } },
                 { "unitPrice", n => { UnitPrice = n.GetDoubleValue(); } },
@@ -118,140 +106,16 @@ namespace Tillor.Generated.Orgs.Item.Reservations.Item.Extras
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("bookingExtraId", BookingExtraId);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Reservations.Item.Extras.ExtrasPostRequestBody.ExtrasPostRequestBody_endsOn>("endsOn", EndsOn);
+            writer.WriteDateTimeOffsetValue("endsOn", EndsOn);
             writer.WriteStringValue("id", Id);
             writer.WriteStringValue("name", Name);
             writer.WriteStringValue("note", Note);
             writer.WriteIntValue("quantity", Quantity);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Reservations.Item.Extras.ExtrasPostRequestBody.ExtrasPostRequestBody_startsOn>("startsOn", StartsOn);
+            writer.WriteDateTimeOffsetValue("startsOn", StartsOn);
             writer.WriteDoubleValue("taxPercentage", TaxPercentage);
             writer.WriteEnumValue<global::Tillor.Generated.Orgs.Item.Reservations.Item.Extras.ExtrasPostRequestBody_unit>("unit", Unit);
             writer.WriteDoubleValue("unitPrice", UnitPrice);
             writer.WriteAdditionalData(AdditionalData);
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="DateTimeOffset"/>, <see cref="global::Tillor.Generated.Orgs.Item.Reservations.Item.Extras.ExtrasPostRequestBody_endsOnMember1"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class ExtrasPostRequestBody_endsOn : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="DateTimeOffset"/></summary>
-            public DateTimeOffset? DateTimeOffset { get; set; }
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Reservations.Item.Extras.ExtrasPostRequestBody_endsOnMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Reservations.Item.Extras.ExtrasPostRequestBody_endsOnMember1? ExtrasPostRequestBodyEndsOnMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Reservations.Item.Extras.ExtrasPostRequestBody_endsOnMember1 ExtrasPostRequestBodyEndsOnMember1 { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Reservations.Item.Extras.ExtrasPostRequestBody.ExtrasPostRequestBody_endsOn"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.Reservations.Item.Extras.ExtrasPostRequestBody.ExtrasPostRequestBody_endsOn CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.Reservations.Item.Extras.ExtrasPostRequestBody.ExtrasPostRequestBody_endsOn();
-                if(parseNode.GetDateTimeOffsetValue() is DateTimeOffset dateTimeOffsetValue)
-                {
-                    result.DateTimeOffset = dateTimeOffsetValue;
-                }
-                else {
-                    result.ExtrasPostRequestBodyEndsOnMember1 = new global::Tillor.Generated.Orgs.Item.Reservations.Item.Extras.ExtrasPostRequestBody_endsOnMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(ExtrasPostRequestBodyEndsOnMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(ExtrasPostRequestBodyEndsOnMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(DateTimeOffset != null)
-                {
-                    writer.WriteDateTimeOffsetValue(null, DateTimeOffset);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Reservations.Item.Extras.ExtrasPostRequestBody_endsOnMember1>(null, ExtrasPostRequestBodyEndsOnMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="DateTimeOffset"/>, <see cref="global::Tillor.Generated.Orgs.Item.Reservations.Item.Extras.ExtrasPostRequestBody_startsOnMember1"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class ExtrasPostRequestBody_startsOn : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="DateTimeOffset"/></summary>
-            public DateTimeOffset? DateTimeOffset { get; set; }
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Reservations.Item.Extras.ExtrasPostRequestBody_startsOnMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Reservations.Item.Extras.ExtrasPostRequestBody_startsOnMember1? ExtrasPostRequestBodyStartsOnMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Reservations.Item.Extras.ExtrasPostRequestBody_startsOnMember1 ExtrasPostRequestBodyStartsOnMember1 { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Reservations.Item.Extras.ExtrasPostRequestBody.ExtrasPostRequestBody_startsOn"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.Reservations.Item.Extras.ExtrasPostRequestBody.ExtrasPostRequestBody_startsOn CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.Reservations.Item.Extras.ExtrasPostRequestBody.ExtrasPostRequestBody_startsOn();
-                if(parseNode.GetDateTimeOffsetValue() is DateTimeOffset dateTimeOffsetValue)
-                {
-                    result.DateTimeOffset = dateTimeOffsetValue;
-                }
-                else {
-                    result.ExtrasPostRequestBodyStartsOnMember1 = new global::Tillor.Generated.Orgs.Item.Reservations.Item.Extras.ExtrasPostRequestBody_startsOnMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(ExtrasPostRequestBodyStartsOnMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(ExtrasPostRequestBodyStartsOnMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(DateTimeOffset != null)
-                {
-                    writer.WriteDateTimeOffsetValue(null, DateTimeOffset);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Reservations.Item.Extras.ExtrasPostRequestBody_startsOnMember1>(null, ExtrasPostRequestBodyStartsOnMember1);
-                }
-            }
         }
     }
 }

@@ -23,13 +23,7 @@ namespace Tillor.Generated.Orgs.Item.Notifications.External
         public string Channel { get; set; }
 #endif
         /// <summary>The clickedAt property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Tillor.Generated.Orgs.Item.Notifications.External.ExternalPostRequestBody.ExternalPostRequestBody_clickedAt? ClickedAt { get; set; }
-#nullable restore
-#else
-        public global::Tillor.Generated.Orgs.Item.Notifications.External.ExternalPostRequestBody.ExternalPostRequestBody_clickedAt ClickedAt { get; set; }
-#endif
+        public DateTimeOffset? ClickedAt { get; set; }
         /// <summary>The customerId property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -49,10 +43,10 @@ namespace Tillor.Generated.Orgs.Item.Notifications.External
         /// <summary>The errorMessage property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.Notifications.External.ExternalPostRequestBody.ExternalPostRequestBody_errorMessage? ErrorMessage { get; set; }
+        public string? ErrorMessage { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.Notifications.External.ExternalPostRequestBody.ExternalPostRequestBody_errorMessage ErrorMessage { get; set; }
+        public string ErrorMessage { get; set; }
 #endif
         /// <summary>Your own id for this notification. Unique per externalSource; repeating a create with the same pair returns the existing notification.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -87,13 +81,7 @@ namespace Tillor.Generated.Orgs.Item.Notifications.External
         public string Name { get; set; }
 #endif
         /// <summary>The readAt property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Tillor.Generated.Orgs.Item.Notifications.External.ExternalPostRequestBody.ExternalPostRequestBody_readAt? ReadAt { get; set; }
-#nullable restore
-#else
-        public global::Tillor.Generated.Orgs.Item.Notifications.External.ExternalPostRequestBody.ExternalPostRequestBody_readAt ReadAt { get; set; }
-#endif
+        public DateTimeOffset? ReadAt { get; set; }
         /// <summary>The sentAt property</summary>
         public DateTimeOffset? SentAt { get; set; }
         /// <summary>The status property</summary>
@@ -124,15 +112,15 @@ namespace Tillor.Generated.Orgs.Item.Notifications.External
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "channel", n => { Channel = n.GetStringValue(); } },
-                { "clickedAt", n => { ClickedAt = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Notifications.External.ExternalPostRequestBody.ExternalPostRequestBody_clickedAt>(global::Tillor.Generated.Orgs.Item.Notifications.External.ExternalPostRequestBody.ExternalPostRequestBody_clickedAt.CreateFromDiscriminatorValue); } },
+                { "clickedAt", n => { ClickedAt = n.GetDateTimeOffsetValue(); } },
                 { "customerId", n => { CustomerId = n.GetStringValue(); } },
                 { "email", n => { Email = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Notifications.External.ExternalPostRequestBody_email>(global::Tillor.Generated.Orgs.Item.Notifications.External.ExternalPostRequestBody_email.CreateFromDiscriminatorValue); } },
-                { "errorMessage", n => { ErrorMessage = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Notifications.External.ExternalPostRequestBody.ExternalPostRequestBody_errorMessage>(global::Tillor.Generated.Orgs.Item.Notifications.External.ExternalPostRequestBody.ExternalPostRequestBody_errorMessage.CreateFromDiscriminatorValue); } },
+                { "errorMessage", n => { ErrorMessage = n.GetStringValue(); } },
                 { "externalReference", n => { ExternalReference = n.GetStringValue(); } },
                 { "externalSource", n => { ExternalSource = n.GetStringValue(); } },
                 { "invoiceId", n => { InvoiceId = n.GetStringValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
-                { "readAt", n => { ReadAt = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Notifications.External.ExternalPostRequestBody.ExternalPostRequestBody_readAt>(global::Tillor.Generated.Orgs.Item.Notifications.External.ExternalPostRequestBody.ExternalPostRequestBody_readAt.CreateFromDiscriminatorValue); } },
+                { "readAt", n => { ReadAt = n.GetDateTimeOffsetValue(); } },
                 { "sentAt", n => { SentAt = n.GetDateTimeOffsetValue(); } },
                 { "status", n => { Status = n.GetEnumValue<global::Tillor.Generated.Orgs.Item.Notifications.External.ExternalPostRequestBody_status>(); } },
             };
@@ -145,210 +133,18 @@ namespace Tillor.Generated.Orgs.Item.Notifications.External
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("channel", Channel);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Notifications.External.ExternalPostRequestBody.ExternalPostRequestBody_clickedAt>("clickedAt", ClickedAt);
+            writer.WriteDateTimeOffsetValue("clickedAt", ClickedAt);
             writer.WriteStringValue("customerId", CustomerId);
             writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Notifications.External.ExternalPostRequestBody_email>("email", Email);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Notifications.External.ExternalPostRequestBody.ExternalPostRequestBody_errorMessage>("errorMessage", ErrorMessage);
+            writer.WriteStringValue("errorMessage", ErrorMessage);
             writer.WriteStringValue("externalReference", ExternalReference);
             writer.WriteStringValue("externalSource", ExternalSource);
             writer.WriteStringValue("invoiceId", InvoiceId);
             writer.WriteStringValue("name", Name);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Notifications.External.ExternalPostRequestBody.ExternalPostRequestBody_readAt>("readAt", ReadAt);
+            writer.WriteDateTimeOffsetValue("readAt", ReadAt);
             writer.WriteDateTimeOffsetValue("sentAt", SentAt);
             writer.WriteEnumValue<global::Tillor.Generated.Orgs.Item.Notifications.External.ExternalPostRequestBody_status>("status", Status);
             writer.WriteAdditionalData(AdditionalData);
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="DateTimeOffset"/>, <see cref="global::Tillor.Generated.Orgs.Item.Notifications.External.ExternalPostRequestBody_clickedAtMember1"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class ExternalPostRequestBody_clickedAt : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="DateTimeOffset"/></summary>
-            public DateTimeOffset? DateTimeOffset { get; set; }
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Notifications.External.ExternalPostRequestBody_clickedAtMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Notifications.External.ExternalPostRequestBody_clickedAtMember1? ExternalPostRequestBodyClickedAtMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Notifications.External.ExternalPostRequestBody_clickedAtMember1 ExternalPostRequestBodyClickedAtMember1 { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Notifications.External.ExternalPostRequestBody.ExternalPostRequestBody_clickedAt"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.Notifications.External.ExternalPostRequestBody.ExternalPostRequestBody_clickedAt CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.Notifications.External.ExternalPostRequestBody.ExternalPostRequestBody_clickedAt();
-                if(parseNode.GetDateTimeOffsetValue() is DateTimeOffset dateTimeOffsetValue)
-                {
-                    result.DateTimeOffset = dateTimeOffsetValue;
-                }
-                else {
-                    result.ExternalPostRequestBodyClickedAtMember1 = new global::Tillor.Generated.Orgs.Item.Notifications.External.ExternalPostRequestBody_clickedAtMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(ExternalPostRequestBodyClickedAtMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(ExternalPostRequestBodyClickedAtMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(DateTimeOffset != null)
-                {
-                    writer.WriteDateTimeOffsetValue(null, DateTimeOffset);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Notifications.External.ExternalPostRequestBody_clickedAtMember1>(null, ExternalPostRequestBodyClickedAtMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.Notifications.External.ExternalPostRequestBody_errorMessageMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class ExternalPostRequestBody_errorMessage : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Notifications.External.ExternalPostRequestBody_errorMessageMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Notifications.External.ExternalPostRequestBody_errorMessageMember1? ExternalPostRequestBodyErrorMessageMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Notifications.External.ExternalPostRequestBody_errorMessageMember1 ExternalPostRequestBodyErrorMessageMember1 { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Notifications.External.ExternalPostRequestBody.ExternalPostRequestBody_errorMessage"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.Notifications.External.ExternalPostRequestBody.ExternalPostRequestBody_errorMessage CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.Notifications.External.ExternalPostRequestBody.ExternalPostRequestBody_errorMessage();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                else {
-                    result.ExternalPostRequestBodyErrorMessageMember1 = new global::Tillor.Generated.Orgs.Item.Notifications.External.ExternalPostRequestBody_errorMessageMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(ExternalPostRequestBodyErrorMessageMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(ExternalPostRequestBodyErrorMessageMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Notifications.External.ExternalPostRequestBody_errorMessageMember1>(null, ExternalPostRequestBodyErrorMessageMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="DateTimeOffset"/>, <see cref="global::Tillor.Generated.Orgs.Item.Notifications.External.ExternalPostRequestBody_readAtMember1"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class ExternalPostRequestBody_readAt : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="DateTimeOffset"/></summary>
-            public DateTimeOffset? DateTimeOffset { get; set; }
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Notifications.External.ExternalPostRequestBody_readAtMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Notifications.External.ExternalPostRequestBody_readAtMember1? ExternalPostRequestBodyReadAtMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Notifications.External.ExternalPostRequestBody_readAtMember1 ExternalPostRequestBodyReadAtMember1 { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Notifications.External.ExternalPostRequestBody.ExternalPostRequestBody_readAt"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.Notifications.External.ExternalPostRequestBody.ExternalPostRequestBody_readAt CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.Notifications.External.ExternalPostRequestBody.ExternalPostRequestBody_readAt();
-                if(parseNode.GetDateTimeOffsetValue() is DateTimeOffset dateTimeOffsetValue)
-                {
-                    result.DateTimeOffset = dateTimeOffsetValue;
-                }
-                else {
-                    result.ExternalPostRequestBodyReadAtMember1 = new global::Tillor.Generated.Orgs.Item.Notifications.External.ExternalPostRequestBody_readAtMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(ExternalPostRequestBodyReadAtMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(ExternalPostRequestBodyReadAtMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(DateTimeOffset != null)
-                {
-                    writer.WriteDateTimeOffsetValue(null, DateTimeOffset);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Notifications.External.ExternalPostRequestBody_readAtMember1>(null, ExternalPostRequestBodyReadAtMember1);
-                }
-            }
         }
     }
 }

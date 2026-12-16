@@ -17,45 +17,33 @@ namespace Tillor.Generated.Orgs.Item.Tasks
         /// <summary>The automationId property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_actions.TasksPostRequestBody_actions_automationId? AutomationId { get; set; }
+        public string? AutomationId { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_actions.TasksPostRequestBody_actions_automationId AutomationId { get; set; }
+        public string AutomationId { get; set; }
 #endif
         /// <summary>The color property</summary>
         public global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_actions_color? Color { get; set; }
         /// <summary>The confirmDescription property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_actions.TasksPostRequestBody_actions_confirmDescription? ConfirmDescription { get; set; }
+        public string? ConfirmDescription { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_actions.TasksPostRequestBody_actions_confirmDescription ConfirmDescription { get; set; }
+        public string ConfirmDescription { get; set; }
 #endif
         /// <summary>The confirmLevel property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_actions.TasksPostRequestBody_actions_confirmLevel? ConfirmLevel { get; set; }
-#nullable restore
-#else
-        public global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_actions.TasksPostRequestBody_actions_confirmLevel ConfirmLevel { get; set; }
-#endif
+        public global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_actions_confirmLevel? ConfirmLevel { get; set; }
         /// <summary>The confirmTitle property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_actions.TasksPostRequestBody_actions_confirmTitle? ConfirmTitle { get; set; }
+        public string? ConfirmTitle { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_actions.TasksPostRequestBody_actions_confirmTitle ConfirmTitle { get; set; }
+        public string ConfirmTitle { get; set; }
 #endif
         /// <summary>The icon property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_actions.TasksPostRequestBody_actions_icon? Icon { get; set; }
-#nullable restore
-#else
-        public global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_actions.TasksPostRequestBody_actions_icon Icon { get; set; }
-#endif
+        public global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_actions_icon? Icon { get; set; }
         /// <summary>The id property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -67,10 +55,10 @@ namespace Tillor.Generated.Orgs.Item.Tasks
         /// <summary>The key property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_actions.TasksPostRequestBody_actions_key? Key { get; set; }
+        public string? Key { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_actions.TasksPostRequestBody_actions_key Key { get; set; }
+        public string Key { get; set; }
 #endif
         /// <summary>The label property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -113,14 +101,14 @@ namespace Tillor.Generated.Orgs.Item.Tasks
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "automationId", n => { AutomationId = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_actions.TasksPostRequestBody_actions_automationId>(global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_actions.TasksPostRequestBody_actions_automationId.CreateFromDiscriminatorValue); } },
+                { "automationId", n => { AutomationId = n.GetStringValue(); } },
                 { "color", n => { Color = n.GetEnumValue<global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_actions_color>(); } },
-                { "confirmDescription", n => { ConfirmDescription = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_actions.TasksPostRequestBody_actions_confirmDescription>(global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_actions.TasksPostRequestBody_actions_confirmDescription.CreateFromDiscriminatorValue); } },
-                { "confirmLevel", n => { ConfirmLevel = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_actions.TasksPostRequestBody_actions_confirmLevel>(global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_actions.TasksPostRequestBody_actions_confirmLevel.CreateFromDiscriminatorValue); } },
-                { "confirmTitle", n => { ConfirmTitle = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_actions.TasksPostRequestBody_actions_confirmTitle>(global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_actions.TasksPostRequestBody_actions_confirmTitle.CreateFromDiscriminatorValue); } },
-                { "icon", n => { Icon = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_actions.TasksPostRequestBody_actions_icon>(global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_actions.TasksPostRequestBody_actions_icon.CreateFromDiscriminatorValue); } },
+                { "confirmDescription", n => { ConfirmDescription = n.GetStringValue(); } },
+                { "confirmLevel", n => { ConfirmLevel = n.GetEnumValue<global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_actions_confirmLevel>(); } },
+                { "confirmTitle", n => { ConfirmTitle = n.GetStringValue(); } },
+                { "icon", n => { Icon = n.GetEnumValue<global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_actions_icon>(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
-                { "key", n => { Key = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_actions.TasksPostRequestBody_actions_key>(global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_actions.TasksPostRequestBody_actions_key.CreateFromDiscriminatorValue); } },
+                { "key", n => { Key = n.GetStringValue(); } },
                 { "label", n => { Label = n.GetStringValue(); } },
                 { "requiresConfirmation", n => { RequiresConfirmation = n.GetBoolValue(); } },
                 { "requiresNote", n => { RequiresNote = n.GetBoolValue(); } },
@@ -134,427 +122,19 @@ namespace Tillor.Generated.Orgs.Item.Tasks
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_actions.TasksPostRequestBody_actions_automationId>("automationId", AutomationId);
+            writer.WriteStringValue("automationId", AutomationId);
             writer.WriteEnumValue<global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_actions_color>("color", Color);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_actions.TasksPostRequestBody_actions_confirmDescription>("confirmDescription", ConfirmDescription);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_actions.TasksPostRequestBody_actions_confirmLevel>("confirmLevel", ConfirmLevel);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_actions.TasksPostRequestBody_actions_confirmTitle>("confirmTitle", ConfirmTitle);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_actions.TasksPostRequestBody_actions_icon>("icon", Icon);
+            writer.WriteStringValue("confirmDescription", ConfirmDescription);
+            writer.WriteEnumValue<global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_actions_confirmLevel>("confirmLevel", ConfirmLevel);
+            writer.WriteStringValue("confirmTitle", ConfirmTitle);
+            writer.WriteEnumValue<global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_actions_icon>("icon", Icon);
             writer.WriteStringValue("id", Id);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_actions.TasksPostRequestBody_actions_key>("key", Key);
+            writer.WriteStringValue("key", Key);
             writer.WriteStringValue("label", Label);
             writer.WriteBoolValue("requiresConfirmation", RequiresConfirmation);
             writer.WriteBoolValue("requiresNote", RequiresNote);
             writer.WriteEnumValue<global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_actions_tone>("tone", Tone);
             writer.WriteAdditionalData(AdditionalData);
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_actions_automationIdMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class TasksPostRequestBody_actions_automationId : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_actions_automationIdMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_actions_automationIdMember1? TasksPostRequestBodyActionsAutomationIdMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_actions_automationIdMember1 TasksPostRequestBodyActionsAutomationIdMember1 { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_actions.TasksPostRequestBody_actions_automationId"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_actions.TasksPostRequestBody_actions_automationId CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_actions.TasksPostRequestBody_actions_automationId();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                else {
-                    result.TasksPostRequestBodyActionsAutomationIdMember1 = new global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_actions_automationIdMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(TasksPostRequestBodyActionsAutomationIdMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(TasksPostRequestBodyActionsAutomationIdMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_actions_automationIdMember1>(null, TasksPostRequestBodyActionsAutomationIdMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_actions_confirmDescriptionMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class TasksPostRequestBody_actions_confirmDescription : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_actions_confirmDescriptionMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_actions_confirmDescriptionMember1? TasksPostRequestBodyActionsConfirmDescriptionMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_actions_confirmDescriptionMember1 TasksPostRequestBodyActionsConfirmDescriptionMember1 { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_actions.TasksPostRequestBody_actions_confirmDescription"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_actions.TasksPostRequestBody_actions_confirmDescription CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_actions.TasksPostRequestBody_actions_confirmDescription();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                else {
-                    result.TasksPostRequestBodyActionsConfirmDescriptionMember1 = new global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_actions_confirmDescriptionMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(TasksPostRequestBodyActionsConfirmDescriptionMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(TasksPostRequestBodyActionsConfirmDescriptionMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_actions_confirmDescriptionMember1>(null, TasksPostRequestBodyActionsConfirmDescriptionMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_actions_confirmLevelMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class TasksPostRequestBody_actions_confirmLevel : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_actions_confirmLevelMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_actions_confirmLevelMember1? TasksPostRequestBodyActionsConfirmLevelMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_actions_confirmLevelMember1 TasksPostRequestBodyActionsConfirmLevelMember1 { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_actions.TasksPostRequestBody_actions_confirmLevel"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_actions.TasksPostRequestBody_actions_confirmLevel CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_actions.TasksPostRequestBody_actions_confirmLevel();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                else {
-                    result.TasksPostRequestBodyActionsConfirmLevelMember1 = new global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_actions_confirmLevelMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(TasksPostRequestBodyActionsConfirmLevelMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(TasksPostRequestBodyActionsConfirmLevelMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_actions_confirmLevelMember1>(null, TasksPostRequestBodyActionsConfirmLevelMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_actions_confirmTitleMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class TasksPostRequestBody_actions_confirmTitle : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_actions_confirmTitleMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_actions_confirmTitleMember1? TasksPostRequestBodyActionsConfirmTitleMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_actions_confirmTitleMember1 TasksPostRequestBodyActionsConfirmTitleMember1 { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_actions.TasksPostRequestBody_actions_confirmTitle"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_actions.TasksPostRequestBody_actions_confirmTitle CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_actions.TasksPostRequestBody_actions_confirmTitle();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                else {
-                    result.TasksPostRequestBodyActionsConfirmTitleMember1 = new global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_actions_confirmTitleMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(TasksPostRequestBodyActionsConfirmTitleMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(TasksPostRequestBodyActionsConfirmTitleMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_actions_confirmTitleMember1>(null, TasksPostRequestBodyActionsConfirmTitleMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_actions_iconMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class TasksPostRequestBody_actions_icon : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_actions_iconMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_actions_iconMember1? TasksPostRequestBodyActionsIconMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_actions_iconMember1 TasksPostRequestBodyActionsIconMember1 { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_actions.TasksPostRequestBody_actions_icon"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_actions.TasksPostRequestBody_actions_icon CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_actions.TasksPostRequestBody_actions_icon();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                else {
-                    result.TasksPostRequestBodyActionsIconMember1 = new global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_actions_iconMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(TasksPostRequestBodyActionsIconMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(TasksPostRequestBodyActionsIconMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_actions_iconMember1>(null, TasksPostRequestBodyActionsIconMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_actions_keyMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class TasksPostRequestBody_actions_key : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_actions_keyMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_actions_keyMember1? TasksPostRequestBodyActionsKeyMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_actions_keyMember1 TasksPostRequestBodyActionsKeyMember1 { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_actions.TasksPostRequestBody_actions_key"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_actions.TasksPostRequestBody_actions_key CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_actions.TasksPostRequestBody_actions_key();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                else {
-                    result.TasksPostRequestBodyActionsKeyMember1 = new global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_actions_keyMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(TasksPostRequestBodyActionsKeyMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(TasksPostRequestBodyActionsKeyMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Tasks.TasksPostRequestBody_actions_keyMember1>(null, TasksPostRequestBodyActionsKeyMember1);
-                }
-            }
         }
     }
 }

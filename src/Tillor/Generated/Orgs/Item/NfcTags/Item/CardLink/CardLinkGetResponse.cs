@@ -17,26 +17,20 @@ namespace Tillor.Generated.Orgs.Item.NfcTags.Item.CardLink
         /// <summary>The ndefUrl property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.NfcTags.Item.CardLink.CardLinkGetResponse.CardLinkGetResponse_ndefUrl? NdefUrl { get; set; }
+        public string? NdefUrl { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.NfcTags.Item.CardLink.CardLinkGetResponse.CardLinkGetResponse_ndefUrl NdefUrl { get; set; }
+        public string NdefUrl { get; set; }
 #endif
         /// <summary>The ndefUrlSeenAt property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Tillor.Generated.Orgs.Item.NfcTags.Item.CardLink.CardLinkGetResponse.CardLinkGetResponse_ndefUrlSeenAt? NdefUrlSeenAt { get; set; }
-#nullable restore
-#else
-        public global::Tillor.Generated.Orgs.Item.NfcTags.Item.CardLink.CardLinkGetResponse.CardLinkGetResponse_ndefUrlSeenAt NdefUrlSeenAt { get; set; }
-#endif
+        public DateTimeOffset? NdefUrlSeenAt { get; set; }
         /// <summary>The personalUrl property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.NfcTags.Item.CardLink.CardLinkGetResponse.CardLinkGetResponse_personalUrl? PersonalUrl { get; set; }
+        public string? PersonalUrl { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.NfcTags.Item.CardLink.CardLinkGetResponse.CardLinkGetResponse_personalUrl PersonalUrl { get; set; }
+        public string PersonalUrl { get; set; }
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Tillor.Generated.Orgs.Item.NfcTags.Item.CardLink.CardLinkGetResponse"/> and sets the default values.
@@ -63,9 +57,9 @@ namespace Tillor.Generated.Orgs.Item.NfcTags.Item.CardLink
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "ndefUrl", n => { NdefUrl = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.NfcTags.Item.CardLink.CardLinkGetResponse.CardLinkGetResponse_ndefUrl>(global::Tillor.Generated.Orgs.Item.NfcTags.Item.CardLink.CardLinkGetResponse.CardLinkGetResponse_ndefUrl.CreateFromDiscriminatorValue); } },
-                { "ndefUrlSeenAt", n => { NdefUrlSeenAt = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.NfcTags.Item.CardLink.CardLinkGetResponse.CardLinkGetResponse_ndefUrlSeenAt>(global::Tillor.Generated.Orgs.Item.NfcTags.Item.CardLink.CardLinkGetResponse.CardLinkGetResponse_ndefUrlSeenAt.CreateFromDiscriminatorValue); } },
-                { "personalUrl", n => { PersonalUrl = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.NfcTags.Item.CardLink.CardLinkGetResponse.CardLinkGetResponse_personalUrl>(global::Tillor.Generated.Orgs.Item.NfcTags.Item.CardLink.CardLinkGetResponse.CardLinkGetResponse_personalUrl.CreateFromDiscriminatorValue); } },
+                { "ndefUrl", n => { NdefUrl = n.GetStringValue(); } },
+                { "ndefUrlSeenAt", n => { NdefUrlSeenAt = n.GetDateTimeOffsetValue(); } },
+                { "personalUrl", n => { PersonalUrl = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -75,208 +69,10 @@ namespace Tillor.Generated.Orgs.Item.NfcTags.Item.CardLink
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.NfcTags.Item.CardLink.CardLinkGetResponse.CardLinkGetResponse_ndefUrl>("ndefUrl", NdefUrl);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.NfcTags.Item.CardLink.CardLinkGetResponse.CardLinkGetResponse_ndefUrlSeenAt>("ndefUrlSeenAt", NdefUrlSeenAt);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.NfcTags.Item.CardLink.CardLinkGetResponse.CardLinkGetResponse_personalUrl>("personalUrl", PersonalUrl);
+            writer.WriteStringValue("ndefUrl", NdefUrl);
+            writer.WriteDateTimeOffsetValue("ndefUrlSeenAt", NdefUrlSeenAt);
+            writer.WriteStringValue("personalUrl", PersonalUrl);
             writer.WriteAdditionalData(AdditionalData);
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.NfcTags.Item.CardLink.CardLinkGetResponse_ndefUrlMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class CardLinkGetResponse_ndefUrl : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.NfcTags.Item.CardLink.CardLinkGetResponse_ndefUrlMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.NfcTags.Item.CardLink.CardLinkGetResponse_ndefUrlMember1? CardLinkGetResponseNdefUrlMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.NfcTags.Item.CardLink.CardLinkGetResponse_ndefUrlMember1 CardLinkGetResponseNdefUrlMember1 { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.NfcTags.Item.CardLink.CardLinkGetResponse.CardLinkGetResponse_ndefUrl"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.NfcTags.Item.CardLink.CardLinkGetResponse.CardLinkGetResponse_ndefUrl CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.NfcTags.Item.CardLink.CardLinkGetResponse.CardLinkGetResponse_ndefUrl();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                else {
-                    result.CardLinkGetResponseNdefUrlMember1 = new global::Tillor.Generated.Orgs.Item.NfcTags.Item.CardLink.CardLinkGetResponse_ndefUrlMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(CardLinkGetResponseNdefUrlMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(CardLinkGetResponseNdefUrlMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.NfcTags.Item.CardLink.CardLinkGetResponse_ndefUrlMember1>(null, CardLinkGetResponseNdefUrlMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="DateTimeOffset"/>, <see cref="global::Tillor.Generated.Orgs.Item.NfcTags.Item.CardLink.CardLinkGetResponse_ndefUrlSeenAtMember1"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class CardLinkGetResponse_ndefUrlSeenAt : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.NfcTags.Item.CardLink.CardLinkGetResponse_ndefUrlSeenAtMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.NfcTags.Item.CardLink.CardLinkGetResponse_ndefUrlSeenAtMember1? CardLinkGetResponseNdefUrlSeenAtMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.NfcTags.Item.CardLink.CardLinkGetResponse_ndefUrlSeenAtMember1 CardLinkGetResponseNdefUrlSeenAtMember1 { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="DateTimeOffset"/></summary>
-            public DateTimeOffset? DateTimeOffset { get; set; }
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.NfcTags.Item.CardLink.CardLinkGetResponse.CardLinkGetResponse_ndefUrlSeenAt"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.NfcTags.Item.CardLink.CardLinkGetResponse.CardLinkGetResponse_ndefUrlSeenAt CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.NfcTags.Item.CardLink.CardLinkGetResponse.CardLinkGetResponse_ndefUrlSeenAt();
-                if(parseNode.GetDateTimeOffsetValue() is DateTimeOffset dateTimeOffsetValue)
-                {
-                    result.DateTimeOffset = dateTimeOffsetValue;
-                }
-                else {
-                    result.CardLinkGetResponseNdefUrlSeenAtMember1 = new global::Tillor.Generated.Orgs.Item.NfcTags.Item.CardLink.CardLinkGetResponse_ndefUrlSeenAtMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(CardLinkGetResponseNdefUrlSeenAtMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(CardLinkGetResponseNdefUrlSeenAtMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(DateTimeOffset != null)
-                {
-                    writer.WriteDateTimeOffsetValue(null, DateTimeOffset);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.NfcTags.Item.CardLink.CardLinkGetResponse_ndefUrlSeenAtMember1>(null, CardLinkGetResponseNdefUrlSeenAtMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.NfcTags.Item.CardLink.CardLinkGetResponse_personalUrlMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class CardLinkGetResponse_personalUrl : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.NfcTags.Item.CardLink.CardLinkGetResponse_personalUrlMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.NfcTags.Item.CardLink.CardLinkGetResponse_personalUrlMember1? CardLinkGetResponsePersonalUrlMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.NfcTags.Item.CardLink.CardLinkGetResponse_personalUrlMember1 CardLinkGetResponsePersonalUrlMember1 { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.NfcTags.Item.CardLink.CardLinkGetResponse.CardLinkGetResponse_personalUrl"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.NfcTags.Item.CardLink.CardLinkGetResponse.CardLinkGetResponse_personalUrl CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.NfcTags.Item.CardLink.CardLinkGetResponse.CardLinkGetResponse_personalUrl();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                else {
-                    result.CardLinkGetResponsePersonalUrlMember1 = new global::Tillor.Generated.Orgs.Item.NfcTags.Item.CardLink.CardLinkGetResponse_personalUrlMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(CardLinkGetResponsePersonalUrlMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(CardLinkGetResponsePersonalUrlMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.NfcTags.Item.CardLink.CardLinkGetResponse_personalUrlMember1>(null, CardLinkGetResponsePersonalUrlMember1);
-                }
-            }
         }
     }
 }

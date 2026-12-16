@@ -148,7 +148,7 @@ namespace Tillor.Generated.Models
             writer.WriteAdditionalData(AdditionalData);
         }
         /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Models.ReservationWithRelations_preferredTerrain_geoJsonMember1"/>, <see cref="global::Tillor.Generated.Models.ReservationWithRelations_preferredTerrain_geoJsonMember2"/>, <see cref="global::Tillor.Generated.Models.ReservationWithRelations_preferredTerrain_geoJsonMember3"/>, <see cref="global::Tillor.Generated.Models.ReservationWithRelations_preferredTerrain_geoJsonMember4"/>
+        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Models.ReservationWithRelations_preferredTerrain_geoJsonMember1"/>, <see cref="global::Tillor.Generated.Models.ReservationWithRelations_preferredTerrain_geoJsonMember2"/>, <see cref="global::Tillor.Generated.Models.ReservationWithRelations_preferredTerrain_geoJsonMember3"/>, <see cref="global::Tillor.Generated.Models.ReservationWithRelations_preferredTerrain_geoJsonMember4"/>, <see cref="global::Tillor.Generated.Models.ReservationWithRelations_preferredTerrain_geoJsonMember5"/>, <see cref="global::Tillor.Generated.Models.ReservationWithRelations_preferredTerrain_geoJsonMember6"/>, <see cref="global::Tillor.Generated.Models.ReservationWithRelations_preferredTerrain_geoJsonMember7"/>, <see cref="global::Tillor.Generated.Models.ReservationWithRelations_preferredTerrain_geoJsonMember8"/>, <see cref="global::Tillor.Generated.Models.ReservationWithRelations_preferredTerrain_geoJsonMember9"/>
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class ReservationWithRelations_preferredTerrain_geoJson : IComposedTypeWrapper, IParsable
@@ -185,6 +185,46 @@ namespace Tillor.Generated.Models
 #else
             public global::Tillor.Generated.Models.ReservationWithRelations_preferredTerrain_geoJsonMember4 ReservationWithRelationsPreferredTerrainGeoJsonMember4 { get; set; }
 #endif
+            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Models.ReservationWithRelations_preferredTerrain_geoJsonMember5"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Tillor.Generated.Models.ReservationWithRelations_preferredTerrain_geoJsonMember5? ReservationWithRelationsPreferredTerrainGeoJsonMember5 { get; set; }
+#nullable restore
+#else
+            public global::Tillor.Generated.Models.ReservationWithRelations_preferredTerrain_geoJsonMember5 ReservationWithRelationsPreferredTerrainGeoJsonMember5 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Models.ReservationWithRelations_preferredTerrain_geoJsonMember6"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Tillor.Generated.Models.ReservationWithRelations_preferredTerrain_geoJsonMember6? ReservationWithRelationsPreferredTerrainGeoJsonMember6 { get; set; }
+#nullable restore
+#else
+            public global::Tillor.Generated.Models.ReservationWithRelations_preferredTerrain_geoJsonMember6 ReservationWithRelationsPreferredTerrainGeoJsonMember6 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Models.ReservationWithRelations_preferredTerrain_geoJsonMember7"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Tillor.Generated.Models.ReservationWithRelations_preferredTerrain_geoJsonMember7? ReservationWithRelationsPreferredTerrainGeoJsonMember7 { get; set; }
+#nullable restore
+#else
+            public global::Tillor.Generated.Models.ReservationWithRelations_preferredTerrain_geoJsonMember7 ReservationWithRelationsPreferredTerrainGeoJsonMember7 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Models.ReservationWithRelations_preferredTerrain_geoJsonMember8"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Tillor.Generated.Models.ReservationWithRelations_preferredTerrain_geoJsonMember8? ReservationWithRelationsPreferredTerrainGeoJsonMember8 { get; set; }
+#nullable restore
+#else
+            public global::Tillor.Generated.Models.ReservationWithRelations_preferredTerrain_geoJsonMember8 ReservationWithRelationsPreferredTerrainGeoJsonMember8 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Models.ReservationWithRelations_preferredTerrain_geoJsonMember9"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Tillor.Generated.Models.ReservationWithRelations_preferredTerrain_geoJsonMember9? ReservationWithRelationsPreferredTerrainGeoJsonMember9 { get; set; }
+#nullable restore
+#else
+            public global::Tillor.Generated.Models.ReservationWithRelations_preferredTerrain_geoJsonMember9 ReservationWithRelationsPreferredTerrainGeoJsonMember9 { get; set; }
+#endif
             /// <summary>
             /// Creates a new instance of the appropriate class based on discriminator value
             /// </summary>
@@ -198,6 +238,11 @@ namespace Tillor.Generated.Models
                 result.ReservationWithRelationsPreferredTerrainGeoJsonMember2 = new global::Tillor.Generated.Models.ReservationWithRelations_preferredTerrain_geoJsonMember2();
                 result.ReservationWithRelationsPreferredTerrainGeoJsonMember3 = new global::Tillor.Generated.Models.ReservationWithRelations_preferredTerrain_geoJsonMember3();
                 result.ReservationWithRelationsPreferredTerrainGeoJsonMember4 = new global::Tillor.Generated.Models.ReservationWithRelations_preferredTerrain_geoJsonMember4();
+                result.ReservationWithRelationsPreferredTerrainGeoJsonMember5 = new global::Tillor.Generated.Models.ReservationWithRelations_preferredTerrain_geoJsonMember5();
+                result.ReservationWithRelationsPreferredTerrainGeoJsonMember6 = new global::Tillor.Generated.Models.ReservationWithRelations_preferredTerrain_geoJsonMember6();
+                result.ReservationWithRelationsPreferredTerrainGeoJsonMember7 = new global::Tillor.Generated.Models.ReservationWithRelations_preferredTerrain_geoJsonMember7();
+                result.ReservationWithRelationsPreferredTerrainGeoJsonMember8 = new global::Tillor.Generated.Models.ReservationWithRelations_preferredTerrain_geoJsonMember8();
+                result.ReservationWithRelationsPreferredTerrainGeoJsonMember9 = new global::Tillor.Generated.Models.ReservationWithRelations_preferredTerrain_geoJsonMember9();
                 return result;
             }
             /// <summary>
@@ -206,9 +251,9 @@ namespace Tillor.Generated.Models
             /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
             public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
             {
-                if(ReservationWithRelationsPreferredTerrainGeoJsonMember1 != null || ReservationWithRelationsPreferredTerrainGeoJsonMember2 != null || ReservationWithRelationsPreferredTerrainGeoJsonMember3 != null || ReservationWithRelationsPreferredTerrainGeoJsonMember4 != null)
+                if(ReservationWithRelationsPreferredTerrainGeoJsonMember1 != null || ReservationWithRelationsPreferredTerrainGeoJsonMember2 != null || ReservationWithRelationsPreferredTerrainGeoJsonMember3 != null || ReservationWithRelationsPreferredTerrainGeoJsonMember4 != null || ReservationWithRelationsPreferredTerrainGeoJsonMember5 != null || ReservationWithRelationsPreferredTerrainGeoJsonMember6 != null || ReservationWithRelationsPreferredTerrainGeoJsonMember7 != null || ReservationWithRelationsPreferredTerrainGeoJsonMember8 != null || ReservationWithRelationsPreferredTerrainGeoJsonMember9 != null)
                 {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(ReservationWithRelationsPreferredTerrainGeoJsonMember1, ReservationWithRelationsPreferredTerrainGeoJsonMember2, ReservationWithRelationsPreferredTerrainGeoJsonMember3, ReservationWithRelationsPreferredTerrainGeoJsonMember4);
+                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(ReservationWithRelationsPreferredTerrainGeoJsonMember1, ReservationWithRelationsPreferredTerrainGeoJsonMember2, ReservationWithRelationsPreferredTerrainGeoJsonMember3, ReservationWithRelationsPreferredTerrainGeoJsonMember4, ReservationWithRelationsPreferredTerrainGeoJsonMember5, ReservationWithRelationsPreferredTerrainGeoJsonMember6, ReservationWithRelationsPreferredTerrainGeoJsonMember7, ReservationWithRelationsPreferredTerrainGeoJsonMember8, ReservationWithRelationsPreferredTerrainGeoJsonMember9);
                 }
                 return new Dictionary<string, Action<IParseNode>>();
             }
@@ -219,7 +264,7 @@ namespace Tillor.Generated.Models
             public virtual void Serialize(ISerializationWriter writer)
             {
                 if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                writer.WriteObjectValue<global::Tillor.Generated.Models.ReservationWithRelations_preferredTerrain_geoJsonMember1>(null, ReservationWithRelationsPreferredTerrainGeoJsonMember1, ReservationWithRelationsPreferredTerrainGeoJsonMember2, ReservationWithRelationsPreferredTerrainGeoJsonMember3, ReservationWithRelationsPreferredTerrainGeoJsonMember4);
+                writer.WriteObjectValue<global::Tillor.Generated.Models.ReservationWithRelations_preferredTerrain_geoJsonMember1>(null, ReservationWithRelationsPreferredTerrainGeoJsonMember1, ReservationWithRelationsPreferredTerrainGeoJsonMember2, ReservationWithRelationsPreferredTerrainGeoJsonMember3, ReservationWithRelationsPreferredTerrainGeoJsonMember4, ReservationWithRelationsPreferredTerrainGeoJsonMember5, ReservationWithRelationsPreferredTerrainGeoJsonMember6, ReservationWithRelationsPreferredTerrainGeoJsonMember7, ReservationWithRelationsPreferredTerrainGeoJsonMember8, ReservationWithRelationsPreferredTerrainGeoJsonMember9);
             }
         }
     }

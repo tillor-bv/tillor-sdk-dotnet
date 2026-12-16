@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.7.0 (2026-12-16)
+
+- Sync with API spec 298e5e266ebc (info.version 1.0.0).
+- Breaking: 1084 change(s) found by oasdiff and in the SDK names, e.g. POST /account/update-phone: request property `phone` list-of-types was narrowed by removing types `null` from media type `application/json`.
+
 ## 0.6.0 (2026-12-16)
 
 - Sync with API spec 235cabddd10b (info.version 1.0.0).

@@ -17,10 +17,10 @@ namespace Tillor.Generated.Orgs.Item.Scim.Groups.Details
         /// <summary>The description property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.Scim.Groups.Details.DetailsPostRequestBody_groups.DetailsPostRequestBody_groups_description? Description { get; set; }
+        public string? Description { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.Scim.Groups.Details.DetailsPostRequestBody_groups.DetailsPostRequestBody_groups_description Description { get; set; }
+        public string Description { get; set; }
 #endif
         /// <summary>The externalId property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -43,35 +43,17 @@ namespace Tillor.Generated.Orgs.Item.Scim.Groups.Details
         /// <summary>The mail property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.Scim.Groups.Details.DetailsPostRequestBody_groups.DetailsPostRequestBody_groups_mail? Mail { get; set; }
+        public string? Mail { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.Scim.Groups.Details.DetailsPostRequestBody_groups.DetailsPostRequestBody_groups_mail Mail { get; set; }
+        public string Mail { get; set; }
 #endif
         /// <summary>The mailEnabled property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Tillor.Generated.Orgs.Item.Scim.Groups.Details.DetailsPostRequestBody_groups.DetailsPostRequestBody_groups_mailEnabled? MailEnabled { get; set; }
-#nullable restore
-#else
-        public global::Tillor.Generated.Orgs.Item.Scim.Groups.Details.DetailsPostRequestBody_groups.DetailsPostRequestBody_groups_mailEnabled MailEnabled { get; set; }
-#endif
+        public bool? MailEnabled { get; set; }
         /// <summary>The onPremisesSyncEnabled property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Tillor.Generated.Orgs.Item.Scim.Groups.Details.DetailsPostRequestBody_groups.DetailsPostRequestBody_groups_onPremisesSyncEnabled? OnPremisesSyncEnabled { get; set; }
-#nullable restore
-#else
-        public global::Tillor.Generated.Orgs.Item.Scim.Groups.Details.DetailsPostRequestBody_groups.DetailsPostRequestBody_groups_onPremisesSyncEnabled OnPremisesSyncEnabled { get; set; }
-#endif
+        public bool? OnPremisesSyncEnabled { get; set; }
         /// <summary>The securityEnabled property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Tillor.Generated.Orgs.Item.Scim.Groups.Details.DetailsPostRequestBody_groups.DetailsPostRequestBody_groups_securityEnabled? SecurityEnabled { get; set; }
-#nullable restore
-#else
-        public global::Tillor.Generated.Orgs.Item.Scim.Groups.Details.DetailsPostRequestBody_groups.DetailsPostRequestBody_groups_securityEnabled SecurityEnabled { get; set; }
-#endif
+        public bool? SecurityEnabled { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Tillor.Generated.Orgs.Item.Scim.Groups.Details.DetailsPostRequestBody_groups"/> and sets the default values.
         /// </summary>
@@ -97,14 +79,14 @@ namespace Tillor.Generated.Orgs.Item.Scim.Groups.Details
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "description", n => { Description = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Scim.Groups.Details.DetailsPostRequestBody_groups.DetailsPostRequestBody_groups_description>(global::Tillor.Generated.Orgs.Item.Scim.Groups.Details.DetailsPostRequestBody_groups.DetailsPostRequestBody_groups_description.CreateFromDiscriminatorValue); } },
+                { "description", n => { Description = n.GetStringValue(); } },
                 { "externalId", n => { ExternalId = n.GetStringValue(); } },
                 { "groupTypes", n => { GroupTypes = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "hasTeam", n => { HasTeam = n.GetBoolValue(); } },
-                { "mail", n => { Mail = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Scim.Groups.Details.DetailsPostRequestBody_groups.DetailsPostRequestBody_groups_mail>(global::Tillor.Generated.Orgs.Item.Scim.Groups.Details.DetailsPostRequestBody_groups.DetailsPostRequestBody_groups_mail.CreateFromDiscriminatorValue); } },
-                { "mailEnabled", n => { MailEnabled = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Scim.Groups.Details.DetailsPostRequestBody_groups.DetailsPostRequestBody_groups_mailEnabled>(global::Tillor.Generated.Orgs.Item.Scim.Groups.Details.DetailsPostRequestBody_groups.DetailsPostRequestBody_groups_mailEnabled.CreateFromDiscriminatorValue); } },
-                { "onPremisesSyncEnabled", n => { OnPremisesSyncEnabled = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Scim.Groups.Details.DetailsPostRequestBody_groups.DetailsPostRequestBody_groups_onPremisesSyncEnabled>(global::Tillor.Generated.Orgs.Item.Scim.Groups.Details.DetailsPostRequestBody_groups.DetailsPostRequestBody_groups_onPremisesSyncEnabled.CreateFromDiscriminatorValue); } },
-                { "securityEnabled", n => { SecurityEnabled = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Scim.Groups.Details.DetailsPostRequestBody_groups.DetailsPostRequestBody_groups_securityEnabled>(global::Tillor.Generated.Orgs.Item.Scim.Groups.Details.DetailsPostRequestBody_groups.DetailsPostRequestBody_groups_securityEnabled.CreateFromDiscriminatorValue); } },
+                { "mail", n => { Mail = n.GetStringValue(); } },
+                { "mailEnabled", n => { MailEnabled = n.GetBoolValue(); } },
+                { "onPremisesSyncEnabled", n => { OnPremisesSyncEnabled = n.GetBoolValue(); } },
+                { "securityEnabled", n => { SecurityEnabled = n.GetBoolValue(); } },
             };
         }
         /// <summary>
@@ -114,337 +96,15 @@ namespace Tillor.Generated.Orgs.Item.Scim.Groups.Details
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Scim.Groups.Details.DetailsPostRequestBody_groups.DetailsPostRequestBody_groups_description>("description", Description);
+            writer.WriteStringValue("description", Description);
             writer.WriteStringValue("externalId", ExternalId);
             writer.WriteCollectionOfPrimitiveValues<string>("groupTypes", GroupTypes);
             writer.WriteBoolValue("hasTeam", HasTeam);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Scim.Groups.Details.DetailsPostRequestBody_groups.DetailsPostRequestBody_groups_mail>("mail", Mail);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Scim.Groups.Details.DetailsPostRequestBody_groups.DetailsPostRequestBody_groups_mailEnabled>("mailEnabled", MailEnabled);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Scim.Groups.Details.DetailsPostRequestBody_groups.DetailsPostRequestBody_groups_onPremisesSyncEnabled>("onPremisesSyncEnabled", OnPremisesSyncEnabled);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Scim.Groups.Details.DetailsPostRequestBody_groups.DetailsPostRequestBody_groups_securityEnabled>("securityEnabled", SecurityEnabled);
+            writer.WriteStringValue("mail", Mail);
+            writer.WriteBoolValue("mailEnabled", MailEnabled);
+            writer.WriteBoolValue("onPremisesSyncEnabled", OnPremisesSyncEnabled);
+            writer.WriteBoolValue("securityEnabled", SecurityEnabled);
             writer.WriteAdditionalData(AdditionalData);
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.Scim.Groups.Details.DetailsPostRequestBody_groups_descriptionMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class DetailsPostRequestBody_groups_description : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Scim.Groups.Details.DetailsPostRequestBody_groups_descriptionMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Scim.Groups.Details.DetailsPostRequestBody_groups_descriptionMember1? DetailsPostRequestBodyGroupsDescriptionMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Scim.Groups.Details.DetailsPostRequestBody_groups_descriptionMember1 DetailsPostRequestBodyGroupsDescriptionMember1 { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Scim.Groups.Details.DetailsPostRequestBody_groups.DetailsPostRequestBody_groups_description"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.Scim.Groups.Details.DetailsPostRequestBody_groups.DetailsPostRequestBody_groups_description CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.Scim.Groups.Details.DetailsPostRequestBody_groups.DetailsPostRequestBody_groups_description();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                else {
-                    result.DetailsPostRequestBodyGroupsDescriptionMember1 = new global::Tillor.Generated.Orgs.Item.Scim.Groups.Details.DetailsPostRequestBody_groups_descriptionMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(DetailsPostRequestBodyGroupsDescriptionMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(DetailsPostRequestBodyGroupsDescriptionMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Scim.Groups.Details.DetailsPostRequestBody_groups_descriptionMember1>(null, DetailsPostRequestBodyGroupsDescriptionMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.Scim.Groups.Details.DetailsPostRequestBody_groups_mailMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class DetailsPostRequestBody_groups_mail : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Scim.Groups.Details.DetailsPostRequestBody_groups_mailMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Scim.Groups.Details.DetailsPostRequestBody_groups_mailMember1? DetailsPostRequestBodyGroupsMailMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Scim.Groups.Details.DetailsPostRequestBody_groups_mailMember1 DetailsPostRequestBodyGroupsMailMember1 { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Scim.Groups.Details.DetailsPostRequestBody_groups.DetailsPostRequestBody_groups_mail"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.Scim.Groups.Details.DetailsPostRequestBody_groups.DetailsPostRequestBody_groups_mail CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.Scim.Groups.Details.DetailsPostRequestBody_groups.DetailsPostRequestBody_groups_mail();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                else {
-                    result.DetailsPostRequestBodyGroupsMailMember1 = new global::Tillor.Generated.Orgs.Item.Scim.Groups.Details.DetailsPostRequestBody_groups_mailMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(DetailsPostRequestBodyGroupsMailMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(DetailsPostRequestBodyGroupsMailMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Scim.Groups.Details.DetailsPostRequestBody_groups_mailMember1>(null, DetailsPostRequestBodyGroupsMailMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="bool"/>, <see cref="global::Tillor.Generated.Orgs.Item.Scim.Groups.Details.DetailsPostRequestBody_groups_mailEnabledMember1"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class DetailsPostRequestBody_groups_mailEnabled : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="bool"/></summary>
-            public bool? Boolean { get; set; }
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Scim.Groups.Details.DetailsPostRequestBody_groups_mailEnabledMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Scim.Groups.Details.DetailsPostRequestBody_groups_mailEnabledMember1? DetailsPostRequestBodyGroupsMailEnabledMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Scim.Groups.Details.DetailsPostRequestBody_groups_mailEnabledMember1 DetailsPostRequestBodyGroupsMailEnabledMember1 { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Scim.Groups.Details.DetailsPostRequestBody_groups.DetailsPostRequestBody_groups_mailEnabled"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.Scim.Groups.Details.DetailsPostRequestBody_groups.DetailsPostRequestBody_groups_mailEnabled CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.Scim.Groups.Details.DetailsPostRequestBody_groups.DetailsPostRequestBody_groups_mailEnabled();
-                if(parseNode.GetBoolValue() is bool booleanValue)
-                {
-                    result.Boolean = booleanValue;
-                }
-                else {
-                    result.DetailsPostRequestBodyGroupsMailEnabledMember1 = new global::Tillor.Generated.Orgs.Item.Scim.Groups.Details.DetailsPostRequestBody_groups_mailEnabledMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(DetailsPostRequestBodyGroupsMailEnabledMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(DetailsPostRequestBodyGroupsMailEnabledMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(Boolean != null)
-                {
-                    writer.WriteBoolValue(null, Boolean);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Scim.Groups.Details.DetailsPostRequestBody_groups_mailEnabledMember1>(null, DetailsPostRequestBodyGroupsMailEnabledMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="bool"/>, <see cref="global::Tillor.Generated.Orgs.Item.Scim.Groups.Details.DetailsPostRequestBody_groups_onPremisesSyncEnabledMember1"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class DetailsPostRequestBody_groups_onPremisesSyncEnabled : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="bool"/></summary>
-            public bool? Boolean { get; set; }
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Scim.Groups.Details.DetailsPostRequestBody_groups_onPremisesSyncEnabledMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Scim.Groups.Details.DetailsPostRequestBody_groups_onPremisesSyncEnabledMember1? DetailsPostRequestBodyGroupsOnPremisesSyncEnabledMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Scim.Groups.Details.DetailsPostRequestBody_groups_onPremisesSyncEnabledMember1 DetailsPostRequestBodyGroupsOnPremisesSyncEnabledMember1 { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Scim.Groups.Details.DetailsPostRequestBody_groups.DetailsPostRequestBody_groups_onPremisesSyncEnabled"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.Scim.Groups.Details.DetailsPostRequestBody_groups.DetailsPostRequestBody_groups_onPremisesSyncEnabled CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.Scim.Groups.Details.DetailsPostRequestBody_groups.DetailsPostRequestBody_groups_onPremisesSyncEnabled();
-                if(parseNode.GetBoolValue() is bool booleanValue)
-                {
-                    result.Boolean = booleanValue;
-                }
-                else {
-                    result.DetailsPostRequestBodyGroupsOnPremisesSyncEnabledMember1 = new global::Tillor.Generated.Orgs.Item.Scim.Groups.Details.DetailsPostRequestBody_groups_onPremisesSyncEnabledMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(DetailsPostRequestBodyGroupsOnPremisesSyncEnabledMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(DetailsPostRequestBodyGroupsOnPremisesSyncEnabledMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(Boolean != null)
-                {
-                    writer.WriteBoolValue(null, Boolean);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Scim.Groups.Details.DetailsPostRequestBody_groups_onPremisesSyncEnabledMember1>(null, DetailsPostRequestBodyGroupsOnPremisesSyncEnabledMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="bool"/>, <see cref="global::Tillor.Generated.Orgs.Item.Scim.Groups.Details.DetailsPostRequestBody_groups_securityEnabledMember1"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class DetailsPostRequestBody_groups_securityEnabled : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="bool"/></summary>
-            public bool? Boolean { get; set; }
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Scim.Groups.Details.DetailsPostRequestBody_groups_securityEnabledMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Scim.Groups.Details.DetailsPostRequestBody_groups_securityEnabledMember1? DetailsPostRequestBodyGroupsSecurityEnabledMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Scim.Groups.Details.DetailsPostRequestBody_groups_securityEnabledMember1 DetailsPostRequestBodyGroupsSecurityEnabledMember1 { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Scim.Groups.Details.DetailsPostRequestBody_groups.DetailsPostRequestBody_groups_securityEnabled"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.Scim.Groups.Details.DetailsPostRequestBody_groups.DetailsPostRequestBody_groups_securityEnabled CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.Scim.Groups.Details.DetailsPostRequestBody_groups.DetailsPostRequestBody_groups_securityEnabled();
-                if(parseNode.GetBoolValue() is bool booleanValue)
-                {
-                    result.Boolean = booleanValue;
-                }
-                else {
-                    result.DetailsPostRequestBodyGroupsSecurityEnabledMember1 = new global::Tillor.Generated.Orgs.Item.Scim.Groups.Details.DetailsPostRequestBody_groups_securityEnabledMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(DetailsPostRequestBodyGroupsSecurityEnabledMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(DetailsPostRequestBodyGroupsSecurityEnabledMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(Boolean != null)
-                {
-                    writer.WriteBoolValue(null, Boolean);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Scim.Groups.Details.DetailsPostRequestBody_groups_securityEnabledMember1>(null, DetailsPostRequestBodyGroupsSecurityEnabledMember1);
-                }
-            }
         }
     }
 }

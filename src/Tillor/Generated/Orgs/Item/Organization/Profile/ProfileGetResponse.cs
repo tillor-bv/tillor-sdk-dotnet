@@ -25,34 +25,34 @@ namespace Tillor.Generated.Orgs.Item.Organization.Profile
         /// <summary>The address property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_address? Address { get; set; }
+        public string? Address { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_address Address { get; set; }
+        public string Address { get; set; }
 #endif
         /// <summary>The backgroundImage property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_backgroundImage? BackgroundImage { get; set; }
+        public string? BackgroundImage { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_backgroundImage BackgroundImage { get; set; }
+        public string BackgroundImage { get; set; }
 #endif
         /// <summary>The bic property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_bic? Bic { get; set; }
+        public string? Bic { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_bic Bic { get; set; }
+        public string Bic { get; set; }
 #endif
         /// <summary>The city property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_city? City { get; set; }
+        public string? City { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_city City { get; set; }
+        public string City { get; set; }
 #endif
         /// <summary>The country property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -73,18 +73,18 @@ namespace Tillor.Generated.Orgs.Item.Organization.Profile
         /// <summary>The email property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_email? Email { get; set; }
+        public string? Email { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_email Email { get; set; }
+        public string Email { get; set; }
 #endif
         /// <summary>The iban property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_iban? Iban { get; set; }
+        public string? Iban { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_iban Iban { get; set; }
+        public string Iban { get; set; }
 #endif
         /// <summary>The id property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -97,18 +97,18 @@ namespace Tillor.Generated.Orgs.Item.Organization.Profile
         /// <summary>The legalForm property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_legalForm? LegalForm { get; set; }
+        public string? LegalForm { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_legalForm LegalForm { get; set; }
+        public string LegalForm { get; set; }
 #endif
         /// <summary>The legalName property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_legalName? LegalName { get; set; }
+        public string? LegalName { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_legalName LegalName { get; set; }
+        public string LegalName { get; set; }
 #endif
         /// <summary>The locale property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -121,10 +121,10 @@ namespace Tillor.Generated.Orgs.Item.Organization.Profile
         /// <summary>The logo property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_logo? Logo { get; set; }
+        public string? Logo { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_logo Logo { get; set; }
+        public string Logo { get; set; }
 #endif
         /// <summary>The maintenanceMode property</summary>
         public bool? MaintenanceMode { get; set; }
@@ -139,42 +139,42 @@ namespace Tillor.Generated.Orgs.Item.Organization.Profile
         /// <summary>The phone property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_phone? Phone { get; set; }
+        public string? Phone { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_phone Phone { get; set; }
+        public string Phone { get; set; }
 #endif
         /// <summary>The supportEmail property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_supportEmail? SupportEmail { get; set; }
+        public string? SupportEmail { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_supportEmail SupportEmail { get; set; }
+        public string SupportEmail { get; set; }
 #endif
         /// <summary>The vatNumber property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_vatNumber? VatNumber { get; set; }
+        public string? VatNumber { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_vatNumber VatNumber { get; set; }
+        public string VatNumber { get; set; }
 #endif
         /// <summary>The website property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_website? Website { get; set; }
+        public string? Website { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_website Website { get; set; }
+        public string Website { get; set; }
 #endif
         /// <summary>The zipCode property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_zipCode? ZipCode { get; set; }
+        public string? ZipCode { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_zipCode ZipCode { get; set; }
+        public string ZipCode { get; set; }
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse"/> and sets the default values.
@@ -202,26 +202,26 @@ namespace Tillor.Generated.Orgs.Item.Organization.Profile
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "accountantEmails", n => { AccountantEmails = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
-                { "address", n => { Address = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_address>(global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_address.CreateFromDiscriminatorValue); } },
-                { "backgroundImage", n => { BackgroundImage = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_backgroundImage>(global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_backgroundImage.CreateFromDiscriminatorValue); } },
-                { "bic", n => { Bic = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_bic>(global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_bic.CreateFromDiscriminatorValue); } },
-                { "city", n => { City = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_city>(global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_city.CreateFromDiscriminatorValue); } },
+                { "address", n => { Address = n.GetStringValue(); } },
+                { "backgroundImage", n => { BackgroundImage = n.GetStringValue(); } },
+                { "bic", n => { Bic = n.GetStringValue(); } },
+                { "city", n => { City = n.GetStringValue(); } },
                 { "country", n => { Country = n.GetStringValue(); } },
                 { "currency", n => { Currency = n.GetStringValue(); } },
-                { "email", n => { Email = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_email>(global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_email.CreateFromDiscriminatorValue); } },
-                { "iban", n => { Iban = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_iban>(global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_iban.CreateFromDiscriminatorValue); } },
+                { "email", n => { Email = n.GetStringValue(); } },
+                { "iban", n => { Iban = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
-                { "legalForm", n => { LegalForm = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_legalForm>(global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_legalForm.CreateFromDiscriminatorValue); } },
-                { "legalName", n => { LegalName = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_legalName>(global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_legalName.CreateFromDiscriminatorValue); } },
+                { "legalForm", n => { LegalForm = n.GetStringValue(); } },
+                { "legalName", n => { LegalName = n.GetStringValue(); } },
                 { "locale", n => { Locale = n.GetStringValue(); } },
-                { "logo", n => { Logo = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_logo>(global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_logo.CreateFromDiscriminatorValue); } },
+                { "logo", n => { Logo = n.GetStringValue(); } },
                 { "maintenanceMode", n => { MaintenanceMode = n.GetBoolValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
-                { "phone", n => { Phone = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_phone>(global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_phone.CreateFromDiscriminatorValue); } },
-                { "supportEmail", n => { SupportEmail = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_supportEmail>(global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_supportEmail.CreateFromDiscriminatorValue); } },
-                { "vatNumber", n => { VatNumber = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_vatNumber>(global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_vatNumber.CreateFromDiscriminatorValue); } },
-                { "website", n => { Website = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_website>(global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_website.CreateFromDiscriminatorValue); } },
-                { "zipCode", n => { ZipCode = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_zipCode>(global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_zipCode.CreateFromDiscriminatorValue); } },
+                { "phone", n => { Phone = n.GetStringValue(); } },
+                { "supportEmail", n => { SupportEmail = n.GetStringValue(); } },
+                { "vatNumber", n => { VatNumber = n.GetStringValue(); } },
+                { "website", n => { Website = n.GetStringValue(); } },
+                { "zipCode", n => { ZipCode = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -232,979 +232,27 @@ namespace Tillor.Generated.Orgs.Item.Organization.Profile
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfPrimitiveValues<string>("accountantEmails", AccountantEmails);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_address>("address", Address);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_backgroundImage>("backgroundImage", BackgroundImage);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_bic>("bic", Bic);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_city>("city", City);
+            writer.WriteStringValue("address", Address);
+            writer.WriteStringValue("backgroundImage", BackgroundImage);
+            writer.WriteStringValue("bic", Bic);
+            writer.WriteStringValue("city", City);
             writer.WriteStringValue("country", Country);
             writer.WriteStringValue("currency", Currency);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_email>("email", Email);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_iban>("iban", Iban);
+            writer.WriteStringValue("email", Email);
+            writer.WriteStringValue("iban", Iban);
             writer.WriteStringValue("id", Id);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_legalForm>("legalForm", LegalForm);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_legalName>("legalName", LegalName);
+            writer.WriteStringValue("legalForm", LegalForm);
+            writer.WriteStringValue("legalName", LegalName);
             writer.WriteStringValue("locale", Locale);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_logo>("logo", Logo);
+            writer.WriteStringValue("logo", Logo);
             writer.WriteBoolValue("maintenanceMode", MaintenanceMode);
             writer.WriteStringValue("name", Name);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_phone>("phone", Phone);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_supportEmail>("supportEmail", SupportEmail);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_vatNumber>("vatNumber", VatNumber);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_website>("website", Website);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_zipCode>("zipCode", ZipCode);
+            writer.WriteStringValue("phone", Phone);
+            writer.WriteStringValue("supportEmail", SupportEmail);
+            writer.WriteStringValue("vatNumber", VatNumber);
+            writer.WriteStringValue("website", Website);
+            writer.WriteStringValue("zipCode", ZipCode);
             writer.WriteAdditionalData(AdditionalData);
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse_addressMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class ProfileGetResponse_address : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse_addressMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse_addressMember1? ProfileGetResponseAddressMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse_addressMember1 ProfileGetResponseAddressMember1 { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_address"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_address CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_address();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                else {
-                    result.ProfileGetResponseAddressMember1 = new global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse_addressMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(ProfileGetResponseAddressMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(ProfileGetResponseAddressMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse_addressMember1>(null, ProfileGetResponseAddressMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse_backgroundImageMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class ProfileGetResponse_backgroundImage : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse_backgroundImageMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse_backgroundImageMember1? ProfileGetResponseBackgroundImageMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse_backgroundImageMember1 ProfileGetResponseBackgroundImageMember1 { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_backgroundImage"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_backgroundImage CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_backgroundImage();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                else {
-                    result.ProfileGetResponseBackgroundImageMember1 = new global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse_backgroundImageMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(ProfileGetResponseBackgroundImageMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(ProfileGetResponseBackgroundImageMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse_backgroundImageMember1>(null, ProfileGetResponseBackgroundImageMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse_bicMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class ProfileGetResponse_bic : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse_bicMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse_bicMember1? ProfileGetResponseBicMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse_bicMember1 ProfileGetResponseBicMember1 { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_bic"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_bic CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_bic();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                else {
-                    result.ProfileGetResponseBicMember1 = new global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse_bicMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(ProfileGetResponseBicMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(ProfileGetResponseBicMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse_bicMember1>(null, ProfileGetResponseBicMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse_cityMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class ProfileGetResponse_city : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse_cityMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse_cityMember1? ProfileGetResponseCityMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse_cityMember1 ProfileGetResponseCityMember1 { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_city"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_city CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_city();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                else {
-                    result.ProfileGetResponseCityMember1 = new global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse_cityMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(ProfileGetResponseCityMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(ProfileGetResponseCityMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse_cityMember1>(null, ProfileGetResponseCityMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse_emailMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class ProfileGetResponse_email : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse_emailMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse_emailMember1? ProfileGetResponseEmailMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse_emailMember1 ProfileGetResponseEmailMember1 { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_email"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_email CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_email();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                else {
-                    result.ProfileGetResponseEmailMember1 = new global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse_emailMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(ProfileGetResponseEmailMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(ProfileGetResponseEmailMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse_emailMember1>(null, ProfileGetResponseEmailMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse_ibanMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class ProfileGetResponse_iban : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse_ibanMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse_ibanMember1? ProfileGetResponseIbanMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse_ibanMember1 ProfileGetResponseIbanMember1 { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_iban"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_iban CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_iban();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                else {
-                    result.ProfileGetResponseIbanMember1 = new global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse_ibanMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(ProfileGetResponseIbanMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(ProfileGetResponseIbanMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse_ibanMember1>(null, ProfileGetResponseIbanMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse_legalFormMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class ProfileGetResponse_legalForm : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse_legalFormMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse_legalFormMember1? ProfileGetResponseLegalFormMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse_legalFormMember1 ProfileGetResponseLegalFormMember1 { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_legalForm"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_legalForm CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_legalForm();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                else {
-                    result.ProfileGetResponseLegalFormMember1 = new global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse_legalFormMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(ProfileGetResponseLegalFormMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(ProfileGetResponseLegalFormMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse_legalFormMember1>(null, ProfileGetResponseLegalFormMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse_legalNameMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class ProfileGetResponse_legalName : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse_legalNameMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse_legalNameMember1? ProfileGetResponseLegalNameMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse_legalNameMember1 ProfileGetResponseLegalNameMember1 { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_legalName"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_legalName CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_legalName();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                else {
-                    result.ProfileGetResponseLegalNameMember1 = new global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse_legalNameMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(ProfileGetResponseLegalNameMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(ProfileGetResponseLegalNameMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse_legalNameMember1>(null, ProfileGetResponseLegalNameMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse_logoMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class ProfileGetResponse_logo : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse_logoMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse_logoMember1? ProfileGetResponseLogoMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse_logoMember1 ProfileGetResponseLogoMember1 { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_logo"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_logo CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_logo();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                else {
-                    result.ProfileGetResponseLogoMember1 = new global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse_logoMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(ProfileGetResponseLogoMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(ProfileGetResponseLogoMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse_logoMember1>(null, ProfileGetResponseLogoMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse_phoneMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class ProfileGetResponse_phone : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse_phoneMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse_phoneMember1? ProfileGetResponsePhoneMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse_phoneMember1 ProfileGetResponsePhoneMember1 { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_phone"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_phone CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_phone();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                else {
-                    result.ProfileGetResponsePhoneMember1 = new global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse_phoneMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(ProfileGetResponsePhoneMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(ProfileGetResponsePhoneMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse_phoneMember1>(null, ProfileGetResponsePhoneMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse_supportEmailMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class ProfileGetResponse_supportEmail : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse_supportEmailMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse_supportEmailMember1? ProfileGetResponseSupportEmailMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse_supportEmailMember1 ProfileGetResponseSupportEmailMember1 { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_supportEmail"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_supportEmail CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_supportEmail();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                else {
-                    result.ProfileGetResponseSupportEmailMember1 = new global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse_supportEmailMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(ProfileGetResponseSupportEmailMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(ProfileGetResponseSupportEmailMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse_supportEmailMember1>(null, ProfileGetResponseSupportEmailMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse_vatNumberMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class ProfileGetResponse_vatNumber : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse_vatNumberMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse_vatNumberMember1? ProfileGetResponseVatNumberMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse_vatNumberMember1 ProfileGetResponseVatNumberMember1 { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_vatNumber"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_vatNumber CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_vatNumber();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                else {
-                    result.ProfileGetResponseVatNumberMember1 = new global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse_vatNumberMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(ProfileGetResponseVatNumberMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(ProfileGetResponseVatNumberMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse_vatNumberMember1>(null, ProfileGetResponseVatNumberMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse_websiteMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class ProfileGetResponse_website : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse_websiteMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse_websiteMember1? ProfileGetResponseWebsiteMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse_websiteMember1 ProfileGetResponseWebsiteMember1 { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_website"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_website CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_website();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                else {
-                    result.ProfileGetResponseWebsiteMember1 = new global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse_websiteMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(ProfileGetResponseWebsiteMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(ProfileGetResponseWebsiteMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse_websiteMember1>(null, ProfileGetResponseWebsiteMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse_zipCodeMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class ProfileGetResponse_zipCode : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse_zipCodeMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse_zipCodeMember1? ProfileGetResponseZipCodeMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse_zipCodeMember1 ProfileGetResponseZipCodeMember1 { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_zipCode"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_zipCode CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse.ProfileGetResponse_zipCode();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                else {
-                    result.ProfileGetResponseZipCodeMember1 = new global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse_zipCodeMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(ProfileGetResponseZipCodeMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(ProfileGetResponseZipCodeMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Organization.Profile.ProfileGetResponse_zipCodeMember1>(null, ProfileGetResponseZipCodeMember1);
-                }
-            }
         }
     }
 }

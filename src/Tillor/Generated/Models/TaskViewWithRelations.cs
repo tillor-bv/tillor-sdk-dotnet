@@ -35,10 +35,10 @@ namespace Tillor.Generated.Models
         /// <summary>The definition property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Models.TaskViewWithRelations.TaskViewWithRelations_definition? Definition { get; set; }
+        public global::Tillor.Generated.Models.TaskViewWithRelations_definition? Definition { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Models.TaskViewWithRelations.TaskViewWithRelations_definition Definition { get; set; }
+        public global::Tillor.Generated.Models.TaskViewWithRelations_definition Definition { get; set; }
 #endif
         /// <summary>The description property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -180,7 +180,7 @@ namespace Tillor.Generated.Models
                 { "auditLogs", n => { AuditLogs = n.GetCollectionOfObjectValues<global::Tillor.Generated.Models.AuditLog>(global::Tillor.Generated.Models.AuditLog.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "color", n => { Color = n.GetStringValue(); } },
                 { "createdAt", n => { CreatedAt = n.GetDateTimeOffsetValue(); } },
-                { "definition", n => { Definition = n.GetObjectValue<global::Tillor.Generated.Models.TaskViewWithRelations.TaskViewWithRelations_definition>(global::Tillor.Generated.Models.TaskViewWithRelations.TaskViewWithRelations_definition.CreateFromDiscriminatorValue); } },
+                { "definition", n => { Definition = n.GetObjectValue<global::Tillor.Generated.Models.TaskViewWithRelations_definition>(global::Tillor.Generated.Models.TaskViewWithRelations_definition.CreateFromDiscriminatorValue); } },
                 { "description", n => { Description = n.GetStringValue(); } },
                 { "eventLogs", n => { EventLogs = n.GetCollectionOfObjectValues<global::Tillor.Generated.Models.EventLog>(global::Tillor.Generated.Models.EventLog.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "follows", n => { Follows = n.GetCollectionOfObjectValues<global::Tillor.Generated.Models.TaskViewWithRelations_follows>(global::Tillor.Generated.Models.TaskViewWithRelations_follows.CreateFromDiscriminatorValue)?.AsList(); } },
@@ -210,7 +210,7 @@ namespace Tillor.Generated.Models
             writer.WriteCollectionOfObjectValues<global::Tillor.Generated.Models.AuditLog>("auditLogs", AuditLogs);
             writer.WriteStringValue("color", Color);
             writer.WriteDateTimeOffsetValue("createdAt", CreatedAt);
-            writer.WriteObjectValue<global::Tillor.Generated.Models.TaskViewWithRelations.TaskViewWithRelations_definition>("definition", Definition);
+            writer.WriteObjectValue<global::Tillor.Generated.Models.TaskViewWithRelations_definition>("definition", Definition);
             writer.WriteStringValue("description", Description);
             writer.WriteCollectionOfObjectValues<global::Tillor.Generated.Models.EventLog>("eventLogs", EventLogs);
             writer.WriteCollectionOfObjectValues<global::Tillor.Generated.Models.TaskViewWithRelations_follows>("follows", Follows);
@@ -229,63 +229,6 @@ namespace Tillor.Generated.Models
             writer.WriteDateTimeOffsetValue("updatedAt", UpdatedAt);
             writer.WriteCollectionOfObjectValues<global::Tillor.Generated.Models.TaskViewWithRelations_userStates>("userStates", UserStates);
             writer.WriteAdditionalData(AdditionalData);
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Models.TaskViewWithRelations_definitionMember1"/>, <see cref="global::Tillor.Generated.Models.TaskViewWithRelations_definitionMember2"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class TaskViewWithRelations_definition : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Models.TaskViewWithRelations_definitionMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Models.TaskViewWithRelations_definitionMember1? TaskViewWithRelationsDefinitionMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Models.TaskViewWithRelations_definitionMember1 TaskViewWithRelationsDefinitionMember1 { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Models.TaskViewWithRelations_definitionMember2"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Models.TaskViewWithRelations_definitionMember2? TaskViewWithRelationsDefinitionMember2 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Models.TaskViewWithRelations_definitionMember2 TaskViewWithRelationsDefinitionMember2 { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Models.TaskViewWithRelations.TaskViewWithRelations_definition"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Models.TaskViewWithRelations.TaskViewWithRelations_definition CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Models.TaskViewWithRelations.TaskViewWithRelations_definition();
-                result.TaskViewWithRelationsDefinitionMember1 = new global::Tillor.Generated.Models.TaskViewWithRelations_definitionMember1();
-                result.TaskViewWithRelationsDefinitionMember2 = new global::Tillor.Generated.Models.TaskViewWithRelations_definitionMember2();
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(TaskViewWithRelationsDefinitionMember1 != null || TaskViewWithRelationsDefinitionMember2 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(TaskViewWithRelationsDefinitionMember1, TaskViewWithRelationsDefinitionMember2);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                writer.WriteObjectValue<global::Tillor.Generated.Models.TaskViewWithRelations_definitionMember1>(null, TaskViewWithRelationsDefinitionMember1, TaskViewWithRelationsDefinitionMember2);
-            }
         }
     }
 }

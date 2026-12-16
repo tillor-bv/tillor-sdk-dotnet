@@ -159,7 +159,7 @@ namespace Tillor.Generated.Orgs.Item.Occupations
             writer.WriteAdditionalData(AdditionalData);
         }
         /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items_terrain_geoJsonMember1"/>, <see cref="global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items_terrain_geoJsonMember2"/>, <see cref="global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items_terrain_geoJsonMember3"/>, <see cref="global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items_terrain_geoJsonMember4"/>
+        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items_terrain_geoJsonMember1"/>, <see cref="global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items_terrain_geoJsonMember2"/>, <see cref="global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items_terrain_geoJsonMember3"/>, <see cref="global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items_terrain_geoJsonMember4"/>, <see cref="global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items_terrain_geoJsonMember5"/>, <see cref="global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items_terrain_geoJsonMember6"/>, <see cref="global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items_terrain_geoJsonMember7"/>, <see cref="global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items_terrain_geoJsonMember8"/>, <see cref="global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items_terrain_geoJsonMember9"/>
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class OccupationsGetResponse_items_terrain_geoJson : IComposedTypeWrapper, IParsable
@@ -196,6 +196,46 @@ namespace Tillor.Generated.Orgs.Item.Occupations
 #else
             public global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items_terrain_geoJsonMember4 OccupationsGetResponseItemsTerrainGeoJsonMember4 { get; set; }
 #endif
+            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items_terrain_geoJsonMember5"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items_terrain_geoJsonMember5? OccupationsGetResponseItemsTerrainGeoJsonMember5 { get; set; }
+#nullable restore
+#else
+            public global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items_terrain_geoJsonMember5 OccupationsGetResponseItemsTerrainGeoJsonMember5 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items_terrain_geoJsonMember6"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items_terrain_geoJsonMember6? OccupationsGetResponseItemsTerrainGeoJsonMember6 { get; set; }
+#nullable restore
+#else
+            public global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items_terrain_geoJsonMember6 OccupationsGetResponseItemsTerrainGeoJsonMember6 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items_terrain_geoJsonMember7"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items_terrain_geoJsonMember7? OccupationsGetResponseItemsTerrainGeoJsonMember7 { get; set; }
+#nullable restore
+#else
+            public global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items_terrain_geoJsonMember7 OccupationsGetResponseItemsTerrainGeoJsonMember7 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items_terrain_geoJsonMember8"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items_terrain_geoJsonMember8? OccupationsGetResponseItemsTerrainGeoJsonMember8 { get; set; }
+#nullable restore
+#else
+            public global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items_terrain_geoJsonMember8 OccupationsGetResponseItemsTerrainGeoJsonMember8 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items_terrain_geoJsonMember9"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items_terrain_geoJsonMember9? OccupationsGetResponseItemsTerrainGeoJsonMember9 { get; set; }
+#nullable restore
+#else
+            public global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items_terrain_geoJsonMember9 OccupationsGetResponseItemsTerrainGeoJsonMember9 { get; set; }
+#endif
             /// <summary>
             /// Creates a new instance of the appropriate class based on discriminator value
             /// </summary>
@@ -209,6 +249,11 @@ namespace Tillor.Generated.Orgs.Item.Occupations
                 result.OccupationsGetResponseItemsTerrainGeoJsonMember2 = new global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items_terrain_geoJsonMember2();
                 result.OccupationsGetResponseItemsTerrainGeoJsonMember3 = new global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items_terrain_geoJsonMember3();
                 result.OccupationsGetResponseItemsTerrainGeoJsonMember4 = new global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items_terrain_geoJsonMember4();
+                result.OccupationsGetResponseItemsTerrainGeoJsonMember5 = new global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items_terrain_geoJsonMember5();
+                result.OccupationsGetResponseItemsTerrainGeoJsonMember6 = new global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items_terrain_geoJsonMember6();
+                result.OccupationsGetResponseItemsTerrainGeoJsonMember7 = new global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items_terrain_geoJsonMember7();
+                result.OccupationsGetResponseItemsTerrainGeoJsonMember8 = new global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items_terrain_geoJsonMember8();
+                result.OccupationsGetResponseItemsTerrainGeoJsonMember9 = new global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items_terrain_geoJsonMember9();
                 return result;
             }
             /// <summary>
@@ -217,9 +262,9 @@ namespace Tillor.Generated.Orgs.Item.Occupations
             /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
             public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
             {
-                if(OccupationsGetResponseItemsTerrainGeoJsonMember1 != null || OccupationsGetResponseItemsTerrainGeoJsonMember2 != null || OccupationsGetResponseItemsTerrainGeoJsonMember3 != null || OccupationsGetResponseItemsTerrainGeoJsonMember4 != null)
+                if(OccupationsGetResponseItemsTerrainGeoJsonMember1 != null || OccupationsGetResponseItemsTerrainGeoJsonMember2 != null || OccupationsGetResponseItemsTerrainGeoJsonMember3 != null || OccupationsGetResponseItemsTerrainGeoJsonMember4 != null || OccupationsGetResponseItemsTerrainGeoJsonMember5 != null || OccupationsGetResponseItemsTerrainGeoJsonMember6 != null || OccupationsGetResponseItemsTerrainGeoJsonMember7 != null || OccupationsGetResponseItemsTerrainGeoJsonMember8 != null || OccupationsGetResponseItemsTerrainGeoJsonMember9 != null)
                 {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(OccupationsGetResponseItemsTerrainGeoJsonMember1, OccupationsGetResponseItemsTerrainGeoJsonMember2, OccupationsGetResponseItemsTerrainGeoJsonMember3, OccupationsGetResponseItemsTerrainGeoJsonMember4);
+                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(OccupationsGetResponseItemsTerrainGeoJsonMember1, OccupationsGetResponseItemsTerrainGeoJsonMember2, OccupationsGetResponseItemsTerrainGeoJsonMember3, OccupationsGetResponseItemsTerrainGeoJsonMember4, OccupationsGetResponseItemsTerrainGeoJsonMember5, OccupationsGetResponseItemsTerrainGeoJsonMember6, OccupationsGetResponseItemsTerrainGeoJsonMember7, OccupationsGetResponseItemsTerrainGeoJsonMember8, OccupationsGetResponseItemsTerrainGeoJsonMember9);
                 }
                 return new Dictionary<string, Action<IParseNode>>();
             }
@@ -230,7 +275,7 @@ namespace Tillor.Generated.Orgs.Item.Occupations
             public virtual void Serialize(ISerializationWriter writer)
             {
                 if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items_terrain_geoJsonMember1>(null, OccupationsGetResponseItemsTerrainGeoJsonMember1, OccupationsGetResponseItemsTerrainGeoJsonMember2, OccupationsGetResponseItemsTerrainGeoJsonMember3, OccupationsGetResponseItemsTerrainGeoJsonMember4);
+                writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items_terrain_geoJsonMember1>(null, OccupationsGetResponseItemsTerrainGeoJsonMember1, OccupationsGetResponseItemsTerrainGeoJsonMember2, OccupationsGetResponseItemsTerrainGeoJsonMember3, OccupationsGetResponseItemsTerrainGeoJsonMember4, OccupationsGetResponseItemsTerrainGeoJsonMember5, OccupationsGetResponseItemsTerrainGeoJsonMember6, OccupationsGetResponseItemsTerrainGeoJsonMember7, OccupationsGetResponseItemsTerrainGeoJsonMember8, OccupationsGetResponseItemsTerrainGeoJsonMember9);
             }
         }
     }

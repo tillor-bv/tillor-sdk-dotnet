@@ -17,44 +17,44 @@ namespace Tillor.Generated.Orgs.Item.WalletPass.NfcTags.Item.Activity
         /// <summary>The brand property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.WalletPass.NfcTags.Item.Activity.ActivityGetResponse_addedFrom.ActivityGetResponse_addedFrom_brand? Brand { get; set; }
+        public string? Brand { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.WalletPass.NfcTags.Item.Activity.ActivityGetResponse_addedFrom.ActivityGetResponse_addedFrom_brand Brand { get; set; }
+        public string Brand { get; set; }
 #endif
         /// <summary>The browser property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.WalletPass.NfcTags.Item.Activity.ActivityGetResponse_addedFrom.ActivityGetResponse_addedFrom_browser? Browser { get; set; }
+        public string? Browser { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.WalletPass.NfcTags.Item.Activity.ActivityGetResponse_addedFrom.ActivityGetResponse_addedFrom_browser Browser { get; set; }
+        public string Browser { get; set; }
 #endif
         /// <summary>The model property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.WalletPass.NfcTags.Item.Activity.ActivityGetResponse_addedFrom.ActivityGetResponse_addedFrom_model? Model { get; set; }
+        public string? Model { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.WalletPass.NfcTags.Item.Activity.ActivityGetResponse_addedFrom.ActivityGetResponse_addedFrom_model Model { get; set; }
+        public string Model { get; set; }
 #endif
         /// <summary>The occurredAt property</summary>
         public DateTimeOffset? OccurredAt { get; set; }
         /// <summary>The osVersion property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.WalletPass.NfcTags.Item.Activity.ActivityGetResponse_addedFrom.ActivityGetResponse_addedFrom_osVersion? OsVersion { get; set; }
+        public string? OsVersion { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.WalletPass.NfcTags.Item.Activity.ActivityGetResponse_addedFrom.ActivityGetResponse_addedFrom_osVersion OsVersion { get; set; }
+        public string OsVersion { get; set; }
 #endif
         /// <summary>The platform property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Orgs.Item.WalletPass.NfcTags.Item.Activity.ActivityGetResponse_addedFrom.ActivityGetResponse_addedFrom_platform? Platform { get; set; }
+        public string? Platform { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Orgs.Item.WalletPass.NfcTags.Item.Activity.ActivityGetResponse_addedFrom.ActivityGetResponse_addedFrom_platform Platform { get; set; }
+        public string Platform { get; set; }
 #endif
         /// <summary>The provider property</summary>
         public global::Tillor.Generated.Orgs.Item.WalletPass.NfcTags.Item.Activity.ActivityGetResponse_addedFrom_provider? Provider { get; set; }
@@ -83,12 +83,12 @@ namespace Tillor.Generated.Orgs.Item.WalletPass.NfcTags.Item.Activity
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "brand", n => { Brand = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.WalletPass.NfcTags.Item.Activity.ActivityGetResponse_addedFrom.ActivityGetResponse_addedFrom_brand>(global::Tillor.Generated.Orgs.Item.WalletPass.NfcTags.Item.Activity.ActivityGetResponse_addedFrom.ActivityGetResponse_addedFrom_brand.CreateFromDiscriminatorValue); } },
-                { "browser", n => { Browser = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.WalletPass.NfcTags.Item.Activity.ActivityGetResponse_addedFrom.ActivityGetResponse_addedFrom_browser>(global::Tillor.Generated.Orgs.Item.WalletPass.NfcTags.Item.Activity.ActivityGetResponse_addedFrom.ActivityGetResponse_addedFrom_browser.CreateFromDiscriminatorValue); } },
-                { "model", n => { Model = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.WalletPass.NfcTags.Item.Activity.ActivityGetResponse_addedFrom.ActivityGetResponse_addedFrom_model>(global::Tillor.Generated.Orgs.Item.WalletPass.NfcTags.Item.Activity.ActivityGetResponse_addedFrom.ActivityGetResponse_addedFrom_model.CreateFromDiscriminatorValue); } },
+                { "brand", n => { Brand = n.GetStringValue(); } },
+                { "browser", n => { Browser = n.GetStringValue(); } },
+                { "model", n => { Model = n.GetStringValue(); } },
                 { "occurredAt", n => { OccurredAt = n.GetDateTimeOffsetValue(); } },
-                { "osVersion", n => { OsVersion = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.WalletPass.NfcTags.Item.Activity.ActivityGetResponse_addedFrom.ActivityGetResponse_addedFrom_osVersion>(global::Tillor.Generated.Orgs.Item.WalletPass.NfcTags.Item.Activity.ActivityGetResponse_addedFrom.ActivityGetResponse_addedFrom_osVersion.CreateFromDiscriminatorValue); } },
-                { "platform", n => { Platform = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.WalletPass.NfcTags.Item.Activity.ActivityGetResponse_addedFrom.ActivityGetResponse_addedFrom_platform>(global::Tillor.Generated.Orgs.Item.WalletPass.NfcTags.Item.Activity.ActivityGetResponse_addedFrom.ActivityGetResponse_addedFrom_platform.CreateFromDiscriminatorValue); } },
+                { "osVersion", n => { OsVersion = n.GetStringValue(); } },
+                { "platform", n => { Platform = n.GetStringValue(); } },
                 { "provider", n => { Provider = n.GetEnumValue<global::Tillor.Generated.Orgs.Item.WalletPass.NfcTags.Item.Activity.ActivityGetResponse_addedFrom_provider>(); } },
             };
         }
@@ -99,354 +99,14 @@ namespace Tillor.Generated.Orgs.Item.WalletPass.NfcTags.Item.Activity
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.WalletPass.NfcTags.Item.Activity.ActivityGetResponse_addedFrom.ActivityGetResponse_addedFrom_brand>("brand", Brand);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.WalletPass.NfcTags.Item.Activity.ActivityGetResponse_addedFrom.ActivityGetResponse_addedFrom_browser>("browser", Browser);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.WalletPass.NfcTags.Item.Activity.ActivityGetResponse_addedFrom.ActivityGetResponse_addedFrom_model>("model", Model);
+            writer.WriteStringValue("brand", Brand);
+            writer.WriteStringValue("browser", Browser);
+            writer.WriteStringValue("model", Model);
             writer.WriteDateTimeOffsetValue("occurredAt", OccurredAt);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.WalletPass.NfcTags.Item.Activity.ActivityGetResponse_addedFrom.ActivityGetResponse_addedFrom_osVersion>("osVersion", OsVersion);
-            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.WalletPass.NfcTags.Item.Activity.ActivityGetResponse_addedFrom.ActivityGetResponse_addedFrom_platform>("platform", Platform);
+            writer.WriteStringValue("osVersion", OsVersion);
+            writer.WriteStringValue("platform", Platform);
             writer.WriteEnumValue<global::Tillor.Generated.Orgs.Item.WalletPass.NfcTags.Item.Activity.ActivityGetResponse_addedFrom_provider>("provider", Provider);
             writer.WriteAdditionalData(AdditionalData);
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.WalletPass.NfcTags.Item.Activity.ActivityGetResponse_addedFrom_brandMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class ActivityGetResponse_addedFrom_brand : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.WalletPass.NfcTags.Item.Activity.ActivityGetResponse_addedFrom_brandMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.WalletPass.NfcTags.Item.Activity.ActivityGetResponse_addedFrom_brandMember1? ActivityGetResponseAddedFromBrandMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.WalletPass.NfcTags.Item.Activity.ActivityGetResponse_addedFrom_brandMember1 ActivityGetResponseAddedFromBrandMember1 { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.WalletPass.NfcTags.Item.Activity.ActivityGetResponse_addedFrom.ActivityGetResponse_addedFrom_brand"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.WalletPass.NfcTags.Item.Activity.ActivityGetResponse_addedFrom.ActivityGetResponse_addedFrom_brand CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.WalletPass.NfcTags.Item.Activity.ActivityGetResponse_addedFrom.ActivityGetResponse_addedFrom_brand();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                else {
-                    result.ActivityGetResponseAddedFromBrandMember1 = new global::Tillor.Generated.Orgs.Item.WalletPass.NfcTags.Item.Activity.ActivityGetResponse_addedFrom_brandMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(ActivityGetResponseAddedFromBrandMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(ActivityGetResponseAddedFromBrandMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.WalletPass.NfcTags.Item.Activity.ActivityGetResponse_addedFrom_brandMember1>(null, ActivityGetResponseAddedFromBrandMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.WalletPass.NfcTags.Item.Activity.ActivityGetResponse_addedFrom_browserMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class ActivityGetResponse_addedFrom_browser : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.WalletPass.NfcTags.Item.Activity.ActivityGetResponse_addedFrom_browserMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.WalletPass.NfcTags.Item.Activity.ActivityGetResponse_addedFrom_browserMember1? ActivityGetResponseAddedFromBrowserMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.WalletPass.NfcTags.Item.Activity.ActivityGetResponse_addedFrom_browserMember1 ActivityGetResponseAddedFromBrowserMember1 { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.WalletPass.NfcTags.Item.Activity.ActivityGetResponse_addedFrom.ActivityGetResponse_addedFrom_browser"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.WalletPass.NfcTags.Item.Activity.ActivityGetResponse_addedFrom.ActivityGetResponse_addedFrom_browser CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.WalletPass.NfcTags.Item.Activity.ActivityGetResponse_addedFrom.ActivityGetResponse_addedFrom_browser();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                else {
-                    result.ActivityGetResponseAddedFromBrowserMember1 = new global::Tillor.Generated.Orgs.Item.WalletPass.NfcTags.Item.Activity.ActivityGetResponse_addedFrom_browserMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(ActivityGetResponseAddedFromBrowserMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(ActivityGetResponseAddedFromBrowserMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.WalletPass.NfcTags.Item.Activity.ActivityGetResponse_addedFrom_browserMember1>(null, ActivityGetResponseAddedFromBrowserMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.WalletPass.NfcTags.Item.Activity.ActivityGetResponse_addedFrom_modelMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class ActivityGetResponse_addedFrom_model : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.WalletPass.NfcTags.Item.Activity.ActivityGetResponse_addedFrom_modelMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.WalletPass.NfcTags.Item.Activity.ActivityGetResponse_addedFrom_modelMember1? ActivityGetResponseAddedFromModelMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.WalletPass.NfcTags.Item.Activity.ActivityGetResponse_addedFrom_modelMember1 ActivityGetResponseAddedFromModelMember1 { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.WalletPass.NfcTags.Item.Activity.ActivityGetResponse_addedFrom.ActivityGetResponse_addedFrom_model"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.WalletPass.NfcTags.Item.Activity.ActivityGetResponse_addedFrom.ActivityGetResponse_addedFrom_model CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.WalletPass.NfcTags.Item.Activity.ActivityGetResponse_addedFrom.ActivityGetResponse_addedFrom_model();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                else {
-                    result.ActivityGetResponseAddedFromModelMember1 = new global::Tillor.Generated.Orgs.Item.WalletPass.NfcTags.Item.Activity.ActivityGetResponse_addedFrom_modelMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(ActivityGetResponseAddedFromModelMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(ActivityGetResponseAddedFromModelMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.WalletPass.NfcTags.Item.Activity.ActivityGetResponse_addedFrom_modelMember1>(null, ActivityGetResponseAddedFromModelMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.WalletPass.NfcTags.Item.Activity.ActivityGetResponse_addedFrom_osVersionMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class ActivityGetResponse_addedFrom_osVersion : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.WalletPass.NfcTags.Item.Activity.ActivityGetResponse_addedFrom_osVersionMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.WalletPass.NfcTags.Item.Activity.ActivityGetResponse_addedFrom_osVersionMember1? ActivityGetResponseAddedFromOsVersionMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.WalletPass.NfcTags.Item.Activity.ActivityGetResponse_addedFrom_osVersionMember1 ActivityGetResponseAddedFromOsVersionMember1 { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.WalletPass.NfcTags.Item.Activity.ActivityGetResponse_addedFrom.ActivityGetResponse_addedFrom_osVersion"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.WalletPass.NfcTags.Item.Activity.ActivityGetResponse_addedFrom.ActivityGetResponse_addedFrom_osVersion CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.WalletPass.NfcTags.Item.Activity.ActivityGetResponse_addedFrom.ActivityGetResponse_addedFrom_osVersion();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                else {
-                    result.ActivityGetResponseAddedFromOsVersionMember1 = new global::Tillor.Generated.Orgs.Item.WalletPass.NfcTags.Item.Activity.ActivityGetResponse_addedFrom_osVersionMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(ActivityGetResponseAddedFromOsVersionMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(ActivityGetResponseAddedFromOsVersionMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.WalletPass.NfcTags.Item.Activity.ActivityGetResponse_addedFrom_osVersionMember1>(null, ActivityGetResponseAddedFromOsVersionMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Tillor.Generated.Orgs.Item.WalletPass.NfcTags.Item.Activity.ActivityGetResponse_addedFrom_platformMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class ActivityGetResponse_addedFrom_platform : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="global::Tillor.Generated.Orgs.Item.WalletPass.NfcTags.Item.Activity.ActivityGetResponse_addedFrom_platformMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Tillor.Generated.Orgs.Item.WalletPass.NfcTags.Item.Activity.ActivityGetResponse_addedFrom_platformMember1? ActivityGetResponseAddedFromPlatformMember1 { get; set; }
-#nullable restore
-#else
-            public global::Tillor.Generated.Orgs.Item.WalletPass.NfcTags.Item.Activity.ActivityGetResponse_addedFrom_platformMember1 ActivityGetResponseAddedFromPlatformMember1 { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.WalletPass.NfcTags.Item.Activity.ActivityGetResponse_addedFrom.ActivityGetResponse_addedFrom_platform"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Tillor.Generated.Orgs.Item.WalletPass.NfcTags.Item.Activity.ActivityGetResponse_addedFrom.ActivityGetResponse_addedFrom_platform CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Tillor.Generated.Orgs.Item.WalletPass.NfcTags.Item.Activity.ActivityGetResponse_addedFrom.ActivityGetResponse_addedFrom_platform();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                else {
-                    result.ActivityGetResponseAddedFromPlatformMember1 = new global::Tillor.Generated.Orgs.Item.WalletPass.NfcTags.Item.Activity.ActivityGetResponse_addedFrom_platformMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(ActivityGetResponseAddedFromPlatformMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(ActivityGetResponseAddedFromPlatformMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-                else {
-                    writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.WalletPass.NfcTags.Item.Activity.ActivityGetResponse_addedFrom_platformMember1>(null, ActivityGetResponseAddedFromPlatformMember1);
-                }
-            }
         }
     }
 }
