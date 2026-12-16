@@ -48,6 +48,14 @@ if (command === "plan") {
   const removed = [...before].filter((k) => !after.has(k));
 
   const breaking = await breakingChanges(committedPath, livePath);
+  // oasdiff ignores x-tillor-sdk, but its redirect mode changes what a method returns (bytes or a URL).
+  const modeOf = (ops) => new Map(ops.map((o) => [o.key, o.locationRedirect ? "location" : o.fileRedirect ? "follow" : "none"]));
+  const modesBefore = modeOf(buildOperations(committed));
+  const modeChanges = [...modeOf(buildOperations(live))].filter(([k, m]) => modesBefore.has(k) && modesBefore.get(k) !== m);
+  if (modeChanges.length) {
+    breaking.count += modeChanges.length;
+    breaking.summary ||= `${modeChanges[0][0]} now returns ${modeChanges[0][1] === "location" ? "the redirect URL" : "a different result"}`;
+  }
   execFileSync(process.execPath, [join(here, "generate.mjs"), "--lang", lang, "--spec", livePath], { cwd: root, stdio: "inherit" });
   // 0.x: a breaking change bumps the minor version, anything else the patch version.
   const [major] = node("version.mjs", "--lang", lang).split(".").map(Number);

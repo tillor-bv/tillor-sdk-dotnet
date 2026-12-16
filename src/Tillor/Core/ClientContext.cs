@@ -2,11 +2,13 @@ using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Threading.Tasks;
 using Microsoft.Kiota.Abstractions;
 using Microsoft.Kiota.Abstractions.Serialization;
+using Microsoft.Kiota.Http.HttpClientLibrary.Middleware.Options;
 
 namespace Tillor;
 
@@ -174,6 +176,20 @@ internal sealed class ClientContext
     /// <summary>Sends a request the API answers with a redirect and returns the file at its Location (the handler follows it).</summary>
     public async Task<Stream> FileAsync(RequestInformation info, Dictionary<string, ParsableFactory<IParsable>> errorMapping, CancellationToken cancellationToken)
         => await Adapter.SendPrimitiveAsync<Stream>(info, errorMapping, cancellationToken).ConfigureAwait(false) ?? Stream.Null;
+
+    /// <summary>
+    /// Sends the request without following its redirect and returns the URL it points at (a page for a browser).
+    /// An error status throws as usual; an answer without a redirect throws too.
+    /// </summary>
+    public async Task<string> LocationAsync(RequestInformation info, Dictionary<string, ParsableFactory<IParsable>> errorMapping, CancellationToken cancellationToken)
+    {
+        var headers = new HeadersInspectionHandlerOption { InspectResponseHeaders = true };
+        info.AddRequestOptions(new IRequestOption[] { new RedirectHandlerOption { ShouldRedirect = _ => false }, headers });
+        await Adapter.SendNoContentAsync(info, errorMapping, cancellationToken).ConfigureAwait(false);
+        if (headers.ResponseHeaders.TryGetValue("Location", out var values) && values.FirstOrDefault(v => !string.IsNullOrEmpty(v)) is { } location)
+            return new Uri(info.URI, location).ToString();
+        throw new ApiException("The API answered without the redirect this operation returns.");
+    }
 
     // TKiota is the generated builder's query type; it only types the request configuration (always empty: the
     // query string comes from the ITillorQuery). The `kiota` argument exists so the compiler can infer it.

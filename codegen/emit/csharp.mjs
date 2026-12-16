@@ -216,7 +216,9 @@ export function emit({ ops, root, target }) {
       const errorMap = `new Dictionary<string, ParsableFactory<IParsable>> { ${op.errors.map(([code, schema]) => `{ "${code}", global::${target.namespace}.Models.${schema}.CreateFromDiscriminatorValue }`).join(", ")} }`;
       const run = op.fileRedirect
         ? `(b, c, ct) => _ctx.FileAsync(b.To${pascal(op.httpMethod)}RequestInformation(${bodyArg}c), ${errorMap}, ct)`
-        : `(b, c, ct) => b.${pascal(op.httpMethod)}Async(${bodyArg}c, ct)`;
+        : op.locationRedirect
+          ? `(b, c, ct) => _ctx.LocationAsync(b.To${pascal(op.httpMethod)}RequestInformation(${bodyArg}c), ${errorMap}, ct)`
+          : `(b, c, ct) => b.${pascal(op.httpMethod)}Async(${bodyArg}c, ct)`;
       const q = `(${query}?)null, ${queryClass ? "options" : "null"}`;
       const names = methodNames(op);
       const doc = docLines(op);
@@ -229,9 +231,10 @@ export function emit({ ops, root, target }) {
         L.push(`        => _ctx.PageAsync${generic}(Ops.${id}, ${values}, ${build}, ${run}, r => r.Items, r => r.Meta, ${queryClass ? "options" : "null"}, request, cancellationToken);`);
         L.push(``, ...summary, `    public IAsyncEnumerable<${item}> ${pascal(names.iterate)}Async(${args.join(", ")})`);
         L.push(`        => _ctx.IterateAsync${generic}(Ops.${id}, ${values}, ${build}, ${run}, r => r.Items, r => r.Meta, ${queryClass ? "options" : "null"}, request, cancellationToken);`);
-      } else if (op.fileRedirect) {
-        const fileSummary = [...summary.slice(0, summary.indexOf(`    /// </summary>`) + 1), `    /// <returns>The file the API redirects to. Credentials are not sent to its host.</returns>`, ...summary.slice(summary.indexOf(`    /// </summary>`) + 1)];
-        L.push(``, ...fileSummary, `    public async Task<Stream> ${pascal(names.call)}Async(${args.join(", ")})`);
+      } else if (op.fileRedirect || op.locationRedirect) {
+        const returns = op.fileRedirect ? "The file the API redirects to. Credentials are not sent to its host." : "The URL the API redirects to, to open in a browser. It is not fetched.";
+        const fileSummary = [...summary.slice(0, summary.indexOf(`    /// </summary>`) + 1), `    /// <returns>${returns}</returns>`, ...summary.slice(summary.indexOf(`    /// </summary>`) + 1)];
+        L.push(``, ...fileSummary, `    public async Task<${op.fileRedirect ? "Stream" : "string"}> ${pascal(names.call)}Async(${args.join(", ")})`);
         L.push(`        => (await _ctx.SendAsync(Ops.${id}, ${values}, ${build}, ${run}, ${q}, request, cancellationToken).ConfigureAwait(false))!;`);
       } else if (k.returns) {
         const valueType = VALUE_TYPES.has(k.returns);

@@ -236,6 +236,8 @@ export function emit({ ops, spec, root, target }) {
       const errorMap = `[${op.errors.map(([code, schema]) => `'${code}' => [\\${target.namespace.replace(/\\/g, "\\")}\\Models\\${schema}::class, 'createFromDiscriminatorValue']`).join(", ")}]`;
       const call = op.fileRedirect
         ? `fn ($b, $c) => $this->ctx->file($b->to${pascal(op.httpMethod)}RequestInformation(${k.body ? "$payload, " : ""}$c), ${errorMap})`
+        : op.locationRedirect
+        ? `fn ($b, $c) => $this->ctx->location($b->to${pascal(op.httpMethod)}RequestInformation(${k.body ? "$payload, " : ""}$c), ${errorMap})`
         : k.body
         ? `static fn ($b, $c) => $b->${op.httpMethod}($payload, $c)`
         : `static fn ($b, $c) => $b->${op.httpMethod}($c)`;
@@ -259,9 +261,13 @@ export function emit({ ops, spec, root, target }) {
         method(names.page, "\\Tillor\\Page", `\\Tillor\\Page<${item}>`, `return $this->ctx->page(${common});`);
         method(names.iterate, "\\Tillor\\PageIterator", `\\Tillor\\PageIterator<${item}>`, `return $this->ctx->iterate(${common});`);
       } else {
-        const retDoc = op.fileRedirect ? "\\Psr\\Http\\Message\\StreamInterface The file the API redirects to. Credentials are not sent to its host." : k.returns ? `${k.returns}|null` : "void";
-        const ret = op.fileRedirect ? "\\Psr\\Http\\Message\\StreamInterface" : k.returns ? "mixed" : "void";
-        const body = `${op.fileRedirect || k.returns ? "return " : ""}$this->ctx->send(${operation}, ${values}, ${build}, ${call}, ${tail});`;
+        const retDoc = op.fileRedirect
+          ? "\\Psr\\Http\\Message\\StreamInterface The file the API redirects to. Credentials are not sent to its host."
+          : op.locationRedirect
+          ? "string The URL the API redirects to, to open in a browser. It is not fetched."
+          : k.returns ? `${k.returns}|null` : "void";
+        const ret = op.fileRedirect ? "\\Psr\\Http\\Message\\StreamInterface" : op.locationRedirect ? "string" : k.returns ? "mixed" : "void";
+        const body = `${op.fileRedirect || op.locationRedirect || k.returns ? "return " : ""}$this->ctx->send(${operation}, ${values}, ${build}, ${call}, ${tail});`;
         method(names.call, ret, retDoc, body);
       }
     }

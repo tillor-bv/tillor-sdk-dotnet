@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.1 (2026-12-16)
+
+- Security: with the default `SocketsHttpHandler`, a file redirect (`Documents.GetPdfAsync`, `GetDownloadAsync`) sent the `X-Api-Key` header to the storage host as well, because the handler followed the redirect itself. The SDK now turns `AllowAutoRedirect` off on a `SocketsHttpHandler` or `HttpClientHandler`, so its own redirect handling keeps credentials on the API host.
+- An empty `include` or `fields` list is left out instead of throwing. An empty filter list still throws, because leaving a filter out widens the result.
+- `BaseUrl` is the API root as given. Only the bare `https://tillor.eu` gets `/api`; any other host (staging, `https://tillor.test`) needs its own `/api` path, now stated in the README. A base with a query or fragment is refused.
+- Operations marked `x-tillor-sdk.redirect: "location"` in the spec return the URL their redirect points at instead of following it. No operation is marked yet; when the spec marks one, the sync counts it as a breaking change.
+
 ## 0.3.0 (2026-12-16)
 
 - Breaking: each operation takes its own query class (`Tillor.Queries`) typed from the spec; parameters with several shapes take a `Filter` (`Filter.In`, `Filter.NotIn`, `Filter.Range`, `Filter.Null`, implicit from strings, lists and numbers).

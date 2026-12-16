@@ -98,6 +98,8 @@ export function validateSpec(spec) {
   return [...new Set(problems)];
 }
 
+const REDIRECT_MODES = new Set(["follow", "location"]);
+
 /** One entry per operation, in the shape every emitter reads. */
 export function buildOperations(spec) {
   const ops = [];
@@ -130,6 +132,10 @@ export function buildOperations(spec) {
 
     const body = op.requestBody ? Object.keys(ref(spec, op.requestBody).content ?? {})[0] : undefined;
     const codes = Object.keys(op.responses ?? {});
+    const redirects = !ok && codes.some((c) => /^3/.test(c));
+    const redirect = sdk.redirect ?? "follow";
+    if (!REDIRECT_MODES.has(redirect)) throw new Error(`x-tillor-sdk ${key}: redirect must be one of ${[...REDIRECT_MODES].join(", ")}, got ${JSON.stringify(sdk.redirect)}`);
+    if (sdk.redirect !== undefined && !redirects) throw new Error(`x-tillor-sdk ${key}: redirect is set, but the operation has no 3xx response without a 2xx`);
     const errors = codes
       .filter((c) => /^[45]/.test(c))
       .map((c) => [c, ref(spec, op.responses[c])?.content?.["application/json"]?.schema?.$ref?.split("/").pop()])
@@ -154,8 +160,10 @@ export function buildOperations(spec) {
         }),
       responseMediaTypes: okMedia,
       binaryResponse: okMedia.length > 0 && !okMedia.includes("application/json"),
-      // A redirect and no 2xx: the facade follows the Location and returns the file it points at.
-      fileRedirect: !ok && codes.some((c) => /^3/.test(c)),
+      // A redirect and no 2xx. "follow" (the default): the facade follows the Location and returns the file it
+      // points at. "location": the redirect goes to a page for a browser, so the facade returns its URL.
+      fileRedirect: redirects && redirect === "follow",
+      locationRedirect: redirects && redirect === "location",
       errors,
       paginated,
       idempotent: IDEMPOTENT.has(method),

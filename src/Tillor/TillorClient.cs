@@ -31,7 +31,10 @@ public sealed record TillorOptions
     public string? AppInfo { get; init; }
     /// <summary>
     /// The innermost handler (a proxy, a test double). Default a <see cref="SocketsHttpHandler"/> that recycles
-    /// connections every 5 minutes, so one long-lived client follows DNS changes.
+    /// connections every 5 minutes, so one long-lived client follows DNS changes. The SDK follows redirects itself
+    /// (credentials go only to the API host), so it turns <c>AllowAutoRedirect</c> off on a
+    /// <see cref="SocketsHttpHandler"/> or <see cref="HttpClientHandler"/>; any other handler must not follow
+    /// redirects either.
     /// </summary>
     public HttpMessageHandler? HttpMessageHandler { get; init; }
 }
@@ -53,21 +56,51 @@ public sealed partial class TillorClient
         var version = typeof(TillorClient).Assembly.GetName().Version?.ToString(3) ?? "0.0.0";
         var userAgent = $"tillor-sdk-dotnet/{version} dotnet/{Environment.Version}{(options.AppInfo is null ? "" : " " + options.AppInfo)}";
         var inner = options.HttpMessageHandler ?? new SocketsHttpHandler { PooledConnectionLifetime = TimeSpan.FromMinutes(5) };
+        DisableAutoRedirect(inner);
         var pipeline = KiotaClientFactory.ChainHandlersCollectionAndGetFirstLink(
             inner,
             new ParametersNameDecodingHandler(),
+            new HeadersInspectionHandler(),
             new RedirectHandler(),
             new TillorHandler(options.Retry, options.Timeout, userAgent, options.Hooks, options.BaseUrl))!;
         // Timeouts are per attempt in TillorHandler; the HttpClient's own timeout must not cut retries short.
         var http = new HttpClient(pipeline) { Timeout = System.Threading.Timeout.InfiniteTimeSpan };
         var adapter = new DefaultRequestAdapter(new AnonymousAuthenticationProvider(), httpClient: http)
         {
-            BaseUrl = options.BaseUrl.ToString().TrimEnd('/'),
+            BaseUrl = NormalizeBaseUrl(options.BaseUrl),
         };
         _ctx = new ClientContext(adapter, options.Organization, credentials);
     }
 
     private TillorClient(ClientContext ctx) => _ctx = ctx;
+
+    internal ClientContext Context => _ctx;
+
+    // The API root as given, without a trailing slash; only the bare tillor.eu site gets the /api it serves the API under.
+    internal static string NormalizeBaseUrl(Uri baseUrl)
+    {
+        if (!baseUrl.IsAbsoluteUri || (baseUrl.Scheme != Uri.UriSchemeHttps && baseUrl.Scheme != Uri.UriSchemeHttp))
+            throw new TillorConfigurationException($"BaseUrl must be an absolute http(s) URL, like https://api.tillor.eu; got {baseUrl}");
+        if (baseUrl.Query.Length > 0 || baseUrl.Fragment.Length > 0)
+            throw new TillorConfigurationException($"BaseUrl must not have a query or fragment; got {baseUrl}");
+        var path = baseUrl.AbsolutePath.TrimEnd('/');
+        if (path.Length == 0 && (baseUrl.Host == "tillor.eu" || baseUrl.Host == "www.tillor.eu")) path = "/api";
+        return baseUrl.GetLeftPart(UriPartial.Authority) + path;
+    }
+
+    // A handler that follows redirects itself skips the RedirectHandler, which keeps credentials on the API host.
+    private static void DisableAutoRedirect(HttpMessageHandler handler)
+    {
+        try
+        {
+            if (handler is SocketsHttpHandler sockets && sockets.AllowAutoRedirect) sockets.AllowAutoRedirect = false;
+            else if (handler is HttpClientHandler client && client.AllowAutoRedirect) client.AllowAutoRedirect = false;
+        }
+        catch (InvalidOperationException)
+        {
+            throw new TillorConfigurationException("HttpMessageHandler is already in use with AllowAutoRedirect on; set AllowAutoRedirect = false so the SDK can keep credentials on the API host.");
+        }
+    }
 
     /// <summary>The organization this client calls by default, if any.</summary>
     public string? OrganizationId => _ctx.OrganizationId;

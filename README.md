@@ -23,9 +23,12 @@ var page = await tillor.Customers.PageAsync(new() { Search = "Peeters", Limit = 
 
 `Organization` takes the organization's id or its slug.
 
-`BaseUrl` defaults to `https://api.tillor.eu`. The API also answers under `https://tillor.eu/api`;
-any base URL with a path works, with or without a trailing slash, and paths are appended to it as
-they are (`new Uri("https://tillor.eu/api")` calls `https://tillor.eu/api/orgs/...`).
+`BaseUrl` is the API root, the part of the URL before `/orgs/...`. It defaults to
+`https://api.tillor.eu`; `https://tillor.eu/api` works too. For any other host (staging, a local
+server, a proxy) pass the whole root including its path, e.g. `BaseUrl = new Uri("https://tillor.test/api")`: the SDK adds nothing to it, so
+`https://tillor.test` calls `https://tillor.test/orgs/...`. The one shortcut is the bare
+`https://tillor.eu`, which gets the `/api` the site serves the API under. A trailing slash is ignored;
+a query or fragment is refused.
 
 With dependency injection, `services.AddTillor(options)` registers one shared `TillorClient`.
 
@@ -83,8 +86,10 @@ var some = await tillor.Customers.PageAsync(new() { Status = new[] { "ACTIVE", "
 `Filter.NotIn`, `Filter.StartsWith`, `Filter.EndsWith` and `Filter.Between(min, max)` cover the
 other shapes; `Filter.Of(...)` takes any tree of dictionaries and lists. The XML docs of each query
 property list the shapes the API accepts. Objects are sent in bracket notation (`a[b]=c`), as the
-API reads them. A value the query string cannot carry (an empty list, a key with `[` or `]`, NaN)
-throws `TillorConfigurationException` instead of being left out.
+API reads them. A value the query string cannot carry (an empty filter list, a key with `[` or `]`,
+NaN) throws `TillorConfigurationException` instead of being left out. An empty `Include` or `Fields`
+list is left out, since it only asks for nothing extra; an empty filter list throws, because leaving
+a filter out would widen the result.
 
 ## Free-form JSON
 
@@ -131,7 +136,11 @@ await tillor.Payments.CreateAsync(body, new RequestOptions { IdempotencyKey = Gu
 
 An operation the API answers with a redirect (a document's PDF or download) follows it and returns
 the file: `await using var pdf = await tillor.Documents.GetPdfAsync(documentId); // Stream`. Credentials go only to the API's own host, never to the host a
-redirect points at (signed download URLs).
+redirect points at (signed download URLs). An operation whose redirect leads to a page meant for a browser (marked `x-tillor-sdk.redirect: "location"` in the spec) is not followed: it returns the URL the redirect points at, as a string.
+
+The SDK follows redirects itself, so it turns `AllowAutoRedirect` off on the `SocketsHttpHandler` or
+`HttpClientHandler` you pass as `HttpMessageHandler`; any other handler must not follow redirects
+either, or credentials could reach the redirect's host.
 
 ## How this SDK is made
 

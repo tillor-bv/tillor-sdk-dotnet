@@ -259,6 +259,62 @@ public sealed class SmokeTests : IDisposable
         Assert.Null(hop.Headers["x-api-key"]);
     }
 
+    [Fact]
+    public async Task Does_not_send_an_api_key_to_the_host_a_file_redirect_points_at()
+    {
+        using var storage = new MockServer();
+        storage.Handler = _ => (200, "%PDF-1.7", null);
+        _server.Handler = _ => (307, "", new() { ["Location"] = storage.BaseUrl + "/doc_1.pdf?sig=abc" });
+        var tillor = new TillorClient(new TillorOptions { ApiKey = "secret_key", Organization = "o", BaseUrl = new Uri(_server.BaseUrl), Retry = Fast });
+        await using var file = await tillor.Documents.GetPdfAsync("doc_1");
+        Assert.Equal("secret_key", Assert.Single(_server.Requests).Headers["x-api-key"]);
+        Assert.Null(Assert.Single(storage.Requests).Headers["x-api-key"]);
+    }
+
+    [Fact]
+    public async Task Returns_the_redirect_target_of_a_location_operation_without_following_it()
+    {
+        _server.Handler = _ => (302, "", new() { ["Location"] = "https://pay.google.com/gp/v/save/eyJhbGciOi" });
+        var ctx = Client("o").Context;
+        var meta = new OperationMeta("walletPass.google", "GET", true, true, new[] { "id" }, "organizationId");
+        Task<string> Run(string id) => ctx.SendAsync(meta, new[] { id },
+            (a, p) => new Tillor.Generated.Orgs.Item.WalletPass.AccessMethods.Item.Google.GoogleRequestBuilder(p, a),
+            (b, c, ct) => ctx.LocationAsync(b.ToGetRequestInformation(c), new() { { "404", Tillor.Generated.Models.TillorError.CreateFromDiscriminatorValue } }, ct),
+            (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, null, default);
+
+        Assert.Equal("https://pay.google.com/gp/v/save/eyJhbGciOi", await Run("am_1"));
+        Assert.Equal("/orgs/o/wallet-pass/access-methods/am_1/google", Assert.Single(_server.Requests).Path);
+
+        _server.Handler = _ => (302, "", new() { ["Location"] = "/api/wallet/landing?x=1" });
+        Assert.Equal(_server.BaseUrl + "/api/wallet/landing?x=1", await Run("am_1"));
+
+        _server.Handler = _ => (404, Error(404, "NOT_FOUND", "No such pass", "ACCESS_METHOD_NOT_FOUND"), null);
+        var e = await Assert.ThrowsAsync<TillorApiException>(() => Run("am_x"));
+        Assert.Equal(404, e.StatusCode);
+        Assert.Equal("ACCESS_METHOD_NOT_FOUND", e.DomainCode);
+    }
+
+    [Fact]
+    public async Task Leaves_out_an_empty_include_list_but_refuses_an_empty_filter_list()
+    {
+        _server.Handler = _ => (200, $"{{\"items\":[],\"meta\":{Meta(1, 1)}}}", null);
+        await Client().PaymentGroups.PageAsync(new() { Include = [], Limit = 5 });
+        Assert.Equal("limit=5", RawQuery(Assert.Single(_server.Requests)));
+        var error = await Assert.ThrowsAsync<TillorConfigurationException>(() => Client().PaymentGroups.PageAsync(new() { Status = Array.Empty<string>() }));
+        Assert.Contains("empty list", error.Message);
+        Assert.Single(_server.Requests);
+    }
+
+    [Theory]
+    [InlineData("https://api.tillor.eu", "https://api.tillor.eu")]
+    [InlineData("https://api.tillor.eu/", "https://api.tillor.eu")]
+    [InlineData("https://tillor.eu/api/", "https://tillor.eu/api")]
+    [InlineData("https://tillor.eu", "https://tillor.eu/api")]
+    [InlineData("https://staging.tillor.eu/api", "https://staging.tillor.eu/api")]
+    [InlineData("https://tillor.test", "https://tillor.test")]
+    public void Takes_the_base_url_as_the_api_root(string baseUrl, string expected)
+        => Assert.Equal(expected, TillorClient.NormalizeBaseUrl(new Uri(baseUrl)));
+
     private static string RawQuery(MockServer.Seen seen) => seen.RawUrl.Contains('?') ? seen.RawUrl[(seen.RawUrl.IndexOf('?') + 1)..] : "";
 
     [Fact]

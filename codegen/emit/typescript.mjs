@@ -167,7 +167,10 @@ export function emit({ ops, spec, root }) {
     const ok = Object.entries(raw.responses ?? {}).find(([c]) => /^2/.test(c));
     const okBody = ok ? ref(spec, ok[1]) : null;
     const media = Object.keys(okBody?.content ?? {});
-    if (op.fileRedirect || (media.length && !media.includes("application/json"))) {
+    if (op.locationRedirect) {
+      response = "string";
+      responseKind = "location";
+    } else if (op.fileRedirect || (media.length && !media.includes("application/json"))) {
       response = "ArrayBuffer";
       responseKind = "binary";
     } else if (media.length) {
@@ -222,7 +225,7 @@ export function emit({ ops, spec, root }) {
         L.push(`  ${names.iterate}(${list}): PageIterator<${t.item}> {`);
         L.push(`    return this.ctx.iterate(OPS[${idx}], ${values}, ${q}, ${b}, request);`, `  }`);
       } else {
-        L.push(``, ...jsdoc(op.fileRedirect ? [`@returns The file the API redirects to. Credentials are not sent to its host.`] : []));
+        L.push(``, ...jsdoc(op.fileRedirect ? [`@returns The file the API redirects to. Credentials are not sent to its host.`] : op.locationRedirect ? [`@returns The URL the API redirects to, to open in a browser. It is not fetched.`] : []));
         L.push(`  ${names.call}(${list}): Promise<${t.response}> {`);
         L.push(`    return this.ctx.send(OPS[${idx}], ${values}, ${q}, ${b}, request);`, `  }`);
       }

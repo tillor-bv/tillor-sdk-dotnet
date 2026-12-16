@@ -109,6 +109,10 @@ internal interface ITillorQuery
 /// </summary>
 internal static class QueryString
 {
+    // Lists that choose what the response contains rather than which rows match: an empty one asks for nothing
+    // extra, so it is left out. An empty filter list still throws, because leaving a filter out widens the result.
+    private static readonly HashSet<string> OmitWhenEmpty = new(StringComparer.Ordinal) { "include", "fields" };
+
     public static string? Build(string operation, ITillorQuery? query)
     {
         if (query is null) return null;
@@ -116,6 +120,7 @@ internal static class QueryString
         foreach (var (name, value) in query.Parameters())
         {
             if (value is null) continue;
+            if (OmitWhenEmpty.Contains(name) && Unwrap(value) is IEnumerable list and not string && !list.Cast<object?>().Any()) continue;
             Write(operation, name, EncodeKey(name), Unwrap(value), parts, nested: false);
         }
         return parts.Count == 0 ? null : string.Join("&", parts);
