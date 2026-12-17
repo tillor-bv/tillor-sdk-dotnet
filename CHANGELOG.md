@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.8.0 (2026-12-17)
+
+- Sync with API spec ac342bfa996a (info.version 1.0.0).
+- Breaking: 10 change(s) found by oasdiff and in the SDK names, e.g. GET /orgs/{organizationId}/controller-starts: added the new `NO_TARIFF` enum value to the `items/items/refusedReason` response property for the response status `200`.
+
 ## 0.7.0 (2026-12-16)
 
 - Sync with API spec 298e5e266ebc (info.version 1.0.0).

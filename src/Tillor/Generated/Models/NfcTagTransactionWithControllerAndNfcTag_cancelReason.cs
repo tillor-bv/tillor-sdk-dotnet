@@ -28,6 +28,10 @@ namespace Tillor.Generated.Models
         #pragma warning disable CS1591
         NO_CUSTOMER,
         #pragma warning restore CS1591
+        [EnumMember(Value = "NO_TARIFF")]
+        #pragma warning disable CS1591
+        NO_TARIFF,
+        #pragma warning restore CS1591
         [EnumMember(Value = "TAG_BLOCKED")]
         #pragma warning disable CS1591
         TAG_BLOCKED,

@@ -16,6 +16,10 @@ namespace Tillor.Generated.Models
         #pragma warning disable CS1591
         No_customer,
         #pragma warning restore CS1591
+        [EnumMember(Value = "no_tariff")]
+        #pragma warning disable CS1591
+        No_tariff,
+        #pragma warning restore CS1591
         [EnumMember(Value = "not_allowed_here")]
         #pragma warning disable CS1591
         Not_allowed_here,

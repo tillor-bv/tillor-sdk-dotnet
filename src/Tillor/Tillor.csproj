@@ -4,7 +4,7 @@
     <RootNamespace>Tillor</RootNamespace>
     <AssemblyName>Tillor</AssemblyName>
     <PackageId>Tillor</PackageId>
-    <Version>0.7.0</Version>
+    <Version>0.8.0</Version>
     <Authors>Tillor BV</Authors>
     <Description>Official Tillor API SDK for .NET</Description>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>

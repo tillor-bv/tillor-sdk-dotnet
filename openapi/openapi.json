@@ -39696,6 +39696,7 @@
               "INSUFFICIENT_BALANCE",
               "NOT_ALLOWED_HERE",
               "NO_CUSTOMER",
+              "NO_TARIFF",
               "TAG_BLOCKED",
               "TAG_EXPIRED",
               "TAG_NOT_PROVISIONED",
@@ -39877,6 +39878,7 @@
               "INSUFFICIENT_BALANCE",
               "NOT_ALLOWED_HERE",
               "NO_CUSTOMER",
+              "NO_TARIFF",
               "TAG_BLOCKED",
               "TAG_EXPIRED",
               "TAG_NOT_PROVISIONED",
@@ -40701,6 +40703,7 @@
             "enum": [
               "insufficient_balance",
               "no_customer",
+              "no_tariff",
               "not_allowed_here",
               "tag_blocked",
               "tag_expired",
@@ -137726,7 +137729,8 @@
                         "TAG_EXPIRED",
                         "TAG_NOT_PROVISIONED",
                         "WRONG_CREDENTIAL",
-                        "NOT_ALLOWED_HERE"
+                        "NOT_ALLOWED_HERE",
+                        "NO_TARIFF"
                       ],
                       "type": "string"
                     },
@@ -137744,7 +137748,8 @@
                           "TAG_EXPIRED",
                           "TAG_NOT_PROVISIONED",
                           "WRONG_CREDENTIAL",
-                          "NOT_ALLOWED_HERE"
+                          "NOT_ALLOWED_HERE",
+                          "NO_TARIFF"
                         ],
                         "type": "string"
                       }
@@ -137768,7 +137773,8 @@
                           "TAG_EXPIRED",
                           "TAG_NOT_PROVISIONED",
                           "WRONG_CREDENTIAL",
-                          "NOT_ALLOWED_HERE"
+                          "NOT_ALLOWED_HERE",
+                          "NO_TARIFF"
                         ],
                         "type": "string"
                       }
@@ -137787,7 +137793,8 @@
                           "TAG_EXPIRED",
                           "TAG_NOT_PROVISIONED",
                           "WRONG_CREDENTIAL",
-                          "NOT_ALLOWED_HERE"
+                          "NOT_ALLOWED_HERE",
+                          "NO_TARIFF"
                         ],
                         "type": "string"
                       }
@@ -193857,6 +193864,7 @@
                               "INSUFFICIENT_BALANCE",
                               "NOT_ALLOWED_HERE",
                               "NO_CUSTOMER",
+                              "NO_TARIFF",
                               "TAG_BLOCKED",
                               "TAG_EXPIRED",
                               "TAG_NOT_PROVISIONED",
