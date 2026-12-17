@@ -35,7 +35,7 @@ namespace Tillor.Generated.Orgs.Item.Products
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public ProductsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/orgs/{organizationId}/products{?amountPerUnit*,auditLogId*,configuredActionId*,configuredActionType*,createdAt*,customFields*,description*,disabled*,eventLogId*,extendOccupationId*,guardCustomerLedgerBalance*,hasAuditLogs*,hasConfiguredActions*,hasEventLogs*,hasExtendOccupations*,hasItems*,hasNoAuditLogs*,hasNoConfiguredActions*,hasNoEventLogs*,hasNoExtendOccupations*,hasNoItems*,hasNoPriceChanges*,hasNoTasks*,hasPriceChanges*,hasTasks*,include*,itemId*,ledger*,limit*,metadata*,meterConsumptionCustomerType*,meterConsumptionMeterType*,name*,page*,priceChangeId*,search*,sortBy*,sortDir*,taskId*,taxPercentage*,taxRegime*,updatedAt*,vat*}", pathParameters)
+        public ProductsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/orgs/{organizationId}/products{?amountPerUnit*,auditLogId*,configuredActionId*,configuredActionType*,createdAt*,customFields*,description*,disabled*,eventLogId*,extendOccupationId*,guardCustomerLedgerBalance*,hasAuditLogs*,hasConfiguredActions*,hasEventLogs*,hasExtendOccupations*,hasItems*,hasNoAuditLogs*,hasNoConfiguredActions*,hasNoEventLogs*,hasNoExtendOccupations*,hasNoItems*,hasNoPriceChanges*,hasNoTasks*,hasPriceChanges*,hasTasks*,include*,invoiceDescription*,itemId*,ledger*,limit*,metadata*,meterConsumptionCustomerType*,meterConsumptionMeterType*,name*,page*,priceChangeId*,search*,sortBy*,sortDir*,taskId*,taxPercentage*,taxRegime*,updatedAt*,vat*}", pathParameters)
         {
         }
         /// <summary>
@@ -43,7 +43,7 @@ namespace Tillor.Generated.Orgs.Item.Products
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public ProductsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/orgs/{organizationId}/products{?amountPerUnit*,auditLogId*,configuredActionId*,configuredActionType*,createdAt*,customFields*,description*,disabled*,eventLogId*,extendOccupationId*,guardCustomerLedgerBalance*,hasAuditLogs*,hasConfiguredActions*,hasEventLogs*,hasExtendOccupations*,hasItems*,hasNoAuditLogs*,hasNoConfiguredActions*,hasNoEventLogs*,hasNoExtendOccupations*,hasNoItems*,hasNoPriceChanges*,hasNoTasks*,hasPriceChanges*,hasTasks*,include*,itemId*,ledger*,limit*,metadata*,meterConsumptionCustomerType*,meterConsumptionMeterType*,name*,page*,priceChangeId*,search*,sortBy*,sortDir*,taskId*,taxPercentage*,taxRegime*,updatedAt*,vat*}", rawUrl)
+        public ProductsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/orgs/{organizationId}/products{?amountPerUnit*,auditLogId*,configuredActionId*,configuredActionType*,createdAt*,customFields*,description*,disabled*,eventLogId*,extendOccupationId*,guardCustomerLedgerBalance*,hasAuditLogs*,hasConfiguredActions*,hasEventLogs*,hasExtendOccupations*,hasItems*,hasNoAuditLogs*,hasNoConfiguredActions*,hasNoEventLogs*,hasNoExtendOccupations*,hasNoItems*,hasNoPriceChanges*,hasNoTasks*,hasPriceChanges*,hasTasks*,include*,invoiceDescription*,itemId*,ledger*,limit*,metadata*,meterConsumptionCustomerType*,meterConsumptionMeterType*,name*,page*,priceChangeId*,search*,sortBy*,sortDir*,taskId*,taxPercentage*,taxRegime*,updatedAt*,vat*}", rawUrl)
         {
         }
         /// <summary>
@@ -373,6 +373,19 @@ namespace Tillor.Generated.Orgs.Item.Products
             #pragma warning disable CS1591
             [QueryParameter("include")]
             public global::Tillor.Generated.Orgs.Item.Products.GetIncludeQueryParameterType[] Include { get; set; }
+            #pragma warning restore CS1591
+#endif
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            #pragma warning disable CS1591
+            [QueryParameter("invoiceDescription")]
+            public string? InvoiceDescription { get; set; }
+            #pragma warning restore CS1591
+#nullable restore
+#else
+            #pragma warning disable CS1591
+            [QueryParameter("invoiceDescription")]
+            public string InvoiceDescription { get; set; }
             #pragma warning restore CS1591
 #endif
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER

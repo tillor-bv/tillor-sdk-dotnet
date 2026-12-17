@@ -7945,7 +7945,7 @@ public sealed class ProductsListQuery : ITillorQuery
     public int? Limit { get; set; }
 
     /// <summary>
-    /// Accepts: "id" | "name" | "description" | "amountPerUnit" | "ledger" | "taxPercentage" | "taxRegime" | "disabled" | "metadata" | "customFields" | "createdAt" | "updatedAt" | "guardCustomerLedgerBalance" | "guardAdditionalLedgers".
+    /// Accepts: "id" | "name" | "description" | "amountPerUnit" | "ledger" | "taxPercentage" | "taxRegime" | "disabled" | "metadata" | "customFields" | "createdAt" | "updatedAt" | "invoiceDescription" | "guardCustomerLedgerBalance" | "guardAdditionalLedgers".
     /// </summary>
     public global::Tillor.Generated.Orgs.Item.Products.GetSortByQueryParameterType? SortBy { get; set; }
 
@@ -8008,6 +8008,11 @@ public sealed class ProductsListQuery : ITillorQuery
     /// Accepts: string | string[] | {in?: string[], contains?: string, startsWith?: string, endsWith?: string, mode?: "default" | "insensitive"}.
     /// </summary>
     public Filter? Description { get; set; }
+
+    /// <summary>
+    /// Accepts: string | string[] | {in?: string[], contains?: string, startsWith?: string, endsWith?: string, mode?: "default" | "insensitive"}.
+    /// </summary>
+    public Filter? InvoiceDescription { get; set; }
 
     /// <summary>
     /// Accepts: {[key: string]: any}.
@@ -8166,6 +8171,7 @@ public sealed class ProductsListQuery : ITillorQuery
         yield return new("updatedAt", UpdatedAt);
         yield return new("name", Name);
         yield return new("description", Description);
+        yield return new("invoiceDescription", InvoiceDescription);
         yield return new("metadata", Metadata);
         yield return new("customFields", CustomFields);
         yield return new("hasItems", HasItems);

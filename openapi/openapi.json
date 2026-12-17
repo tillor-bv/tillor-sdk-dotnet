@@ -26660,6 +26660,15 @@
                   "label": {
                     "type": "string",
                     "minLength": 1
+                  },
+                  "anchorDay": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "minimum": 1,
+                    "maximum": 31,
+                    "description": "Day of the month each rental month starts on, used when roundToNextPeriod is false; a month without that day starts on the 1st of the next. On update, omit it to keep the stored day and send null to clear it"
                   }
                 },
                 "required": [
@@ -27199,6 +27208,12 @@
               "id": {
                 "type": "string"
               },
+              "invoiceDescription": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
               "ledger": {
                 "type": [
                   "number",
@@ -27347,6 +27362,7 @@
               "guardAdditionalLedgers",
               "guardCustomerLedgerBalance",
               "id",
+              "invoiceDescription",
               "ledger",
               "metadata",
               "name",
@@ -33437,6 +33453,12 @@
               "id": {
                 "type": "string"
               },
+              "invoiceDescription": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
               "ledger": {
                 "type": [
                   "number",
@@ -33585,6 +33607,7 @@
               "guardAdditionalLedgers",
               "guardCustomerLedgerBalance",
               "id",
+              "invoiceDescription",
               "ledger",
               "metadata",
               "name",
@@ -33762,6 +33785,12 @@
               "id": {
                 "type": "string"
               },
+              "invoiceDescription": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
               "ledger": {
                 "type": [
                   "number",
@@ -33910,6 +33939,7 @@
               "guardAdditionalLedgers",
               "guardCustomerLedgerBalance",
               "id",
+              "invoiceDescription",
               "ledger",
               "metadata",
               "name",
@@ -34427,6 +34457,12 @@
               "id": {
                 "type": "string"
               },
+              "invoiceDescription": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
               "ledger": {
                 "type": [
                   "number",
@@ -34575,6 +34611,7 @@
               "guardAdditionalLedgers",
               "guardCustomerLedgerBalance",
               "id",
+              "invoiceDescription",
               "ledger",
               "metadata",
               "name",
@@ -43027,6 +43064,15 @@
               "label": {
                 "type": "string",
                 "minLength": 1
+              },
+              "anchorDay": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1,
+                "maximum": 31,
+                "description": "Day of the month each rental month starts on, used when roundToNextPeriod is false; a month without that day starts on the 1st of the next. On update, omit it to keep the stored day and send null to clear it"
               }
             },
             "required": [
@@ -43333,6 +43379,15 @@
               "label": {
                 "type": "string",
                 "minLength": 1
+              },
+              "anchorDay": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1,
+                "maximum": 31,
+                "description": "Day of the month each rental month starts on, used when roundToNextPeriod is false; a month without that day starts on the 1st of the next. On update, omit it to keep the stored day and send null to clear it"
               }
             },
             "required": [
@@ -48578,6 +48633,12 @@
           "id": {
             "type": "string"
           },
+          "invoiceDescription": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "ledger": {
             "type": [
               "number",
@@ -48726,6 +48787,7 @@
           "guardAdditionalLedgers",
           "guardCustomerLedgerBalance",
           "id",
+          "invoiceDescription",
           "ledger",
           "metadata",
           "name",
@@ -48920,6 +48982,12 @@
           "id": {
             "type": "string"
           },
+          "invoiceDescription": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "items": {
             "description": "Only in the response when the request has `include=items`.",
             "items": {
@@ -49089,6 +49157,7 @@
           "guardAdditionalLedgers",
           "guardCustomerLedgerBalance",
           "id",
+          "invoiceDescription",
           "ledger",
           "metadata",
           "name",
@@ -94383,6 +94452,15 @@
                                   "label": {
                                     "type": "string",
                                     "minLength": 1
+                                  },
+                                  "anchorDay": {
+                                    "type": [
+                                      "integer",
+                                      "null"
+                                    ],
+                                    "minimum": 1,
+                                    "maximum": 31,
+                                    "description": "Day of the month each rental month starts on, used when roundToNextPeriod is false; a month without that day starts on the 1st of the next. On update, omit it to keep the stored day and send null to clear it"
                                   }
                                 },
                                 "required": [
@@ -97322,6 +97400,15 @@
                             "label": {
                               "type": "string",
                               "minLength": 1
+                            },
+                            "anchorDay": {
+                              "type": [
+                                "integer",
+                                "null"
+                              ],
+                              "minimum": 1,
+                              "maximum": 31,
+                              "description": "Day of the month each rental month starts on, used when roundToNextPeriod is false; a month without that day starts on the 1st of the next. On update, omit it to keep the stored day and send null to clear it"
                             }
                           },
                           "required": [
@@ -152359,6 +152446,15 @@
                                   "label": {
                                     "type": "string",
                                     "minLength": 1
+                                  },
+                                  "anchorDay": {
+                                    "type": [
+                                      "integer",
+                                      "null"
+                                    ],
+                                    "minimum": 1,
+                                    "maximum": 31,
+                                    "description": "Day of the month each rental month starts on, used when roundToNextPeriod is false; a month without that day starts on the 1st of the next. On update, omit it to keep the stored day and send null to clear it"
                                   }
                                 },
                                 "required": [
@@ -166330,6 +166426,11 @@
                             "type": "integer",
                             "minimum": 1,
                             "maximum": 12
+                          },
+                          "anchorDay": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 31
                           }
                         },
                         "required": [
@@ -173214,6 +173315,15 @@
                                   "label": {
                                     "type": "string",
                                     "minLength": 1
+                                  },
+                                  "anchorDay": {
+                                    "type": [
+                                      "integer",
+                                      "null"
+                                    ],
+                                    "minimum": 1,
+                                    "maximum": 31,
+                                    "description": "Day of the month each rental month starts on, used when roundToNextPeriod is false; a month without that day starts on the 1st of the next. On update, omit it to keep the stored day and send null to clear it"
                                   }
                                 },
                                 "required": [
@@ -176150,6 +176260,15 @@
                             "label": {
                               "type": "string",
                               "minLength": 1
+                            },
+                            "anchorDay": {
+                              "type": [
+                                "integer",
+                                "null"
+                              ],
+                              "minimum": 1,
+                              "maximum": 31,
+                              "description": "Day of the month each rental month starts on, used when roundToNextPeriod is false; a month without that day starts on the 1st of the next. On update, omit it to keep the stored day and send null to clear it"
                             }
                           },
                           "required": [
@@ -183914,6 +184033,12 @@
                               "id": {
                                 "type": "string"
                               },
+                              "invoiceDescription": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
                               "ledger": {
                                 "type": [
                                   "number",
@@ -184062,6 +184187,7 @@
                               "guardAdditionalLedgers",
                               "guardCustomerLedgerBalance",
                               "id",
+                              "invoiceDescription",
                               "ledger",
                               "metadata",
                               "name",
@@ -184138,6 +184264,15 @@
                               "label": {
                                 "type": "string",
                                 "minLength": 1
+                              },
+                              "anchorDay": {
+                                "type": [
+                                  "integer",
+                                  "null"
+                                ],
+                                "minimum": 1,
+                                "maximum": 31,
+                                "description": "Day of the month each rental month starts on, used when roundToNextPeriod is false; a month without that day starts on the 1st of the next. On update, omit it to keep the stored day and send null to clear it"
                               }
                             },
                             "required": [
@@ -185587,6 +185722,15 @@
                       "label": {
                         "type": "string",
                         "minLength": 1
+                      },
+                      "anchorDay": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ],
+                        "minimum": 1,
+                        "maximum": 31,
+                        "description": "Day of the month each rental month starts on, used when roundToNextPeriod is false; a month without that day starts on the 1st of the next. On update, omit it to keep the stored day and send null to clear it"
                       }
                     },
                     "required": [
@@ -186505,6 +186649,12 @@
                         "id": {
                           "type": "string"
                         },
+                        "invoiceDescription": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
                         "ledger": {
                           "type": [
                             "number",
@@ -186653,6 +186803,7 @@
                         "guardAdditionalLedgers",
                         "guardCustomerLedgerBalance",
                         "id",
+                        "invoiceDescription",
                         "ledger",
                         "metadata",
                         "name",
@@ -186730,6 +186881,15 @@
                         "label": {
                           "type": "string",
                           "minLength": 1
+                        },
+                        "anchorDay": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ],
+                          "minimum": 1,
+                          "maximum": 31,
+                          "description": "Day of the month each rental month starts on, used when roundToNextPeriod is false; a month without that day starts on the 1st of the next. On update, omit it to keep the stored day and send null to clear it"
                         }
                       },
                       "required": [
@@ -188202,6 +188362,15 @@
                       "label": {
                         "type": "string",
                         "minLength": 1
+                      },
+                      "anchorDay": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ],
+                        "minimum": 1,
+                        "maximum": 31,
+                        "description": "Day of the month each rental month starts on, used when roundToNextPeriod is false; a month without that day starts on the 1st of the next. On update, omit it to keep the stored day and send null to clear it"
                       }
                     },
                     "required": [
@@ -189031,6 +189200,15 @@
                         "label": {
                           "type": "string",
                           "minLength": 1
+                        },
+                        "anchorDay": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ],
+                          "minimum": 1,
+                          "maximum": 31,
+                          "description": "Day of the month each rental month starts on, used when roundToNextPeriod is false; a month without that day starts on the 1st of the next. On update, omit it to keep the stored day and send null to clear it"
                         }
                       },
                       "required": [
@@ -194275,6 +194453,7 @@
                 "customFields",
                 "createdAt",
                 "updatedAt",
+                "invoiceDescription",
                 "guardCustomerLedgerBalance",
                 "guardAdditionalLedgers"
               ],
@@ -194332,6 +194511,58 @@
           },
           {
             "$ref": "#/components/parameters/QueryDescription"
+          },
+          {
+            "name": "invoiceDescription",
+            "in": "query",
+            "schema": {
+              "anyOf": [
+                {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "in": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "contains": {
+                      "type": "string"
+                    },
+                    "startsWith": {
+                      "type": "string"
+                    },
+                    "endsWith": {
+                      "type": "string"
+                    },
+                    "mode": {
+                      "enum": [
+                        "default",
+                        "insensitive"
+                      ],
+                      "type": "string"
+                    }
+                  }
+                }
+              ]
+            },
+            "style": "deepObject",
+            "explode": true,
+            "allowEmptyValue": true,
+            "allowReserved": true
           },
           {
             "$ref": "#/components/parameters/QueryMetadata"
@@ -194876,6 +195107,12 @@
                       "null"
                     ]
                   },
+                  "invoiceDescription": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
                   "amountPerUnit": {
                     "type": "number"
                   },
@@ -195315,6 +195552,12 @@
                     "type": "string"
                   },
                   "description": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "invoiceDescription": {
                     "type": [
                       "string",
                       "null"

@@ -54,6 +54,14 @@ namespace Tillor.Generated.Orgs.Item.Products.Item
 #endif
         /// <summary>The guardCustomerLedgerBalance property</summary>
         public bool? GuardCustomerLedgerBalance { get; set; }
+        /// <summary>The invoiceDescription property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? InvoiceDescription { get; set; }
+#nullable restore
+#else
+        public string InvoiceDescription { get; set; }
+#endif
         /// <summary>The ledger property</summary>
         public double? Ledger { get; set; }
         /// <summary>The metadata property</summary>
@@ -111,6 +119,7 @@ namespace Tillor.Generated.Orgs.Item.Products.Item
                 { "disabled", n => { Disabled = n.GetBoolValue(); } },
                 { "guardAdditionalLedgers", n => { GuardAdditionalLedgers = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
                 { "guardCustomerLedgerBalance", n => { GuardCustomerLedgerBalance = n.GetBoolValue(); } },
+                { "invoiceDescription", n => { InvoiceDescription = n.GetStringValue(); } },
                 { "ledger", n => { Ledger = n.GetDoubleValue(); } },
                 { "metadata", n => { Metadata = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Products.Item.PutRequestBody_metadata>(global::Tillor.Generated.Orgs.Item.Products.Item.PutRequestBody_metadata.CreateFromDiscriminatorValue); } },
                 { "name", n => { Name = n.GetStringValue(); } },
@@ -134,6 +143,7 @@ namespace Tillor.Generated.Orgs.Item.Products.Item
             writer.WriteBoolValue("disabled", Disabled);
             writer.WriteCollectionOfPrimitiveValues<int?>("guardAdditionalLedgers", GuardAdditionalLedgers);
             writer.WriteBoolValue("guardCustomerLedgerBalance", GuardCustomerLedgerBalance);
+            writer.WriteStringValue("invoiceDescription", InvoiceDescription);
             writer.WriteDoubleValue("ledger", Ledger);
             writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Products.Item.PutRequestBody_metadata>("metadata", Metadata);
             writer.WriteStringValue("name", Name);

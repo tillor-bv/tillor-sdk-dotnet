@@ -55,6 +55,14 @@ namespace Tillor.Generated.Orgs.Item.Occupations
 #else
         public string Id { get; set; }
 #endif
+        /// <summary>The invoiceDescription property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? InvoiceDescription { get; set; }
+#nullable restore
+#else
+        public string InvoiceDescription { get; set; }
+#endif
         /// <summary>The ledger property</summary>
         public double? Ledger { get; set; }
         /// <summary>The metadata property</summary>
@@ -112,6 +120,7 @@ namespace Tillor.Generated.Orgs.Item.Occupations
                 { "guardAdditionalLedgers", n => { GuardAdditionalLedgers = n.GetCollectionOfPrimitiveValues<double?>()?.AsList(); } },
                 { "guardCustomerLedgerBalance", n => { GuardCustomerLedgerBalance = n.GetBoolValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
+                { "invoiceDescription", n => { InvoiceDescription = n.GetStringValue(); } },
                 { "ledger", n => { Ledger = n.GetDoubleValue(); } },
                 { "metadata", n => { Metadata = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items_extendProduct_metadata>(global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items_extendProduct_metadata.CreateFromDiscriminatorValue); } },
                 { "name", n => { Name = n.GetStringValue(); } },
@@ -135,6 +144,7 @@ namespace Tillor.Generated.Orgs.Item.Occupations
             writer.WriteCollectionOfPrimitiveValues<double?>("guardAdditionalLedgers", GuardAdditionalLedgers);
             writer.WriteBoolValue("guardCustomerLedgerBalance", GuardCustomerLedgerBalance);
             writer.WriteStringValue("id", Id);
+            writer.WriteStringValue("invoiceDescription", InvoiceDescription);
             writer.WriteDoubleValue("ledger", Ledger);
             writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.Occupations.OccupationsGetResponse_items_extendProduct_metadata>("metadata", Metadata);
             writer.WriteStringValue("name", Name);

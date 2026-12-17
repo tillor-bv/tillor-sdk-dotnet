@@ -14,6 +14,8 @@ namespace Tillor.Generated.Orgs.Item.Terrains
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>Day of the month each rental month starts on, used when roundToNextPeriod is false; a month without that day starts on the 1st of the next. On update, omit it to keep the stored day and send null to clear it</summary>
+        public int? AnchorDay { get; set; }
         /// <summary>The label property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -53,6 +55,7 @@ namespace Tillor.Generated.Orgs.Item.Terrains
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "anchorDay", n => { AnchorDay = n.GetIntValue(); } },
                 { "label", n => { Label = n.GetStringValue(); } },
                 { "monthCount", n => { MonthCount = n.GetIntValue(); } },
                 { "roundToNextPeriod", n => { RoundToNextPeriod = n.GetBoolValue(); } },
@@ -66,6 +69,7 @@ namespace Tillor.Generated.Orgs.Item.Terrains
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteIntValue("anchorDay", AnchorDay);
             writer.WriteStringValue("label", Label);
             writer.WriteIntValue("monthCount", MonthCount);
             writer.WriteBoolValue("roundToNextPeriod", RoundToNextPeriod);

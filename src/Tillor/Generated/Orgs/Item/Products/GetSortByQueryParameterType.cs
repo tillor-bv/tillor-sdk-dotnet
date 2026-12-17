@@ -56,6 +56,10 @@ namespace Tillor.Generated.Orgs.Item.Products
         #pragma warning disable CS1591
         UpdatedAt,
         #pragma warning restore CS1591
+        [EnumMember(Value = "invoiceDescription")]
+        #pragma warning disable CS1591
+        InvoiceDescription,
+        #pragma warning restore CS1591
         [EnumMember(Value = "guardCustomerLedgerBalance")]
         #pragma warning disable CS1591
         GuardCustomerLedgerBalance,

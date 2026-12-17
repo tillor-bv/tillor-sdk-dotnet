@@ -14,6 +14,8 @@ namespace Tillor.Generated.Orgs.Item.Customers.Item.Invoices.ExtendOccupationCre
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>The anchorDay property</summary>
+        public int? AnchorDay { get; set; }
         /// <summary>The monthCount property</summary>
         public int? MonthCount { get; set; }
         /// <summary>The startMonth property</summary>
@@ -43,6 +45,7 @@ namespace Tillor.Generated.Orgs.Item.Customers.Item.Invoices.ExtendOccupationCre
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "anchorDay", n => { AnchorDay = n.GetIntValue(); } },
                 { "monthCount", n => { MonthCount = n.GetIntValue(); } },
                 { "startMonth", n => { StartMonth = n.GetIntValue(); } },
             };
@@ -54,6 +57,7 @@ namespace Tillor.Generated.Orgs.Item.Customers.Item.Invoices.ExtendOccupationCre
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteIntValue("anchorDay", AnchorDay);
             writer.WriteIntValue("monthCount", MonthCount);
             writer.WriteIntValue("startMonth", StartMonth);
             writer.WriteAdditionalData(AdditionalData);
