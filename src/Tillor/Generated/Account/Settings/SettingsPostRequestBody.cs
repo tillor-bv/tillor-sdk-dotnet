@@ -14,6 +14,8 @@ namespace Tillor.Generated.Account.Settings
     {
         /// <summary>The showLedgerInProductSelect property</summary>
         public bool? ShowLedgerInProductSelect { get; set; }
+        /// <summary>The taskCardDensity property</summary>
+        public global::Tillor.Generated.Account.Settings.SettingsPostRequestBody_taskCardDensity? TaskCardDensity { get; set; }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -33,6 +35,7 @@ namespace Tillor.Generated.Account.Settings
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "showLedgerInProductSelect", n => { ShowLedgerInProductSelect = n.GetBoolValue(); } },
+                { "taskCardDensity", n => { TaskCardDensity = n.GetEnumValue<global::Tillor.Generated.Account.Settings.SettingsPostRequestBody_taskCardDensity>(); } },
             };
         }
         /// <summary>
@@ -43,6 +46,7 @@ namespace Tillor.Generated.Account.Settings
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteBoolValue("showLedgerInProductSelect", ShowLedgerInProductSelect);
+            writer.WriteEnumValue<global::Tillor.Generated.Account.Settings.SettingsPostRequestBody_taskCardDensity>("taskCardDensity", TaskCardDensity);
         }
     }
 }

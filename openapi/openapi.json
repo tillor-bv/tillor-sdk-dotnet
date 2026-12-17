@@ -87089,10 +87089,18 @@
                   "properties": {
                     "showLedgerInProductSelect": {
                       "type": "boolean"
+                    },
+                    "taskCardDensity": {
+                      "enum": [
+                        "NORMAL",
+                        "COMPACT"
+                      ],
+                      "type": "string"
                     }
                   },
                   "required": [
-                    "showLedgerInProductSelect"
+                    "showLedgerInProductSelect",
+                    "taskCardDensity"
                   ]
                 }
               }
@@ -87171,6 +87179,13 @@
                 "properties": {
                   "showLedgerInProductSelect": {
                     "type": "boolean"
+                  },
+                  "taskCardDensity": {
+                    "enum": [
+                      "NORMAL",
+                      "COMPACT"
+                    ],
+                    "type": "string"
                   }
                 },
                 "additionalProperties": false
@@ -87188,10 +87203,18 @@
                   "properties": {
                     "showLedgerInProductSelect": {
                       "type": "boolean"
+                    },
+                    "taskCardDensity": {
+                      "enum": [
+                        "NORMAL",
+                        "COMPACT"
+                      ],
+                      "type": "string"
                     }
                   },
                   "required": [
-                    "showLedgerInProductSelect"
+                    "showLedgerInProductSelect",
+                    "taskCardDensity"
                   ]
                 }
               }
