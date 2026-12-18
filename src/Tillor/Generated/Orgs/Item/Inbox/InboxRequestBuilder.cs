@@ -70,7 +70,7 @@ namespace Tillor.Generated.Orgs.Item.Inbox
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public InboxRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/orgs/{organizationId}/inbox{?aiAssistantMode*,aiAssistantPausedUntil*,aiHandoffId*,channel*,contactId*,createdAt*,customerId*,emailReplyTokenId*,eventId*,externalThreadId*,hasAiHandoffs*,hasContact*,hasCustomer*,hasEmailReplyTokens*,hasEvents*,hasMessages*,hasNoAiHandoffs*,hasNoContact*,hasNoCustomer*,hasNoEmailReplyTokens*,hasNoEvents*,hasNoMessages*,hasNoTags*,hasNoTasks*,hasTags*,hasTasks*,hasUnread*,include*,lastMessageAt*,lastMessageDirection*,lastMessagePreview*,limit*,messageId*,page*,participantAvatarS3Folder*,participantAvatarS3Key*,participantCurrentPageUrl*,participantCustomFields*,participantDisplayName*,participantEmail*,participantExternalId*,participantIpAddress*,participantLastSeenAt*,participantLocale*,participantPhone*,participantTracingData*,participantTypingExpiresAt*,participantUnreadFollowupEmailSentAt*,participantUserAgent*,pinnedAt*,search*,sortBy*,sortDir*,staffTypingExpiresAt*,status*,tagId*,taskId*,updatedAt*}", pathParameters)
+        public InboxRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/orgs/{organizationId}/inbox{?aiAssistantMode*,aiAssistantPausedUntil*,aiHandoffId*,channel*,contactId*,createdAt*,customerId*,emailReplyTokenId*,eventId*,externalThreadId*,hasAiHandoffs*,hasContact*,hasCustomer*,hasEmailReplyTokens*,hasEvents*,hasMessages*,hasNoAiHandoffs*,hasNoContact*,hasNoCustomer*,hasNoEmailReplyTokens*,hasNoEvents*,hasNoMessages*,hasNoSendOperations*,hasNoTags*,hasNoTasks*,hasSendOperations*,hasTags*,hasTasks*,hasUnread*,include*,lastMessageAt*,lastMessageDirection*,lastMessagePreview*,limit*,messageId*,page*,participantAvatarS3Folder*,participantAvatarS3Key*,participantCurrentPageUrl*,participantCustomFields*,participantDisplayName*,participantEmail*,participantExternalId*,participantIpAddress*,participantLastSeenAt*,participantLocale*,participantPhone*,participantTracingData*,participantTypingExpiresAt*,participantUnreadFollowupEmailSentAt*,participantUserAgent*,pinnedAt*,search*,sendOperationId*,sortBy*,sortDir*,staffTypingExpiresAt*,status*,tagId*,taskId*,updatedAt*}", pathParameters)
         {
         }
         /// <summary>
@@ -78,7 +78,7 @@ namespace Tillor.Generated.Orgs.Item.Inbox
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public InboxRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/orgs/{organizationId}/inbox{?aiAssistantMode*,aiAssistantPausedUntil*,aiHandoffId*,channel*,contactId*,createdAt*,customerId*,emailReplyTokenId*,eventId*,externalThreadId*,hasAiHandoffs*,hasContact*,hasCustomer*,hasEmailReplyTokens*,hasEvents*,hasMessages*,hasNoAiHandoffs*,hasNoContact*,hasNoCustomer*,hasNoEmailReplyTokens*,hasNoEvents*,hasNoMessages*,hasNoTags*,hasNoTasks*,hasTags*,hasTasks*,hasUnread*,include*,lastMessageAt*,lastMessageDirection*,lastMessagePreview*,limit*,messageId*,page*,participantAvatarS3Folder*,participantAvatarS3Key*,participantCurrentPageUrl*,participantCustomFields*,participantDisplayName*,participantEmail*,participantExternalId*,participantIpAddress*,participantLastSeenAt*,participantLocale*,participantPhone*,participantTracingData*,participantTypingExpiresAt*,participantUnreadFollowupEmailSentAt*,participantUserAgent*,pinnedAt*,search*,sortBy*,sortDir*,staffTypingExpiresAt*,status*,tagId*,taskId*,updatedAt*}", rawUrl)
+        public InboxRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/orgs/{organizationId}/inbox{?aiAssistantMode*,aiAssistantPausedUntil*,aiHandoffId*,channel*,contactId*,createdAt*,customerId*,emailReplyTokenId*,eventId*,externalThreadId*,hasAiHandoffs*,hasContact*,hasCustomer*,hasEmailReplyTokens*,hasEvents*,hasMessages*,hasNoAiHandoffs*,hasNoContact*,hasNoCustomer*,hasNoEmailReplyTokens*,hasNoEvents*,hasNoMessages*,hasNoSendOperations*,hasNoTags*,hasNoTasks*,hasSendOperations*,hasTags*,hasTasks*,hasUnread*,include*,lastMessageAt*,lastMessageDirection*,lastMessagePreview*,limit*,messageId*,page*,participantAvatarS3Folder*,participantAvatarS3Key*,participantCurrentPageUrl*,participantCustomFields*,participantDisplayName*,participantEmail*,participantExternalId*,participantIpAddress*,participantLastSeenAt*,participantLocale*,participantPhone*,participantTracingData*,participantTypingExpiresAt*,participantUnreadFollowupEmailSentAt*,participantUserAgent*,pinnedAt*,search*,sendOperationId*,sortBy*,sortDir*,staffTypingExpiresAt*,status*,tagId*,taskId*,updatedAt*}", rawUrl)
         {
         }
         /// <summary>
@@ -337,12 +337,20 @@ namespace Tillor.Generated.Orgs.Item.Inbox
             public bool? HasNoMessages { get; set; }
             #pragma warning restore CS1591
             #pragma warning disable CS1591
+            [QueryParameter("hasNoSendOperations")]
+            public bool? HasNoSendOperations { get; set; }
+            #pragma warning restore CS1591
+            #pragma warning disable CS1591
             [QueryParameter("hasNoTags")]
             public bool? HasNoTags { get; set; }
             #pragma warning restore CS1591
             #pragma warning disable CS1591
             [QueryParameter("hasNoTasks")]
             public bool? HasNoTasks { get; set; }
+            #pragma warning restore CS1591
+            #pragma warning disable CS1591
+            [QueryParameter("hasSendOperations")]
+            public bool? HasSendOperations { get; set; }
             #pragma warning restore CS1591
             #pragma warning disable CS1591
             [QueryParameter("hasTags")]
@@ -648,6 +656,19 @@ namespace Tillor.Generated.Orgs.Item.Inbox
             #pragma warning disable CS1591
             [QueryParameter("search")]
             public string Search { get; set; }
+            #pragma warning restore CS1591
+#endif
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            #pragma warning disable CS1591
+            [QueryParameter("sendOperationId")]
+            public string? SendOperationId { get; set; }
+            #pragma warning restore CS1591
+#nullable restore
+#else
+            #pragma warning disable CS1591
+            [QueryParameter("sendOperationId")]
+            public string SendOperationId { get; set; }
             #pragma warning restore CS1591
 #endif
             #pragma warning disable CS1591

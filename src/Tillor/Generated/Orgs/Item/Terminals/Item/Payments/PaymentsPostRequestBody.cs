@@ -24,6 +24,10 @@ namespace Tillor.Generated.Orgs.Item.Terminals.Item.Payments
 #else
         public string InvoiceId { get; set; }
 #endif
+        /// <summary>The operationId property</summary>
+        public Guid? OperationId { get; set; }
+        /// <summary>The retry property</summary>
+        public bool? Retry { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Tillor.Generated.Orgs.Item.Terminals.Item.Payments.PaymentsPostRequestBody"/> and sets the default values.
         /// </summary>
@@ -51,6 +55,8 @@ namespace Tillor.Generated.Orgs.Item.Terminals.Item.Payments
             {
                 { "amount", n => { Amount = n.GetDoubleValue(); } },
                 { "invoiceId", n => { InvoiceId = n.GetStringValue(); } },
+                { "operationId", n => { OperationId = n.GetGuidValue(); } },
+                { "retry", n => { Retry = n.GetBoolValue(); } },
             };
         }
         /// <summary>
@@ -62,6 +68,8 @@ namespace Tillor.Generated.Orgs.Item.Terminals.Item.Payments
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteDoubleValue("amount", Amount);
             writer.WriteStringValue("invoiceId", InvoiceId);
+            writer.WriteGuidValue("operationId", OperationId);
+            writer.WriteBoolValue("retry", Retry);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

@@ -34,7 +34,7 @@ namespace Tillor.Generated.Orgs.Item.Terminals.Item.Payments
         {
         }
         /// <summary>
-        /// Executes a payment using a terminal.
+        /// Executes a terminal payment. Send retry: true with the original operationId to explicitly retry an uncertain result.
         /// </summary>
         /// <returns>A <see cref="global::Tillor.Generated.Models.Payment"/></returns>
         /// <param name="body">The request body</param>
@@ -79,7 +79,7 @@ namespace Tillor.Generated.Orgs.Item.Terminals.Item.Payments
             return await RequestAdapter.SendAsync<global::Tillor.Generated.Models.Payment>(requestInfo, global::Tillor.Generated.Models.Payment.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Executes a payment using a terminal.
+        /// Executes a terminal payment. Send retry: true with the original operationId to explicitly retry an uncertain result.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

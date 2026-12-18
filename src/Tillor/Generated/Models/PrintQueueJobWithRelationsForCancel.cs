@@ -36,6 +36,8 @@ namespace Tillor.Generated.Models
         public DateTimeOffset? ClaimedAt { get; set; }
         /// <summary>The createdAt property</summary>
         public DateTimeOffset? CreatedAt { get; set; }
+        /// <summary>The dispatchRevision property</summary>
+        public double? DispatchRevision { get; set; }
         /// <summary>The document property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -102,6 +104,8 @@ namespace Tillor.Generated.Models
 #else
         public string LastError { get; set; }
 #endif
+        /// <summary>The outcomeUncertain property</summary>
+        public bool? OutcomeUncertain { get; set; }
         /// <summary>The paymentReport property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -188,6 +192,7 @@ namespace Tillor.Generated.Models
                 { "attemptCount", n => { AttemptCount = n.GetDoubleValue(); } },
                 { "claimedAt", n => { ClaimedAt = n.GetDateTimeOffsetValue(); } },
                 { "createdAt", n => { CreatedAt = n.GetDateTimeOffsetValue(); } },
+                { "dispatchRevision", n => { DispatchRevision = n.GetDoubleValue(); } },
                 { "document", n => { Document = n.GetObjectValue<global::Tillor.Generated.Models.PrintQueueJobWithRelationsForCancel_document>(global::Tillor.Generated.Models.PrintQueueJobWithRelationsForCancel_document.CreateFromDiscriminatorValue); } },
                 { "documentId", n => { DocumentId = n.GetStringValue(); } },
                 { "finishedAt", n => { FinishedAt = n.GetDateTimeOffsetValue(); } },
@@ -197,6 +202,7 @@ namespace Tillor.Generated.Models
                 { "invoice", n => { Invoice = n.GetObjectValue<global::Tillor.Generated.Models.PrintQueueJobWithRelationsForCancel_invoice>(global::Tillor.Generated.Models.PrintQueueJobWithRelationsForCancel_invoice.CreateFromDiscriminatorValue); } },
                 { "invoiceId", n => { InvoiceId = n.GetStringValue(); } },
                 { "lastError", n => { LastError = n.GetStringValue(); } },
+                { "outcomeUncertain", n => { OutcomeUncertain = n.GetBoolValue(); } },
                 { "paymentReport", n => { PaymentReport = n.GetObjectValue<global::Tillor.Generated.Models.PrintQueueJobWithRelationsForCancel_paymentReport>(global::Tillor.Generated.Models.PrintQueueJobWithRelationsForCancel_paymentReport.CreateFromDiscriminatorValue); } },
                 { "paymentReportId", n => { PaymentReportId = n.GetStringValue(); } },
                 { "pdfUrl", n => { PdfUrl = n.GetStringValue(); } },
@@ -221,6 +227,7 @@ namespace Tillor.Generated.Models
             writer.WriteDoubleValue("attemptCount", AttemptCount);
             writer.WriteDateTimeOffsetValue("claimedAt", ClaimedAt);
             writer.WriteDateTimeOffsetValue("createdAt", CreatedAt);
+            writer.WriteDoubleValue("dispatchRevision", DispatchRevision);
             writer.WriteObjectValue<global::Tillor.Generated.Models.PrintQueueJobWithRelationsForCancel_document>("document", Document);
             writer.WriteStringValue("documentId", DocumentId);
             writer.WriteDateTimeOffsetValue("finishedAt", FinishedAt);
@@ -230,6 +237,7 @@ namespace Tillor.Generated.Models
             writer.WriteObjectValue<global::Tillor.Generated.Models.PrintQueueJobWithRelationsForCancel_invoice>("invoice", Invoice);
             writer.WriteStringValue("invoiceId", InvoiceId);
             writer.WriteStringValue("lastError", LastError);
+            writer.WriteBoolValue("outcomeUncertain", OutcomeUncertain);
             writer.WriteObjectValue<global::Tillor.Generated.Models.PrintQueueJobWithRelationsForCancel_paymentReport>("paymentReport", PaymentReport);
             writer.WriteStringValue("paymentReportId", PaymentReportId);
             writer.WriteStringValue("pdfUrl", PdfUrl);

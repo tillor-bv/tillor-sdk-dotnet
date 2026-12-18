@@ -64,6 +64,14 @@ namespace Tillor.Generated.Orgs.Item.PrintQueue
         #pragma warning disable CS1591
         LastError,
         #pragma warning restore CS1591
+        [EnumMember(Value = "outcomeUncertain")]
+        #pragma warning disable CS1591
+        OutcomeUncertain,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "dispatchRevision")]
+        #pragma warning disable CS1591
+        DispatchRevision,
+        #pragma warning restore CS1591
         [EnumMember(Value = "claimedAt")]
         #pragma warning disable CS1591
         ClaimedAt,

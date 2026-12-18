@@ -4063,7 +4063,7 @@ public sealed class InboxThreadsListQuery : ITillorQuery
     public global::Tillor.Generated.Orgs.Item.Inbox.GetSortDirQueryParameterType? SortDir { get; set; }
 
     /// <summary>
-    /// Accepts: ("emailReplyTokens" | "customer" | "contact" | "messages" | "events" | "aiHandoffs" | "tags" | "tasks")[].
+    /// Accepts: ("emailReplyTokens" | "customer" | "contact" | "messages" | "events" | "aiHandoffs" | "tags" | "tasks" | "sendOperations")[].
     /// </summary>
     public global::Tillor.Generated.Orgs.Item.Inbox.GetIncludeQueryParameterType[]? Include { get; set; }
 
@@ -4278,6 +4278,16 @@ public sealed class InboxThreadsListQuery : ITillorQuery
     public bool? HasNoTasks { get; set; }
 
     /// <summary>
+    /// Accepts: boolean.
+    /// </summary>
+    public bool? HasSendOperations { get; set; }
+
+    /// <summary>
+    /// Accepts: boolean.
+    /// </summary>
+    public bool? HasNoSendOperations { get; set; }
+
+    /// <summary>
     /// Accepts: string | string[] | {in?: string[], contains?: string, startsWith?: string, endsWith?: string, mode?: "default" | "insensitive"}.
     /// </summary>
     public Filter? EmailReplyTokenId { get; set; }
@@ -4306,6 +4316,11 @@ public sealed class InboxThreadsListQuery : ITillorQuery
     /// Accepts: string | string[] | {in?: string[], contains?: string, startsWith?: string, endsWith?: string, mode?: "default" | "insensitive"}.
     /// </summary>
     public Filter? TaskId { get; set; }
+
+    /// <summary>
+    /// Accepts: string | string[] | {in?: string[], contains?: string, startsWith?: string, endsWith?: string, mode?: "default" | "insensitive"}.
+    /// </summary>
+    public Filter? SendOperationId { get; set; }
 
     /// <summary>
     /// Accepts: boolean.
@@ -4381,12 +4396,15 @@ public sealed class InboxThreadsListQuery : ITillorQuery
         yield return new("hasNoTags", HasNoTags);
         yield return new("hasTasks", HasTasks);
         yield return new("hasNoTasks", HasNoTasks);
+        yield return new("hasSendOperations", HasSendOperations);
+        yield return new("hasNoSendOperations", HasNoSendOperations);
         yield return new("emailReplyTokenId", EmailReplyTokenId);
         yield return new("messageId", MessageId);
         yield return new("eventId", EventId);
         yield return new("aiHandoffId", AiHandoffId);
         yield return new("tagId", TagId);
         yield return new("taskId", TaskId);
+        yield return new("sendOperationId", SendOperationId);
         yield return new("hasCustomer", HasCustomer);
         yield return new("hasNoCustomer", HasNoCustomer);
         yield return new("hasContact", HasContact);
@@ -4399,7 +4417,7 @@ public sealed class InboxThreadsListQuery : ITillorQuery
 public sealed class InboxThreadsGetQuery : ITillorQuery
 {
     /// <summary>
-    /// Accepts: ("emailReplyTokens" | "customer" | "contact" | "messages" | "events" | "aiHandoffs" | "tags" | "tasks")[].
+    /// Accepts: ("emailReplyTokens" | "customer" | "contact" | "messages" | "events" | "aiHandoffs" | "tags" | "tasks" | "sendOperations")[].
     /// </summary>
     public global::Tillor.Generated.Orgs.Item.Inbox.Threads.Item.GetIncludeQueryParameterType[]? Include { get; set; }
 
@@ -4413,7 +4431,7 @@ public sealed class InboxThreadsGetQuery : ITillorQuery
 public sealed class InboxThreadsGetParticipantProfileQuery : ITillorQuery
 {
     /// <summary>
-    /// Accepts: ("emailReplyTokens" | "customer" | "contact" | "messages" | "events" | "aiHandoffs" | "tags" | "tasks")[].
+    /// Accepts: ("emailReplyTokens" | "customer" | "contact" | "messages" | "events" | "aiHandoffs" | "tags" | "tasks" | "sendOperations")[].
     /// </summary>
     public global::Tillor.Generated.Orgs.Item.Inbox.Threads.Item.ParticipantProfile.GetIncludeQueryParameterType[]? Include { get; set; }
 
@@ -4427,7 +4445,7 @@ public sealed class InboxThreadsGetParticipantProfileQuery : ITillorQuery
 public sealed class InboxThreadsGetParticipantAvatarQuery : ITillorQuery
 {
     /// <summary>
-    /// Accepts: ("emailReplyTokens" | "customer" | "contact" | "messages" | "events" | "aiHandoffs" | "tags" | "tasks")[].
+    /// Accepts: ("emailReplyTokens" | "customer" | "contact" | "messages" | "events" | "aiHandoffs" | "tags" | "tasks" | "sendOperations")[].
     /// </summary>
     public global::Tillor.Generated.Orgs.Item.Inbox.Threads.Item.ParticipantAvatar.GetIncludeQueryParameterType[]? Include { get; set; }
 
@@ -4441,7 +4459,7 @@ public sealed class InboxThreadsGetParticipantAvatarQuery : ITillorQuery
 public sealed class InboxThreadsGetTypingQuery : ITillorQuery
 {
     /// <summary>
-    /// Accepts: ("emailReplyTokens" | "customer" | "contact" | "messages" | "events" | "aiHandoffs" | "tags" | "tasks")[].
+    /// Accepts: ("emailReplyTokens" | "customer" | "contact" | "messages" | "events" | "aiHandoffs" | "tags" | "tasks" | "sendOperations")[].
     /// </summary>
     public global::Tillor.Generated.Orgs.Item.Inbox.Threads.Item.Typing.GetIncludeQueryParameterType[]? Include { get; set; }
 
@@ -17793,7 +17811,7 @@ public sealed class PrintQueueListQuery : ITillorQuery
     public int? Limit { get; set; }
 
     /// <summary>
-    /// Accepts: "id" | "type" | "referenceId" | "status" | "invoiceId" | "paymentReportId" | "accessMethodId" | "identityDocumentScanId" | "taskId" | "documentId" | "pdfUrl" | "scheduledAt" | "attemptCount" | "lastError" | "claimedAt" | "finishedAt" | "createdAt" | "updatedAt".
+    /// Accepts: "id" | "type" | "referenceId" | "status" | "invoiceId" | "paymentReportId" | "accessMethodId" | "identityDocumentScanId" | "taskId" | "documentId" | "pdfUrl" | "scheduledAt" | "attemptCount" | "lastError" | "outcomeUncertain" | "dispatchRevision" | "claimedAt" | "finishedAt" | "createdAt" | "updatedAt".
     /// </summary>
     public global::Tillor.Generated.Orgs.Item.PrintQueue.GetSortByQueryParameterType? SortBy { get; set; }
 
@@ -17848,9 +17866,19 @@ public sealed class PrintQueueListQuery : ITillorQuery
     public Filter? Status { get; set; }
 
     /// <summary>
+    /// Accepts: boolean.
+    /// </summary>
+    public bool? OutcomeUncertain { get; set; }
+
+    /// <summary>
     /// Accepts: number | {or?: {min?: number, max?: number, eq?: number}[]} | {min?: number, max?: number, eq?: number}.
     /// </summary>
     public Filter? AttemptCount { get; set; }
+
+    /// <summary>
+    /// Accepts: number | {or?: {min?: number, max?: number, eq?: number}[]} | {min?: number, max?: number, eq?: number}.
+    /// </summary>
+    public Filter? DispatchRevision { get; set; }
 
     /// <summary>
     /// Accepts: {from?: date-time, to?: date-time} | null.
@@ -17967,7 +17995,9 @@ public sealed class PrintQueueListQuery : ITillorQuery
         yield return new("documentId", DocumentId);
         yield return new("type", Type);
         yield return new("status", Status);
+        yield return new("outcomeUncertain", OutcomeUncertain);
         yield return new("attemptCount", AttemptCount);
+        yield return new("dispatchRevision", DispatchRevision);
         yield return new("scheduledAt", ScheduledAt);
         yield return new("claimedAt", ClaimedAt);
         yield return new("finishedAt", FinishedAt);

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.9.0 (2026-12-18)
+
+- Sync with API spec b2d1a292bab3 (info.version 1.0.0).
+- Breaking: 1 change(s) found by oasdiff and in the SDK names, e.g. POST /orgs/{organizationId}/terminals/{terminalId}/payments: the `amount` request property's exclusiveMinimum was set to `0.00`.
+
 ## 0.8.2 (2026-12-17)
 
 - Sync with API spec 46fc402d0ba7 (info.version 1.0.0).

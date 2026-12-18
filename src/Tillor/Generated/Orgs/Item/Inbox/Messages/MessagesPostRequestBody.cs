@@ -30,6 +30,8 @@ namespace Tillor.Generated.Orgs.Item.Inbox.Messages
 #else
         public string Body { get; set; }
 #endif
+        /// <summary>The clientMessageId property</summary>
+        public Guid? ClientMessageId { get; set; }
         /// <summary>The forceWhatsAppTemplate property</summary>
         public bool? ForceWhatsAppTemplate { get; set; }
         /// <summary>The replyToMessageId property</summary>
@@ -99,6 +101,7 @@ namespace Tillor.Generated.Orgs.Item.Inbox.Messages
             {
                 { "attachmentIds", n => { AttachmentIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "body", n => { Body = n.GetStringValue(); } },
+                { "clientMessageId", n => { ClientMessageId = n.GetGuidValue(); } },
                 { "forceWhatsAppTemplate", n => { ForceWhatsAppTemplate = n.GetBoolValue(); } },
                 { "replyToMessageId", n => { ReplyToMessageId = n.GetStringValue(); } },
                 { "sourceLocale", n => { SourceLocale = n.GetStringValue(); } },
@@ -116,6 +119,7 @@ namespace Tillor.Generated.Orgs.Item.Inbox.Messages
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfPrimitiveValues<string>("attachmentIds", AttachmentIds);
             writer.WriteStringValue("body", Body);
+            writer.WriteGuidValue("clientMessageId", ClientMessageId);
             writer.WriteBoolValue("forceWhatsAppTemplate", ForceWhatsAppTemplate);
             writer.WriteStringValue("replyToMessageId", ReplyToMessageId);
             writer.WriteStringValue("sourceLocale", SourceLocale);

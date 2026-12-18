@@ -5965,7 +5965,7 @@ public sealed partial class TerminalsResource
     /// <summary>
     /// Execute Terminal Payment
     ///
-    /// Executes a payment using a terminal.
+    /// Executes a terminal payment. Send retry: true with the original operationId to explicitly retry an uncertain result.
     /// </summary>
     public async Task<global::Tillor.Generated.Models.Payment> ExecutePaymentAsync(string terminalId, global::Tillor.Generated.Orgs.Item.Terminals.Item.Payments.PaymentsPostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
         => (await _ctx.SendAsync(Ops.O458, new[] { terminalId }, (a, p) => new global::Tillor.Generated.Orgs.Item.Terminals.Item.Payments.PaymentsRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;

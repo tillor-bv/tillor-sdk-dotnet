@@ -46307,6 +46307,9 @@
             "format": "date-time",
             "type": "string"
           },
+          "dispatchRevision": {
+            "type": "number"
+          },
           "documentId": {
             "type": [
               "string",
@@ -46340,6 +46343,9 @@
               "string",
               "null"
             ]
+          },
+          "outcomeUncertain": {
+            "type": "boolean"
           },
           "paymentReportId": {
             "type": [
@@ -46400,12 +46406,14 @@
           "attemptCount",
           "claimedAt",
           "createdAt",
+          "dispatchRevision",
           "documentId",
           "finishedAt",
           "id",
           "identityDocumentScanId",
           "invoiceId",
           "lastError",
+          "outcomeUncertain",
           "paymentReportId",
           "pdfUrl",
           "referenceId",
@@ -46590,6 +46598,9 @@
           "createdAt": {
             "format": "date-time",
             "type": "string"
+          },
+          "dispatchRevision": {
+            "type": "number"
           },
           "document": {
             "description": "Only in the response when the request has `include=document`.",
@@ -47173,6 +47184,9 @@
               "null"
             ]
           },
+          "outcomeUncertain": {
+            "type": "boolean"
+          },
           "paymentReport": {
             "description": "Only in the response when the request has `include=paymentReport`.",
             "properties": {
@@ -47489,12 +47503,14 @@
           "attemptCount",
           "claimedAt",
           "createdAt",
+          "dispatchRevision",
           "documentId",
           "finishedAt",
           "id",
           "identityDocumentScanId",
           "invoiceId",
           "lastError",
+          "outcomeUncertain",
           "paymentReportId",
           "pdfUrl",
           "referenceId",
@@ -47678,6 +47694,9 @@
           "createdAt": {
             "format": "date-time",
             "type": "string"
+          },
+          "dispatchRevision": {
+            "type": "number"
           },
           "document": {
             "properties": {
@@ -48258,6 +48277,9 @@
               "null"
             ]
           },
+          "outcomeUncertain": {
+            "type": "boolean"
+          },
           "paymentReport": {
             "properties": {
               "createdAt": {
@@ -48572,12 +48594,14 @@
           "attemptCount",
           "claimedAt",
           "createdAt",
+          "dispatchRevision",
           "documentId",
           "finishedAt",
           "id",
           "identityDocumentScanId",
           "invoiceId",
           "lastError",
+          "outcomeUncertain",
           "paymentReportId",
           "pdfUrl",
           "referenceId",
@@ -67945,6 +67969,114 @@
           }
         }
       },
+      "NOT_FOUND_7cd909": {
+        "description": "Possible causes:\n- `CUSTOMER_NOT_FOUND`: Customer with ID \"{customerId}\" not found\n- Mollie profile not found\n- Payment external ID with ID \"{id}\" not found\n- `INVOICE_NOT_FOUND`: Invoice with ID \"{invoiceId}\" not found\n- `MANDATE_NOT_FOUND`: Mandate with ID \"{mandateId}\" not found\n- `MOLLIE_CUSTOMER_NOT_FOUND`: MollieCustomer with ID \"{id}\" not found",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/TillorError"
+            },
+            "examples": {
+              "CUSTOMER_NOT_FOUND": {
+                "summary": "Customer with ID \"{customerId}\" not found",
+                "value": {
+                  "defined": true,
+                  "code": "NOT_FOUND",
+                  "status": 404,
+                  "message": "Customer with ID \"{customerId}\" not found",
+                  "data": {
+                    "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                    "spanId": "00f067aa0ba902b7",
+                    "domainCode": "CUSTOMER_NOT_FOUND"
+                  }
+                }
+              },
+              "not_found-2": {
+                "summary": "Mollie profile not found",
+                "value": {
+                  "defined": true,
+                  "code": "NOT_FOUND",
+                  "status": 404,
+                  "message": "Mollie profile not found",
+                  "data": {
+                    "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                    "spanId": "00f067aa0ba902b7"
+                  }
+                }
+              },
+              "not_found-3": {
+                "summary": "Payment external ID with ID \"{id}\" not found",
+                "value": {
+                  "defined": true,
+                  "code": "NOT_FOUND",
+                  "status": 404,
+                  "message": "Payment external ID with ID \"{id}\" not found",
+                  "data": {
+                    "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                    "spanId": "00f067aa0ba902b7"
+                  }
+                }
+              },
+              "INVOICE_NOT_FOUND": {
+                "summary": "Invoice with ID \"{invoiceId}\" not found",
+                "value": {
+                  "defined": true,
+                  "code": "NOT_FOUND",
+                  "status": 404,
+                  "message": "Invoice with ID \"{invoiceId}\" not found",
+                  "data": {
+                    "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                    "spanId": "00f067aa0ba902b7",
+                    "domainCode": "INVOICE_NOT_FOUND"
+                  }
+                }
+              },
+              "MANDATE_NOT_FOUND": {
+                "summary": "Mandate with ID \"{mandateId}\" not found",
+                "value": {
+                  "defined": true,
+                  "code": "NOT_FOUND",
+                  "status": 404,
+                  "message": "Mandate with ID \"{mandateId}\" not found",
+                  "data": {
+                    "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                    "spanId": "00f067aa0ba902b7",
+                    "domainCode": "MANDATE_NOT_FOUND"
+                  }
+                }
+              },
+              "MOLLIE_CUSTOMER_NOT_FOUND": {
+                "summary": "MollieCustomer with ID \"{id}\" not found",
+                "value": {
+                  "defined": true,
+                  "code": "NOT_FOUND",
+                  "status": 404,
+                  "message": "MollieCustomer with ID \"{id}\" not found",
+                  "data": {
+                    "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                    "spanId": "00f067aa0ba902b7",
+                    "domainCode": "MOLLIE_CUSTOMER_NOT_FOUND"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "headers": {
+          "RateLimit-Limit": {
+            "$ref": "#/components/headers/RateLimitLimit"
+          },
+          "RateLimit-Remaining": {
+            "$ref": "#/components/headers/RateLimitRemaining"
+          },
+          "RateLimit-Reset": {
+            "$ref": "#/components/headers/RateLimitReset"
+          },
+          "RateLimit-Policy": {
+            "$ref": "#/components/headers/RateLimitPolicy"
+          }
+        }
+      },
       "NOT_FOUND_0c0b67": {
         "description": "Possible causes:\n- `DOCUMENT_NOT_FOUND`: Document with ID \"{documentId}\" not found",
         "content": {
@@ -70297,86 +70429,6 @@
                     "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
                     "spanId": "00f067aa0ba902b7",
                     "domainCode": "PAYMENT_NOT_FOUND"
-                  }
-                }
-              }
-            }
-          }
-        },
-        "headers": {
-          "RateLimit-Limit": {
-            "$ref": "#/components/headers/RateLimitLimit"
-          },
-          "RateLimit-Remaining": {
-            "$ref": "#/components/headers/RateLimitRemaining"
-          },
-          "RateLimit-Reset": {
-            "$ref": "#/components/headers/RateLimitReset"
-          },
-          "RateLimit-Policy": {
-            "$ref": "#/components/headers/RateLimitPolicy"
-          }
-        }
-      },
-      "NOT_FOUND_aa9261": {
-        "description": "Possible causes:\n- Mollie profile not found\n- Payment external ID with ID \"{id}\" not found\n- `INVOICE_NOT_FOUND`: Invoice with ID \"{invoiceId}\" not found\n- `MANDATE_NOT_FOUND`: Mandate with ID \"{mandateId}\" not found",
-        "content": {
-          "application/json": {
-            "schema": {
-              "$ref": "#/components/schemas/TillorError"
-            },
-            "examples": {
-              "not_found-1": {
-                "summary": "Mollie profile not found",
-                "value": {
-                  "defined": true,
-                  "code": "NOT_FOUND",
-                  "status": 404,
-                  "message": "Mollie profile not found",
-                  "data": {
-                    "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
-                    "spanId": "00f067aa0ba902b7"
-                  }
-                }
-              },
-              "not_found-2": {
-                "summary": "Payment external ID with ID \"{id}\" not found",
-                "value": {
-                  "defined": true,
-                  "code": "NOT_FOUND",
-                  "status": 404,
-                  "message": "Payment external ID with ID \"{id}\" not found",
-                  "data": {
-                    "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
-                    "spanId": "00f067aa0ba902b7"
-                  }
-                }
-              },
-              "INVOICE_NOT_FOUND": {
-                "summary": "Invoice with ID \"{invoiceId}\" not found",
-                "value": {
-                  "defined": true,
-                  "code": "NOT_FOUND",
-                  "status": 404,
-                  "message": "Invoice with ID \"{invoiceId}\" not found",
-                  "data": {
-                    "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
-                    "spanId": "00f067aa0ba902b7",
-                    "domainCode": "INVOICE_NOT_FOUND"
-                  }
-                }
-              },
-              "MANDATE_NOT_FOUND": {
-                "summary": "Mandate with ID \"{mandateId}\" not found",
-                "value": {
-                  "defined": true,
-                  "code": "NOT_FOUND",
-                  "status": 404,
-                  "message": "Mandate with ID \"{mandateId}\" not found",
-                  "data": {
-                    "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
-                    "spanId": "00f067aa0ba902b7",
-                    "domainCode": "MANDATE_NOT_FOUND"
                   }
                 }
               }
@@ -77436,7 +77488,7 @@
         "allowEmptyValue": true,
         "allowReserved": true
       },
-      "QueryInclude_5ff099": {
+      "QueryInclude_e8ab5d": {
         "name": "include",
         "in": "query",
         "schema": {
@@ -77451,7 +77503,8 @@
               "events",
               "aiHandoffs",
               "tags",
-              "tasks"
+              "tasks",
+              "sendOperations"
             ]
           },
           "description": "Relations to add to the response, as repeated keys (`include=a&include=b`); one value or a comma-separated list works too."
@@ -143946,7 +143999,7 @@
             "$ref": "#/components/parameters/QuerySortDir"
           },
           {
-            "$ref": "#/components/parameters/QueryInclude_5ff099"
+            "$ref": "#/components/parameters/QueryInclude_e8ab5d"
           },
           {
             "name": "externalThreadId",
@@ -145115,6 +145168,26 @@
             "$ref": "#/components/parameters/QueryHasNoTasks"
           },
           {
+            "name": "hasSendOperations",
+            "in": "query",
+            "schema": {
+              "type": "boolean",
+              "description": "Also takes 1/0, yes/no, on/off, or the bare flag (`?name`) for true."
+            },
+            "allowEmptyValue": true,
+            "allowReserved": true
+          },
+          {
+            "name": "hasNoSendOperations",
+            "in": "query",
+            "schema": {
+              "type": "boolean",
+              "description": "Also takes 1/0, yes/no, on/off, or the bare flag (`?name`) for true."
+            },
+            "allowEmptyValue": true,
+            "allowReserved": true
+          },
+          {
             "$ref": "#/components/parameters/QueryEmailReplyTokenId"
           },
           {
@@ -145307,6 +145380,58 @@
           },
           {
             "$ref": "#/components/parameters/QueryTaskId_f82273"
+          },
+          {
+            "name": "sendOperationId",
+            "in": "query",
+            "schema": {
+              "anyOf": [
+                {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "in": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "contains": {
+                      "type": "string"
+                    },
+                    "startsWith": {
+                      "type": "string"
+                    },
+                    "endsWith": {
+                      "type": "string"
+                    },
+                    "mode": {
+                      "enum": [
+                        "default",
+                        "insensitive"
+                      ],
+                      "type": "string"
+                    }
+                  }
+                }
+              ]
+            },
+            "style": "deepObject",
+            "explode": true,
+            "allowEmptyValue": true,
+            "allowReserved": true
           },
           {
             "$ref": "#/components/parameters/QueryHasCustomer"
@@ -146555,7 +146680,7 @@
             "$ref": "#/components/parameters/PathId_a39b88"
           },
           {
-            "$ref": "#/components/parameters/QueryInclude_5ff099"
+            "$ref": "#/components/parameters/QueryInclude_e8ab5d"
           }
         ],
         "responses": {
@@ -147191,7 +147316,7 @@
             "$ref": "#/components/parameters/PathId_a39b88"
           },
           {
-            "$ref": "#/components/parameters/QueryInclude_5ff099"
+            "$ref": "#/components/parameters/QueryInclude_e8ab5d"
           }
         ],
         "responses": {
@@ -148146,7 +148271,7 @@
             "$ref": "#/components/parameters/PathId_a39b88"
           },
           {
-            "$ref": "#/components/parameters/QueryInclude_5ff099"
+            "$ref": "#/components/parameters/QueryInclude_e8ab5d"
           }
         ],
         "responses": {
@@ -148540,6 +148665,10 @@
                     "type": "string",
                     "minLength": 1
                   },
+                  "clientMessageId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
                   "body": {
                     "type": "string",
                     "maxLength": 4096,
@@ -148834,7 +148963,69 @@
             "$ref": "#/components/responses/NOT_FOUND_46f7c6"
           },
           "409": {
-            "$ref": "#/components/responses/CONFLICT"
+            "description": "Possible causes:\n- Client message ID was used with a different message\n- The client message ID was claimed by another send\n- The previous send is still in progress or its outcome is uncertain",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConflictError"
+                },
+                "examples": {
+                  "conflict-1": {
+                    "summary": "Client message ID was used with a different message",
+                    "value": {
+                      "defined": true,
+                      "code": "CONFLICT",
+                      "status": 409,
+                      "message": "Client message ID was used with a different message",
+                      "data": {
+                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                        "spanId": "00f067aa0ba902b7"
+                      }
+                    }
+                  },
+                  "conflict-2": {
+                    "summary": "The client message ID was claimed by another send",
+                    "value": {
+                      "defined": true,
+                      "code": "CONFLICT",
+                      "status": 409,
+                      "message": "The client message ID was claimed by another send",
+                      "data": {
+                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                        "spanId": "00f067aa0ba902b7"
+                      }
+                    }
+                  },
+                  "conflict-3": {
+                    "summary": "The previous send is still in progress or its outcome is uncertain",
+                    "value": {
+                      "defined": true,
+                      "code": "CONFLICT",
+                      "status": 409,
+                      "message": "The previous send is still in progress or its outcome is uncertain",
+                      "data": {
+                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                        "spanId": "00f067aa0ba902b7"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "headers": {
+              "RateLimit-Limit": {
+                "$ref": "#/components/headers/RateLimitLimit"
+              },
+              "RateLimit-Remaining": {
+                "$ref": "#/components/headers/RateLimitRemaining"
+              },
+              "RateLimit-Reset": {
+                "$ref": "#/components/headers/RateLimitReset"
+              },
+              "RateLimit-Policy": {
+                "$ref": "#/components/headers/RateLimitPolicy"
+              }
+            }
           },
           "410": {
             "$ref": "#/components/responses/GONE"
@@ -149004,7 +149195,7 @@
             "$ref": "#/components/parameters/PathId_a39b88"
           },
           {
-            "$ref": "#/components/parameters/QueryInclude_5ff099"
+            "$ref": "#/components/parameters/QueryInclude_e8ab5d"
           }
         ],
         "responses": {
@@ -166834,10 +167025,46 @@
             "$ref": "#/components/responses/FORBIDDEN"
           },
           "404": {
-            "$ref": "#/components/responses/NOT_FOUND_aa9261"
+            "$ref": "#/components/responses/NOT_FOUND_7cd909"
           },
           "409": {
-            "$ref": "#/components/responses/CONFLICT"
+            "description": "Possible causes:\n- Terminal charge outcome could not be reconciled",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConflictError"
+                },
+                "examples": {
+                  "conflict-1": {
+                    "summary": "Terminal charge outcome could not be reconciled",
+                    "value": {
+                      "defined": true,
+                      "code": "CONFLICT",
+                      "status": 409,
+                      "message": "Terminal charge outcome could not be reconciled",
+                      "data": {
+                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                        "spanId": "00f067aa0ba902b7"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "headers": {
+              "RateLimit-Limit": {
+                "$ref": "#/components/headers/RateLimitLimit"
+              },
+              "RateLimit-Remaining": {
+                "$ref": "#/components/headers/RateLimitRemaining"
+              },
+              "RateLimit-Reset": {
+                "$ref": "#/components/headers/RateLimitReset"
+              },
+              "RateLimit-Policy": {
+                "$ref": "#/components/headers/RateLimitPolicy"
+              }
+            }
           },
           "410": {
             "$ref": "#/components/responses/GONE"
@@ -182489,16 +182716,29 @@
             "$ref": "#/components/responses/FORBIDDEN"
           },
           "404": {
-            "$ref": "#/components/responses/NOT_FOUND_aa9261"
+            "$ref": "#/components/responses/NOT_FOUND_7cd909"
           },
           "409": {
-            "description": "Possible causes:\n- `INVALID_INVOICE_STATE`: Cannot add items invoice {id}: expected state MUTABLE, but found {status}\n- `INVALID_INVOICE_STATE`: Cannot book invoice {id}: expected state bookable invoice (non-zero total or has items), but found invoice with total {amountTotal} and {itemCount} items\n- `INVALID_INVOICE_STATE`: Cannot book invoice {id}: expected state CONCEPT, but found {status}\n- `INVALID_INVOICE_STATE`: Cannot send notification invoice {invoiceId}: expected state BOOKED, but found {status}\n- `INVALID_INVOICE_STATE`: Cannot send notification invoice {invoiceId}: expected state customer with email, phone, or postal address, but found no email, phone, or postal address\n- `INVOICE_LEDGER_BALANCE_EXCEEDED`: This would take the customer's balance on ledger {…} below zero.",
+            "description": "Possible causes:\n- Terminal charge outcome could not be reconciled\n- `INVALID_INVOICE_STATE`: Cannot add items invoice {id}: expected state MUTABLE, but found {status}\n- `INVALID_INVOICE_STATE`: Cannot book invoice {id}: expected state bookable invoice (non-zero total or has items), but found invoice with total {amountTotal} and {itemCount} items\n- `INVALID_INVOICE_STATE`: Cannot book invoice {id}: expected state CONCEPT, but found {status}\n- `INVALID_INVOICE_STATE`: Cannot send notification invoice {invoiceId}: expected state BOOKED, but found {status}\n- `INVALID_INVOICE_STATE`: Cannot send notification invoice {invoiceId}: expected state customer with email, phone, or postal address, but found no email, phone, or postal address\n- `INVOICE_LEDGER_BALANCE_EXCEEDED`: This would take the customer's balance on ledger {…} below zero.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ConflictError"
                 },
                 "examples": {
+                  "conflict-1": {
+                    "summary": "Terminal charge outcome could not be reconciled",
+                    "value": {
+                      "defined": true,
+                      "code": "CONFLICT",
+                      "status": 409,
+                      "message": "Terminal charge outcome could not be reconciled",
+                      "data": {
+                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                        "spanId": "00f067aa0ba902b7"
+                      }
+                    }
+                  },
                   "INVALID_INVOICE_STATE": {
                     "summary": "Cannot add items invoice {id}: expected state MUTABLE, but found {status}",
                     "value": {
@@ -223573,7 +223813,7 @@
       "post": {
         "operationId": "modifiedOrganizationRouters.payment.terminal.executePayment",
         "summary": "Execute Terminal Payment",
-        "description": "Executes a payment using a terminal.",
+        "description": "Executes a terminal payment. Send retry: true with the original operationId to explicitly retry an uncertain result.",
         "tags": [
           "payments"
         ],
@@ -223601,7 +223841,16 @@
                     "type": "string"
                   },
                   "amount": {
-                    "type": "number"
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "operationId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "retry": {
+                    "const": true,
+                    "type": "boolean"
                   }
                 },
                 "required": [
@@ -223638,7 +223887,7 @@
             }
           },
           "400": {
-            "description": "Possible causes:\n- Amount is higher than the outstanding amount\n- Invoice cannot accept terminal payments",
+            "description": "Possible causes:\n- Amount is higher than the outstanding amount\n- Amount must be positive\n- Invoice cannot accept terminal payments\n- Mollie website profile is not configured. Choose a profile under Settings > Integrations > Mollie.",
             "content": {
               "application/json": {
                 "schema": {
@@ -223660,6 +223909,20 @@
                     }
                   },
                   "bad_request-2": {
+                    "summary": "Amount must be positive",
+                    "value": {
+                      "defined": true,
+                      "code": "BAD_REQUEST",
+                      "status": 400,
+                      "message": "Amount must be positive",
+                      "data": {
+                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                        "spanId": "00f067aa0ba902b7",
+                        "issues": "Amount must be positive"
+                      }
+                    }
+                  },
+                  "bad_request-3": {
                     "summary": "Invoice cannot accept terminal payments",
                     "value": {
                       "defined": true,
@@ -223670,6 +223933,20 @@
                         "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
                         "spanId": "00f067aa0ba902b7",
                         "issues": "Invoice cannot accept terminal payments"
+                      }
+                    }
+                  },
+                  "bad_request-4": {
+                    "summary": "Mollie website profile is not configured. Choose a profile under Settings > Integrations > Mollie.",
+                    "value": {
+                      "defined": true,
+                      "code": "BAD_REQUEST",
+                      "status": 400,
+                      "message": "Mollie website profile is not configured. Choose a profile under Settings > Integrations > Mollie.",
+                      "data": {
+                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                        "spanId": "00f067aa0ba902b7",
+                        "issues": "Mollie website profile is not configured. Choose a profile under Settings > Integrations > Mollie."
                       }
                     }
                   }
@@ -223698,10 +223975,123 @@
             "$ref": "#/components/responses/FORBIDDEN"
           },
           "404": {
-            "$ref": "#/components/responses/NOT_FOUND"
+            "description": "Possible causes:\n- `CUSTOMER_NOT_FOUND`: Customer with ID \"{customerId}\" not found\n- Mollie profile not found\n- `MOLLIE_CUSTOMER_NOT_FOUND`: MollieCustomer with ID \"{id}\" not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TillorError"
+                },
+                "examples": {
+                  "CUSTOMER_NOT_FOUND": {
+                    "summary": "Customer with ID \"{customerId}\" not found",
+                    "value": {
+                      "defined": true,
+                      "code": "NOT_FOUND",
+                      "status": 404,
+                      "message": "Customer with ID \"{customerId}\" not found",
+                      "data": {
+                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                        "spanId": "00f067aa0ba902b7",
+                        "domainCode": "CUSTOMER_NOT_FOUND"
+                      }
+                    }
+                  },
+                  "not_found-2": {
+                    "summary": "Mollie profile not found",
+                    "value": {
+                      "defined": true,
+                      "code": "NOT_FOUND",
+                      "status": 404,
+                      "message": "Mollie profile not found",
+                      "data": {
+                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                        "spanId": "00f067aa0ba902b7"
+                      }
+                    }
+                  },
+                  "MOLLIE_CUSTOMER_NOT_FOUND": {
+                    "summary": "MollieCustomer with ID \"{id}\" not found",
+                    "value": {
+                      "defined": true,
+                      "code": "NOT_FOUND",
+                      "status": 404,
+                      "message": "MollieCustomer with ID \"{id}\" not found",
+                      "data": {
+                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                        "spanId": "00f067aa0ba902b7",
+                        "domainCode": "MOLLIE_CUSTOMER_NOT_FOUND"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "headers": {
+              "RateLimit-Limit": {
+                "$ref": "#/components/headers/RateLimitLimit"
+              },
+              "RateLimit-Remaining": {
+                "$ref": "#/components/headers/RateLimitRemaining"
+              },
+              "RateLimit-Reset": {
+                "$ref": "#/components/headers/RateLimitReset"
+              },
+              "RateLimit-Policy": {
+                "$ref": "#/components/headers/RateLimitPolicy"
+              }
+            }
           },
           "409": {
-            "$ref": "#/components/responses/CONFLICT"
+            "description": "Possible causes:\n- A different terminal charge already uses this invoice or operation ID\n- Terminal charge outcome could not be reconciled",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConflictError"
+                },
+                "examples": {
+                  "conflict-1": {
+                    "summary": "A different terminal charge already uses this invoice or operation ID",
+                    "value": {
+                      "defined": true,
+                      "code": "CONFLICT",
+                      "status": 409,
+                      "message": "A different terminal charge already uses this invoice or operation ID",
+                      "data": {
+                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                        "spanId": "00f067aa0ba902b7"
+                      }
+                    }
+                  },
+                  "conflict-2": {
+                    "summary": "Terminal charge outcome could not be reconciled",
+                    "value": {
+                      "defined": true,
+                      "code": "CONFLICT",
+                      "status": 409,
+                      "message": "Terminal charge outcome could not be reconciled",
+                      "data": {
+                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                        "spanId": "00f067aa0ba902b7"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "headers": {
+              "RateLimit-Limit": {
+                "$ref": "#/components/headers/RateLimitLimit"
+              },
+              "RateLimit-Remaining": {
+                "$ref": "#/components/headers/RateLimitRemaining"
+              },
+              "RateLimit-Reset": {
+                "$ref": "#/components/headers/RateLimitReset"
+              },
+              "RateLimit-Policy": {
+                "$ref": "#/components/headers/RateLimitPolicy"
+              }
+            }
           },
           "410": {
             "$ref": "#/components/responses/GONE"
@@ -261536,6 +261926,8 @@
                 "scheduledAt",
                 "attemptCount",
                 "lastError",
+                "outcomeUncertain",
+                "dispatchRevision",
                 "claimedAt",
                 "finishedAt",
                 "createdAt",
@@ -261727,7 +262119,74 @@
             "allowReserved": true
           },
           {
+            "name": "outcomeUncertain",
+            "in": "query",
+            "schema": {
+              "type": "boolean",
+              "description": "Also takes 1/0, yes/no, on/off, or the bare flag (`?name`) for true."
+            },
+            "allowEmptyValue": true,
+            "allowReserved": true
+          },
+          {
             "name": "attemptCount",
+            "in": "query",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "or": {
+                      "type": "array",
+                      "minItems": 1,
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "min": {
+                            "type": "number"
+                          },
+                          "max": {
+                            "type": "number"
+                          },
+                          "eq": {
+                            "type": "number"
+                          }
+                        },
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": [
+                    "or"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "min": {
+                      "type": "number"
+                    },
+                    "max": {
+                      "type": "number"
+                    },
+                    "eq": {
+                      "type": "number"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "style": "deepObject",
+            "explode": true,
+            "allowEmptyValue": true,
+            "allowReserved": true
+          },
+          {
+            "name": "dispatchRevision",
             "in": "query",
             "schema": {
               "anyOf": [

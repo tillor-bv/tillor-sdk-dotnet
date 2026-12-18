@@ -40,5 +40,9 @@ namespace Tillor.Generated.Orgs.Item.Inbox.Threads.Item.ParticipantProfile
         #pragma warning disable CS1591
         Tasks,
         #pragma warning restore CS1591
+        [EnumMember(Value = "sendOperations")]
+        #pragma warning disable CS1591
+        SendOperations,
+        #pragma warning restore CS1591
     }
 }

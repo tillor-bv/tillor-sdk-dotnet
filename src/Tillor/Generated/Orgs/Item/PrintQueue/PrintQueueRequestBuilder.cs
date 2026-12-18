@@ -53,7 +53,7 @@ namespace Tillor.Generated.Orgs.Item.PrintQueue
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public PrintQueueRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/orgs/{organizationId}/print-queue{?accessMethodId*,attemptCount*,claimedAt*,createdAt*,documentId*,finishedAt*,hasAccessMethod*,hasDocument*,hasIdentityDocumentScan*,hasInvoice*,hasNoAccessMethod*,hasNoDocument*,hasNoIdentityDocumentScan*,hasNoInvoice*,hasNoPaymentReport*,hasNoTask*,hasPaymentReport*,hasTask*,identityDocumentScanId*,include*,invoiceId*,lastError*,limit*,page*,paymentReportId*,pdfUrl*,referenceId*,scheduledAt*,sortBy*,sortDir*,status*,taskId*,type*,updatedAt*}", pathParameters)
+        public PrintQueueRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/orgs/{organizationId}/print-queue{?accessMethodId*,attemptCount*,claimedAt*,createdAt*,dispatchRevision*,documentId*,finishedAt*,hasAccessMethod*,hasDocument*,hasIdentityDocumentScan*,hasInvoice*,hasNoAccessMethod*,hasNoDocument*,hasNoIdentityDocumentScan*,hasNoInvoice*,hasNoPaymentReport*,hasNoTask*,hasPaymentReport*,hasTask*,identityDocumentScanId*,include*,invoiceId*,lastError*,limit*,outcomeUncertain*,page*,paymentReportId*,pdfUrl*,referenceId*,scheduledAt*,sortBy*,sortDir*,status*,taskId*,type*,updatedAt*}", pathParameters)
         {
         }
         /// <summary>
@@ -61,7 +61,7 @@ namespace Tillor.Generated.Orgs.Item.PrintQueue
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public PrintQueueRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/orgs/{organizationId}/print-queue{?accessMethodId*,attemptCount*,claimedAt*,createdAt*,documentId*,finishedAt*,hasAccessMethod*,hasDocument*,hasIdentityDocumentScan*,hasInvoice*,hasNoAccessMethod*,hasNoDocument*,hasNoIdentityDocumentScan*,hasNoInvoice*,hasNoPaymentReport*,hasNoTask*,hasPaymentReport*,hasTask*,identityDocumentScanId*,include*,invoiceId*,lastError*,limit*,page*,paymentReportId*,pdfUrl*,referenceId*,scheduledAt*,sortBy*,sortDir*,status*,taskId*,type*,updatedAt*}", rawUrl)
+        public PrintQueueRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/orgs/{organizationId}/print-queue{?accessMethodId*,attemptCount*,claimedAt*,createdAt*,dispatchRevision*,documentId*,finishedAt*,hasAccessMethod*,hasDocument*,hasIdentityDocumentScan*,hasInvoice*,hasNoAccessMethod*,hasNoDocument*,hasNoIdentityDocumentScan*,hasNoInvoice*,hasNoPaymentReport*,hasNoTask*,hasPaymentReport*,hasTask*,identityDocumentScanId*,include*,invoiceId*,lastError*,limit*,outcomeUncertain*,page*,paymentReportId*,pdfUrl*,referenceId*,scheduledAt*,sortBy*,sortDir*,status*,taskId*,type*,updatedAt*}", rawUrl)
         {
         }
         /// <summary>
@@ -184,6 +184,10 @@ namespace Tillor.Generated.Orgs.Item.PrintQueue
             public string CreatedAt { get; set; }
             #pragma warning restore CS1591
 #endif
+            #pragma warning disable CS1591
+            [QueryParameter("dispatchRevision")]
+            public double? DispatchRevision { get; set; }
+            #pragma warning restore CS1591
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             #pragma warning disable CS1591
@@ -313,6 +317,10 @@ namespace Tillor.Generated.Orgs.Item.PrintQueue
             #pragma warning disable CS1591
             [QueryParameter("limit")]
             public int? Limit { get; set; }
+            #pragma warning restore CS1591
+            #pragma warning disable CS1591
+            [QueryParameter("outcomeUncertain")]
+            public bool? OutcomeUncertain { get; set; }
             #pragma warning restore CS1591
             #pragma warning disable CS1591
             [QueryParameter("page")]

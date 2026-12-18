@@ -28,6 +28,8 @@ namespace Tillor.Generated.Models
         public DateTimeOffset? ClaimedAt { get; set; }
         /// <summary>The createdAt property</summary>
         public DateTimeOffset? CreatedAt { get; set; }
+        /// <summary>The dispatchRevision property</summary>
+        public double? DispatchRevision { get; set; }
         /// <summary>The documentId property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -70,6 +72,8 @@ namespace Tillor.Generated.Models
 #else
         public string LastError { get; set; }
 #endif
+        /// <summary>The outcomeUncertain property</summary>
+        public bool? OutcomeUncertain { get; set; }
         /// <summary>The paymentReportId property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -139,12 +143,14 @@ namespace Tillor.Generated.Models
                 { "attemptCount", n => { AttemptCount = n.GetDoubleValue(); } },
                 { "claimedAt", n => { ClaimedAt = n.GetDateTimeOffsetValue(); } },
                 { "createdAt", n => { CreatedAt = n.GetDateTimeOffsetValue(); } },
+                { "dispatchRevision", n => { DispatchRevision = n.GetDoubleValue(); } },
                 { "documentId", n => { DocumentId = n.GetStringValue(); } },
                 { "finishedAt", n => { FinishedAt = n.GetDateTimeOffsetValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "identityDocumentScanId", n => { IdentityDocumentScanId = n.GetStringValue(); } },
                 { "invoiceId", n => { InvoiceId = n.GetStringValue(); } },
                 { "lastError", n => { LastError = n.GetStringValue(); } },
+                { "outcomeUncertain", n => { OutcomeUncertain = n.GetBoolValue(); } },
                 { "paymentReportId", n => { PaymentReportId = n.GetStringValue(); } },
                 { "pdfUrl", n => { PdfUrl = n.GetStringValue(); } },
                 { "referenceId", n => { ReferenceId = n.GetStringValue(); } },
@@ -166,12 +172,14 @@ namespace Tillor.Generated.Models
             writer.WriteDoubleValue("attemptCount", AttemptCount);
             writer.WriteDateTimeOffsetValue("claimedAt", ClaimedAt);
             writer.WriteDateTimeOffsetValue("createdAt", CreatedAt);
+            writer.WriteDoubleValue("dispatchRevision", DispatchRevision);
             writer.WriteStringValue("documentId", DocumentId);
             writer.WriteDateTimeOffsetValue("finishedAt", FinishedAt);
             writer.WriteStringValue("id", Id);
             writer.WriteStringValue("identityDocumentScanId", IdentityDocumentScanId);
             writer.WriteStringValue("invoiceId", InvoiceId);
             writer.WriteStringValue("lastError", LastError);
+            writer.WriteBoolValue("outcomeUncertain", OutcomeUncertain);
             writer.WriteStringValue("paymentReportId", PaymentReportId);
             writer.WriteStringValue("pdfUrl", PdfUrl);
             writer.WriteStringValue("referenceId", ReferenceId);
