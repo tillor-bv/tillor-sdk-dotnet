@@ -237978,6 +237978,7 @@
         "x-tillor-access": {
           "access": "member",
           "permissions": [
+            "connector:sync",
             "access-control:read"
           ]
         },
@@ -240178,6 +240179,7 @@
         "x-tillor-access": {
           "access": "member",
           "permissions": [
+            "connector:sync",
             "access-control:read"
           ]
         },
