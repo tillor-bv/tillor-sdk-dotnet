@@ -34,6 +34,8 @@ namespace Tillor.Generated.Orgs.Item.NativeDevices.Item
 #else
         public string Label { get; set; }
 #endif
+        /// <summary>The settingsPinRotatedAt property</summary>
+        public DateTimeOffset? SettingsPinRotatedAt { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesPatchRequestBody"/> and sets the default values.
         /// </summary>
@@ -63,6 +65,7 @@ namespace Tillor.Generated.Orgs.Item.NativeDevices.Item
                 { "config", n => { Config = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesPatchRequestBody_config>(global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesPatchRequestBody_config.CreateFromDiscriminatorValue); } },
                 { "kind", n => { Kind = n.GetEnumValue<global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesPatchRequestBody_kind>(); } },
                 { "label", n => { Label = n.GetStringValue(); } },
+                { "settingsPinRotatedAt", n => { SettingsPinRotatedAt = n.GetDateTimeOffsetValue(); } },
             };
         }
         /// <summary>
@@ -76,6 +79,7 @@ namespace Tillor.Generated.Orgs.Item.NativeDevices.Item
             writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesPatchRequestBody_config>("config", Config);
             writer.WriteEnumValue<global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesPatchRequestBody_kind>("kind", Kind);
             writer.WriteStringValue("label", Label);
+            writer.WriteDateTimeOffsetValue("settingsPinRotatedAt", SettingsPinRotatedAt);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

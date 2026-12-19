@@ -34,7 +34,7 @@ namespace Tillor.Generated.Orgs.Item.CustomFields.References
         {
         }
         /// <summary>
-        /// Display names for the records a REFERENCE field points at; a deleted record yields a null label.
+        /// Display names for the records a REFERENCE field points at; a deleted record yields a null label, a record the caller may not read a null label with `restricted: true`.
         /// </summary>
         /// <returns>A List&lt;global::Tillor.Generated.Orgs.Item.CustomFields.References.References&gt;</returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -78,7 +78,7 @@ namespace Tillor.Generated.Orgs.Item.CustomFields.References
             return collectionResult?.AsList();
         }
         /// <summary>
-        /// Display names for the records a REFERENCE field points at; a deleted record yields a null label.
+        /// Display names for the records a REFERENCE field points at; a deleted record yields a null label, a record the caller may not read a null label with `restricted: true`.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -106,7 +106,7 @@ namespace Tillor.Generated.Orgs.Item.CustomFields.References
             return new global::Tillor.Generated.Orgs.Item.CustomFields.References.ReferencesRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Display names for the records a REFERENCE field points at; a deleted record yields a null label.
+        /// Display names for the records a REFERENCE field points at; a deleted record yields a null label, a record the caller may not read a null label with `restricted: true`.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class ReferencesRequestBuilderGetQueryParameters 

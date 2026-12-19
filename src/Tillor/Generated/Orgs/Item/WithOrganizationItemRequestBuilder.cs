@@ -87,6 +87,7 @@ using Tillor.Generated.Orgs.Item.SmsNotificationDeliveries;
 using Tillor.Generated.Orgs.Item.StaffGroups;
 using Tillor.Generated.Orgs.Item.TaskLabels;
 using Tillor.Generated.Orgs.Item.TaskLinks;
+using Tillor.Generated.Orgs.Item.TaskShares;
 using Tillor.Generated.Orgs.Item.TaskViews;
 using Tillor.Generated.Orgs.Item.Tasks;
 using Tillor.Generated.Orgs.Item.Terminals;
@@ -501,6 +502,11 @@ namespace Tillor.Generated.Orgs.Item
         public global::Tillor.Generated.Orgs.Item.Tasks.TasksRequestBuilder Tasks
         {
             get => new global::Tillor.Generated.Orgs.Item.Tasks.TasksRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The taskShares property</summary>
+        public global::Tillor.Generated.Orgs.Item.TaskShares.TaskSharesRequestBuilder TaskShares
+        {
+            get => new global::Tillor.Generated.Orgs.Item.TaskShares.TaskSharesRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The taskViews property</summary>
         public global::Tillor.Generated.Orgs.Item.TaskViews.TaskViewsRequestBuilder TaskViews

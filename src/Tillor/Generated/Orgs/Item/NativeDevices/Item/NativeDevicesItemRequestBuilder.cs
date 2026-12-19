@@ -138,7 +138,7 @@ namespace Tillor.Generated.Orgs.Item.NativeDevices.Item
             return await RequestAdapter.SendAsync<global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesGetResponse>(requestInfo, global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Renames the device, changes its kind or replaces its settings, and pushes the settings to the device right away. Settings left out stay the device&apos;s own choice.
+        /// Renames the device, changes its kind or replaces its settings, and pushes the settings to the device right away. Settings left out stay the device&apos;s own choice. To change a rotated settings PIN, send settingsPinRotatedAt from the current device read. A stale value returns 409.
         /// </summary>
         /// <returns>A <see cref="global::Tillor.Generated.Models.NativeDevice"/></returns>
         /// <param name="body">The request body</param>
@@ -221,7 +221,7 @@ namespace Tillor.Generated.Orgs.Item.NativeDevices.Item
             return requestInfo;
         }
         /// <summary>
-        /// Renames the device, changes its kind or replaces its settings, and pushes the settings to the device right away. Settings left out stay the device&apos;s own choice.
+        /// Renames the device, changes its kind or replaces its settings, and pushes the settings to the device right away. Settings left out stay the device&apos;s own choice. To change a rotated settings PIN, send settingsPinRotatedAt from the current device read. A stale value returns 409.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

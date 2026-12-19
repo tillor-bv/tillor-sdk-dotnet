@@ -47,7 +47,7 @@ namespace Tillor.Generated.Orgs.Item.Webhooks
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public WebhooksRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/orgs/{organizationId}/webhooks{?auditLogId*,createdAt*,deadLetterId*,enabled*,eventLogId*,hasAuditLogs*,hasDeadLetters*,hasEventLogs*,hasNoAuditLogs*,hasNoDeadLetters*,hasNoEventLogs*,include*,limit*,page*,search*,sortBy*,sortDir*,subscribedEventKeys*,updatedAt*,url*}", pathParameters)
+        public WebhooksRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/orgs/{organizationId}/webhooks{?auditLogId*,createdAt*,deadLetterId*,enabled*,eventLogId*,hasAuditLogs*,hasDeadLetters*,hasEventLogs*,hasNoAuditLogs*,hasNoDeadLetters*,hasNoEventLogs*,include*,limit*,page*,search*,signingSecretRotatedAt*,sortBy*,sortDir*,subscribedEventKeys*,updatedAt*,url*}", pathParameters)
         {
         }
         /// <summary>
@@ -55,11 +55,11 @@ namespace Tillor.Generated.Orgs.Item.Webhooks
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public WebhooksRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/orgs/{organizationId}/webhooks{?auditLogId*,createdAt*,deadLetterId*,enabled*,eventLogId*,hasAuditLogs*,hasDeadLetters*,hasEventLogs*,hasNoAuditLogs*,hasNoDeadLetters*,hasNoEventLogs*,include*,limit*,page*,search*,sortBy*,sortDir*,subscribedEventKeys*,updatedAt*,url*}", rawUrl)
+        public WebhooksRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/orgs/{organizationId}/webhooks{?auditLogId*,createdAt*,deadLetterId*,enabled*,eventLogId*,hasAuditLogs*,hasDeadLetters*,hasEventLogs*,hasNoAuditLogs*,hasNoDeadLetters*,hasNoEventLogs*,include*,limit*,page*,search*,signingSecretRotatedAt*,sortBy*,sortDir*,subscribedEventKeys*,updatedAt*,url*}", rawUrl)
         {
         }
         /// <summary>
-        /// Lists webhooks for the organization.
+        /// Lists webhooks for the organization. `signingSecret` holds only its last four characters; the full secret is returned by Create Webhook and Rotate Webhook Signing Secret.
         /// </summary>
         /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Webhooks.WebhooksGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -147,7 +147,7 @@ namespace Tillor.Generated.Orgs.Item.Webhooks
             return await RequestAdapter.SendAsync<global::Tillor.Generated.Models.Webhook>(requestInfo, global::Tillor.Generated.Models.Webhook.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Lists webhooks for the organization.
+        /// Lists webhooks for the organization. `signingSecret` holds only its last four characters; the full secret is returned by Create Webhook and Rotate Webhook Signing Secret.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -197,7 +197,7 @@ namespace Tillor.Generated.Orgs.Item.Webhooks
             return new global::Tillor.Generated.Orgs.Item.Webhooks.WebhooksRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Lists webhooks for the organization.
+        /// Lists webhooks for the organization. `signingSecret` holds only its last four characters; the full secret is returned by Create Webhook and Rotate Webhook Signing Secret.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class WebhooksRequestBuilderGetQueryParameters 
@@ -314,6 +314,19 @@ namespace Tillor.Generated.Orgs.Item.Webhooks
             #pragma warning disable CS1591
             [QueryParameter("search")]
             public string Search { get; set; }
+            #pragma warning restore CS1591
+#endif
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            #pragma warning disable CS1591
+            [QueryParameter("signingSecretRotatedAt")]
+            public string? SigningSecretRotatedAt { get; set; }
+            #pragma warning restore CS1591
+#nullable restore
+#else
+            #pragma warning disable CS1591
+            [QueryParameter("signingSecretRotatedAt")]
+            public string SigningSecretRotatedAt { get; set; }
             #pragma warning restore CS1591
 #endif
             #pragma warning disable CS1591

@@ -24,6 +24,10 @@ namespace Tillor.Generated.Orgs.Item.Webhooks
         #pragma warning disable CS1591
         Enabled,
         #pragma warning restore CS1591
+        [EnumMember(Value = "signingSecretRotatedAt")]
+        #pragma warning disable CS1591
+        SigningSecretRotatedAt,
+        #pragma warning restore CS1591
         [EnumMember(Value = "createdAt")]
         #pragma warning disable CS1591
         CreatedAt,

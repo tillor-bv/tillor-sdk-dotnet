@@ -34,7 +34,7 @@ namespace Tillor.Generated.Orgs.Item.AutomationRuns
         {
         }
         /// <summary>
-        /// Lists automation runs with what each step did; filter by automationId. Needs automations:read (viewing) or automations:write (changing).
+        /// Lists automation runs with what each step did; filter by automationId. With automations:write the runs carry the data each step read and wrote (HTTP responses, filled-in values); with only automations:read they show which steps ran and how, with that data replaced by ••••.
         /// </summary>
         /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.AutomationRuns.AutomationRunsGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -77,7 +77,7 @@ namespace Tillor.Generated.Orgs.Item.AutomationRuns
             return await RequestAdapter.SendAsync<global::Tillor.Generated.Orgs.Item.AutomationRuns.AutomationRunsGetResponse>(requestInfo, global::Tillor.Generated.Orgs.Item.AutomationRuns.AutomationRunsGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Lists automation runs with what each step did; filter by automationId. Needs automations:read (viewing) or automations:write (changing).
+        /// Lists automation runs with what each step did; filter by automationId. With automations:write the runs carry the data each step read and wrote (HTTP responses, filled-in values); with only automations:read they show which steps ran and how, with that data replaced by ••••.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -105,7 +105,7 @@ namespace Tillor.Generated.Orgs.Item.AutomationRuns
             return new global::Tillor.Generated.Orgs.Item.AutomationRuns.AutomationRunsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Lists automation runs with what each step did; filter by automationId. Needs automations:read (viewing) or automations:write (changing).
+        /// Lists automation runs with what each step did; filter by automationId. With automations:write the runs carry the data each step read and wrote (HTTP responses, filled-in values); with only automations:read they show which steps ran and how, with that data replaced by ••••.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class AutomationRunsRequestBuilderGetQueryParameters 

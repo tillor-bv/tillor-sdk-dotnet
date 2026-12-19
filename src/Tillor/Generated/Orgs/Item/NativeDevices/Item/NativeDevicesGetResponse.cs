@@ -237,6 +237,8 @@ namespace Tillor.Generated.Orgs.Item.NativeDevices.Item
         public bool? ScreenAsleep { get; set; }
         /// <summary>The screenshotAt property</summary>
         public DateTimeOffset? ScreenshotAt { get; set; }
+        /// <summary>The settingsPinRotatedAt property</summary>
+        public DateTimeOffset? SettingsPinRotatedAt { get; set; }
         /// <summary>The sleepWindows property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -343,6 +345,7 @@ namespace Tillor.Generated.Orgs.Item.NativeDevices.Item
                 { "runtimeVersion", n => { RuntimeVersion = n.GetStringValue(); } },
                 { "screenAsleep", n => { ScreenAsleep = n.GetBoolValue(); } },
                 { "screenshotAt", n => { ScreenshotAt = n.GetDateTimeOffsetValue(); } },
+                { "settingsPinRotatedAt", n => { SettingsPinRotatedAt = n.GetDateTimeOffsetValue(); } },
                 { "sleepWindows", n => { SleepWindows = n.GetCollectionOfObjectValues<global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesGetResponse_sleepWindows>(global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesGetResponse_sleepWindows.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "supportsScreenshot", n => { SupportsScreenshot = n.GetBoolValue(); } },
                 { "timeZone", n => { TimeZone = n.GetStringValue(); } },
@@ -409,6 +412,7 @@ namespace Tillor.Generated.Orgs.Item.NativeDevices.Item
             writer.WriteStringValue("runtimeVersion", RuntimeVersion);
             writer.WriteBoolValue("screenAsleep", ScreenAsleep);
             writer.WriteDateTimeOffsetValue("screenshotAt", ScreenshotAt);
+            writer.WriteDateTimeOffsetValue("settingsPinRotatedAt", SettingsPinRotatedAt);
             writer.WriteCollectionOfObjectValues<global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesGetResponse_sleepWindows>("sleepWindows", SleepWindows);
             writer.WriteBoolValue("supportsScreenshot", SupportsScreenshot);
             writer.WriteStringValue("timeZone", TimeZone);

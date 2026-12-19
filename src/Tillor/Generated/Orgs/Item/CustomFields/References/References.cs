@@ -30,6 +30,8 @@ namespace Tillor.Generated.Orgs.Item.CustomFields.References
 #else
         public string Label { get; set; }
 #endif
+        /// <summary>The restricted property</summary>
+        public bool? Restricted { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Tillor.Generated.Orgs.Item.CustomFields.References.References"/> and sets the default values.
         /// </summary>
@@ -57,6 +59,7 @@ namespace Tillor.Generated.Orgs.Item.CustomFields.References
             {
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "label", n => { Label = n.GetStringValue(); } },
+                { "restricted", n => { Restricted = n.GetBoolValue(); } },
             };
         }
         /// <summary>
@@ -68,6 +71,7 @@ namespace Tillor.Generated.Orgs.Item.CustomFields.References
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("id", Id);
             writer.WriteStringValue("label", Label);
+            writer.WriteBoolValue("restricted", Restricted);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

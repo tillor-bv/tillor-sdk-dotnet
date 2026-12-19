@@ -34,7 +34,7 @@ namespace Tillor.Generated.Orgs.Item.Printer.PrintPdf
         {
         }
         /// <summary>
-        /// Prints a PDF from a URL to the organization&apos;s printer.
+        /// Prints a PDF to the organization&apos;s printer. The URL must be a Tillor preview link of this organization (`/api/storage/preview/&lt;token&gt;`, as returned by the PDF endpoints); at most 20 copies.
         /// </summary>
         /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Printer.PrintPdf.PrintPdfPostResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -79,7 +79,7 @@ namespace Tillor.Generated.Orgs.Item.Printer.PrintPdf
             return await RequestAdapter.SendAsync<global::Tillor.Generated.Orgs.Item.Printer.PrintPdf.PrintPdfPostResponse>(requestInfo, global::Tillor.Generated.Orgs.Item.Printer.PrintPdf.PrintPdfPostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Prints a PDF from a URL to the organization&apos;s printer.
+        /// Prints a PDF to the organization&apos;s printer. The URL must be a Tillor preview link of this organization (`/api/storage/preview/&lt;token&gt;`, as returned by the PDF endpoints); at most 20 copies.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

@@ -34,7 +34,7 @@ namespace Tillor.Generated.Orgs.Item.Automations.Item.WebhookUrl
         {
         }
         /// <summary>
-        /// Gets the secret address that starts an automation whose trigger is an incoming webhook. Null for other triggers. Needs automations:read (viewing) or automations:write (changing).
+        /// Gets the secret address that starts an automation whose trigger is an incoming webhook. Null for other triggers. Needs automations:write: the address starts the flow.
         /// </summary>
         /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Automations.Item.WebhookUrl.WebhookUrlGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -77,7 +77,7 @@ namespace Tillor.Generated.Orgs.Item.Automations.Item.WebhookUrl
             return await RequestAdapter.SendAsync<global::Tillor.Generated.Orgs.Item.Automations.Item.WebhookUrl.WebhookUrlGetResponse>(requestInfo, global::Tillor.Generated.Orgs.Item.Automations.Item.WebhookUrl.WebhookUrlGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Gets the secret address that starts an automation whose trigger is an incoming webhook. Null for other triggers. Needs automations:read (viewing) or automations:write (changing).
+        /// Gets the secret address that starts an automation whose trigger is an incoming webhook. Null for other triggers. Needs automations:write: the address starts the flow.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -105,7 +105,7 @@ namespace Tillor.Generated.Orgs.Item.Automations.Item.WebhookUrl
             return new global::Tillor.Generated.Orgs.Item.Automations.Item.WebhookUrl.WebhookUrlRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Gets the secret address that starts an automation whose trigger is an incoming webhook. Null for other triggers. Needs automations:read (viewing) or automations:write (changing).
+        /// Gets the secret address that starts an automation whose trigger is an incoming webhook. Null for other triggers. Needs automations:write: the address starts the flow.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class WebhookUrlRequestBuilderGetQueryParameters 

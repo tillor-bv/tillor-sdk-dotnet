@@ -229,6 +229,8 @@ namespace Tillor.Generated.Orgs.Item.NativeDevices
         public bool? ScreenAsleep { get; set; }
         /// <summary>The screenshotAt property</summary>
         public DateTimeOffset? ScreenshotAt { get; set; }
+        /// <summary>The settingsPinRotatedAt property</summary>
+        public DateTimeOffset? SettingsPinRotatedAt { get; set; }
         /// <summary>The supportsScreenshot property</summary>
         public bool? SupportsScreenshot { get; set; }
         /// <summary>The timeZone property</summary>
@@ -326,6 +328,7 @@ namespace Tillor.Generated.Orgs.Item.NativeDevices
                 { "runtimeVersion", n => { RuntimeVersion = n.GetStringValue(); } },
                 { "screenAsleep", n => { ScreenAsleep = n.GetBoolValue(); } },
                 { "screenshotAt", n => { ScreenshotAt = n.GetDateTimeOffsetValue(); } },
+                { "settingsPinRotatedAt", n => { SettingsPinRotatedAt = n.GetDateTimeOffsetValue(); } },
                 { "supportsScreenshot", n => { SupportsScreenshot = n.GetBoolValue(); } },
                 { "timeZone", n => { TimeZone = n.GetStringValue(); } },
                 { "updateCheckedAt", n => { UpdateCheckedAt = n.GetDateTimeOffsetValue(); } },
@@ -390,6 +393,7 @@ namespace Tillor.Generated.Orgs.Item.NativeDevices
             writer.WriteStringValue("runtimeVersion", RuntimeVersion);
             writer.WriteBoolValue("screenAsleep", ScreenAsleep);
             writer.WriteDateTimeOffsetValue("screenshotAt", ScreenshotAt);
+            writer.WriteDateTimeOffsetValue("settingsPinRotatedAt", SettingsPinRotatedAt);
             writer.WriteBoolValue("supportsScreenshot", SupportsScreenshot);
             writer.WriteStringValue("timeZone", TimeZone);
             writer.WriteDateTimeOffsetValue("updateCheckedAt", UpdateCheckedAt);

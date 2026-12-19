@@ -7003,9 +7003,6 @@
           },
           "createdBy": {
             "properties": {
-              "email": {
-                "type": "string"
-              },
               "id": {
                 "type": "string"
               },
@@ -7020,7 +7017,6 @@
               }
             },
             "required": [
-              "email",
               "id",
               "image",
               "name"
@@ -10018,9 +10014,6 @@
           },
           "createdBy": {
             "properties": {
-              "email": {
-                "type": "string"
-              },
               "id": {
                 "type": "string"
               },
@@ -10035,7 +10028,6 @@
               }
             },
             "required": [
-              "email",
               "id",
               "image",
               "name"
@@ -10229,9 +10221,6 @@
           },
           "resolvedBy": {
             "properties": {
-              "email": {
-                "type": "string"
-              },
               "id": {
                 "type": "string"
               },
@@ -10246,7 +10235,6 @@
               }
             },
             "required": [
-              "email",
               "id",
               "image",
               "name"
@@ -20543,6 +20531,7 @@
                   "NATIVE_DEVICE_BATTERY_LOW_NOTIFICATION",
                   "NATIVE_DEVICE_NATIVE_UPDATE_NEEDED_NOTIFICATION",
                   "NATIVE_DEVICE_OFFLINE_NOTIFICATION",
+                  "NATIVE_DEVICE_PIN_ROTATION_NOTIFICATION",
                   "NEW_INVOICE_NOTIFICATION",
                   "NFC_OFFLINE_SYNC_ANOMALY_NOTIFICATION",
                   "NFC_TAG_LOW_BALANCE_NOTIFICATION",
@@ -30059,6 +30048,13 @@
               "signingSecret": {
                 "type": "string"
               },
+              "signingSecretRotatedAt": {
+                "format": "date-time",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
               "subscribedEventKeys": {
                 "items": {
                   "type": "string"
@@ -30078,6 +30074,7 @@
               "enabled",
               "id",
               "signingSecret",
+              "signingSecretRotatedAt",
               "subscribedEventKeys",
               "updatedAt",
               "url"
@@ -37777,6 +37774,13 @@
               "null"
             ]
           },
+          "settingsPinRotatedAt": {
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "supportsScreenshot": {
             "type": [
               "boolean",
@@ -37857,6 +37861,7 @@
           "runtimeVersion",
           "screenAsleep",
           "screenshotAt",
+          "settingsPinRotatedAt",
           "supportsScreenshot",
           "timeZone",
           "updateCheckedAt",
@@ -40195,6 +40200,7 @@
               "NATIVE_DEVICE_BATTERY_LOW_NOTIFICATION",
               "NATIVE_DEVICE_NATIVE_UPDATE_NEEDED_NOTIFICATION",
               "NATIVE_DEVICE_OFFLINE_NOTIFICATION",
+              "NATIVE_DEVICE_PIN_ROTATION_NOTIFICATION",
               "NEW_INVOICE_NOTIFICATION",
               "NFC_OFFLINE_SYNC_ANOMALY_NOTIFICATION",
               "NFC_TAG_LOW_BALANCE_NOTIFICATION",
@@ -40780,6 +40786,7 @@
               "NATIVE_DEVICE_BATTERY_LOW_NOTIFICATION",
               "NATIVE_DEVICE_NATIVE_UPDATE_NEEDED_NOTIFICATION",
               "NATIVE_DEVICE_OFFLINE_NOTIFICATION",
+              "NATIVE_DEVICE_PIN_ROTATION_NOTIFICATION",
               "NEW_INVOICE_NOTIFICATION",
               "NFC_OFFLINE_SYNC_ANOMALY_NOTIFICATION",
               "NFC_TAG_LOW_BALANCE_NOTIFICATION",
@@ -41742,6 +41749,7 @@
               "NATIVE_DEVICE_BATTERY_LOW_NOTIFICATION",
               "NATIVE_DEVICE_NATIVE_UPDATE_NEEDED_NOTIFICATION",
               "NATIVE_DEVICE_OFFLINE_NOTIFICATION",
+              "NATIVE_DEVICE_PIN_ROTATION_NOTIFICATION",
               "NEW_INVOICE_NOTIFICATION",
               "NFC_OFFLINE_SYNC_ANOMALY_NOTIFICATION",
               "NFC_TAG_LOW_BALANCE_NOTIFICATION",
@@ -48694,6 +48702,7 @@
                   "NATIVE_DEVICE_BATTERY_LOW_NOTIFICATION",
                   "NATIVE_DEVICE_NATIVE_UPDATE_NEEDED_NOTIFICATION",
                   "NATIVE_DEVICE_OFFLINE_NOTIFICATION",
+                  "NATIVE_DEVICE_PIN_ROTATION_NOTIFICATION",
                   "NEW_INVOICE_NOTIFICATION",
                   "NFC_OFFLINE_SYNC_ANOMALY_NOTIFICATION",
                   "NFC_TAG_LOW_BALANCE_NOTIFICATION",
@@ -53299,6 +53308,7 @@
                   "NATIVE_DEVICE_BATTERY_LOW_NOTIFICATION",
                   "NATIVE_DEVICE_NATIVE_UPDATE_NEEDED_NOTIFICATION",
                   "NATIVE_DEVICE_OFFLINE_NOTIFICATION",
+                  "NATIVE_DEVICE_PIN_ROTATION_NOTIFICATION",
                   "NEW_INVOICE_NOTIFICATION",
                   "NFC_OFFLINE_SYNC_ANOMALY_NOTIFICATION",
                   "NFC_TAG_LOW_BALANCE_NOTIFICATION",
@@ -54128,6 +54138,68 @@
           "revokedAt",
           "url",
           "webcalUrl"
+        ],
+        "type": "object"
+      },
+      "TaskShareSummary": {
+        "properties": {
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "ICS",
+              "PAGE"
+            ],
+            "type": "string"
+          },
+          "owner": {
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "name"
+            ],
+            "type": "object"
+          },
+          "revokedAt": {
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "viewId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "viewName": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "createdAt",
+          "id",
+          "kind",
+          "owner",
+          "revokedAt",
+          "viewId",
+          "viewName"
         ],
         "type": "object"
       },
@@ -55812,9 +55884,6 @@
           },
           "createdBy": {
             "properties": {
-              "email": {
-                "type": "string"
-              },
               "id": {
                 "type": "string"
               },
@@ -55829,7 +55898,6 @@
               }
             },
             "required": [
-              "email",
               "id",
               "image",
               "name"
@@ -61662,6 +61730,13 @@
           "signingSecret": {
             "type": "string"
           },
+          "signingSecretRotatedAt": {
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "subscribedEventKeys": {
             "items": {
               "type": "string"
@@ -61681,6 +61756,7 @@
           "enabled",
           "id",
           "signingSecret",
+          "signingSecretRotatedAt",
           "subscribedEventKeys",
           "updatedAt",
           "url"
@@ -61896,6 +61972,7 @@
                   "NATIVE_DEVICE_BATTERY_LOW_NOTIFICATION",
                   "NATIVE_DEVICE_NATIVE_UPDATE_NEEDED_NOTIFICATION",
                   "NATIVE_DEVICE_OFFLINE_NOTIFICATION",
+                  "NATIVE_DEVICE_PIN_ROTATION_NOTIFICATION",
                   "NEW_INVOICE_NOTIFICATION",
                   "NFC_OFFLINE_SYNC_ANOMALY_NOTIFICATION",
                   "NFC_TAG_LOW_BALANCE_NOTIFICATION",
@@ -69390,6 +69467,46 @@
                     "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
                     "spanId": "00f067aa0ba902b7",
                     "domainCode": "TASK_NOT_FOUND"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "headers": {
+          "RateLimit-Limit": {
+            "$ref": "#/components/headers/RateLimitLimit"
+          },
+          "RateLimit-Remaining": {
+            "$ref": "#/components/headers/RateLimitRemaining"
+          },
+          "RateLimit-Reset": {
+            "$ref": "#/components/headers/RateLimitReset"
+          },
+          "RateLimit-Policy": {
+            "$ref": "#/components/headers/RateLimitPolicy"
+          }
+        }
+      },
+      "NOT_FOUND_f62e23": {
+        "description": "Possible causes:\n- `TASK_SHARE_NOT_FOUND`: TaskShare with ID \"{id}\" not found",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/TillorError"
+            },
+            "examples": {
+              "TASK_SHARE_NOT_FOUND": {
+                "summary": "TaskShare with ID \"{id}\" not found",
+                "value": {
+                  "defined": true,
+                  "code": "NOT_FOUND",
+                  "status": 404,
+                  "message": "TaskShare with ID \"{id}\" not found",
+                  "data": {
+                    "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                    "spanId": "00f067aa0ba902b7",
+                    "domainCode": "TASK_SHARE_NOT_FOUND"
                   }
                 }
               }
@@ -78985,6 +79102,7 @@
                     "NATIVE_DEVICE_OFFLINE_NOTIFICATION",
                     "NATIVE_DEVICE_BATTERY_LOW_NOTIFICATION",
                     "NATIVE_DEVICE_NATIVE_UPDATE_NEEDED_NOTIFICATION",
+                    "NATIVE_DEVICE_PIN_ROTATION_NOTIFICATION",
                     "SECURITY_ALERT_NOTIFICATION",
                     "SUPER_ADMIN_ACTION_CODE_NOTIFICATION",
                     "EMAIL_VERIFICATION_NOTIFICATION",
@@ -79074,6 +79192,7 @@
                       "NATIVE_DEVICE_OFFLINE_NOTIFICATION",
                       "NATIVE_DEVICE_BATTERY_LOW_NOTIFICATION",
                       "NATIVE_DEVICE_NATIVE_UPDATE_NEEDED_NOTIFICATION",
+                      "NATIVE_DEVICE_PIN_ROTATION_NOTIFICATION",
                       "SECURITY_ALERT_NOTIFICATION",
                       "SUPER_ADMIN_ACTION_CODE_NOTIFICATION",
                       "EMAIL_VERIFICATION_NOTIFICATION",
@@ -79169,6 +79288,7 @@
                       "NATIVE_DEVICE_OFFLINE_NOTIFICATION",
                       "NATIVE_DEVICE_BATTERY_LOW_NOTIFICATION",
                       "NATIVE_DEVICE_NATIVE_UPDATE_NEEDED_NOTIFICATION",
+                      "NATIVE_DEVICE_PIN_ROTATION_NOTIFICATION",
                       "SECURITY_ALERT_NOTIFICATION",
                       "SUPER_ADMIN_ACTION_CODE_NOTIFICATION",
                       "EMAIL_VERIFICATION_NOTIFICATION",
@@ -79259,6 +79379,7 @@
                       "NATIVE_DEVICE_OFFLINE_NOTIFICATION",
                       "NATIVE_DEVICE_BATTERY_LOW_NOTIFICATION",
                       "NATIVE_DEVICE_NATIVE_UPDATE_NEEDED_NOTIFICATION",
+                      "NATIVE_DEVICE_PIN_ROTATION_NOTIFICATION",
                       "SECURITY_ALERT_NOTIFICATION",
                       "SUPER_ADMIN_ACTION_CODE_NOTIFICATION",
                       "EMAIL_VERIFICATION_NOTIFICATION",
@@ -102238,44 +102359,7 @@
             "$ref": "#/components/responses/FORBIDDEN"
           },
           "404": {
-            "description": "Possible causes:\n- `TASK_SHARE_NOT_FOUND`: TaskShare with ID \"{id}\" not found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/TillorError"
-                },
-                "examples": {
-                  "TASK_SHARE_NOT_FOUND": {
-                    "summary": "TaskShare with ID \"{id}\" not found",
-                    "value": {
-                      "defined": true,
-                      "code": "NOT_FOUND",
-                      "status": 404,
-                      "message": "TaskShare with ID \"{id}\" not found",
-                      "data": {
-                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
-                        "spanId": "00f067aa0ba902b7",
-                        "domainCode": "TASK_SHARE_NOT_FOUND"
-                      }
-                    }
-                  }
-                }
-              }
-            },
-            "headers": {
-              "RateLimit-Limit": {
-                "$ref": "#/components/headers/RateLimitLimit"
-              },
-              "RateLimit-Remaining": {
-                "$ref": "#/components/headers/RateLimitRemaining"
-              },
-              "RateLimit-Reset": {
-                "$ref": "#/components/headers/RateLimitReset"
-              },
-              "RateLimit-Policy": {
-                "$ref": "#/components/headers/RateLimitPolicy"
-              }
-            }
+            "$ref": "#/components/responses/NOT_FOUND_f62e23"
           },
           "409": {
             "$ref": "#/components/responses/CONFLICT"
@@ -102307,6 +102391,180 @@
           "access": "member",
           "permissions": [
             "tasks:write"
+          ]
+        }
+      }
+    },
+    "/orgs/{organizationId}/task-shares": {
+      "get": {
+        "operationId": "modifiedOrganizationRouters.task.listOrganizationTaskShares",
+        "summary": "List All Task Shares",
+        "description": "Every calendar feed and public board link of the organization, with its owner and view, without the secret address.",
+        "tags": [
+          "tasks"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/TaskShareSummary"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "headers": {
+              "RateLimit-Limit": {
+                "$ref": "#/components/headers/RateLimitLimit"
+              },
+              "RateLimit-Remaining": {
+                "$ref": "#/components/headers/RateLimitRemaining"
+              },
+              "RateLimit-Reset": {
+                "$ref": "#/components/headers/RateLimitReset"
+              },
+              "RateLimit-Policy": {
+                "$ref": "#/components/headers/RateLimitPolicy"
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BAD_REQUEST"
+          },
+          "401": {
+            "$ref": "#/components/responses/UNAUTHORIZED"
+          },
+          "403": {
+            "$ref": "#/components/responses/FORBIDDEN"
+          },
+          "404": {
+            "$ref": "#/components/responses/NOT_FOUND"
+          },
+          "409": {
+            "$ref": "#/components/responses/CONFLICT"
+          },
+          "410": {
+            "$ref": "#/components/responses/GONE"
+          },
+          "416": {
+            "$ref": "#/components/responses/RANGE_NOT_SATISFIABLE"
+          },
+          "422": {
+            "$ref": "#/components/responses/UNPROCESSABLE_CONTENT"
+          },
+          "429": {
+            "$ref": "#/components/responses/TOO_MANY_REQUESTS"
+          },
+          "500": {
+            "$ref": "#/components/responses/INTERNAL_SERVER_ERROR"
+          },
+          "503": {
+            "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
+          }
+        },
+        "x-tillor-sdk": {
+          "resource": "tasks.shares",
+          "method": "listAll"
+        },
+        "x-tillor-access": {
+          "access": "member",
+          "permissions": [
+            "tasks:manage"
+          ]
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/PathOrganizationId"
+          }
+        ]
+      }
+    },
+    "/orgs/{organizationId}/task-shares/{id}/revoke": {
+      "post": {
+        "operationId": "modifiedOrganizationRouters.task.revokeOrganizationTaskShare",
+        "summary": "Revoke Any Task Share",
+        "description": "Invalidates a share link of any member of the organization.",
+        "tags": [
+          "tasks"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/PathOrganizationId"
+          },
+          {
+            "$ref": "#/components/parameters/PathId_a39b88"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TaskShareSummary"
+                }
+              }
+            },
+            "headers": {
+              "RateLimit-Limit": {
+                "$ref": "#/components/headers/RateLimitLimit"
+              },
+              "RateLimit-Remaining": {
+                "$ref": "#/components/headers/RateLimitRemaining"
+              },
+              "RateLimit-Reset": {
+                "$ref": "#/components/headers/RateLimitReset"
+              },
+              "RateLimit-Policy": {
+                "$ref": "#/components/headers/RateLimitPolicy"
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BAD_REQUEST"
+          },
+          "401": {
+            "$ref": "#/components/responses/UNAUTHORIZED"
+          },
+          "403": {
+            "$ref": "#/components/responses/FORBIDDEN"
+          },
+          "404": {
+            "$ref": "#/components/responses/NOT_FOUND_f62e23"
+          },
+          "409": {
+            "$ref": "#/components/responses/CONFLICT"
+          },
+          "410": {
+            "$ref": "#/components/responses/GONE"
+          },
+          "416": {
+            "$ref": "#/components/responses/RANGE_NOT_SATISFIABLE"
+          },
+          "422": {
+            "$ref": "#/components/responses/UNPROCESSABLE_CONTENT"
+          },
+          "429": {
+            "$ref": "#/components/responses/TOO_MANY_REQUESTS"
+          },
+          "500": {
+            "$ref": "#/components/responses/INTERNAL_SERVER_ERROR"
+          },
+          "503": {
+            "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
+          }
+        },
+        "x-tillor-sdk": {
+          "resource": "tasks.shares",
+          "method": "revokeAny"
+        },
+        "x-tillor-access": {
+          "access": "member",
+          "permissions": [
+            "tasks:manage"
           ]
         }
       }
@@ -107002,9 +107260,6 @@
                     "createdBy": {
                       "description": "Only in the response when the request has `include=createdBy`.",
                       "properties": {
-                        "email": {
-                          "type": "string"
-                        },
                         "id": {
                           "type": "string"
                         },
@@ -107019,7 +107274,6 @@
                         }
                       },
                       "required": [
-                        "email",
                         "id",
                         "image",
                         "name"
@@ -130362,7 +130616,7 @@
       "get": {
         "operationId": "modifiedOrganizationRouters.customField.resolveCustomFieldReferences",
         "summary": "Resolve Custom Field References",
-        "description": "Display names for the records a REFERENCE field points at; a deleted record yields a null label.",
+        "description": "Display names for the records a REFERENCE field points at; a deleted record yields a null label, a record the caller may not read a null label with `restricted: true`.",
         "tags": [
           "custom-fields"
         ],
@@ -130435,6 +130689,10 @@
                           "string",
                           "null"
                         ]
+                      },
+                      "restricted": {
+                        "const": true,
+                        "type": "boolean"
                       }
                     },
                     "required": [
@@ -132729,7 +132987,7 @@
       "post": {
         "operationId": "modifiedOrganizationRouters.nfcTag.getNfcTagCardKey",
         "summary": "Get NFC Card Key",
-        "description": "Returns the diversified Ultralight C key for one card UID under the organization's current master, plus the keys a card may still carry (NXP factory key, card keys under older masters) so a provisioning session can re-key it.",
+        "description": "Returns the diversified Ultralight C key of one registered card of the organization under its current master, plus the NXP factory key. Needs nfc-tags:pos:charge or nfc-tags:pos:top-up, or nfc-tags:read from a signed-in person (an API key with only nfc-tags:read is refused). With nfc-tags:pos:provision the UID may be a blank card that is not registered yet, and previousCardKeyHexes holds the card keys under older masters so the card can be re-keyed; for everyone else it is empty. 60 requests per minute per session for POS roles, and 20 for read-only balance checks.",
         "tags": [
           "nfc-tags"
         ],
@@ -132810,10 +133068,83 @@
             "$ref": "#/components/responses/UNAUTHORIZED"
           },
           "403": {
-            "$ref": "#/components/responses/FORBIDDEN"
+            "description": "Possible causes:\n- Card keys for a balance check are only issued to a signed-in person",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TillorError"
+                },
+                "examples": {
+                  "forbidden-1": {
+                    "summary": "Card keys for a balance check are only issued to a signed-in person",
+                    "value": {
+                      "defined": true,
+                      "code": "FORBIDDEN",
+                      "status": 403,
+                      "message": "Card keys for a balance check are only issued to a signed-in person",
+                      "data": {
+                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                        "spanId": "00f067aa0ba902b7"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "headers": {
+              "RateLimit-Limit": {
+                "$ref": "#/components/headers/RateLimitLimit"
+              },
+              "RateLimit-Remaining": {
+                "$ref": "#/components/headers/RateLimitRemaining"
+              },
+              "RateLimit-Reset": {
+                "$ref": "#/components/headers/RateLimitReset"
+              },
+              "RateLimit-Policy": {
+                "$ref": "#/components/headers/RateLimitPolicy"
+              }
+            }
           },
           "404": {
-            "$ref": "#/components/responses/NOT_FOUND"
+            "description": "Possible causes:\n- `NFC_TAG_NOT_FOUND`: NfcTag with ID \"{uid}\" not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TillorError"
+                },
+                "examples": {
+                  "NFC_TAG_NOT_FOUND": {
+                    "summary": "NfcTag with ID \"{uid}\" not found",
+                    "value": {
+                      "defined": true,
+                      "code": "NOT_FOUND",
+                      "status": 404,
+                      "message": "NfcTag with ID \"{uid}\" not found",
+                      "data": {
+                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                        "spanId": "00f067aa0ba902b7",
+                        "domainCode": "NFC_TAG_NOT_FOUND"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "headers": {
+              "RateLimit-Limit": {
+                "$ref": "#/components/headers/RateLimitLimit"
+              },
+              "RateLimit-Remaining": {
+                "$ref": "#/components/headers/RateLimitRemaining"
+              },
+              "RateLimit-Reset": {
+                "$ref": "#/components/headers/RateLimitReset"
+              },
+              "RateLimit-Policy": {
+                "$ref": "#/components/headers/RateLimitPolicy"
+              }
+            }
           },
           "409": {
             "$ref": "#/components/responses/CONFLICT"
@@ -132843,8 +133174,7 @@
             "nfc-tags:read",
             "nfc-tags:pos:charge",
             "nfc-tags:pos:top-up",
-            "nfc-tags:pos:provision",
-            "nfc-tags:write"
+            "nfc-tags:pos:provision"
           ]
         },
         "parameters": [
@@ -136899,8 +137229,8 @@
     "/orgs/{organizationId}/nfc-tags/{nfcTagId}/self-service/blocked": {
       "put": {
         "operationId": "modifiedOrganizationRouters.nfcTagSelfService.setNfcTagSelfServiceBlocked",
-        "summary": "Set NFC Tag Block Status",
-        "description": "Sets whether an NFC tag is blocked or unblocked.",
+        "summary": "Block NFC Tag",
+        "description": "Blocks an NFC tag for whoever holds its verification code (a lost card or phone). blocked=false is refused: only staff with nfc-tags:write unblock a tag.",
         "tags": [
           "nfc-tags"
         ],
@@ -136971,7 +137301,43 @@
             "$ref": "#/components/responses/UNAUTHORIZED"
           },
           "403": {
-            "$ref": "#/components/responses/FORBIDDEN"
+            "description": "Possible causes:\n- Only the park can unblock an NFC tag",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TillorError"
+                },
+                "examples": {
+                  "forbidden-1": {
+                    "summary": "Only the park can unblock an NFC tag",
+                    "value": {
+                      "defined": true,
+                      "code": "FORBIDDEN",
+                      "status": 403,
+                      "message": "Only the park can unblock an NFC tag",
+                      "data": {
+                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                        "spanId": "00f067aa0ba902b7"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "headers": {
+              "RateLimit-Limit": {
+                "$ref": "#/components/headers/RateLimitLimit"
+              },
+              "RateLimit-Remaining": {
+                "$ref": "#/components/headers/RateLimitRemaining"
+              },
+              "RateLimit-Reset": {
+                "$ref": "#/components/headers/RateLimitReset"
+              },
+              "RateLimit-Policy": {
+                "$ref": "#/components/headers/RateLimitPolicy"
+              }
+            }
           },
           "404": {
             "$ref": "#/components/responses/NOT_FOUND_023ae2"
@@ -138386,6 +138752,13 @@
                           "null"
                         ]
                       },
+                      "settingsPinRotatedAt": {
+                        "format": "date-time",
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
                       "supportsScreenshot": {
                         "type": [
                           "boolean",
@@ -138467,6 +138840,7 @@
                       "runtimeVersion",
                       "screenAsleep",
                       "screenshotAt",
+                      "settingsPinRotatedAt",
                       "supportsScreenshot",
                       "timeZone",
                       "updateCheckedAt",
@@ -138878,6 +139252,13 @@
                         "null"
                       ]
                     },
+                    "settingsPinRotatedAt": {
+                      "format": "date-time",
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
                     "sleepWindows": {
                       "items": {
                         "properties": {
@@ -138978,6 +139359,7 @@
                     "runtimeVersion",
                     "screenAsleep",
                     "screenshotAt",
+                    "settingsPinRotatedAt",
                     "sleepWindows",
                     "supportsScreenshot",
                     "timeZone",
@@ -139052,7 +139434,7 @@
       "patch": {
         "operationId": "modifiedOrganizationRouters.nativeDevice.updateNativeDevice",
         "summary": "Update a tablet or kiosk",
-        "description": "Renames the device, changes its kind or replaces its settings, and pushes the settings to the device right away. Settings left out stay the device's own choice.",
+        "description": "Renames the device, changes its kind or replaces its settings, and pushes the settings to the device right away. Settings left out stay the device's own choice. To change a rotated settings PIN, send settingsPinRotatedAt from the current device read. A stale value returns 409.",
         "tags": [
           "native-devices"
         ],
@@ -140151,6 +140533,13 @@
                         }
                       }
                     }
+                  },
+                  "settingsPinRotatedAt": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "format": "date-time"
                   }
                 }
               }
@@ -140232,7 +140621,56 @@
             "$ref": "#/components/responses/NOT_FOUND_3284b9"
           },
           "409": {
-            "$ref": "#/components/responses/CONFLICT"
+            "description": "Possible causes:\n- Refresh the device settings before changing its PIN.\n- Refresh the device settings before saving.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConflictError"
+                },
+                "examples": {
+                  "conflict-1": {
+                    "summary": "Refresh the device settings before changing its PIN.",
+                    "value": {
+                      "defined": true,
+                      "code": "CONFLICT",
+                      "status": 409,
+                      "message": "Refresh the device settings before changing its PIN.",
+                      "data": {
+                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                        "spanId": "00f067aa0ba902b7"
+                      }
+                    }
+                  },
+                  "conflict-2": {
+                    "summary": "Refresh the device settings before saving.",
+                    "value": {
+                      "defined": true,
+                      "code": "CONFLICT",
+                      "status": 409,
+                      "message": "Refresh the device settings before saving.",
+                      "data": {
+                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                        "spanId": "00f067aa0ba902b7"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "headers": {
+              "RateLimit-Limit": {
+                "$ref": "#/components/headers/RateLimitLimit"
+              },
+              "RateLimit-Remaining": {
+                "$ref": "#/components/headers/RateLimitRemaining"
+              },
+              "RateLimit-Reset": {
+                "$ref": "#/components/headers/RateLimitReset"
+              },
+              "RateLimit-Policy": {
+                "$ref": "#/components/headers/RateLimitPolicy"
+              }
+            }
           },
           "410": {
             "$ref": "#/components/responses/GONE"
@@ -253389,9 +253827,6 @@
                       "createdBy": {
                         "description": "Only in the response when the request has `include=createdBy`.",
                         "properties": {
-                          "email": {
-                            "type": "string"
-                          },
                           "id": {
                             "type": "string"
                           },
@@ -253406,7 +253841,6 @@
                           }
                         },
                         "required": [
-                          "email",
                           "id",
                           "image",
                           "name"
@@ -253608,9 +254042,6 @@
                       "resolvedBy": {
                         "description": "Only in the response when the request has `include=resolvedBy`.",
                         "properties": {
-                          "email": {
-                            "type": "string"
-                          },
                           "id": {
                             "type": "string"
                           },
@@ -253625,7 +254056,6 @@
                           }
                         },
                         "required": [
-                          "email",
                           "id",
                           "image",
                           "name"
@@ -257165,7 +257595,7 @@
       "get": {
         "operationId": "modifiedOrganizationRouters.webhook.listWebhooks",
         "summary": "List Webhooks",
-        "description": "Lists webhooks for the organization.",
+        "description": "Lists webhooks for the organization. `signingSecret` holds only its last four characters; the full secret is returned by Create Webhook and Rotate Webhook Signing Secret.",
         "tags": [
           "webhooks"
         ],
@@ -257188,6 +257618,7 @@
                 "url",
                 "subscribedEventKeys",
                 "enabled",
+                "signingSecretRotatedAt",
                 "createdAt",
                 "updatedAt"
               ],
@@ -257204,6 +257635,32 @@
           },
           {
             "$ref": "#/components/parameters/QueryEnabled"
+          },
+          {
+            "name": "signingSecretRotatedAt",
+            "in": "query",
+            "schema": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "properties": {
+                "from": {
+                  "type": "string",
+                  "format": "date-time",
+                  "x-native-type": "date"
+                },
+                "to": {
+                  "type": "string",
+                  "format": "date-time",
+                  "x-native-type": "date"
+                }
+              }
+            },
+            "style": "deepObject",
+            "explode": true,
+            "allowEmptyValue": true,
+            "allowReserved": true
           },
           {
             "$ref": "#/components/parameters/QueryCreatedAt"
@@ -258130,7 +258587,7 @@
       "get": {
         "operationId": "modifiedOrganizationRouters.webhook.getWebhookById",
         "summary": "Get Webhook",
-        "description": "Gets a webhook by ID.",
+        "description": "Gets a webhook by ID. `signingSecret` holds only its last four characters.",
         "tags": [
           "webhooks"
         ],
@@ -258611,6 +259068,117 @@
         "x-tillor-sdk": {
           "resource": "webhooks",
           "method": "delete"
+        }
+      }
+    },
+    "/orgs/{organizationId}/webhooks/{id}/rotate-secret": {
+      "post": {
+        "operationId": "modifiedOrganizationRouters.webhook.rotateWebhookSecret",
+        "summary": "Rotate Webhook Signing Secret",
+        "description": "Replaces the webhook's signing secret and returns the new one. This and Create Webhook are the only responses with the full secret; list, get and update return its last four characters. Deliveries are signed with the new secret right away.",
+        "tags": [
+          "webhooks"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/PathOrganizationId"
+          },
+          {
+            "$ref": "#/components/parameters/PathId_a39b88"
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "include": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "deadLetters",
+                        "eventLogs",
+                        "auditLogs"
+                      ]
+                    },
+                    "description": "Relations to add to the response, as repeated keys (`include=a&include=b`); one value or a comma-separated list works too."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Webhook"
+                }
+              }
+            },
+            "headers": {
+              "RateLimit-Limit": {
+                "$ref": "#/components/headers/RateLimitLimit"
+              },
+              "RateLimit-Remaining": {
+                "$ref": "#/components/headers/RateLimitRemaining"
+              },
+              "RateLimit-Reset": {
+                "$ref": "#/components/headers/RateLimitReset"
+              },
+              "RateLimit-Policy": {
+                "$ref": "#/components/headers/RateLimitPolicy"
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BAD_REQUEST"
+          },
+          "401": {
+            "$ref": "#/components/responses/UNAUTHORIZED"
+          },
+          "403": {
+            "$ref": "#/components/responses/FORBIDDEN"
+          },
+          "404": {
+            "$ref": "#/components/responses/NOT_FOUND_9cbbed"
+          },
+          "409": {
+            "$ref": "#/components/responses/CONFLICT"
+          },
+          "410": {
+            "$ref": "#/components/responses/GONE"
+          },
+          "416": {
+            "$ref": "#/components/responses/RANGE_NOT_SATISFIABLE"
+          },
+          "422": {
+            "$ref": "#/components/responses/UNPROCESSABLE_CONTENT"
+          },
+          "429": {
+            "$ref": "#/components/responses/TOO_MANY_REQUESTS"
+          },
+          "500": {
+            "$ref": "#/components/responses/INTERNAL_SERVER_ERROR"
+          },
+          "503": {
+            "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
+          }
+        },
+        "x-tillor-access": {
+          "access": "member",
+          "permissions": [
+            "webhooks:write"
+          ]
+        },
+        "x-tillor-sdk": {
+          "resource": "webhooks",
+          "method": "rotateSecret"
         }
       }
     },
@@ -260846,7 +261414,7 @@
       "get": {
         "operationId": "modifiedOrganizationRouters.automation.getAutomationWebhookUrl",
         "summary": "Get Automation Webhook Address",
-        "description": "Gets the secret address that starts an automation whose trigger is an incoming webhook. Null for other triggers. Needs automations:read (viewing) or automations:write (changing).",
+        "description": "Gets the secret address that starts an automation whose trigger is an incoming webhook. Null for other triggers. Needs automations:write: the address starts the flow.",
         "tags": [
           "automations"
         ],
@@ -260934,7 +261502,6 @@
         "x-tillor-access": {
           "access": "member",
           "permissions": [
-            "automations:read",
             "automations:write"
           ]
         },
@@ -261206,7 +261773,7 @@
       "get": {
         "operationId": "modifiedOrganizationRouters.automation.listAutomationRuns",
         "summary": "List Automation Runs",
-        "description": "Lists automation runs with what each step did; filter by automationId. Needs automations:read (viewing) or automations:write (changing).",
+        "description": "Lists automation runs with what each step did; filter by automationId. With automations:write the runs carry the data each step read and wrote (HTTP responses, filled-in values); with only automations:read they show which steps ran and how, with that data replaced by ••••.",
         "tags": [
           "automations"
         ],
@@ -264063,7 +264630,7 @@
       "post": {
         "operationId": "modifiedOrganizationRouters.printer.printPdf",
         "summary": "Print PDF",
-        "description": "Prints a PDF from a URL to the organization's printer.",
+        "description": "Prints a PDF to the organization's printer. The URL must be a Tillor preview link of this organization (`/api/storage/preview/<token>`, as returned by the PDF endpoints); at most 20 copies.",
         "tags": [
           "printer"
         ],
@@ -264080,6 +264647,7 @@
                   },
                   "copies": {
                     "type": "integer",
+                    "maximum": 20,
                     "minimum": 1,
                     "default": 1
                   },
@@ -264170,7 +264738,72 @@
             }
           },
           "400": {
-            "$ref": "#/components/responses/BAD_REQUEST"
+            "description": "Possible causes:\n- Only a Tillor preview link can be printed\n- The preview link belongs to another organization\n- The preview link is invalid or has expired",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TillorError"
+                },
+                "examples": {
+                  "bad_request-1": {
+                    "summary": "Only a Tillor preview link can be printed",
+                    "value": {
+                      "defined": true,
+                      "code": "BAD_REQUEST",
+                      "status": 400,
+                      "message": "Only a Tillor preview link can be printed",
+                      "data": {
+                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                        "spanId": "00f067aa0ba902b7",
+                        "issues": "Only a Tillor preview link can be printed"
+                      }
+                    }
+                  },
+                  "bad_request-2": {
+                    "summary": "The preview link belongs to another organization",
+                    "value": {
+                      "defined": true,
+                      "code": "BAD_REQUEST",
+                      "status": 400,
+                      "message": "The preview link belongs to another organization",
+                      "data": {
+                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                        "spanId": "00f067aa0ba902b7",
+                        "issues": "The preview link belongs to another organization"
+                      }
+                    }
+                  },
+                  "bad_request-3": {
+                    "summary": "The preview link is invalid or has expired",
+                    "value": {
+                      "defined": true,
+                      "code": "BAD_REQUEST",
+                      "status": 400,
+                      "message": "The preview link is invalid or has expired",
+                      "data": {
+                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                        "spanId": "00f067aa0ba902b7",
+                        "issues": "The preview link is invalid or has expired"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "headers": {
+              "RateLimit-Limit": {
+                "$ref": "#/components/headers/RateLimitLimit"
+              },
+              "RateLimit-Remaining": {
+                "$ref": "#/components/headers/RateLimitRemaining"
+              },
+              "RateLimit-Reset": {
+                "$ref": "#/components/headers/RateLimitReset"
+              },
+              "RateLimit-Policy": {
+                "$ref": "#/components/headers/RateLimitPolicy"
+              }
+            }
           },
           "401": {
             "$ref": "#/components/responses/UNAUTHORIZED"
@@ -264205,7 +264838,9 @@
         },
         "x-tillor-access": {
           "access": "member",
-          "permissions": []
+          "permissions": [
+            "printing:write"
+          ]
         },
         "parameters": [
           {
@@ -269348,6 +269983,7 @@
                               "NATIVE_DEVICE_BATTERY_LOW_NOTIFICATION",
                               "NATIVE_DEVICE_NATIVE_UPDATE_NEEDED_NOTIFICATION",
                               "NATIVE_DEVICE_OFFLINE_NOTIFICATION",
+                              "NATIVE_DEVICE_PIN_ROTATION_NOTIFICATION",
                               "NEW_INVOICE_NOTIFICATION",
                               "NFC_OFFLINE_SYNC_ANOMALY_NOTIFICATION",
                               "NFC_TAG_LOW_BALANCE_NOTIFICATION",
@@ -269734,6 +270370,7 @@
                         "NATIVE_DEVICE_BATTERY_LOW_NOTIFICATION",
                         "NATIVE_DEVICE_NATIVE_UPDATE_NEEDED_NOTIFICATION",
                         "NATIVE_DEVICE_OFFLINE_NOTIFICATION",
+                        "NATIVE_DEVICE_PIN_ROTATION_NOTIFICATION",
                         "NEW_INVOICE_NOTIFICATION",
                         "NFC_OFFLINE_SYNC_ANOMALY_NOTIFICATION",
                         "NFC_TAG_LOW_BALANCE_NOTIFICATION",

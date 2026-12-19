@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.12.0 (2026-12-19)
+
+- Sync with API spec bf5f7d6020e4 (info.version 1.0.0).
+- Breaking: 69 change(s) found by oasdiff and in the SDK names, e.g. POST /orgs/{organizationId}/comments: removed the required property `createdBy/email` from the response with the `200` status.
+- Added: GET /orgs/{organizationId}/task-shares, POST /orgs/{organizationId}/task-shares/{id}/revoke, POST /orgs/{organizationId}/webhooks/{id}/rotate-secret.
+
 ## 0.11.0 (2026-12-19)
 
 - Sync with API spec 8b3e5fb3273b (info.version 1.0.0).

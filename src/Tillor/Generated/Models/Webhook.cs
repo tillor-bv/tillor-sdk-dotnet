@@ -34,6 +34,8 @@ namespace Tillor.Generated.Models
 #else
         public string SigningSecret { get; set; }
 #endif
+        /// <summary>The signingSecretRotatedAt property</summary>
+        public DateTimeOffset? SigningSecretRotatedAt { get; set; }
         /// <summary>The subscribedEventKeys property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -81,6 +83,7 @@ namespace Tillor.Generated.Models
                 { "enabled", n => { Enabled = n.GetBoolValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "signingSecret", n => { SigningSecret = n.GetStringValue(); } },
+                { "signingSecretRotatedAt", n => { SigningSecretRotatedAt = n.GetDateTimeOffsetValue(); } },
                 { "subscribedEventKeys", n => { SubscribedEventKeys = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "updatedAt", n => { UpdatedAt = n.GetDateTimeOffsetValue(); } },
                 { "url", n => { Url = n.GetStringValue(); } },
@@ -97,6 +100,7 @@ namespace Tillor.Generated.Models
             writer.WriteBoolValue("enabled", Enabled);
             writer.WriteStringValue("id", Id);
             writer.WriteStringValue("signingSecret", SigningSecret);
+            writer.WriteDateTimeOffsetValue("signingSecretRotatedAt", SigningSecretRotatedAt);
             writer.WriteCollectionOfPrimitiveValues<string>("subscribedEventKeys", SubscribedEventKeys);
             writer.WriteDateTimeOffsetValue("updatedAt", UpdatedAt);
             writer.WriteStringValue("url", Url);

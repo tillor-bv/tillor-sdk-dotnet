@@ -188,6 +188,10 @@ namespace Tillor.Generated.Orgs.Item.NotificationInbox.Item
         #pragma warning disable CS1591
         NATIVE_DEVICE_OFFLINE_NOTIFICATION,
         #pragma warning restore CS1591
+        [EnumMember(Value = "NATIVE_DEVICE_PIN_ROTATION_NOTIFICATION")]
+        #pragma warning disable CS1591
+        NATIVE_DEVICE_PIN_ROTATION_NOTIFICATION,
+        #pragma warning restore CS1591
         [EnumMember(Value = "NEW_INVOICE_NOTIFICATION")]
         #pragma warning disable CS1591
         NEW_INVOICE_NOTIFICATION,

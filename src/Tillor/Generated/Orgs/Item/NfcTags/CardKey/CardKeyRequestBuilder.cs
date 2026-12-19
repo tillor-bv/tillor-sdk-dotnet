@@ -34,7 +34,7 @@ namespace Tillor.Generated.Orgs.Item.NfcTags.CardKey
         {
         }
         /// <summary>
-        /// Returns the diversified Ultralight C key for one card UID under the organization&apos;s current master, plus the keys a card may still carry (NXP factory key, card keys under older masters) so a provisioning session can re-key it.
+        /// Returns the diversified Ultralight C key of one registered card of the organization under its current master, plus the NXP factory key. Needs nfc-tags:pos:charge or nfc-tags:pos:top-up, or nfc-tags:read from a signed-in person (an API key with only nfc-tags:read is refused). With nfc-tags:pos:provision the UID may be a blank card that is not registered yet, and previousCardKeyHexes holds the card keys under older masters so the card can be re-keyed; for everyone else it is empty. 60 requests per minute per session for POS roles, and 20 for read-only balance checks.
         /// </summary>
         /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.NfcTags.CardKey.CardKeyPostResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -79,7 +79,7 @@ namespace Tillor.Generated.Orgs.Item.NfcTags.CardKey
             return await RequestAdapter.SendAsync<global::Tillor.Generated.Orgs.Item.NfcTags.CardKey.CardKeyPostResponse>(requestInfo, global::Tillor.Generated.Orgs.Item.NfcTags.CardKey.CardKeyPostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns the diversified Ultralight C key for one card UID under the organization&apos;s current master, plus the keys a card may still carry (NXP factory key, card keys under older masters) so a provisioning session can re-key it.
+        /// Returns the diversified Ultralight C key of one registered card of the organization under its current master, plus the NXP factory key. Needs nfc-tags:pos:charge or nfc-tags:pos:top-up, or nfc-tags:read from a signed-in person (an API key with only nfc-tags:read is refused). With nfc-tags:pos:provision the UID may be a blank card that is not registered yet, and previousCardKeyHexes holds the card keys under older masters so the card can be re-keyed; for everyone else it is empty. 60 requests per minute per session for POS roles, and 20 for read-only balance checks.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

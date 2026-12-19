@@ -34,7 +34,7 @@ namespace Tillor.Generated.Orgs.Item.NfcTags.Item.SelfService.Blocked
         {
         }
         /// <summary>
-        /// Sets whether an NFC tag is blocked or unblocked.
+        /// Blocks an NFC tag for whoever holds its verification code (a lost card or phone). blocked=false is refused: only staff with nfc-tags:write unblock a tag.
         /// </summary>
         /// <returns>A <see cref="global::Tillor.Generated.Models.NfcTag"/></returns>
         /// <param name="body">The request body</param>
@@ -79,7 +79,7 @@ namespace Tillor.Generated.Orgs.Item.NfcTags.Item.SelfService.Blocked
             return await RequestAdapter.SendAsync<global::Tillor.Generated.Models.NfcTag>(requestInfo, global::Tillor.Generated.Models.NfcTag.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Sets whether an NFC tag is blocked or unblocked.
+        /// Blocks an NFC tag for whoever holds its verification code (a lost card or phone). blocked=false is refused: only staff with nfc-tags:write unblock a tag.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

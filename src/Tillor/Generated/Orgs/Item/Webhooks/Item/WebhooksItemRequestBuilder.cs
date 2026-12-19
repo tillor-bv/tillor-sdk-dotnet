@@ -9,6 +9,7 @@ using System.Threading.Tasks;
 using System.Threading;
 using System;
 using Tillor.Generated.Models;
+using Tillor.Generated.Orgs.Item.Webhooks.Item.RotateSecret;
 namespace Tillor.Generated.Orgs.Item.Webhooks.Item
 {
     /// <summary>
@@ -17,6 +18,11 @@ namespace Tillor.Generated.Orgs.Item.Webhooks.Item
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class WebhooksItemRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>The rotateSecret property</summary>
+        public global::Tillor.Generated.Orgs.Item.Webhooks.Item.RotateSecret.RotateSecretRequestBuilder RotateSecret
+        {
+            get => new global::Tillor.Generated.Orgs.Item.Webhooks.Item.RotateSecret.RotateSecretRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>
         /// Instantiates a new <see cref="global::Tillor.Generated.Orgs.Item.Webhooks.Item.WebhooksItemRequestBuilder"/> and sets the default values.
         /// </summary>
@@ -79,7 +85,7 @@ namespace Tillor.Generated.Orgs.Item.Webhooks.Item
             return await RequestAdapter.SendAsync<global::Tillor.Generated.Orgs.Item.Webhooks.Item.WebhooksDeleteResponse>(requestInfo, global::Tillor.Generated.Orgs.Item.Webhooks.Item.WebhooksDeleteResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Gets a webhook by ID.
+        /// Gets a webhook by ID. `signingSecret` holds only its last four characters.
         /// </summary>
         /// <returns>A <see cref="global::Tillor.Generated.Models.Webhook"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -189,7 +195,7 @@ namespace Tillor.Generated.Orgs.Item.Webhooks.Item
             return requestInfo;
         }
         /// <summary>
-        /// Gets a webhook by ID.
+        /// Gets a webhook by ID. `signingSecret` holds only its last four characters.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -239,7 +245,7 @@ namespace Tillor.Generated.Orgs.Item.Webhooks.Item
             return new global::Tillor.Generated.Orgs.Item.Webhooks.Item.WebhooksItemRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Gets a webhook by ID.
+        /// Gets a webhook by ID. `signingSecret` holds only its last four characters.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class WebhooksItemRequestBuilderGetQueryParameters 
