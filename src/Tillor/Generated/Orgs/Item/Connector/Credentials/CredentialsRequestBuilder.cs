@@ -34,7 +34,7 @@ namespace Tillor.Generated.Orgs.Item.Connector.Credentials
         {
         }
         /// <summary>
-        /// Returns MQTT broker connection info for the Tillor connector. Authenticate with x-api-key. Revalidate before token expiry.
+        /// Returns MQTT broker connection info for the adopted Tillor connector (X-Tillor-Connector-Session). The broker JWT lasts at most one hour; revalidate before it expires.
         /// </summary>
         /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Connector.Credentials.CredentialsGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -77,7 +77,7 @@ namespace Tillor.Generated.Orgs.Item.Connector.Credentials
             return await RequestAdapter.SendAsync<global::Tillor.Generated.Orgs.Item.Connector.Credentials.CredentialsGetResponse>(requestInfo, global::Tillor.Generated.Orgs.Item.Connector.Credentials.CredentialsGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns MQTT broker connection info for the Tillor connector. Authenticate with x-api-key. Revalidate before token expiry.
+        /// Returns MQTT broker connection info for the adopted Tillor connector (X-Tillor-Connector-Session). The broker JWT lasts at most one hour; revalidate before it expires.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -105,7 +105,7 @@ namespace Tillor.Generated.Orgs.Item.Connector.Credentials
             return new global::Tillor.Generated.Orgs.Item.Connector.Credentials.CredentialsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Returns MQTT broker connection info for the Tillor connector. Authenticate with x-api-key. Revalidate before token expiry.
+        /// Returns MQTT broker connection info for the adopted Tillor connector (X-Tillor-Connector-Session). The broker JWT lasts at most one hour; revalidate before it expires.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class CredentialsRequestBuilderGetQueryParameters 

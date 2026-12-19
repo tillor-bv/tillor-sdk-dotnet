@@ -18,10 +18,10 @@ namespace Tillor.Generated.Orgs.Item.AccessMethods
         /// <summary>The items property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Tillor.Generated.Models.AccessMethodWithRelations>? Items { get; set; }
+        public List<global::Tillor.Generated.Orgs.Item.AccessMethods.AccessMethodsGetResponse_items>? Items { get; set; }
 #nullable restore
 #else
-        public List<global::Tillor.Generated.Models.AccessMethodWithRelations> Items { get; set; }
+        public List<global::Tillor.Generated.Orgs.Item.AccessMethods.AccessMethodsGetResponse_items> Items { get; set; }
 #endif
         /// <summary>The meta property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -56,7 +56,7 @@ namespace Tillor.Generated.Orgs.Item.AccessMethods
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "items", n => { Items = n.GetCollectionOfObjectValues<global::Tillor.Generated.Models.AccessMethodWithRelations>(global::Tillor.Generated.Models.AccessMethodWithRelations.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "items", n => { Items = n.GetCollectionOfObjectValues<global::Tillor.Generated.Orgs.Item.AccessMethods.AccessMethodsGetResponse_items>(global::Tillor.Generated.Orgs.Item.AccessMethods.AccessMethodsGetResponse_items.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "meta", n => { Meta = n.GetObjectValue<global::Tillor.Generated.Models.PaginationMeta>(global::Tillor.Generated.Models.PaginationMeta.CreateFromDiscriminatorValue); } },
             };
         }
@@ -67,7 +67,7 @@ namespace Tillor.Generated.Orgs.Item.AccessMethods
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteCollectionOfObjectValues<global::Tillor.Generated.Models.AccessMethodWithRelations>("items", Items);
+            writer.WriteCollectionOfObjectValues<global::Tillor.Generated.Orgs.Item.AccessMethods.AccessMethodsGetResponse_items>("items", Items);
             writer.WriteObjectValue<global::Tillor.Generated.Models.PaginationMeta>("meta", Meta);
             writer.WriteAdditionalData(AdditionalData);
         }

@@ -55,7 +55,7 @@ namespace Tillor.Generated.Orgs.Item.AccessPoints
         /// <summary>
         /// Lists all access points with filtering, sorting, and pagination
         /// </summary>
-        /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.AccessPoints.AccessPointsGetResponse"/></returns>
+        /// <returns>A <see cref="global::Tillor.Generated.Models.AccessPointWithRelationsPage"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::Tillor.Generated.Models.TillorError">When receiving a 400 status code</exception>
@@ -71,11 +71,11 @@ namespace Tillor.Generated.Orgs.Item.AccessPoints
         /// <exception cref="global::Tillor.Generated.Models.TillorError">When receiving a 503 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Tillor.Generated.Orgs.Item.AccessPoints.AccessPointsGetResponse?> GetAsync(Action<RequestConfiguration<global::Tillor.Generated.Orgs.Item.AccessPoints.AccessPointsRequestBuilder.AccessPointsRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Tillor.Generated.Models.AccessPointWithRelationsPage?> GetAsync(Action<RequestConfiguration<global::Tillor.Generated.Orgs.Item.AccessPoints.AccessPointsRequestBuilder.AccessPointsRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Tillor.Generated.Orgs.Item.AccessPoints.AccessPointsGetResponse> GetAsync(Action<RequestConfiguration<global::Tillor.Generated.Orgs.Item.AccessPoints.AccessPointsRequestBuilder.AccessPointsRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Tillor.Generated.Models.AccessPointWithRelationsPage> GetAsync(Action<RequestConfiguration<global::Tillor.Generated.Orgs.Item.AccessPoints.AccessPointsRequestBuilder.AccessPointsRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
@@ -93,7 +93,7 @@ namespace Tillor.Generated.Orgs.Item.AccessPoints
                 { "500", global::Tillor.Generated.Models.TillorError.CreateFromDiscriminatorValue },
                 { "503", global::Tillor.Generated.Models.TillorError.CreateFromDiscriminatorValue },
             };
-            return await RequestAdapter.SendAsync<global::Tillor.Generated.Orgs.Item.AccessPoints.AccessPointsGetResponse>(requestInfo, global::Tillor.Generated.Orgs.Item.AccessPoints.AccessPointsGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+            return await RequestAdapter.SendAsync<global::Tillor.Generated.Models.AccessPointWithRelationsPage>(requestInfo, global::Tillor.Generated.Models.AccessPointWithRelationsPage.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// Creates a new access point

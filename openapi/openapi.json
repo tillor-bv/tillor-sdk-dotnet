@@ -2229,758 +2229,6 @@
         ],
         "type": "object"
       },
-      "AccessMethodWithRelations": {
-        "properties": {
-          "accessLogEntries": {
-            "description": "Only in the response when the request has `include=accessLogEntries`.",
-            "items": {
-              "$ref": "#/components/schemas/AccessLogEntry"
-            },
-            "type": "array"
-          },
-          "auditLogs": {
-            "description": "Only in the response when the request has `include=auditLogs`.",
-            "items": {
-              "$ref": "#/components/schemas/AuditLog"
-            },
-            "type": "array"
-          },
-          "autoConvertToLpr": {
-            "type": "boolean"
-          },
-          "brand": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "cardLabel": {
-            "description": "Only in the response when the request has `include=cardLabel`.",
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "color": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "comments": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "createdAt": {
-            "format": "date-time",
-            "type": "string"
-          },
-          "customFields": {
-            "oneOf": [
-              {
-                "type": "object",
-                "propertyNames": {
-                  "type": "string"
-                },
-                "additionalProperties": {}
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "customer": {
-            "description": "Only in the response when the request has `include=customer`.",
-            "properties": {
-              "address": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "birthday": {
-                "format": "date-time",
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "birthplace": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "city": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "consentToCommunications": {
-                "type": "boolean"
-              },
-              "consentToMarketing": {
-                "type": "boolean"
-              },
-              "country": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "createdAt": {
-                "format": "date-time",
-                "type": "string"
-              },
-              "customFields": {
-                "oneOf": [
-                  {
-                    "type": "object",
-                    "propertyNames": {
-                      "type": "string"
-                    },
-                    "additionalProperties": {}
-                  },
-                  {
-                    "type": "null"
-                  }
-                ]
-              },
-              "customerType": {
-                "enum": [
-                  "STANDARD",
-                  "WORKER_RENTAL_CARAVAN",
-                  "WORKER_TOWING_CARAVAN"
-                ],
-                "type": "string"
-              },
-              "displayId": {
-                "type": "number"
-              },
-              "email": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "firstName": {
-                "type": "string"
-              },
-              "id": {
-                "type": "string"
-              },
-              "lastName": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "locale": {
-                "type": "string"
-              },
-              "metadata": {},
-              "notes": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "personalNumber": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "phone": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "profession": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "state": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "status": {
-                "enum": [
-                  "BLACKLISTED",
-                  "DEFAULT",
-                  "PREFERRED",
-                  "VIP",
-                  "WARNING"
-                ],
-                "type": "string"
-              },
-              "updatedAt": {
-                "format": "date-time",
-                "type": "string"
-              },
-              "vatNumber": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "zipCode": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              }
-            },
-            "required": [
-              "address",
-              "birthday",
-              "birthplace",
-              "city",
-              "consentToCommunications",
-              "consentToMarketing",
-              "country",
-              "createdAt",
-              "customFields",
-              "customerType",
-              "displayId",
-              "email",
-              "firstName",
-              "id",
-              "lastName",
-              "locale",
-              "metadata",
-              "notes",
-              "personalNumber",
-              "phone",
-              "profession",
-              "state",
-              "status",
-              "updatedAt",
-              "vatNumber",
-              "zipCode"
-            ],
-            "type": [
-              "object",
-              "null"
-            ]
-          },
-          "customerId": {
-            "type": "string"
-          },
-          "doNotAutoExtend": {
-            "type": "boolean"
-          },
-          "eventLogs": {
-            "description": "Only in the response when the request has `include=eventLogs`.",
-            "items": {
-              "$ref": "#/components/schemas/EventLog"
-            },
-            "type": "array"
-          },
-          "id": {
-            "type": "string"
-          },
-          "lastAccessLogAt": {
-            "format": "date-time",
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "lastAccessLogEntry": {
-            "description": "Only in the response when the request has `include=lastAccessLogEntry`.",
-            "properties": {
-              "accessMethodId": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "accessMethodStatus": {
-                "enum": [
-                  "ACTIVE",
-                  "BLOCKED",
-                  "INACTIVE",
-                  "SOFT_BLOCKED",
-                  null
-                ],
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "accessMethodType": {
-                "enum": [
-                  "LPR",
-                  "NFC",
-                  "PIN_CODE",
-                  "QR_CODE",
-                  null
-                ],
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "accessPointId": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "createdAt": {
-                "format": "date-time",
-                "type": "string"
-              },
-              "customerId": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "externalUuid": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "id": {
-                "type": "string"
-              },
-              "matchedLprEntryId": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "metadata": {},
-              "secondReading": {},
-              "secondReadingAt": {
-                "format": "date-time",
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "secondReadingOutcome": {
-                "enum": [
-                  "CONFIRMED",
-                  "MISMATCH",
-                  "NO_PLATE",
-                  "PARTIAL",
-                  "REGISTRATION_SUSPECT",
-                  null
-                ],
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "secondReadingPlate": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "status": {
-                "enum": [
-                  "ALLOWED_ENTRY",
-                  "ALLOWED_ENTRY_OPEN_FAILED",
-                  "BLOCKED_ENTRY",
-                  "BLOCKED_ENTRY_DENIED",
-                  "BLOCKED_ENTRY_DEVICE_ERROR",
-                  "BLOCKED_ENTRY_DIRECTION_MISMATCH",
-                  "BLOCKED_ENTRY_EXPIRED",
-                  "BLOCKED_ENTRY_INACTIVE",
-                  "BLOCKED_ENTRY_INVALID",
-                  "BLOCKED_ENTRY_NO_CAR",
-                  "SOFT_BLOCKED_ENTRY",
-                  "SYSTEM_MESSAGE",
-                  "UNKNOWN"
-                ],
-                "type": "string"
-              },
-              "updatedAt": {
-                "format": "date-time",
-                "type": "string"
-              },
-              "value": {
-                "type": "string"
-              }
-            },
-            "required": [
-              "accessMethodId",
-              "accessMethodStatus",
-              "accessMethodType",
-              "accessPointId",
-              "createdAt",
-              "customerId",
-              "externalUuid",
-              "id",
-              "matchedLprEntryId",
-              "metadata",
-              "secondReading",
-              "secondReadingAt",
-              "secondReadingOutcome",
-              "secondReadingPlate",
-              "status",
-              "updatedAt",
-              "value"
-            ],
-            "type": [
-              "object",
-              "null"
-            ]
-          },
-          "lastAccessLogEntryId": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "lastSyncedAt": {
-            "format": "date-time",
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "metadata": {},
-          "model": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "operations": {
-            "description": "Only in the response when the request has `include=operations`.",
-            "items": {
-              "$ref": "#/components/schemas/AccessMethodOperation"
-            },
-            "type": "array"
-          },
-          "periodFrom": {
-            "format": "date-time",
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "periodTo": {
-            "format": "date-time",
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "printQueueJobs": {
-            "description": "Only in the response when the request has `include=printQueueJobs`.",
-            "items": {
-              "$ref": "#/components/schemas/PrintQueueJob"
-            },
-            "type": "array"
-          },
-          "reservation": {
-            "description": "Only in the response when the request has `include=reservation`.",
-            "properties": {
-              "allowOnlinePayments": {
-                "type": "boolean"
-              },
-              "arrivalReminderSentAt": {
-                "format": "date-time",
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "balanceReminderSentAt": {
-                "format": "date-time",
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "bookingReference": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "bookingSnapshot": {},
-              "canceledAt": {
-                "format": "date-time",
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "checkIn": {
-                "format": "date-time",
-                "type": "string"
-              },
-              "checkOut": {
-                "format": "date-time",
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "checkedInAt": {
-                "format": "date-time",
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "checkedOutAt": {
-                "format": "date-time",
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "checkoutFollowUpSentAt": {
-                "format": "date-time",
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "createdAt": {
-                "format": "date-time",
-                "type": "string"
-              },
-              "customFields": {
-                "oneOf": [
-                  {
-                    "type": "object",
-                    "propertyNames": {
-                      "type": "string"
-                    },
-                    "additionalProperties": {}
-                  },
-                  {
-                    "type": "null"
-                  }
-                ]
-              },
-              "customerId": {
-                "type": "string"
-              },
-              "displayId": {
-                "type": "string"
-              },
-              "holdExpiresAt": {
-                "format": "date-time",
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "id": {
-                "type": "string"
-              },
-              "invoiceId": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "licensePlates": {
-                "items": {
-                  "type": "string"
-                },
-                "type": "array"
-              },
-              "note": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "numberOfAdults": {
-                "type": "number"
-              },
-              "numberOfAnimals": {
-                "type": "number"
-              },
-              "numberOfChildren": {
-                "type": "number"
-              },
-              "numberOfToddlers": {
-                "type": "number"
-              },
-              "paidUntil": {
-                "format": "date-time",
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "pendingPaymentMailSentAt": {
-                "format": "date-time",
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "preferredTerrainId": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "reservationGroupId": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "sendConfirmationEmails": {
-                "type": "boolean"
-              },
-              "source": {
-                "enum": [
-                  "API",
-                  "STAFF",
-                  "WEBSITE"
-                ],
-                "type": "string"
-              },
-              "status": {
-                "enum": [
-                  "BOOKED",
-                  "CANCELED",
-                  "CHECKED_IN",
-                  "CHECKED_OUT",
-                  "PENDING_PAYMENT",
-                  "REQUESTED"
-                ],
-                "type": "string"
-              },
-              "updatedAt": {
-                "format": "date-time",
-                "type": "string"
-              }
-            },
-            "required": [
-              "allowOnlinePayments",
-              "arrivalReminderSentAt",
-              "balanceReminderSentAt",
-              "bookingReference",
-              "bookingSnapshot",
-              "canceledAt",
-              "checkIn",
-              "checkOut",
-              "checkedInAt",
-              "checkedOutAt",
-              "checkoutFollowUpSentAt",
-              "createdAt",
-              "customFields",
-              "customerId",
-              "displayId",
-              "holdExpiresAt",
-              "id",
-              "invoiceId",
-              "licensePlates",
-              "note",
-              "numberOfAdults",
-              "numberOfAnimals",
-              "numberOfChildren",
-              "numberOfToddlers",
-              "paidUntil",
-              "pendingPaymentMailSentAt",
-              "preferredTerrainId",
-              "reservationGroupId",
-              "sendConfirmationEmails",
-              "source",
-              "status",
-              "updatedAt"
-            ],
-            "type": [
-              "object",
-              "null"
-            ]
-          },
-          "reservationId": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "status": {
-            "enum": [
-              "ACTIVE",
-              "BLOCKED",
-              "INACTIVE",
-              "SOFT_BLOCKED"
-            ],
-            "type": "string"
-          },
-          "type": {
-            "enum": [
-              "LPR",
-              "NFC",
-              "PIN_CODE",
-              "QR_CODE"
-            ],
-            "type": "string"
-          },
-          "updatedAt": {
-            "format": "date-time",
-            "type": "string"
-          },
-          "value": {
-            "type": "string"
-          },
-          "vehiclePresences": {
-            "description": "Only in the response when the request has `include=vehiclePresences`.",
-            "items": {
-              "$ref": "#/components/schemas/VehiclePresence"
-            },
-            "type": "array"
-          },
-          "walletPasses": {
-            "description": "Only in the response when the request has `include=walletPasses`.",
-            "items": {
-              "$ref": "#/components/schemas/WalletPass"
-            },
-            "type": "array"
-          }
-        },
-        "required": [
-          "autoConvertToLpr",
-          "brand",
-          "color",
-          "comments",
-          "createdAt",
-          "customFields",
-          "customerId",
-          "doNotAutoExtend",
-          "id",
-          "lastAccessLogAt",
-          "lastAccessLogEntryId",
-          "lastSyncedAt",
-          "metadata",
-          "model",
-          "periodFrom",
-          "periodTo",
-          "reservationId",
-          "status",
-          "type",
-          "updatedAt",
-          "value"
-        ],
-        "type": "object"
-      },
       "AccessPoint": {
         "properties": {
           "actuatorType": {
@@ -3351,6 +2599,24 @@
           "physicalStateChangedAt",
           "type",
           "updatedAt"
+        ],
+        "type": "object"
+      },
+      "AccessPointWithRelationsPage": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/AccessPointWithRelations"
+            },
+            "type": "array"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/PaginationMeta"
+          }
+        },
+        "required": [
+          "items",
+          "meta"
         ],
         "type": "object"
       },
@@ -4491,6 +3757,8 @@
                   "COMMENT_UPDATED",
                   "CONNECTOR_COMMAND_FAILED",
                   "CONNECTOR_COMMAND_SENT",
+                  "CONNECTOR_DEVICE_KEY_ADOPTED",
+                  "CONNECTOR_DEVICE_KEY_REVOKED",
                   "CONTACT_CREATED",
                   "CONTACT_DELETED",
                   "CONTACT_DETAILS_CAPTURED_VIA_INVOICE_BOOKING",
@@ -11581,6 +10849,9 @@
               "ioReadOnly": {
                 "type": "boolean"
               },
+              "localStatusConsoleWrite": {
+                "type": "boolean"
+              },
               "relayPort": {
                 "type": "number"
               },
@@ -11633,6 +10904,7 @@
               "internetConnectionWifiPassword",
               "internetConnectionWifiSsid",
               "ioReadOnly",
+              "localStatusConsoleWrite",
               "relayPort",
               "relayType",
               "skipOtaUpdates",
@@ -21926,6 +21198,8 @@
               "COMMENT_UPDATED",
               "CONNECTOR_COMMAND_FAILED",
               "CONNECTOR_COMMAND_SENT",
+              "CONNECTOR_DEVICE_KEY_ADOPTED",
+              "CONNECTOR_DEVICE_KEY_REVOKED",
               "CONTACT_CREATED",
               "CONTACT_DELETED",
               "CONTACT_DETAILS_CAPTURED_VIA_INVOICE_BOOKING",
@@ -30360,6 +29634,8 @@
               "COMMENT_UPDATED",
               "CONNECTOR_COMMAND_FAILED",
               "CONNECTOR_COMMAND_SENT",
+              "CONNECTOR_DEVICE_KEY_ADOPTED",
+              "CONNECTOR_DEVICE_KEY_REVOKED",
               "CONTACT_CREATED",
               "CONTACT_DELETED",
               "CONTACT_DETAILS_CAPTURED_VIA_INVOICE_BOOKING",
@@ -84201,7 +83477,7 @@
         "allowEmptyValue": true,
         "allowReserved": true
       },
-      "QueryType_e09a0d": {
+      "QueryType_1c620b": {
         "name": "type",
         "in": "query",
         "schema": {
@@ -84470,6 +83746,8 @@
                     "API_KEY_UPDATED",
                     "API_KEY_RENEWED",
                     "API_KEY_DELETED",
+                    "CONNECTOR_DEVICE_KEY_ADOPTED",
+                    "CONNECTOR_DEVICE_KEY_REVOKED",
                     "USER_SESSION_REVOKED",
                     "USER_IMPERSONATION_STARTED",
                     "USER_IMPERSONATION_ENDED",
@@ -84818,6 +84096,8 @@
                       "API_KEY_UPDATED",
                       "API_KEY_RENEWED",
                       "API_KEY_DELETED",
+                      "CONNECTOR_DEVICE_KEY_ADOPTED",
+                      "CONNECTOR_DEVICE_KEY_REVOKED",
                       "USER_SESSION_REVOKED",
                       "USER_IMPERSONATION_STARTED",
                       "USER_IMPERSONATION_ENDED",
@@ -85172,6 +84452,8 @@
                       "API_KEY_UPDATED",
                       "API_KEY_RENEWED",
                       "API_KEY_DELETED",
+                      "CONNECTOR_DEVICE_KEY_ADOPTED",
+                      "CONNECTOR_DEVICE_KEY_REVOKED",
                       "USER_SESSION_REVOKED",
                       "USER_IMPERSONATION_STARTED",
                       "USER_IMPERSONATION_ENDED",
@@ -85521,6 +84803,8 @@
                       "API_KEY_UPDATED",
                       "API_KEY_RENEWED",
                       "API_KEY_DELETED",
+                      "CONNECTOR_DEVICE_KEY_ADOPTED",
+                      "CONNECTOR_DEVICE_KEY_REVOKED",
                       "USER_SESSION_REVOKED",
                       "USER_IMPERSONATION_STARTED",
                       "USER_IMPERSONATION_ENDED",
@@ -191253,6 +190537,9 @@
                       },
                       "ioReadOnly": {
                         "type": "boolean"
+                      },
+                      "localStatusConsoleWrite": {
+                        "type": "boolean"
                       }
                     }
                   }
@@ -232779,7 +232066,6 @@
         "x-tillor-access": {
           "access": "member",
           "permissions": [
-            "connector:sync",
             "printing:read"
           ]
         },
@@ -232798,7 +232084,7 @@
       "get": {
         "operationId": "modifiedOrganizationRouters.connector.getCredentials",
         "summary": "Get Connector MQTT Credentials",
-        "description": "Returns MQTT broker connection info for the Tillor connector. Authenticate with x-api-key. Revalidate before token expiry.",
+        "description": "Returns MQTT broker connection info for the adopted Tillor connector (X-Tillor-Connector-Session). The broker JWT lasts at most one hour; revalidate before it expires.",
         "tags": [
           "connector"
         ],
@@ -232812,7 +232098,7 @@
             "schema": {
               "type": "number",
               "minimum": 60,
-              "maximum": 86400
+              "maximum": 3600
             },
             "allowEmptyValue": true,
             "allowReserved": true
@@ -232918,6 +232204,590 @@
         "x-tillor-sdk": {
           "resource": "connector",
           "method": "getCredentials"
+        }
+      }
+    },
+    "/orgs/{organizationId}/connector-device-keys": {
+      "get": {
+        "operationId": "modifiedOrganizationRouters.connectorDeviceKey.listConnectorDeviceKeys",
+        "summary": "List adopted connector keys",
+        "description": "The connector keys adopted in this organization, revoked ones included, oldest first. Requires organization:memberships:write.",
+        "tags": [
+          "connector"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "fingerprint": {
+                        "type": "string"
+                      },
+                      "publicKey": {
+                        "type": "string"
+                      },
+                      "userId": {
+                        "type": "string"
+                      },
+                      "adoptedById": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "lastProofAt": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "format": "date-time",
+                        "x-native-type": "date"
+                      },
+                      "revokedAt": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "format": "date-time",
+                        "x-native-type": "date"
+                      },
+                      "createdAt": {
+                        "type": "string",
+                        "format": "date-time",
+                        "x-native-type": "date"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "name",
+                      "fingerprint",
+                      "publicKey",
+                      "userId",
+                      "adoptedById",
+                      "lastProofAt",
+                      "revokedAt",
+                      "createdAt"
+                    ]
+                  }
+                }
+              }
+            },
+            "headers": {
+              "RateLimit-Limit": {
+                "$ref": "#/components/headers/RateLimitLimit"
+              },
+              "RateLimit-Remaining": {
+                "$ref": "#/components/headers/RateLimitRemaining"
+              },
+              "RateLimit-Reset": {
+                "$ref": "#/components/headers/RateLimitReset"
+              },
+              "RateLimit-Policy": {
+                "$ref": "#/components/headers/RateLimitPolicy"
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BAD_REQUEST"
+          },
+          "401": {
+            "$ref": "#/components/responses/UNAUTHORIZED"
+          },
+          "403": {
+            "$ref": "#/components/responses/FORBIDDEN"
+          },
+          "404": {
+            "$ref": "#/components/responses/NOT_FOUND"
+          },
+          "409": {
+            "$ref": "#/components/responses/CONFLICT"
+          },
+          "410": {
+            "$ref": "#/components/responses/GONE"
+          },
+          "416": {
+            "$ref": "#/components/responses/RANGE_NOT_SATISFIABLE"
+          },
+          "422": {
+            "$ref": "#/components/responses/UNPROCESSABLE_CONTENT"
+          },
+          "429": {
+            "$ref": "#/components/responses/TOO_MANY_REQUESTS"
+          },
+          "500": {
+            "$ref": "#/components/responses/INTERNAL_SERVER_ERROR"
+          },
+          "503": {
+            "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
+          }
+        },
+        "x-tillor-access": {
+          "access": "member",
+          "permissions": [
+            "organization:memberships:write"
+          ]
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/PathOrganizationId"
+          }
+        ],
+        "x-tillor-sdk": {
+          "resource": "connectorDeviceKeys",
+          "method": "list"
+        }
+      },
+      "post": {
+        "operationId": "modifiedOrganizationRouters.connectorDeviceKey.adoptConnectorDeviceKey",
+        "summary": "Adopt a connector key",
+        "description": "Adopts the public key a connector generated after checking it against the fingerprint the connector logged at boot and its enrollment proof: the key's ML-DSA-65 signature over `tillor-connector-enroll-v2`, this organization's id and the fingerprint, one per line (`GET /identity` on the device, or `connector.pub`). The connector then acts as its own system user with `connector:sync` in this organization only. 400 when the fingerprint does not match or the proof was not signed for this organization, 409 when the key was adopted before. Requires organization:memberships:write.",
+        "tags": [
+          "connector"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100
+                  },
+                  "publicKey": {
+                    "type": "string",
+                    "minLength": 2604,
+                    "maxLength": 2604
+                  },
+                  "fingerprint": {
+                    "type": "string",
+                    "minLength": 64,
+                    "maxLength": 100
+                  },
+                  "enrollmentProof": {
+                    "type": "string",
+                    "minLength": 4412,
+                    "maxLength": 4412
+                  }
+                },
+                "required": [
+                  "name",
+                  "publicKey",
+                  "fingerprint",
+                  "enrollmentProof"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "fingerprint": {
+                      "type": "string"
+                    },
+                    "publicKey": {
+                      "type": "string"
+                    },
+                    "userId": {
+                      "type": "string"
+                    },
+                    "adoptedById": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "lastProofAt": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "format": "date-time",
+                      "x-native-type": "date"
+                    },
+                    "revokedAt": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "format": "date-time",
+                      "x-native-type": "date"
+                    },
+                    "createdAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "x-native-type": "date"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name",
+                    "fingerprint",
+                    "publicKey",
+                    "userId",
+                    "adoptedById",
+                    "lastProofAt",
+                    "revokedAt",
+                    "createdAt"
+                  ]
+                }
+              }
+            },
+            "headers": {
+              "RateLimit-Limit": {
+                "$ref": "#/components/headers/RateLimitLimit"
+              },
+              "RateLimit-Remaining": {
+                "$ref": "#/components/headers/RateLimitRemaining"
+              },
+              "RateLimit-Reset": {
+                "$ref": "#/components/headers/RateLimitReset"
+              },
+              "RateLimit-Policy": {
+                "$ref": "#/components/headers/RateLimitPolicy"
+              }
+            }
+          },
+          "400": {
+            "description": "Possible causes:\n- `CONNECTOR_DEVICE_KEY_ENROLLMENT_PROOF`: The enrollment proof was not signed by this key for this organization\n- `CONNECTOR_DEVICE_KEY_FINGERPRINT_MISMATCH`: The fingerprint does not match the public key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TillorError"
+                },
+                "examples": {
+                  "CONNECTOR_DEVICE_KEY_ENROLLMENT_PROOF": {
+                    "summary": "The enrollment proof was not signed by this key for this organization",
+                    "value": {
+                      "defined": true,
+                      "code": "BAD_REQUEST",
+                      "status": 400,
+                      "message": "The enrollment proof was not signed by this key for this organization",
+                      "data": {
+                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                        "spanId": "00f067aa0ba902b7",
+                        "issues": "The enrollment proof was not signed by this key for this organization",
+                        "domainCode": "CONNECTOR_DEVICE_KEY_ENROLLMENT_PROOF"
+                      }
+                    }
+                  },
+                  "CONNECTOR_DEVICE_KEY_FINGERPRINT_MISMATCH": {
+                    "summary": "The fingerprint does not match the public key",
+                    "value": {
+                      "defined": true,
+                      "code": "BAD_REQUEST",
+                      "status": 400,
+                      "message": "The fingerprint does not match the public key",
+                      "data": {
+                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                        "spanId": "00f067aa0ba902b7",
+                        "issues": "The fingerprint does not match the public key",
+                        "domainCode": "CONNECTOR_DEVICE_KEY_FINGERPRINT_MISMATCH"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "headers": {
+              "RateLimit-Limit": {
+                "$ref": "#/components/headers/RateLimitLimit"
+              },
+              "RateLimit-Remaining": {
+                "$ref": "#/components/headers/RateLimitRemaining"
+              },
+              "RateLimit-Reset": {
+                "$ref": "#/components/headers/RateLimitReset"
+              },
+              "RateLimit-Policy": {
+                "$ref": "#/components/headers/RateLimitPolicy"
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/UNAUTHORIZED"
+          },
+          "403": {
+            "$ref": "#/components/responses/FORBIDDEN"
+          },
+          "404": {
+            "$ref": "#/components/responses/NOT_FOUND"
+          },
+          "409": {
+            "description": "Possible causes:\n- ConnectorDeviceKey with fingerprint \"{fingerprint}\" already exists",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConflictError"
+                },
+                "examples": {
+                  "conflict-1": {
+                    "summary": "ConnectorDeviceKey with fingerprint \"{fingerprint}\" already exists",
+                    "value": {
+                      "defined": true,
+                      "code": "CONFLICT",
+                      "status": 409,
+                      "message": "ConnectorDeviceKey with fingerprint \"{fingerprint}\" already exists",
+                      "data": {
+                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                        "spanId": "00f067aa0ba902b7"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "headers": {
+              "RateLimit-Limit": {
+                "$ref": "#/components/headers/RateLimitLimit"
+              },
+              "RateLimit-Remaining": {
+                "$ref": "#/components/headers/RateLimitRemaining"
+              },
+              "RateLimit-Reset": {
+                "$ref": "#/components/headers/RateLimitReset"
+              },
+              "RateLimit-Policy": {
+                "$ref": "#/components/headers/RateLimitPolicy"
+              }
+            }
+          },
+          "410": {
+            "$ref": "#/components/responses/GONE"
+          },
+          "416": {
+            "$ref": "#/components/responses/RANGE_NOT_SATISFIABLE"
+          },
+          "422": {
+            "$ref": "#/components/responses/UNPROCESSABLE_CONTENT"
+          },
+          "429": {
+            "$ref": "#/components/responses/TOO_MANY_REQUESTS"
+          },
+          "500": {
+            "$ref": "#/components/responses/INTERNAL_SERVER_ERROR"
+          },
+          "503": {
+            "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
+          }
+        },
+        "x-tillor-sdk": {
+          "resource": "connectorDeviceKeys",
+          "method": "create"
+        },
+        "x-tillor-access": {
+          "access": "member",
+          "permissions": [
+            "organization:memberships:write"
+          ]
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/PathOrganizationId"
+          }
+        ]
+      }
+    },
+    "/orgs/{organizationId}/connector-device-keys/{id}/revoke": {
+      "post": {
+        "operationId": "modifiedOrganizationRouters.connectorDeviceKey.revokeConnectorDeviceKey",
+        "summary": "Revoke a connector key",
+        "description": "Revokes an adopted connector key: its sessions stop at the next request and no new session is issued. MQTT credentials already issued stay valid until they expire (at most one hour). A revoked key cannot be adopted again; the connector needs a new key. Requires organization:memberships:write.",
+        "tags": [
+          "connector"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/PathOrganizationId"
+          },
+          {
+            "$ref": "#/components/parameters/PathId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "fingerprint": {
+                      "type": "string"
+                    },
+                    "publicKey": {
+                      "type": "string"
+                    },
+                    "userId": {
+                      "type": "string"
+                    },
+                    "adoptedById": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "lastProofAt": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "format": "date-time",
+                      "x-native-type": "date"
+                    },
+                    "revokedAt": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "format": "date-time",
+                      "x-native-type": "date"
+                    },
+                    "createdAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "x-native-type": "date"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name",
+                    "fingerprint",
+                    "publicKey",
+                    "userId",
+                    "adoptedById",
+                    "lastProofAt",
+                    "revokedAt",
+                    "createdAt"
+                  ]
+                }
+              }
+            },
+            "headers": {
+              "RateLimit-Limit": {
+                "$ref": "#/components/headers/RateLimitLimit"
+              },
+              "RateLimit-Remaining": {
+                "$ref": "#/components/headers/RateLimitRemaining"
+              },
+              "RateLimit-Reset": {
+                "$ref": "#/components/headers/RateLimitReset"
+              },
+              "RateLimit-Policy": {
+                "$ref": "#/components/headers/RateLimitPolicy"
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BAD_REQUEST"
+          },
+          "401": {
+            "$ref": "#/components/responses/UNAUTHORIZED"
+          },
+          "403": {
+            "$ref": "#/components/responses/FORBIDDEN"
+          },
+          "404": {
+            "description": "Possible causes:\n- ConnectorDeviceKey with ID \"{id}\" not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TillorError"
+                },
+                "examples": {
+                  "not_found-1": {
+                    "summary": "ConnectorDeviceKey with ID \"{id}\" not found",
+                    "value": {
+                      "defined": true,
+                      "code": "NOT_FOUND",
+                      "status": 404,
+                      "message": "ConnectorDeviceKey with ID \"{id}\" not found",
+                      "data": {
+                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                        "spanId": "00f067aa0ba902b7"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "headers": {
+              "RateLimit-Limit": {
+                "$ref": "#/components/headers/RateLimitLimit"
+              },
+              "RateLimit-Remaining": {
+                "$ref": "#/components/headers/RateLimitRemaining"
+              },
+              "RateLimit-Reset": {
+                "$ref": "#/components/headers/RateLimitReset"
+              },
+              "RateLimit-Policy": {
+                "$ref": "#/components/headers/RateLimitPolicy"
+              }
+            }
+          },
+          "409": {
+            "$ref": "#/components/responses/CONFLICT"
+          },
+          "410": {
+            "$ref": "#/components/responses/GONE"
+          },
+          "416": {
+            "$ref": "#/components/responses/RANGE_NOT_SATISFIABLE"
+          },
+          "422": {
+            "$ref": "#/components/responses/UNPROCESSABLE_CONTENT"
+          },
+          "429": {
+            "$ref": "#/components/responses/TOO_MANY_REQUESTS"
+          },
+          "500": {
+            "$ref": "#/components/responses/INTERNAL_SERVER_ERROR"
+          },
+          "503": {
+            "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
+          }
+        },
+        "x-tillor-access": {
+          "access": "member",
+          "permissions": [
+            "organization:memberships:write"
+          ]
+        },
+        "x-tillor-sdk": {
+          "resource": "connectorDeviceKeys",
+          "method": "revoke"
         }
       }
     },
@@ -237910,7 +237780,846 @@
                   "properties": {
                     "items": {
                       "items": {
-                        "$ref": "#/components/schemas/AccessMethodWithRelations"
+                        "properties": {
+                          "accessLogEntries": {
+                            "description": "Only in the response when the request has `include=accessLogEntries`.",
+                            "items": {
+                              "$ref": "#/components/schemas/AccessLogEntry"
+                            },
+                            "type": "array"
+                          },
+                          "auditLogs": {
+                            "description": "Only in the response when the request has `include=auditLogs`.",
+                            "items": {
+                              "$ref": "#/components/schemas/AuditLog"
+                            },
+                            "type": "array"
+                          },
+                          "autoConvertToLpr": {
+                            "type": "boolean"
+                          },
+                          "brand": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "cardLabel": {
+                            "description": "Only in the response when the request has `include=cardLabel`.",
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "color": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "comments": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "createdAt": {
+                            "format": "date-time",
+                            "type": "string"
+                          },
+                          "customFields": {
+                            "oneOf": [
+                              {
+                                "type": "object",
+                                "propertyNames": {
+                                  "type": "string"
+                                },
+                                "additionalProperties": {}
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "customer": {
+                            "description": "Only in the response when the request has `include=customer`.",
+                            "properties": {
+                              "address": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "birthday": {
+                                "format": "date-time",
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "birthplace": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "city": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "consentToCommunications": {
+                                "type": "boolean"
+                              },
+                              "consentToMarketing": {
+                                "type": "boolean"
+                              },
+                              "country": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "createdAt": {
+                                "format": "date-time",
+                                "type": "string"
+                              },
+                              "customFields": {
+                                "oneOf": [
+                                  {
+                                    "type": "object",
+                                    "propertyNames": {
+                                      "type": "string"
+                                    },
+                                    "additionalProperties": {}
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "customerType": {
+                                "enum": [
+                                  "STANDARD",
+                                  "WORKER_RENTAL_CARAVAN",
+                                  "WORKER_TOWING_CARAVAN"
+                                ],
+                                "type": "string"
+                              },
+                              "displayId": {
+                                "type": "number"
+                              },
+                              "email": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "firstName": {
+                                "type": "string"
+                              },
+                              "id": {
+                                "type": "string"
+                              },
+                              "lastName": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "locale": {
+                                "type": "string"
+                              },
+                              "metadata": {},
+                              "notes": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "personalNumber": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "phone": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "profession": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "state": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "status": {
+                                "enum": [
+                                  "BLACKLISTED",
+                                  "DEFAULT",
+                                  "PREFERRED",
+                                  "VIP",
+                                  "WARNING"
+                                ],
+                                "type": "string"
+                              },
+                              "updatedAt": {
+                                "format": "date-time",
+                                "type": "string"
+                              },
+                              "vatNumber": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "zipCode": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "address",
+                              "birthday",
+                              "birthplace",
+                              "city",
+                              "consentToCommunications",
+                              "consentToMarketing",
+                              "country",
+                              "createdAt",
+                              "customFields",
+                              "customerType",
+                              "displayId",
+                              "email",
+                              "firstName",
+                              "id",
+                              "lastName",
+                              "locale",
+                              "metadata",
+                              "notes",
+                              "personalNumber",
+                              "phone",
+                              "profession",
+                              "state",
+                              "status",
+                              "updatedAt",
+                              "vatNumber",
+                              "zipCode"
+                            ],
+                            "type": [
+                              "object",
+                              "null"
+                            ]
+                          },
+                          "customerId": {
+                            "type": "string"
+                          },
+                          "doNotAutoExtend": {
+                            "type": "boolean"
+                          },
+                          "eventLogs": {
+                            "description": "Only in the response when the request has `include=eventLogs`.",
+                            "items": {
+                              "$ref": "#/components/schemas/EventLog"
+                            },
+                            "type": "array"
+                          },
+                          "id": {
+                            "type": "string"
+                          },
+                          "lastAccessLogAt": {
+                            "format": "date-time",
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "lastAccessLogEntry": {
+                            "description": "Only in the response when the request has `include=lastAccessLogEntry`.",
+                            "properties": {
+                              "accessMethodId": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "accessMethodStatus": {
+                                "enum": [
+                                  "ACTIVE",
+                                  "BLOCKED",
+                                  "INACTIVE",
+                                  "SOFT_BLOCKED",
+                                  null
+                                ],
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "accessMethodType": {
+                                "enum": [
+                                  "LPR",
+                                  "NFC",
+                                  "PIN_CODE",
+                                  "QR_CODE",
+                                  null
+                                ],
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "accessPointId": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "createdAt": {
+                                "format": "date-time",
+                                "type": "string"
+                              },
+                              "customerId": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "externalUuid": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "id": {
+                                "type": "string"
+                              },
+                              "matchedLprEntryId": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "metadata": {},
+                              "secondReading": {},
+                              "secondReadingAt": {
+                                "format": "date-time",
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "secondReadingOutcome": {
+                                "enum": [
+                                  "CONFIRMED",
+                                  "MISMATCH",
+                                  "NO_PLATE",
+                                  "PARTIAL",
+                                  "REGISTRATION_SUSPECT",
+                                  null
+                                ],
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "secondReadingPlate": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "status": {
+                                "enum": [
+                                  "ALLOWED_ENTRY",
+                                  "ALLOWED_ENTRY_OPEN_FAILED",
+                                  "BLOCKED_ENTRY",
+                                  "BLOCKED_ENTRY_DENIED",
+                                  "BLOCKED_ENTRY_DEVICE_ERROR",
+                                  "BLOCKED_ENTRY_DIRECTION_MISMATCH",
+                                  "BLOCKED_ENTRY_EXPIRED",
+                                  "BLOCKED_ENTRY_INACTIVE",
+                                  "BLOCKED_ENTRY_INVALID",
+                                  "BLOCKED_ENTRY_NO_CAR",
+                                  "SOFT_BLOCKED_ENTRY",
+                                  "SYSTEM_MESSAGE",
+                                  "UNKNOWN"
+                                ],
+                                "type": "string"
+                              },
+                              "updatedAt": {
+                                "format": "date-time",
+                                "type": "string"
+                              },
+                              "value": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "accessMethodId",
+                              "accessMethodStatus",
+                              "accessMethodType",
+                              "accessPointId",
+                              "createdAt",
+                              "customerId",
+                              "externalUuid",
+                              "id",
+                              "matchedLprEntryId",
+                              "metadata",
+                              "secondReading",
+                              "secondReadingAt",
+                              "secondReadingOutcome",
+                              "secondReadingPlate",
+                              "status",
+                              "updatedAt",
+                              "value"
+                            ],
+                            "type": [
+                              "object",
+                              "null"
+                            ]
+                          },
+                          "lastAccessLogEntryId": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "lastSyncedAt": {
+                            "format": "date-time",
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "metadata": {},
+                          "model": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "operations": {
+                            "description": "Only in the response when the request has `include=operations`.",
+                            "items": {
+                              "$ref": "#/components/schemas/AccessMethodOperation"
+                            },
+                            "type": "array"
+                          },
+                          "periodFrom": {
+                            "format": "date-time",
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "periodTo": {
+                            "format": "date-time",
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "printQueueJobs": {
+                            "description": "Only in the response when the request has `include=printQueueJobs`.",
+                            "items": {
+                              "$ref": "#/components/schemas/PrintQueueJob"
+                            },
+                            "type": "array"
+                          },
+                          "reservation": {
+                            "description": "Only in the response when the request has `include=reservation`.",
+                            "properties": {
+                              "allowOnlinePayments": {
+                                "type": "boolean"
+                              },
+                              "arrivalReminderSentAt": {
+                                "format": "date-time",
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "balanceReminderSentAt": {
+                                "format": "date-time",
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "bookingReference": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "bookingSnapshot": {},
+                              "canceledAt": {
+                                "format": "date-time",
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "checkIn": {
+                                "format": "date-time",
+                                "type": "string"
+                              },
+                              "checkOut": {
+                                "format": "date-time",
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "checkedInAt": {
+                                "format": "date-time",
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "checkedOutAt": {
+                                "format": "date-time",
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "checkoutFollowUpSentAt": {
+                                "format": "date-time",
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "createdAt": {
+                                "format": "date-time",
+                                "type": "string"
+                              },
+                              "customFields": {
+                                "oneOf": [
+                                  {
+                                    "type": "object",
+                                    "propertyNames": {
+                                      "type": "string"
+                                    },
+                                    "additionalProperties": {}
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "customerId": {
+                                "type": "string"
+                              },
+                              "displayId": {
+                                "type": "string"
+                              },
+                              "holdExpiresAt": {
+                                "format": "date-time",
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "id": {
+                                "type": "string"
+                              },
+                              "invoiceId": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "licensePlates": {
+                                "items": {
+                                  "type": "string"
+                                },
+                                "type": "array"
+                              },
+                              "note": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "numberOfAdults": {
+                                "type": "number"
+                              },
+                              "numberOfAnimals": {
+                                "type": "number"
+                              },
+                              "numberOfChildren": {
+                                "type": "number"
+                              },
+                              "numberOfToddlers": {
+                                "type": "number"
+                              },
+                              "paidUntil": {
+                                "format": "date-time",
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "pendingPaymentMailSentAt": {
+                                "format": "date-time",
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "preferredTerrainId": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "reservationGroupId": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "sendConfirmationEmails": {
+                                "type": "boolean"
+                              },
+                              "source": {
+                                "enum": [
+                                  "API",
+                                  "STAFF",
+                                  "WEBSITE"
+                                ],
+                                "type": "string"
+                              },
+                              "status": {
+                                "enum": [
+                                  "BOOKED",
+                                  "CANCELED",
+                                  "CHECKED_IN",
+                                  "CHECKED_OUT",
+                                  "PENDING_PAYMENT",
+                                  "REQUESTED"
+                                ],
+                                "type": "string"
+                              },
+                              "updatedAt": {
+                                "format": "date-time",
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "allowOnlinePayments",
+                              "arrivalReminderSentAt",
+                              "balanceReminderSentAt",
+                              "bookingReference",
+                              "bookingSnapshot",
+                              "canceledAt",
+                              "checkIn",
+                              "checkOut",
+                              "checkedInAt",
+                              "checkedOutAt",
+                              "checkoutFollowUpSentAt",
+                              "createdAt",
+                              "customFields",
+                              "customerId",
+                              "displayId",
+                              "holdExpiresAt",
+                              "id",
+                              "invoiceId",
+                              "licensePlates",
+                              "note",
+                              "numberOfAdults",
+                              "numberOfAnimals",
+                              "numberOfChildren",
+                              "numberOfToddlers",
+                              "paidUntil",
+                              "pendingPaymentMailSentAt",
+                              "preferredTerrainId",
+                              "reservationGroupId",
+                              "sendConfirmationEmails",
+                              "source",
+                              "status",
+                              "updatedAt"
+                            ],
+                            "type": [
+                              "object",
+                              "null"
+                            ]
+                          },
+                          "reservationId": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "status": {
+                            "enum": [
+                              "ACTIVE",
+                              "BLOCKED",
+                              "INACTIVE",
+                              "SOFT_BLOCKED"
+                            ],
+                            "type": "string"
+                          },
+                          "type": {
+                            "enum": [
+                              "LPR",
+                              "NFC",
+                              "PIN_CODE",
+                              "QR_CODE"
+                            ],
+                            "type": "string"
+                          },
+                          "updatedAt": {
+                            "format": "date-time",
+                            "type": "string"
+                          },
+                          "value": {
+                            "type": "string"
+                          },
+                          "vehiclePresences": {
+                            "description": "Only in the response when the request has `include=vehiclePresences`.",
+                            "items": {
+                              "$ref": "#/components/schemas/VehiclePresence"
+                            },
+                            "type": "array"
+                          },
+                          "walletPasses": {
+                            "description": "Only in the response when the request has `include=walletPasses`.",
+                            "items": {
+                              "$ref": "#/components/schemas/WalletPass"
+                            },
+                            "type": "array"
+                          },
+                          "walletRegistrations": {
+                            "items": {
+                              "properties": {
+                                "deviceCount": {
+                                  "type": "number"
+                                },
+                                "devices": {
+                                  "items": {
+                                    "properties": {
+                                      "id": {
+                                        "type": "string"
+                                      },
+                                      "lastSeenAt": {
+                                        "format": "date-time",
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ]
+                                      },
+                                      "name": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ]
+                                      },
+                                      "os": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ]
+                                      }
+                                    },
+                                    "required": [
+                                      "id",
+                                      "lastSeenAt",
+                                      "name",
+                                      "os"
+                                    ],
+                                    "type": "object"
+                                  },
+                                  "type": "array"
+                                },
+                                "issuedVia": {
+                                  "enum": [
+                                    "PUBLIC_LINK",
+                                    "STAFF",
+                                    null
+                                  ],
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                },
+                                "lastAddedAt": {
+                                  "format": "date-time",
+                                  "type": "string"
+                                },
+                                "lastSyncedAt": {
+                                  "format": "date-time",
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                },
+                                "lastUpdatedAt": {
+                                  "format": "date-time",
+                                  "type": "string"
+                                },
+                                "provider": {
+                                  "enum": [
+                                    "APPLE",
+                                    "GOOGLE"
+                                  ],
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "deviceCount",
+                                "devices",
+                                "issuedVia",
+                                "lastAddedAt",
+                                "lastSyncedAt",
+                                "lastUpdatedAt",
+                                "provider"
+                              ],
+                              "type": "object"
+                            },
+                            "type": "array"
+                          }
+                        },
+                        "required": [
+                          "autoConvertToLpr",
+                          "brand",
+                          "color",
+                          "comments",
+                          "createdAt",
+                          "customFields",
+                          "customerId",
+                          "doNotAutoExtend",
+                          "id",
+                          "lastAccessLogAt",
+                          "lastAccessLogEntryId",
+                          "lastSyncedAt",
+                          "metadata",
+                          "model",
+                          "periodFrom",
+                          "periodTo",
+                          "reservationId",
+                          "status",
+                          "type",
+                          "updatedAt",
+                          "value",
+                          "walletRegistrations"
+                        ],
+                        "type": "object"
                       },
                       "type": "array"
                     },
@@ -237978,7 +238687,6 @@
         "x-tillor-access": {
           "access": "member",
           "permissions": [
-            "connector:sync",
             "access-control:read"
           ]
         },
@@ -238390,7 +239098,756 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/AccessMethodWithRelations"
+                  "properties": {
+                    "accessLogEntries": {
+                      "description": "Only in the response when the request has `include=accessLogEntries`.",
+                      "items": {
+                        "$ref": "#/components/schemas/AccessLogEntry"
+                      },
+                      "type": "array"
+                    },
+                    "auditLogs": {
+                      "description": "Only in the response when the request has `include=auditLogs`.",
+                      "items": {
+                        "$ref": "#/components/schemas/AuditLog"
+                      },
+                      "type": "array"
+                    },
+                    "autoConvertToLpr": {
+                      "type": "boolean"
+                    },
+                    "brand": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "cardLabel": {
+                      "description": "Only in the response when the request has `include=cardLabel`.",
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "color": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "comments": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "createdAt": {
+                      "format": "date-time",
+                      "type": "string"
+                    },
+                    "customFields": {
+                      "oneOf": [
+                        {
+                          "type": "object",
+                          "propertyNames": {
+                            "type": "string"
+                          },
+                          "additionalProperties": {}
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "customer": {
+                      "description": "Only in the response when the request has `include=customer`.",
+                      "properties": {
+                        "address": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "birthday": {
+                          "format": "date-time",
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "birthplace": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "city": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "consentToCommunications": {
+                          "type": "boolean"
+                        },
+                        "consentToMarketing": {
+                          "type": "boolean"
+                        },
+                        "country": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "createdAt": {
+                          "format": "date-time",
+                          "type": "string"
+                        },
+                        "customFields": {
+                          "oneOf": [
+                            {
+                              "type": "object",
+                              "propertyNames": {
+                                "type": "string"
+                              },
+                              "additionalProperties": {}
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "customerType": {
+                          "enum": [
+                            "STANDARD",
+                            "WORKER_RENTAL_CARAVAN",
+                            "WORKER_TOWING_CARAVAN"
+                          ],
+                          "type": "string"
+                        },
+                        "displayId": {
+                          "type": "number"
+                        },
+                        "email": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "firstName": {
+                          "type": "string"
+                        },
+                        "id": {
+                          "type": "string"
+                        },
+                        "lastName": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "locale": {
+                          "type": "string"
+                        },
+                        "metadata": {},
+                        "notes": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "personalNumber": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "phone": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "profession": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "state": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "status": {
+                          "enum": [
+                            "BLACKLISTED",
+                            "DEFAULT",
+                            "PREFERRED",
+                            "VIP",
+                            "WARNING"
+                          ],
+                          "type": "string"
+                        },
+                        "updatedAt": {
+                          "format": "date-time",
+                          "type": "string"
+                        },
+                        "vatNumber": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "zipCode": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "address",
+                        "birthday",
+                        "birthplace",
+                        "city",
+                        "consentToCommunications",
+                        "consentToMarketing",
+                        "country",
+                        "createdAt",
+                        "customFields",
+                        "customerType",
+                        "displayId",
+                        "email",
+                        "firstName",
+                        "id",
+                        "lastName",
+                        "locale",
+                        "metadata",
+                        "notes",
+                        "personalNumber",
+                        "phone",
+                        "profession",
+                        "state",
+                        "status",
+                        "updatedAt",
+                        "vatNumber",
+                        "zipCode"
+                      ],
+                      "type": [
+                        "object",
+                        "null"
+                      ]
+                    },
+                    "customerId": {
+                      "type": "string"
+                    },
+                    "doNotAutoExtend": {
+                      "type": "boolean"
+                    },
+                    "eventLogs": {
+                      "description": "Only in the response when the request has `include=eventLogs`.",
+                      "items": {
+                        "$ref": "#/components/schemas/EventLog"
+                      },
+                      "type": "array"
+                    },
+                    "id": {
+                      "type": "string"
+                    },
+                    "lastAccessLogAt": {
+                      "format": "date-time",
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "lastAccessLogEntry": {
+                      "description": "Only in the response when the request has `include=lastAccessLogEntry`.",
+                      "properties": {
+                        "accessMethodId": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "accessMethodStatus": {
+                          "enum": [
+                            "ACTIVE",
+                            "BLOCKED",
+                            "INACTIVE",
+                            "SOFT_BLOCKED",
+                            null
+                          ],
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "accessMethodType": {
+                          "enum": [
+                            "LPR",
+                            "NFC",
+                            "PIN_CODE",
+                            "QR_CODE",
+                            null
+                          ],
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "accessPointId": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "createdAt": {
+                          "format": "date-time",
+                          "type": "string"
+                        },
+                        "customerId": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "externalUuid": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "id": {
+                          "type": "string"
+                        },
+                        "matchedLprEntryId": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "metadata": {},
+                        "secondReading": {},
+                        "secondReadingAt": {
+                          "format": "date-time",
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "secondReadingOutcome": {
+                          "enum": [
+                            "CONFIRMED",
+                            "MISMATCH",
+                            "NO_PLATE",
+                            "PARTIAL",
+                            "REGISTRATION_SUSPECT",
+                            null
+                          ],
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "secondReadingPlate": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "status": {
+                          "enum": [
+                            "ALLOWED_ENTRY",
+                            "ALLOWED_ENTRY_OPEN_FAILED",
+                            "BLOCKED_ENTRY",
+                            "BLOCKED_ENTRY_DENIED",
+                            "BLOCKED_ENTRY_DEVICE_ERROR",
+                            "BLOCKED_ENTRY_DIRECTION_MISMATCH",
+                            "BLOCKED_ENTRY_EXPIRED",
+                            "BLOCKED_ENTRY_INACTIVE",
+                            "BLOCKED_ENTRY_INVALID",
+                            "BLOCKED_ENTRY_NO_CAR",
+                            "SOFT_BLOCKED_ENTRY",
+                            "SYSTEM_MESSAGE",
+                            "UNKNOWN"
+                          ],
+                          "type": "string"
+                        },
+                        "updatedAt": {
+                          "format": "date-time",
+                          "type": "string"
+                        },
+                        "value": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "accessMethodId",
+                        "accessMethodStatus",
+                        "accessMethodType",
+                        "accessPointId",
+                        "createdAt",
+                        "customerId",
+                        "externalUuid",
+                        "id",
+                        "matchedLprEntryId",
+                        "metadata",
+                        "secondReading",
+                        "secondReadingAt",
+                        "secondReadingOutcome",
+                        "secondReadingPlate",
+                        "status",
+                        "updatedAt",
+                        "value"
+                      ],
+                      "type": [
+                        "object",
+                        "null"
+                      ]
+                    },
+                    "lastAccessLogEntryId": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "lastSyncedAt": {
+                      "format": "date-time",
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "metadata": {},
+                    "model": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "operations": {
+                      "description": "Only in the response when the request has `include=operations`.",
+                      "items": {
+                        "$ref": "#/components/schemas/AccessMethodOperation"
+                      },
+                      "type": "array"
+                    },
+                    "periodFrom": {
+                      "format": "date-time",
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "periodTo": {
+                      "format": "date-time",
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "printQueueJobs": {
+                      "description": "Only in the response when the request has `include=printQueueJobs`.",
+                      "items": {
+                        "$ref": "#/components/schemas/PrintQueueJob"
+                      },
+                      "type": "array"
+                    },
+                    "reservation": {
+                      "description": "Only in the response when the request has `include=reservation`.",
+                      "properties": {
+                        "allowOnlinePayments": {
+                          "type": "boolean"
+                        },
+                        "arrivalReminderSentAt": {
+                          "format": "date-time",
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "balanceReminderSentAt": {
+                          "format": "date-time",
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "bookingReference": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "bookingSnapshot": {},
+                        "canceledAt": {
+                          "format": "date-time",
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "checkIn": {
+                          "format": "date-time",
+                          "type": "string"
+                        },
+                        "checkOut": {
+                          "format": "date-time",
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "checkedInAt": {
+                          "format": "date-time",
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "checkedOutAt": {
+                          "format": "date-time",
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "checkoutFollowUpSentAt": {
+                          "format": "date-time",
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "createdAt": {
+                          "format": "date-time",
+                          "type": "string"
+                        },
+                        "customFields": {
+                          "oneOf": [
+                            {
+                              "type": "object",
+                              "propertyNames": {
+                                "type": "string"
+                              },
+                              "additionalProperties": {}
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "customerId": {
+                          "type": "string"
+                        },
+                        "displayId": {
+                          "type": "string"
+                        },
+                        "holdExpiresAt": {
+                          "format": "date-time",
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "id": {
+                          "type": "string"
+                        },
+                        "invoiceId": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "licensePlates": {
+                          "items": {
+                            "type": "string"
+                          },
+                          "type": "array"
+                        },
+                        "note": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "numberOfAdults": {
+                          "type": "number"
+                        },
+                        "numberOfAnimals": {
+                          "type": "number"
+                        },
+                        "numberOfChildren": {
+                          "type": "number"
+                        },
+                        "numberOfToddlers": {
+                          "type": "number"
+                        },
+                        "paidUntil": {
+                          "format": "date-time",
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "pendingPaymentMailSentAt": {
+                          "format": "date-time",
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "preferredTerrainId": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "reservationGroupId": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "sendConfirmationEmails": {
+                          "type": "boolean"
+                        },
+                        "source": {
+                          "enum": [
+                            "API",
+                            "STAFF",
+                            "WEBSITE"
+                          ],
+                          "type": "string"
+                        },
+                        "status": {
+                          "enum": [
+                            "BOOKED",
+                            "CANCELED",
+                            "CHECKED_IN",
+                            "CHECKED_OUT",
+                            "PENDING_PAYMENT",
+                            "REQUESTED"
+                          ],
+                          "type": "string"
+                        },
+                        "updatedAt": {
+                          "format": "date-time",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "allowOnlinePayments",
+                        "arrivalReminderSentAt",
+                        "balanceReminderSentAt",
+                        "bookingReference",
+                        "bookingSnapshot",
+                        "canceledAt",
+                        "checkIn",
+                        "checkOut",
+                        "checkedInAt",
+                        "checkedOutAt",
+                        "checkoutFollowUpSentAt",
+                        "createdAt",
+                        "customFields",
+                        "customerId",
+                        "displayId",
+                        "holdExpiresAt",
+                        "id",
+                        "invoiceId",
+                        "licensePlates",
+                        "note",
+                        "numberOfAdults",
+                        "numberOfAnimals",
+                        "numberOfChildren",
+                        "numberOfToddlers",
+                        "paidUntil",
+                        "pendingPaymentMailSentAt",
+                        "preferredTerrainId",
+                        "reservationGroupId",
+                        "sendConfirmationEmails",
+                        "source",
+                        "status",
+                        "updatedAt"
+                      ],
+                      "type": [
+                        "object",
+                        "null"
+                      ]
+                    },
+                    "reservationId": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "status": {
+                      "enum": [
+                        "ACTIVE",
+                        "BLOCKED",
+                        "INACTIVE",
+                        "SOFT_BLOCKED"
+                      ],
+                      "type": "string"
+                    },
+                    "type": {
+                      "enum": [
+                        "LPR",
+                        "NFC",
+                        "PIN_CODE",
+                        "QR_CODE"
+                      ],
+                      "type": "string"
+                    },
+                    "updatedAt": {
+                      "format": "date-time",
+                      "type": "string"
+                    },
+                    "value": {
+                      "type": "string"
+                    },
+                    "vehiclePresences": {
+                      "description": "Only in the response when the request has `include=vehiclePresences`.",
+                      "items": {
+                        "$ref": "#/components/schemas/VehiclePresence"
+                      },
+                      "type": "array"
+                    },
+                    "walletPasses": {
+                      "description": "Only in the response when the request has `include=walletPasses`.",
+                      "items": {
+                        "$ref": "#/components/schemas/WalletPass"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "autoConvertToLpr",
+                    "brand",
+                    "color",
+                    "comments",
+                    "createdAt",
+                    "customFields",
+                    "customerId",
+                    "doNotAutoExtend",
+                    "id",
+                    "lastAccessLogAt",
+                    "lastAccessLogEntryId",
+                    "lastSyncedAt",
+                    "metadata",
+                    "model",
+                    "periodFrom",
+                    "periodTo",
+                    "reservationId",
+                    "status",
+                    "type",
+                    "updatedAt",
+                    "value"
+                  ],
+                  "type": "object"
                 }
               }
             },
@@ -240108,22 +241565,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "items": {
-                      "items": {
-                        "$ref": "#/components/schemas/AccessPointWithRelations"
-                      },
-                      "type": "array"
-                    },
-                    "meta": {
-                      "$ref": "#/components/schemas/PaginationMeta"
-                    }
-                  },
-                  "required": [
-                    "items",
-                    "meta"
-                  ],
-                  "type": "object"
+                  "$ref": "#/components/schemas/AccessPointWithRelationsPage"
                 }
               }
             },
@@ -240179,7 +241621,6 @@
         "x-tillor-access": {
           "access": "member",
           "permissions": [
-            "connector:sync",
             "access-control:read"
           ]
         },
@@ -246435,7 +247876,7 @@
             "$ref": "#/components/parameters/QueryOriginId"
           },
           {
-            "$ref": "#/components/parameters/QueryType_e09a0d"
+            "$ref": "#/components/parameters/QueryType_1c620b"
           },
           {
             "$ref": "#/components/parameters/QueryActorKind"
@@ -247590,7 +249031,7 @@
             "$ref": "#/components/parameters/QueryOriginId"
           },
           {
-            "$ref": "#/components/parameters/QueryType_e09a0d"
+            "$ref": "#/components/parameters/QueryType_1c620b"
           },
           {
             "$ref": "#/components/parameters/QueryActorKind"

@@ -5,13 +5,13 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace Tillor.Generated.Models
+namespace Tillor.Generated.Orgs.Item.AccessMethods.Item
 {
     /// <summary>
     /// Only in the response when the request has `include=reservation`.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    public partial class AccessMethodWithRelations_reservation : IAdditionalDataHolder, IParsable
+    public partial class AccessMethodsGetResponse_reservation : IAdditionalDataHolder, IParsable
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
@@ -140,27 +140,27 @@ namespace Tillor.Generated.Models
         /// <summary>The sendConfirmationEmails property</summary>
         public bool? SendConfirmationEmails { get; set; }
         /// <summary>The source property</summary>
-        public global::Tillor.Generated.Models.AccessMethodWithRelations_reservation_source? Source { get; set; }
+        public global::Tillor.Generated.Orgs.Item.AccessMethods.Item.AccessMethodsGetResponse_reservation_source? Source { get; set; }
         /// <summary>The status property</summary>
-        public global::Tillor.Generated.Models.AccessMethodWithRelations_reservation_status? Status { get; set; }
+        public global::Tillor.Generated.Orgs.Item.AccessMethods.Item.AccessMethodsGetResponse_reservation_status? Status { get; set; }
         /// <summary>The updatedAt property</summary>
         public DateTimeOffset? UpdatedAt { get; set; }
         /// <summary>
-        /// Instantiates a new <see cref="global::Tillor.Generated.Models.AccessMethodWithRelations_reservation"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Tillor.Generated.Orgs.Item.AccessMethods.Item.AccessMethodsGetResponse_reservation"/> and sets the default values.
         /// </summary>
-        public AccessMethodWithRelations_reservation()
+        public AccessMethodsGetResponse_reservation()
         {
             AdditionalData = new Dictionary<string, object>();
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Tillor.Generated.Models.AccessMethodWithRelations_reservation"/></returns>
+        /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.AccessMethods.Item.AccessMethodsGetResponse_reservation"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Tillor.Generated.Models.AccessMethodWithRelations_reservation CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Tillor.Generated.Orgs.Item.AccessMethods.Item.AccessMethodsGetResponse_reservation CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Tillor.Generated.Models.AccessMethodWithRelations_reservation();
+            return new global::Tillor.Generated.Orgs.Item.AccessMethods.Item.AccessMethodsGetResponse_reservation();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -199,8 +199,8 @@ namespace Tillor.Generated.Models
                 { "preferredTerrainId", n => { PreferredTerrainId = n.GetStringValue(); } },
                 { "reservationGroupId", n => { ReservationGroupId = n.GetStringValue(); } },
                 { "sendConfirmationEmails", n => { SendConfirmationEmails = n.GetBoolValue(); } },
-                { "source", n => { Source = n.GetEnumValue<global::Tillor.Generated.Models.AccessMethodWithRelations_reservation_source>(); } },
-                { "status", n => { Status = n.GetEnumValue<global::Tillor.Generated.Models.AccessMethodWithRelations_reservation_status>(); } },
+                { "source", n => { Source = n.GetEnumValue<global::Tillor.Generated.Orgs.Item.AccessMethods.Item.AccessMethodsGetResponse_reservation_source>(); } },
+                { "status", n => { Status = n.GetEnumValue<global::Tillor.Generated.Orgs.Item.AccessMethods.Item.AccessMethodsGetResponse_reservation_status>(); } },
                 { "updatedAt", n => { UpdatedAt = n.GetDateTimeOffsetValue(); } },
             };
         }
@@ -240,8 +240,8 @@ namespace Tillor.Generated.Models
             writer.WriteStringValue("preferredTerrainId", PreferredTerrainId);
             writer.WriteStringValue("reservationGroupId", ReservationGroupId);
             writer.WriteBoolValue("sendConfirmationEmails", SendConfirmationEmails);
-            writer.WriteEnumValue<global::Tillor.Generated.Models.AccessMethodWithRelations_reservation_source>("source", Source);
-            writer.WriteEnumValue<global::Tillor.Generated.Models.AccessMethodWithRelations_reservation_status>("status", Status);
+            writer.WriteEnumValue<global::Tillor.Generated.Orgs.Item.AccessMethods.Item.AccessMethodsGetResponse_reservation_source>("source", Source);
+            writer.WriteEnumValue<global::Tillor.Generated.Orgs.Item.AccessMethods.Item.AccessMethodsGetResponse_reservation_status>("status", Status);
             writer.WriteDateTimeOffsetValue("updatedAt", UpdatedAt);
             writer.WriteAdditionalData(AdditionalData);
         }

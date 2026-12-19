@@ -103,7 +103,7 @@ namespace Tillor.Generated.Orgs.Item.AccessMethods.Item
         /// <summary>
         /// Gets an access method by its ID
         /// </summary>
-        /// <returns>A <see cref="global::Tillor.Generated.Models.AccessMethodWithRelations"/></returns>
+        /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.AccessMethods.Item.AccessMethodsGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::Tillor.Generated.Models.TillorError">When receiving a 400 status code</exception>
@@ -119,11 +119,11 @@ namespace Tillor.Generated.Orgs.Item.AccessMethods.Item
         /// <exception cref="global::Tillor.Generated.Models.TillorError">When receiving a 503 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Tillor.Generated.Models.AccessMethodWithRelations?> GetAsync(Action<RequestConfiguration<global::Tillor.Generated.Orgs.Item.AccessMethods.Item.AccessMethodsItemRequestBuilder.AccessMethodsItemRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Tillor.Generated.Orgs.Item.AccessMethods.Item.AccessMethodsGetResponse?> GetAsync(Action<RequestConfiguration<global::Tillor.Generated.Orgs.Item.AccessMethods.Item.AccessMethodsItemRequestBuilder.AccessMethodsItemRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Tillor.Generated.Models.AccessMethodWithRelations> GetAsync(Action<RequestConfiguration<global::Tillor.Generated.Orgs.Item.AccessMethods.Item.AccessMethodsItemRequestBuilder.AccessMethodsItemRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Tillor.Generated.Orgs.Item.AccessMethods.Item.AccessMethodsGetResponse> GetAsync(Action<RequestConfiguration<global::Tillor.Generated.Orgs.Item.AccessMethods.Item.AccessMethodsItemRequestBuilder.AccessMethodsItemRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
@@ -141,7 +141,7 @@ namespace Tillor.Generated.Orgs.Item.AccessMethods.Item
                 { "500", global::Tillor.Generated.Models.TillorError.CreateFromDiscriminatorValue },
                 { "503", global::Tillor.Generated.Models.TillorError.CreateFromDiscriminatorValue },
             };
-            return await RequestAdapter.SendAsync<global::Tillor.Generated.Models.AccessMethodWithRelations>(requestInfo, global::Tillor.Generated.Models.AccessMethodWithRelations.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+            return await RequestAdapter.SendAsync<global::Tillor.Generated.Orgs.Item.AccessMethods.Item.AccessMethodsGetResponse>(requestInfo, global::Tillor.Generated.Orgs.Item.AccessMethods.Item.AccessMethodsGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// Updates an access method

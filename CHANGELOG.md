@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.10.0 (2026-12-19)
+
+- Sync with API spec 2ba5d2b7d9af (info.version 1.0.0).
+- Breaking: 127 change(s) found by oasdiff and in the SDK names, e.g. GET /orgs/{organizationId}/access-controllers: added the new `CONNECTOR_DEVICE_KEY_ADOPTED` enum value to the `items/items/eventLogs/items/type` response property for the response status `200`.
+- Added: GET /orgs/{organizationId}/connector-device-keys, POST /orgs/{organizationId}/connector-device-keys, POST /orgs/{organizationId}/connector-device-keys/{id}/revoke.
+
 ## 0.9.1 (2026-12-19)
 
 - Sync with API spec 2db2a0f0c1c0 (info.version 1.0.0).

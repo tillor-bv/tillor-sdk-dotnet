@@ -49,6 +49,8 @@ namespace Tillor.Generated.Models
 #endif
         /// <summary>The ioReadOnly property</summary>
         public bool? IoReadOnly { get; set; }
+        /// <summary>The localStatusConsoleWrite property</summary>
+        public bool? LocalStatusConsoleWrite { get; set; }
         /// <summary>The relayPort property</summary>
         public double? RelayPort { get; set; }
         /// <summary>The relayType property</summary>
@@ -118,6 +120,7 @@ namespace Tillor.Generated.Models
                 { "internetConnectionWifiPassword", n => { InternetConnectionWifiPassword = n.GetStringValue(); } },
                 { "internetConnectionWifiSsid", n => { InternetConnectionWifiSsid = n.GetStringValue(); } },
                 { "ioReadOnly", n => { IoReadOnly = n.GetBoolValue(); } },
+                { "localStatusConsoleWrite", n => { LocalStatusConsoleWrite = n.GetBoolValue(); } },
                 { "relayPort", n => { RelayPort = n.GetDoubleValue(); } },
                 { "relayType", n => { RelayType = n.GetStringValue(); } },
                 { "skipOtaUpdates", n => { SkipOtaUpdates = n.GetBoolValue(); } },
@@ -144,6 +147,7 @@ namespace Tillor.Generated.Models
             writer.WriteStringValue("internetConnectionWifiPassword", InternetConnectionWifiPassword);
             writer.WriteStringValue("internetConnectionWifiSsid", InternetConnectionWifiSsid);
             writer.WriteBoolValue("ioReadOnly", IoReadOnly);
+            writer.WriteBoolValue("localStatusConsoleWrite", LocalStatusConsoleWrite);
             writer.WriteDoubleValue("relayPort", RelayPort);
             writer.WriteStringValue("relayType", RelayType);
             writer.WriteBoolValue("skipOtaUpdates", SkipOtaUpdates);

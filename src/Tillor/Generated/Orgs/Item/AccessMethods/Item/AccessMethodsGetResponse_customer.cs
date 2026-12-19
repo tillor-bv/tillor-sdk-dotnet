@@ -5,13 +5,13 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace Tillor.Generated.Models
+namespace Tillor.Generated.Orgs.Item.AccessMethods.Item
 {
     /// <summary>
     /// Only in the response when the request has `include=customer`.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    public partial class AccessMethodWithRelations_customer : IAdditionalDataHolder, IParsable
+    public partial class AccessMethodsGetResponse_customer : IAdditionalDataHolder, IParsable
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
@@ -56,7 +56,7 @@ namespace Tillor.Generated.Models
         /// <summary>The createdAt property</summary>
         public DateTimeOffset? CreatedAt { get; set; }
         /// <summary>The customerType property</summary>
-        public global::Tillor.Generated.Models.AccessMethodWithRelations_customer_customerType? CustomerType { get; set; }
+        public global::Tillor.Generated.Orgs.Item.AccessMethods.Item.AccessMethodsGetResponse_customer_customerType? CustomerType { get; set; }
         /// <summary>The customFields property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -156,7 +156,7 @@ namespace Tillor.Generated.Models
         public string State { get; set; }
 #endif
         /// <summary>The status property</summary>
-        public global::Tillor.Generated.Models.AccessMethodWithRelations_customer_status? Status { get; set; }
+        public global::Tillor.Generated.Orgs.Item.AccessMethods.Item.AccessMethodsGetResponse_customer_status? Status { get; set; }
         /// <summary>The updatedAt property</summary>
         public DateTimeOffset? UpdatedAt { get; set; }
         /// <summary>The vatNumber property</summary>
@@ -176,21 +176,21 @@ namespace Tillor.Generated.Models
         public string ZipCode { get; set; }
 #endif
         /// <summary>
-        /// Instantiates a new <see cref="global::Tillor.Generated.Models.AccessMethodWithRelations_customer"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Tillor.Generated.Orgs.Item.AccessMethods.Item.AccessMethodsGetResponse_customer"/> and sets the default values.
         /// </summary>
-        public AccessMethodWithRelations_customer()
+        public AccessMethodsGetResponse_customer()
         {
             AdditionalData = new Dictionary<string, object>();
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Tillor.Generated.Models.AccessMethodWithRelations_customer"/></returns>
+        /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.AccessMethods.Item.AccessMethodsGetResponse_customer"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Tillor.Generated.Models.AccessMethodWithRelations_customer CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Tillor.Generated.Orgs.Item.AccessMethods.Item.AccessMethodsGetResponse_customer CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Tillor.Generated.Models.AccessMethodWithRelations_customer();
+            return new global::Tillor.Generated.Orgs.Item.AccessMethods.Item.AccessMethodsGetResponse_customer();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -209,7 +209,7 @@ namespace Tillor.Generated.Models
                 { "country", n => { Country = n.GetStringValue(); } },
                 { "createdAt", n => { CreatedAt = n.GetDateTimeOffsetValue(); } },
                 { "customFields", n => { CustomFields = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
-                { "customerType", n => { CustomerType = n.GetEnumValue<global::Tillor.Generated.Models.AccessMethodWithRelations_customer_customerType>(); } },
+                { "customerType", n => { CustomerType = n.GetEnumValue<global::Tillor.Generated.Orgs.Item.AccessMethods.Item.AccessMethodsGetResponse_customer_customerType>(); } },
                 { "displayId", n => { DisplayId = n.GetDoubleValue(); } },
                 { "email", n => { Email = n.GetStringValue(); } },
                 { "firstName", n => { FirstName = n.GetStringValue(); } },
@@ -222,7 +222,7 @@ namespace Tillor.Generated.Models
                 { "phone", n => { Phone = n.GetStringValue(); } },
                 { "profession", n => { Profession = n.GetStringValue(); } },
                 { "state", n => { State = n.GetStringValue(); } },
-                { "status", n => { Status = n.GetEnumValue<global::Tillor.Generated.Models.AccessMethodWithRelations_customer_status>(); } },
+                { "status", n => { Status = n.GetEnumValue<global::Tillor.Generated.Orgs.Item.AccessMethods.Item.AccessMethodsGetResponse_customer_status>(); } },
                 { "updatedAt", n => { UpdatedAt = n.GetDateTimeOffsetValue(); } },
                 { "vatNumber", n => { VatNumber = n.GetStringValue(); } },
                 { "zipCode", n => { ZipCode = n.GetStringValue(); } },
@@ -244,7 +244,7 @@ namespace Tillor.Generated.Models
             writer.WriteStringValue("country", Country);
             writer.WriteDateTimeOffsetValue("createdAt", CreatedAt);
             writer.WriteObjectValue<UntypedNode>("customFields", global::Tillor.TillorJson.ToNode(CustomFields));
-            writer.WriteEnumValue<global::Tillor.Generated.Models.AccessMethodWithRelations_customer_customerType>("customerType", CustomerType);
+            writer.WriteEnumValue<global::Tillor.Generated.Orgs.Item.AccessMethods.Item.AccessMethodsGetResponse_customer_customerType>("customerType", CustomerType);
             writer.WriteDoubleValue("displayId", DisplayId);
             writer.WriteStringValue("email", Email);
             writer.WriteStringValue("firstName", FirstName);
@@ -257,7 +257,7 @@ namespace Tillor.Generated.Models
             writer.WriteStringValue("phone", Phone);
             writer.WriteStringValue("profession", Profession);
             writer.WriteStringValue("state", State);
-            writer.WriteEnumValue<global::Tillor.Generated.Models.AccessMethodWithRelations_customer_status>("status", Status);
+            writer.WriteEnumValue<global::Tillor.Generated.Orgs.Item.AccessMethods.Item.AccessMethodsGetResponse_customer_status>("status", Status);
             writer.WriteDateTimeOffsetValue("updatedAt", UpdatedAt);
             writer.WriteStringValue("vatNumber", VatNumber);
             writer.WriteStringValue("zipCode", ZipCode);

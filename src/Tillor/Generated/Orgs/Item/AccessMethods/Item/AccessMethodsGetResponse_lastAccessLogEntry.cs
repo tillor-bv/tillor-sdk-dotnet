@@ -5,13 +5,13 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace Tillor.Generated.Models
+namespace Tillor.Generated.Orgs.Item.AccessMethods.Item
 {
     /// <summary>
     /// Only in the response when the request has `include=lastAccessLogEntry`.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    public partial class AccessMethodWithRelations_lastAccessLogEntry : IAdditionalDataHolder, IParsable
+    public partial class AccessMethodsGetResponse_lastAccessLogEntry : IAdditionalDataHolder, IParsable
     {
         /// <summary>The accessMethodId property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -22,9 +22,9 @@ namespace Tillor.Generated.Models
         public string AccessMethodId { get; set; }
 #endif
         /// <summary>The accessMethodStatus property</summary>
-        public global::Tillor.Generated.Models.AccessMethodWithRelations_lastAccessLogEntry_accessMethodStatus? AccessMethodStatus { get; set; }
+        public global::Tillor.Generated.Orgs.Item.AccessMethods.Item.AccessMethodsGetResponse_lastAccessLogEntry_accessMethodStatus? AccessMethodStatus { get; set; }
         /// <summary>The accessMethodType property</summary>
-        public global::Tillor.Generated.Models.AccessMethodWithRelations_lastAccessLogEntry_accessMethodType? AccessMethodType { get; set; }
+        public global::Tillor.Generated.Orgs.Item.AccessMethods.Item.AccessMethodsGetResponse_lastAccessLogEntry_accessMethodType? AccessMethodType { get; set; }
         /// <summary>The accessPointId property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -88,7 +88,7 @@ namespace Tillor.Generated.Models
         /// <summary>The secondReadingAt property</summary>
         public DateTimeOffset? SecondReadingAt { get; set; }
         /// <summary>The secondReadingOutcome property</summary>
-        public global::Tillor.Generated.Models.AccessMethodWithRelations_lastAccessLogEntry_secondReadingOutcome? SecondReadingOutcome { get; set; }
+        public global::Tillor.Generated.Orgs.Item.AccessMethods.Item.AccessMethodsGetResponse_lastAccessLogEntry_secondReadingOutcome? SecondReadingOutcome { get; set; }
         /// <summary>The secondReadingPlate property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -98,7 +98,7 @@ namespace Tillor.Generated.Models
         public string SecondReadingPlate { get; set; }
 #endif
         /// <summary>The status property</summary>
-        public global::Tillor.Generated.Models.AccessMethodWithRelations_lastAccessLogEntry_status? Status { get; set; }
+        public global::Tillor.Generated.Orgs.Item.AccessMethods.Item.AccessMethodsGetResponse_lastAccessLogEntry_status? Status { get; set; }
         /// <summary>The updatedAt property</summary>
         public DateTimeOffset? UpdatedAt { get; set; }
         /// <summary>The value property</summary>
@@ -110,21 +110,21 @@ namespace Tillor.Generated.Models
         public string Value { get; set; }
 #endif
         /// <summary>
-        /// Instantiates a new <see cref="global::Tillor.Generated.Models.AccessMethodWithRelations_lastAccessLogEntry"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Tillor.Generated.Orgs.Item.AccessMethods.Item.AccessMethodsGetResponse_lastAccessLogEntry"/> and sets the default values.
         /// </summary>
-        public AccessMethodWithRelations_lastAccessLogEntry()
+        public AccessMethodsGetResponse_lastAccessLogEntry()
         {
             AdditionalData = new Dictionary<string, object>();
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Tillor.Generated.Models.AccessMethodWithRelations_lastAccessLogEntry"/></returns>
+        /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.AccessMethods.Item.AccessMethodsGetResponse_lastAccessLogEntry"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Tillor.Generated.Models.AccessMethodWithRelations_lastAccessLogEntry CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Tillor.Generated.Orgs.Item.AccessMethods.Item.AccessMethodsGetResponse_lastAccessLogEntry CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Tillor.Generated.Models.AccessMethodWithRelations_lastAccessLogEntry();
+            return new global::Tillor.Generated.Orgs.Item.AccessMethods.Item.AccessMethodsGetResponse_lastAccessLogEntry();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -135,8 +135,8 @@ namespace Tillor.Generated.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "accessMethodId", n => { AccessMethodId = n.GetStringValue(); } },
-                { "accessMethodStatus", n => { AccessMethodStatus = n.GetEnumValue<global::Tillor.Generated.Models.AccessMethodWithRelations_lastAccessLogEntry_accessMethodStatus>(); } },
-                { "accessMethodType", n => { AccessMethodType = n.GetEnumValue<global::Tillor.Generated.Models.AccessMethodWithRelations_lastAccessLogEntry_accessMethodType>(); } },
+                { "accessMethodStatus", n => { AccessMethodStatus = n.GetEnumValue<global::Tillor.Generated.Orgs.Item.AccessMethods.Item.AccessMethodsGetResponse_lastAccessLogEntry_accessMethodStatus>(); } },
+                { "accessMethodType", n => { AccessMethodType = n.GetEnumValue<global::Tillor.Generated.Orgs.Item.AccessMethods.Item.AccessMethodsGetResponse_lastAccessLogEntry_accessMethodType>(); } },
                 { "accessPointId", n => { AccessPointId = n.GetStringValue(); } },
                 { "createdAt", n => { CreatedAt = n.GetDateTimeOffsetValue(); } },
                 { "customerId", n => { CustomerId = n.GetStringValue(); } },
@@ -146,9 +146,9 @@ namespace Tillor.Generated.Models
                 { "metadata", n => { Metadata = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "secondReading", n => { SecondReading = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "secondReadingAt", n => { SecondReadingAt = n.GetDateTimeOffsetValue(); } },
-                { "secondReadingOutcome", n => { SecondReadingOutcome = n.GetEnumValue<global::Tillor.Generated.Models.AccessMethodWithRelations_lastAccessLogEntry_secondReadingOutcome>(); } },
+                { "secondReadingOutcome", n => { SecondReadingOutcome = n.GetEnumValue<global::Tillor.Generated.Orgs.Item.AccessMethods.Item.AccessMethodsGetResponse_lastAccessLogEntry_secondReadingOutcome>(); } },
                 { "secondReadingPlate", n => { SecondReadingPlate = n.GetStringValue(); } },
-                { "status", n => { Status = n.GetEnumValue<global::Tillor.Generated.Models.AccessMethodWithRelations_lastAccessLogEntry_status>(); } },
+                { "status", n => { Status = n.GetEnumValue<global::Tillor.Generated.Orgs.Item.AccessMethods.Item.AccessMethodsGetResponse_lastAccessLogEntry_status>(); } },
                 { "updatedAt", n => { UpdatedAt = n.GetDateTimeOffsetValue(); } },
                 { "value", n => { Value = n.GetStringValue(); } },
             };
@@ -161,8 +161,8 @@ namespace Tillor.Generated.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("accessMethodId", AccessMethodId);
-            writer.WriteEnumValue<global::Tillor.Generated.Models.AccessMethodWithRelations_lastAccessLogEntry_accessMethodStatus>("accessMethodStatus", AccessMethodStatus);
-            writer.WriteEnumValue<global::Tillor.Generated.Models.AccessMethodWithRelations_lastAccessLogEntry_accessMethodType>("accessMethodType", AccessMethodType);
+            writer.WriteEnumValue<global::Tillor.Generated.Orgs.Item.AccessMethods.Item.AccessMethodsGetResponse_lastAccessLogEntry_accessMethodStatus>("accessMethodStatus", AccessMethodStatus);
+            writer.WriteEnumValue<global::Tillor.Generated.Orgs.Item.AccessMethods.Item.AccessMethodsGetResponse_lastAccessLogEntry_accessMethodType>("accessMethodType", AccessMethodType);
             writer.WriteStringValue("accessPointId", AccessPointId);
             writer.WriteDateTimeOffsetValue("createdAt", CreatedAt);
             writer.WriteStringValue("customerId", CustomerId);
@@ -172,9 +172,9 @@ namespace Tillor.Generated.Models
             writer.WriteObjectValue<UntypedNode>("metadata", global::Tillor.TillorJson.ToNode(Metadata));
             writer.WriteObjectValue<UntypedNode>("secondReading", global::Tillor.TillorJson.ToNode(SecondReading));
             writer.WriteDateTimeOffsetValue("secondReadingAt", SecondReadingAt);
-            writer.WriteEnumValue<global::Tillor.Generated.Models.AccessMethodWithRelations_lastAccessLogEntry_secondReadingOutcome>("secondReadingOutcome", SecondReadingOutcome);
+            writer.WriteEnumValue<global::Tillor.Generated.Orgs.Item.AccessMethods.Item.AccessMethodsGetResponse_lastAccessLogEntry_secondReadingOutcome>("secondReadingOutcome", SecondReadingOutcome);
             writer.WriteStringValue("secondReadingPlate", SecondReadingPlate);
-            writer.WriteEnumValue<global::Tillor.Generated.Models.AccessMethodWithRelations_lastAccessLogEntry_status>("status", Status);
+            writer.WriteEnumValue<global::Tillor.Generated.Orgs.Item.AccessMethods.Item.AccessMethodsGetResponse_lastAccessLogEntry_status>("status", Status);
             writer.WriteDateTimeOffsetValue("updatedAt", UpdatedAt);
             writer.WriteStringValue("value", Value);
             writer.WriteAdditionalData(AdditionalData);

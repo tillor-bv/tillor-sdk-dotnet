@@ -5,11 +5,12 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace Tillor.Generated.Models
+using Tillor.Generated.Models;
+namespace Tillor.Generated.Orgs.Item.AccessMethods
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
-    public partial class AccessMethodWithRelations : IAdditionalDataHolder, IParsable
+    public partial class AccessMethodsGetResponse_items : IAdditionalDataHolder, IParsable
     #pragma warning restore CS1591
     {
         /// <summary>Only in the response when the request has `include=accessLogEntries`.</summary>
@@ -69,10 +70,10 @@ namespace Tillor.Generated.Models
         /// <summary>Only in the response when the request has `include=customer`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Models.AccessMethodWithRelations_customer? Customer { get; set; }
+        public global::Tillor.Generated.Orgs.Item.AccessMethods.AccessMethodsGetResponse_items_customer? Customer { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Models.AccessMethodWithRelations_customer Customer { get; set; }
+        public global::Tillor.Generated.Orgs.Item.AccessMethods.AccessMethodsGetResponse_items_customer Customer { get; set; }
 #endif
         /// <summary>The customerId property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -113,10 +114,10 @@ namespace Tillor.Generated.Models
         /// <summary>Only in the response when the request has `include=lastAccessLogEntry`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Models.AccessMethodWithRelations_lastAccessLogEntry? LastAccessLogEntry { get; set; }
+        public global::Tillor.Generated.Orgs.Item.AccessMethods.AccessMethodsGetResponse_items_lastAccessLogEntry? LastAccessLogEntry { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Models.AccessMethodWithRelations_lastAccessLogEntry LastAccessLogEntry { get; set; }
+        public global::Tillor.Generated.Orgs.Item.AccessMethods.AccessMethodsGetResponse_items_lastAccessLogEntry LastAccessLogEntry { get; set; }
 #endif
         /// <summary>The lastAccessLogEntryId property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -167,10 +168,10 @@ namespace Tillor.Generated.Models
         /// <summary>Only in the response when the request has `include=reservation`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Tillor.Generated.Models.AccessMethodWithRelations_reservation? Reservation { get; set; }
+        public global::Tillor.Generated.Orgs.Item.AccessMethods.AccessMethodsGetResponse_items_reservation? Reservation { get; set; }
 #nullable restore
 #else
-        public global::Tillor.Generated.Models.AccessMethodWithRelations_reservation Reservation { get; set; }
+        public global::Tillor.Generated.Orgs.Item.AccessMethods.AccessMethodsGetResponse_items_reservation Reservation { get; set; }
 #endif
         /// <summary>The reservationId property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -181,9 +182,9 @@ namespace Tillor.Generated.Models
         public string ReservationId { get; set; }
 #endif
         /// <summary>The status property</summary>
-        public global::Tillor.Generated.Models.AccessMethodWithRelations_status? Status { get; set; }
+        public global::Tillor.Generated.Orgs.Item.AccessMethods.AccessMethodsGetResponse_items_status? Status { get; set; }
         /// <summary>The type property</summary>
-        public global::Tillor.Generated.Models.AccessMethodWithRelations_type? Type { get; set; }
+        public global::Tillor.Generated.Orgs.Item.AccessMethods.AccessMethodsGetResponse_items_type? Type { get; set; }
         /// <summary>The updatedAt property</summary>
         public DateTimeOffset? UpdatedAt { get; set; }
         /// <summary>The value property</summary>
@@ -210,22 +211,30 @@ namespace Tillor.Generated.Models
 #else
         public List<global::Tillor.Generated.Models.WalletPass> WalletPasses { get; set; }
 #endif
+        /// <summary>The walletRegistrations property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Tillor.Generated.Orgs.Item.AccessMethods.AccessMethodsGetResponse_items_walletRegistrations>? WalletRegistrations { get; set; }
+#nullable restore
+#else
+        public List<global::Tillor.Generated.Orgs.Item.AccessMethods.AccessMethodsGetResponse_items_walletRegistrations> WalletRegistrations { get; set; }
+#endif
         /// <summary>
-        /// Instantiates a new <see cref="global::Tillor.Generated.Models.AccessMethodWithRelations"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Tillor.Generated.Orgs.Item.AccessMethods.AccessMethodsGetResponse_items"/> and sets the default values.
         /// </summary>
-        public AccessMethodWithRelations()
+        public AccessMethodsGetResponse_items()
         {
             AdditionalData = new Dictionary<string, object>();
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Tillor.Generated.Models.AccessMethodWithRelations"/></returns>
+        /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.AccessMethods.AccessMethodsGetResponse_items"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Tillor.Generated.Models.AccessMethodWithRelations CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Tillor.Generated.Orgs.Item.AccessMethods.AccessMethodsGetResponse_items CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Tillor.Generated.Models.AccessMethodWithRelations();
+            return new global::Tillor.Generated.Orgs.Item.AccessMethods.AccessMethodsGetResponse_items();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -244,13 +253,13 @@ namespace Tillor.Generated.Models
                 { "comments", n => { Comments = n.GetStringValue(); } },
                 { "createdAt", n => { CreatedAt = n.GetDateTimeOffsetValue(); } },
                 { "customFields", n => { CustomFields = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
-                { "customer", n => { Customer = n.GetObjectValue<global::Tillor.Generated.Models.AccessMethodWithRelations_customer>(global::Tillor.Generated.Models.AccessMethodWithRelations_customer.CreateFromDiscriminatorValue); } },
+                { "customer", n => { Customer = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.AccessMethods.AccessMethodsGetResponse_items_customer>(global::Tillor.Generated.Orgs.Item.AccessMethods.AccessMethodsGetResponse_items_customer.CreateFromDiscriminatorValue); } },
                 { "customerId", n => { CustomerId = n.GetStringValue(); } },
                 { "doNotAutoExtend", n => { DoNotAutoExtend = n.GetBoolValue(); } },
                 { "eventLogs", n => { EventLogs = n.GetCollectionOfObjectValues<global::Tillor.Generated.Models.EventLog>(global::Tillor.Generated.Models.EventLog.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "lastAccessLogAt", n => { LastAccessLogAt = n.GetDateTimeOffsetValue(); } },
-                { "lastAccessLogEntry", n => { LastAccessLogEntry = n.GetObjectValue<global::Tillor.Generated.Models.AccessMethodWithRelations_lastAccessLogEntry>(global::Tillor.Generated.Models.AccessMethodWithRelations_lastAccessLogEntry.CreateFromDiscriminatorValue); } },
+                { "lastAccessLogEntry", n => { LastAccessLogEntry = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.AccessMethods.AccessMethodsGetResponse_items_lastAccessLogEntry>(global::Tillor.Generated.Orgs.Item.AccessMethods.AccessMethodsGetResponse_items_lastAccessLogEntry.CreateFromDiscriminatorValue); } },
                 { "lastAccessLogEntryId", n => { LastAccessLogEntryId = n.GetStringValue(); } },
                 { "lastSyncedAt", n => { LastSyncedAt = n.GetDateTimeOffsetValue(); } },
                 { "metadata", n => { Metadata = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
@@ -259,14 +268,15 @@ namespace Tillor.Generated.Models
                 { "periodFrom", n => { PeriodFrom = n.GetDateTimeOffsetValue(); } },
                 { "periodTo", n => { PeriodTo = n.GetDateTimeOffsetValue(); } },
                 { "printQueueJobs", n => { PrintQueueJobs = n.GetCollectionOfObjectValues<global::Tillor.Generated.Models.PrintQueueJob>(global::Tillor.Generated.Models.PrintQueueJob.CreateFromDiscriminatorValue)?.AsList(); } },
-                { "reservation", n => { Reservation = n.GetObjectValue<global::Tillor.Generated.Models.AccessMethodWithRelations_reservation>(global::Tillor.Generated.Models.AccessMethodWithRelations_reservation.CreateFromDiscriminatorValue); } },
+                { "reservation", n => { Reservation = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.AccessMethods.AccessMethodsGetResponse_items_reservation>(global::Tillor.Generated.Orgs.Item.AccessMethods.AccessMethodsGetResponse_items_reservation.CreateFromDiscriminatorValue); } },
                 { "reservationId", n => { ReservationId = n.GetStringValue(); } },
-                { "status", n => { Status = n.GetEnumValue<global::Tillor.Generated.Models.AccessMethodWithRelations_status>(); } },
-                { "type", n => { Type = n.GetEnumValue<global::Tillor.Generated.Models.AccessMethodWithRelations_type>(); } },
+                { "status", n => { Status = n.GetEnumValue<global::Tillor.Generated.Orgs.Item.AccessMethods.AccessMethodsGetResponse_items_status>(); } },
+                { "type", n => { Type = n.GetEnumValue<global::Tillor.Generated.Orgs.Item.AccessMethods.AccessMethodsGetResponse_items_type>(); } },
                 { "updatedAt", n => { UpdatedAt = n.GetDateTimeOffsetValue(); } },
                 { "value", n => { Value = n.GetStringValue(); } },
                 { "vehiclePresences", n => { VehiclePresences = n.GetCollectionOfObjectValues<global::Tillor.Generated.Models.VehiclePresence>(global::Tillor.Generated.Models.VehiclePresence.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "walletPasses", n => { WalletPasses = n.GetCollectionOfObjectValues<global::Tillor.Generated.Models.WalletPass>(global::Tillor.Generated.Models.WalletPass.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "walletRegistrations", n => { WalletRegistrations = n.GetCollectionOfObjectValues<global::Tillor.Generated.Orgs.Item.AccessMethods.AccessMethodsGetResponse_items_walletRegistrations>(global::Tillor.Generated.Orgs.Item.AccessMethods.AccessMethodsGetResponse_items_walletRegistrations.CreateFromDiscriminatorValue)?.AsList(); } },
             };
         }
         /// <summary>
@@ -285,13 +295,13 @@ namespace Tillor.Generated.Models
             writer.WriteStringValue("comments", Comments);
             writer.WriteDateTimeOffsetValue("createdAt", CreatedAt);
             writer.WriteObjectValue<UntypedNode>("customFields", global::Tillor.TillorJson.ToNode(CustomFields));
-            writer.WriteObjectValue<global::Tillor.Generated.Models.AccessMethodWithRelations_customer>("customer", Customer);
+            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.AccessMethods.AccessMethodsGetResponse_items_customer>("customer", Customer);
             writer.WriteStringValue("customerId", CustomerId);
             writer.WriteBoolValue("doNotAutoExtend", DoNotAutoExtend);
             writer.WriteCollectionOfObjectValues<global::Tillor.Generated.Models.EventLog>("eventLogs", EventLogs);
             writer.WriteStringValue("id", Id);
             writer.WriteDateTimeOffsetValue("lastAccessLogAt", LastAccessLogAt);
-            writer.WriteObjectValue<global::Tillor.Generated.Models.AccessMethodWithRelations_lastAccessLogEntry>("lastAccessLogEntry", LastAccessLogEntry);
+            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.AccessMethods.AccessMethodsGetResponse_items_lastAccessLogEntry>("lastAccessLogEntry", LastAccessLogEntry);
             writer.WriteStringValue("lastAccessLogEntryId", LastAccessLogEntryId);
             writer.WriteDateTimeOffsetValue("lastSyncedAt", LastSyncedAt);
             writer.WriteObjectValue<UntypedNode>("metadata", global::Tillor.TillorJson.ToNode(Metadata));
@@ -300,14 +310,15 @@ namespace Tillor.Generated.Models
             writer.WriteDateTimeOffsetValue("periodFrom", PeriodFrom);
             writer.WriteDateTimeOffsetValue("periodTo", PeriodTo);
             writer.WriteCollectionOfObjectValues<global::Tillor.Generated.Models.PrintQueueJob>("printQueueJobs", PrintQueueJobs);
-            writer.WriteObjectValue<global::Tillor.Generated.Models.AccessMethodWithRelations_reservation>("reservation", Reservation);
+            writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.AccessMethods.AccessMethodsGetResponse_items_reservation>("reservation", Reservation);
             writer.WriteStringValue("reservationId", ReservationId);
-            writer.WriteEnumValue<global::Tillor.Generated.Models.AccessMethodWithRelations_status>("status", Status);
-            writer.WriteEnumValue<global::Tillor.Generated.Models.AccessMethodWithRelations_type>("type", Type);
+            writer.WriteEnumValue<global::Tillor.Generated.Orgs.Item.AccessMethods.AccessMethodsGetResponse_items_status>("status", Status);
+            writer.WriteEnumValue<global::Tillor.Generated.Orgs.Item.AccessMethods.AccessMethodsGetResponse_items_type>("type", Type);
             writer.WriteDateTimeOffsetValue("updatedAt", UpdatedAt);
             writer.WriteStringValue("value", Value);
             writer.WriteCollectionOfObjectValues<global::Tillor.Generated.Models.VehiclePresence>("vehiclePresences", VehiclePresences);
             writer.WriteCollectionOfObjectValues<global::Tillor.Generated.Models.WalletPass>("walletPasses", WalletPasses);
+            writer.WriteCollectionOfObjectValues<global::Tillor.Generated.Orgs.Item.AccessMethods.AccessMethodsGetResponse_items_walletRegistrations>("walletRegistrations", WalletRegistrations);
             writer.WriteAdditionalData(AdditionalData);
         }
     }
