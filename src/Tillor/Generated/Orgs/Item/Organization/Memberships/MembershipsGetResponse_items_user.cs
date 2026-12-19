@@ -15,20 +15,6 @@ namespace Tillor.Generated.Orgs.Item.Organization.Memberships
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The banExpires property</summary>
-        public DateTimeOffset? BanExpires { get; set; }
-        /// <summary>The banned property</summary>
-        public bool? Banned { get; set; }
-        /// <summary>The banReason property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? BanReason { get; set; }
-#nullable restore
-#else
-        public string BanReason { get; set; }
-#endif
-        /// <summary>The createdAt property</summary>
-        public DateTimeOffset? CreatedAt { get; set; }
         /// <summary>The email property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -37,8 +23,6 @@ namespace Tillor.Generated.Orgs.Item.Organization.Memberships
 #else
         public string Email { get; set; }
 #endif
-        /// <summary>The emailVerified property</summary>
-        public bool? EmailVerified { get; set; }
         /// <summary>The id property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -55,14 +39,6 @@ namespace Tillor.Generated.Orgs.Item.Organization.Memberships
 #else
         public string Image { get; set; }
 #endif
-        /// <summary>The locale property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? Locale { get; set; }
-#nullable restore
-#else
-        public string Locale { get; set; }
-#endif
         /// <summary>The name property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -70,14 +46,6 @@ namespace Tillor.Generated.Orgs.Item.Organization.Memberships
 #nullable restore
 #else
         public string Name { get; set; }
-#endif
-        /// <summary>The notificationSettings property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::System.Text.Json.JsonElement? NotificationSettings { get; set; }
-#nullable restore
-#else
-        public global::System.Text.Json.JsonElement? NotificationSettings { get; set; }
 #endif
         /// <summary>The phone property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -87,24 +55,6 @@ namespace Tillor.Generated.Orgs.Item.Organization.Memberships
 #else
         public string Phone { get; set; }
 #endif
-        /// <summary>The role property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? Role { get; set; }
-#nullable restore
-#else
-        public string Role { get; set; }
-#endif
-        /// <summary>The settings property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::System.Text.Json.JsonElement? Settings { get; set; }
-#nullable restore
-#else
-        public global::System.Text.Json.JsonElement? Settings { get; set; }
-#endif
-        /// <summary>The updatedAt property</summary>
-        public DateTimeOffset? UpdatedAt { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Tillor.Generated.Orgs.Item.Organization.Memberships.MembershipsGetResponse_items_user"/> and sets the default values.
         /// </summary>
@@ -130,21 +80,11 @@ namespace Tillor.Generated.Orgs.Item.Organization.Memberships
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "banExpires", n => { BanExpires = n.GetDateTimeOffsetValue(); } },
-                { "banReason", n => { BanReason = n.GetStringValue(); } },
-                { "banned", n => { Banned = n.GetBoolValue(); } },
-                { "createdAt", n => { CreatedAt = n.GetDateTimeOffsetValue(); } },
                 { "email", n => { Email = n.GetStringValue(); } },
-                { "emailVerified", n => { EmailVerified = n.GetBoolValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "image", n => { Image = n.GetStringValue(); } },
-                { "locale", n => { Locale = n.GetStringValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
-                { "notificationSettings", n => { NotificationSettings = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
                 { "phone", n => { Phone = n.GetStringValue(); } },
-                { "role", n => { Role = n.GetStringValue(); } },
-                { "settings", n => { Settings = global::Tillor.TillorJson.ToElement(n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue)); } },
-                { "updatedAt", n => { UpdatedAt = n.GetDateTimeOffsetValue(); } },
             };
         }
         /// <summary>
@@ -154,21 +94,11 @@ namespace Tillor.Generated.Orgs.Item.Organization.Memberships
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteDateTimeOffsetValue("banExpires", BanExpires);
-            writer.WriteStringValue("banReason", BanReason);
-            writer.WriteBoolValue("banned", Banned);
-            writer.WriteDateTimeOffsetValue("createdAt", CreatedAt);
             writer.WriteStringValue("email", Email);
-            writer.WriteBoolValue("emailVerified", EmailVerified);
             writer.WriteStringValue("id", Id);
             writer.WriteStringValue("image", Image);
-            writer.WriteStringValue("locale", Locale);
             writer.WriteStringValue("name", Name);
-            writer.WriteObjectValue<UntypedNode>("notificationSettings", global::Tillor.TillorJson.ToNode(NotificationSettings));
             writer.WriteStringValue("phone", Phone);
-            writer.WriteStringValue("role", Role);
-            writer.WriteObjectValue<UntypedNode>("settings", global::Tillor.TillorJson.ToNode(Settings));
-            writer.WriteDateTimeOffsetValue("updatedAt", UpdatedAt);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

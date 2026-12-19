@@ -24,6 +24,14 @@ namespace Tillor.Generated.Orgs.Item.ConnectorDeviceKeys.Item.Revoke
 #endif
         /// <summary>The createdAt property</summary>
         public DateTimeOffset? CreatedAt { get; set; }
+        /// <summary>The deviceId property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? DeviceId { get; set; }
+#nullable restore
+#else
+        public string DeviceId { get; set; }
+#endif
         /// <summary>The fingerprint property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -40,6 +48,8 @@ namespace Tillor.Generated.Orgs.Item.ConnectorDeviceKeys.Item.Revoke
 #else
         public string Id { get; set; }
 #endif
+        /// <summary>The lastHeartbeatAt property</summary>
+        public DateTimeOffset? LastHeartbeatAt { get; set; }
         /// <summary>The lastProofAt property</summary>
         public DateTimeOffset? LastProofAt { get; set; }
         /// <summary>The name property</summary>
@@ -95,8 +105,10 @@ namespace Tillor.Generated.Orgs.Item.ConnectorDeviceKeys.Item.Revoke
             {
                 { "adoptedById", n => { AdoptedById = n.GetStringValue(); } },
                 { "createdAt", n => { CreatedAt = n.GetDateTimeOffsetValue(); } },
+                { "deviceId", n => { DeviceId = n.GetStringValue(); } },
                 { "fingerprint", n => { Fingerprint = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
+                { "lastHeartbeatAt", n => { LastHeartbeatAt = n.GetDateTimeOffsetValue(); } },
                 { "lastProofAt", n => { LastProofAt = n.GetDateTimeOffsetValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "publicKey", n => { PublicKey = n.GetStringValue(); } },
@@ -113,8 +125,10 @@ namespace Tillor.Generated.Orgs.Item.ConnectorDeviceKeys.Item.Revoke
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("adoptedById", AdoptedById);
             writer.WriteDateTimeOffsetValue("createdAt", CreatedAt);
+            writer.WriteStringValue("deviceId", DeviceId);
             writer.WriteStringValue("fingerprint", Fingerprint);
             writer.WriteStringValue("id", Id);
+            writer.WriteDateTimeOffsetValue("lastHeartbeatAt", LastHeartbeatAt);
             writer.WriteDateTimeOffsetValue("lastProofAt", LastProofAt);
             writer.WriteStringValue("name", Name);
             writer.WriteStringValue("publicKey", PublicKey);

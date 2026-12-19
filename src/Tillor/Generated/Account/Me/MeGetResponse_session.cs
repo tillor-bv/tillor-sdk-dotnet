@@ -50,6 +50,22 @@ namespace Tillor.Generated.Account.Me
 #else
         public string OauthClientId { get; set; }
 #endif
+        /// <summary>The oauthOrganizationIds property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? OauthOrganizationIds { get; set; }
+#nullable restore
+#else
+        public List<string> OauthOrganizationIds { get; set; }
+#endif
+        /// <summary>The oauthScopes property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? OauthScopes { get; set; }
+#nullable restore
+#else
+        public List<string> OauthScopes { get; set; }
+#endif
         /// <summary>The token property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -107,6 +123,8 @@ namespace Tillor.Generated.Account.Me
                 { "impersonatedBy", n => { ImpersonatedBy = n.GetStringValue(); } },
                 { "ipAddress", n => { IpAddress = n.GetStringValue(); } },
                 { "oauthClientId", n => { OauthClientId = n.GetStringValue(); } },
+                { "oauthOrganizationIds", n => { OauthOrganizationIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "oauthScopes", n => { OauthScopes = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "token", n => { Token = n.GetStringValue(); } },
                 { "updatedAt", n => { UpdatedAt = n.GetDateTimeOffsetValue(); } },
                 { "userAgent", n => { UserAgent = n.GetStringValue(); } },
@@ -126,6 +144,8 @@ namespace Tillor.Generated.Account.Me
             writer.WriteStringValue("impersonatedBy", ImpersonatedBy);
             writer.WriteStringValue("ipAddress", IpAddress);
             writer.WriteStringValue("oauthClientId", OauthClientId);
+            writer.WriteCollectionOfPrimitiveValues<string>("oauthOrganizationIds", OauthOrganizationIds);
+            writer.WriteCollectionOfPrimitiveValues<string>("oauthScopes", OauthScopes);
             writer.WriteStringValue("token", Token);
             writer.WriteDateTimeOffsetValue("updatedAt", UpdatedAt);
             writer.WriteStringValue("userAgent", UserAgent);

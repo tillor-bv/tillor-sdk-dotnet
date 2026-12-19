@@ -34,7 +34,7 @@ namespace Tillor.Generated.Orgs.Item.Organization.Users
         {
         }
         /// <summary>
-        /// Returns a list of users in the current organization.
+        /// Returns the users of the current organization. `email` is null unless the caller may open the members settings (organization:memberships:write, organization:settings:read or :write, organization:integrations:read or :write); `phone` is also given with calls:write.
         /// </summary>
         /// <returns>A List&lt;global::Tillor.Generated.Orgs.Item.Organization.Users.Users&gt;</returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -78,7 +78,7 @@ namespace Tillor.Generated.Orgs.Item.Organization.Users
             return collectionResult?.AsList();
         }
         /// <summary>
-        /// Returns a list of users in the current organization.
+        /// Returns the users of the current organization. `email` is null unless the caller may open the members settings (organization:memberships:write, organization:settings:read or :write, organization:integrations:read or :write); `phone` is also given with calls:write.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

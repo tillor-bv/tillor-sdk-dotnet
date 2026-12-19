@@ -216,6 +216,14 @@ namespace Tillor.Generated.Models
         #pragma warning disable CS1591
         CONNECTOR_DEVICE_KEY_ADOPTED,
         #pragma warning restore CS1591
+        [EnumMember(Value = "CONNECTOR_DEVICE_KEY_REQUESTED")]
+        #pragma warning disable CS1591
+        CONNECTOR_DEVICE_KEY_REQUESTED,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "CONNECTOR_DEVICE_KEY_REQUEST_REJECTED")]
+        #pragma warning disable CS1591
+        CONNECTOR_DEVICE_KEY_REQUEST_REJECTED,
+        #pragma warning restore CS1591
         [EnumMember(Value = "CONNECTOR_DEVICE_KEY_REVOKED")]
         #pragma warning disable CS1591
         CONNECTOR_DEVICE_KEY_REVOKED,

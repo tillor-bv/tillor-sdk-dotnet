@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.11.0 (2026-12-19)
+
+- Sync with API spec 8b3e5fb3273b (info.version 1.0.0).
+- Breaking: 818 change(s) found by oasdiff and in the SDK names, e.g. GET /account/me: the security scope `tillor:api` was added to the endpoint's security scheme `OAuth2`.
+- Added: GET /orgs/{organizationId}/connector-device-keys/overview, POST /orgs/{organizationId}/connector-device-key-requests/{id}/approve, POST /orgs/{organizationId}/connector-device-key-requests/{id}/reject.
+
 ## 0.10.0 (2026-12-19)
 
 - Sync with API spec 2ba5d2b7d9af (info.version 1.0.0).

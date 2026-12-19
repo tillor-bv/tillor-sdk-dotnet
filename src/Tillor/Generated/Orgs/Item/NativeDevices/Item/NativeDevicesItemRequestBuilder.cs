@@ -95,7 +95,7 @@ namespace Tillor.Generated.Orgs.Item.NativeDevices.Item
             return await RequestAdapter.SendAsync<global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesDeleteResponse>(requestInfo, global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesDeleteResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// One device with its last heartbeat and pushed settings.
+        /// One device with its last heartbeat and pushed settings. Returns hasSettingsPin. Reading config.settingsPin requires native-devices:write.
         /// </summary>
         /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.NativeDevices.Item.NativeDevicesGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -202,7 +202,7 @@ namespace Tillor.Generated.Orgs.Item.NativeDevices.Item
             return requestInfo;
         }
         /// <summary>
-        /// One device with its last heartbeat and pushed settings.
+        /// One device with its last heartbeat and pushed settings. Returns hasSettingsPin. Reading config.settingsPin requires native-devices:write.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

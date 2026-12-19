@@ -53,7 +53,7 @@ namespace Tillor.Generated.Orgs.Item.NativeDevices
         {
         }
         /// <summary>
-        /// Tablets and kiosks running the Tillor app for this organization, with their last heartbeat and pushed settings.
+        /// Tablets and kiosks with their last heartbeat and pushed settings. Returns hasSettingsPin. Reading config.settingsPin requires native-devices:write.
         /// </summary>
         /// <returns>A List&lt;global::Tillor.Generated.Orgs.Item.NativeDevices.NativeDevices&gt;</returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -97,7 +97,7 @@ namespace Tillor.Generated.Orgs.Item.NativeDevices
             return collectionResult?.AsList();
         }
         /// <summary>
-        /// Tablets and kiosks running the Tillor app for this organization, with their last heartbeat and pushed settings.
+        /// Tablets and kiosks with their last heartbeat and pushed settings. Returns hasSettingsPin. Reading config.settingsPin requires native-devices:write.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

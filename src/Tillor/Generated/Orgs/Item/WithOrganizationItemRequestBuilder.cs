@@ -28,6 +28,7 @@ using Tillor.Generated.Orgs.Item.Booking;
 using Tillor.Generated.Orgs.Item.Calls;
 using Tillor.Generated.Orgs.Item.Comments;
 using Tillor.Generated.Orgs.Item.Connector;
+using Tillor.Generated.Orgs.Item.ConnectorDeviceKeyRequests;
 using Tillor.Generated.Orgs.Item.ConnectorDeviceKeys;
 using Tillor.Generated.Orgs.Item.Connectors;
 using Tillor.Generated.Orgs.Item.Consumption;
@@ -200,6 +201,11 @@ namespace Tillor.Generated.Orgs.Item
         public global::Tillor.Generated.Orgs.Item.Connector.ConnectorRequestBuilder Connector
         {
             get => new global::Tillor.Generated.Orgs.Item.Connector.ConnectorRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The connectorDeviceKeyRequests property</summary>
+        public global::Tillor.Generated.Orgs.Item.ConnectorDeviceKeyRequests.ConnectorDeviceKeyRequestsRequestBuilder ConnectorDeviceKeyRequests
+        {
+            get => new global::Tillor.Generated.Orgs.Item.ConnectorDeviceKeyRequests.ConnectorDeviceKeyRequestsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The connectorDeviceKeys property</summary>
         public global::Tillor.Generated.Orgs.Item.ConnectorDeviceKeys.ConnectorDeviceKeysRequestBuilder ConnectorDeviceKeys

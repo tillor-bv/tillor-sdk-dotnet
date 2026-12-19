@@ -34,7 +34,7 @@ namespace Tillor.Generated.Orgs.Item.Invoices.Item.Mandate
         {
         }
         /// <summary>
-        /// Couples a customer mandate to the invoice, or clears it. Credit notes cannot use mandates. On booked invoices this creates a pending mandate payment immediately and sends it to the bank two days later.
+        /// Couples a customer mandate to the invoice, or clears it. Credit notes cannot use mandates. On booked invoices this creates a pending mandate payment immediately and sends it to the bank two days later, so coupling a mandate to a booked invoice with an outstanding amount also requires payments:charge. Coupling on a draft and clearing need only invoices:write.
         /// </summary>
         /// <returns>A <see cref="global::Tillor.Generated.Models.Invoice"/></returns>
         /// <param name="body">The request body</param>
@@ -79,7 +79,7 @@ namespace Tillor.Generated.Orgs.Item.Invoices.Item.Mandate
             return await RequestAdapter.SendAsync<global::Tillor.Generated.Models.Invoice>(requestInfo, global::Tillor.Generated.Models.Invoice.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Couples a customer mandate to the invoice, or clears it. Credit notes cannot use mandates. On booked invoices this creates a pending mandate payment immediately and sends it to the bank two days later.
+        /// Couples a customer mandate to the invoice, or clears it. Credit notes cannot use mandates. On booked invoices this creates a pending mandate payment immediately and sends it to the bank two days later, so coupling a mandate to a booked invoice with an outstanding amount also requires payments:charge. Coupling on a draft and clearing need only invoices:write.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

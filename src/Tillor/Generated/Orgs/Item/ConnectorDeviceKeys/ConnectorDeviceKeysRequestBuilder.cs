@@ -10,6 +10,7 @@ using System.Threading;
 using System;
 using Tillor.Generated.Models;
 using Tillor.Generated.Orgs.Item.ConnectorDeviceKeys.Item;
+using Tillor.Generated.Orgs.Item.ConnectorDeviceKeys.Overview;
 namespace Tillor.Generated.Orgs.Item.ConnectorDeviceKeys
 {
     /// <summary>
@@ -18,6 +19,11 @@ namespace Tillor.Generated.Orgs.Item.ConnectorDeviceKeys
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class ConnectorDeviceKeysRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>The overview property</summary>
+        public global::Tillor.Generated.Orgs.Item.ConnectorDeviceKeys.Overview.OverviewRequestBuilder Overview
+        {
+            get => new global::Tillor.Generated.Orgs.Item.ConnectorDeviceKeys.Overview.OverviewRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>Gets an item from the Tillor.Generated.orgs.item.connectorDeviceKeys.item collection</summary>
         /// <param name="position">Unique identifier of the item</param>
         /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.ConnectorDeviceKeys.Item.ConnectorDeviceKeysItemRequestBuilder"/></returns>

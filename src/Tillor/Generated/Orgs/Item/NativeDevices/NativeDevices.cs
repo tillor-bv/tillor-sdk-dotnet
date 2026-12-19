@@ -81,6 +81,8 @@ namespace Tillor.Generated.Orgs.Item.NativeDevices
 #endif
         /// <summary>The freeStorageMb property</summary>
         public double? FreeStorageMb { get; set; }
+        /// <summary>The hasSettingsPin property</summary>
+        public bool? HasSettingsPin { get; set; }
         /// <summary>The id property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -203,6 +205,18 @@ namespace Tillor.Generated.Orgs.Item.NativeDevices
 #else
         public string Platform { get; set; }
 #endif
+        /// <summary>The registeredByUserId property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? RegisteredByUserId { get; set; }
+#nullable restore
+#else
+        public string RegisteredByUserId { get; set; }
+#endif
+        /// <summary>The reportingAccountBoundAt property</summary>
+        public DateTimeOffset? ReportingAccountBoundAt { get; set; }
+        /// <summary>The reportingAccountStatus property</summary>
+        public global::Tillor.Generated.Orgs.Item.NativeDevices.NativeDevices_reportingAccountStatus? ReportingAccountStatus { get; set; }
         /// <summary>The runtimeVersion property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -274,6 +288,7 @@ namespace Tillor.Generated.Orgs.Item.NativeDevices
                 { "deviceLocale", n => { DeviceLocale = n.GetStringValue(); } },
                 { "deviceName", n => { DeviceName = n.GetStringValue(); } },
                 { "freeStorageMb", n => { FreeStorageMb = n.GetDoubleValue(); } },
+                { "hasSettingsPin", n => { HasSettingsPin = n.GetBoolValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "installationId", n => { InstallationId = n.GetStringValue(); } },
                 { "isCharging", n => { IsCharging = n.GetBoolValue(); } },
@@ -305,6 +320,9 @@ namespace Tillor.Generated.Orgs.Item.NativeDevices
                 { "organizationId", n => { OrganizationId = n.GetStringValue(); } },
                 { "osVersion", n => { OsVersion = n.GetStringValue(); } },
                 { "platform", n => { Platform = n.GetStringValue(); } },
+                { "registeredByUserId", n => { RegisteredByUserId = n.GetStringValue(); } },
+                { "reportingAccountBoundAt", n => { ReportingAccountBoundAt = n.GetDateTimeOffsetValue(); } },
+                { "reportingAccountStatus", n => { ReportingAccountStatus = n.GetEnumValue<global::Tillor.Generated.Orgs.Item.NativeDevices.NativeDevices_reportingAccountStatus>(); } },
                 { "runtimeVersion", n => { RuntimeVersion = n.GetStringValue(); } },
                 { "screenAsleep", n => { ScreenAsleep = n.GetBoolValue(); } },
                 { "screenshotAt", n => { ScreenshotAt = n.GetDateTimeOffsetValue(); } },
@@ -334,6 +352,7 @@ namespace Tillor.Generated.Orgs.Item.NativeDevices
             writer.WriteStringValue("deviceLocale", DeviceLocale);
             writer.WriteStringValue("deviceName", DeviceName);
             writer.WriteDoubleValue("freeStorageMb", FreeStorageMb);
+            writer.WriteBoolValue("hasSettingsPin", HasSettingsPin);
             writer.WriteStringValue("id", Id);
             writer.WriteStringValue("installationId", InstallationId);
             writer.WriteBoolValue("isCharging", IsCharging);
@@ -365,6 +384,9 @@ namespace Tillor.Generated.Orgs.Item.NativeDevices
             writer.WriteStringValue("organizationId", OrganizationId);
             writer.WriteStringValue("osVersion", OsVersion);
             writer.WriteStringValue("platform", Platform);
+            writer.WriteStringValue("registeredByUserId", RegisteredByUserId);
+            writer.WriteDateTimeOffsetValue("reportingAccountBoundAt", ReportingAccountBoundAt);
+            writer.WriteEnumValue<global::Tillor.Generated.Orgs.Item.NativeDevices.NativeDevices_reportingAccountStatus>("reportingAccountStatus", ReportingAccountStatus);
             writer.WriteStringValue("runtimeVersion", RuntimeVersion);
             writer.WriteBoolValue("screenAsleep", ScreenAsleep);
             writer.WriteDateTimeOffsetValue("screenshotAt", ScreenshotAt);

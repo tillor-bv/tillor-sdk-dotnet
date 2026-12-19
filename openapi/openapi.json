@@ -68,7 +68,9 @@
               "openid": "Sign in",
               "profile": "Your name and picture",
               "email": "Your email address",
-              "offline_access": "A refresh token"
+              "offline_access": "A refresh token",
+              "tillor:api": "Call this API with the signed-in user's permissions (required)",
+              "tillor:admin": "Super admin operations, for a super admin only (with tillor:api)"
             }
           },
           "clientCredentials": {
@@ -77,7 +79,9 @@
               "openid": "Sign in",
               "profile": "Your name and picture",
               "email": "Your email address",
-              "offline_access": "A refresh token"
+              "offline_access": "A refresh token",
+              "tillor:api": "Call this API with the signed-in user's permissions (required)",
+              "tillor:admin": "Super admin operations, for a super admin only (with tillor:api)"
             }
           }
         }
@@ -3758,6 +3762,8 @@
                   "CONNECTOR_COMMAND_FAILED",
                   "CONNECTOR_COMMAND_SENT",
                   "CONNECTOR_DEVICE_KEY_ADOPTED",
+                  "CONNECTOR_DEVICE_KEY_REQUESTED",
+                  "CONNECTOR_DEVICE_KEY_REQUEST_REJECTED",
                   "CONNECTOR_DEVICE_KEY_REVOKED",
                   "CONTACT_CREATED",
                   "CONTACT_DELETED",
@@ -21199,6 +21205,8 @@
               "CONNECTOR_COMMAND_FAILED",
               "CONNECTOR_COMMAND_SENT",
               "CONNECTOR_DEVICE_KEY_ADOPTED",
+              "CONNECTOR_DEVICE_KEY_REQUESTED",
+              "CONNECTOR_DEVICE_KEY_REQUEST_REJECTED",
               "CONNECTOR_DEVICE_KEY_REVOKED",
               "CONTACT_CREATED",
               "CONTACT_DELETED",
@@ -29635,6 +29643,8 @@
               "CONNECTOR_COMMAND_FAILED",
               "CONNECTOR_COMMAND_SENT",
               "CONNECTOR_DEVICE_KEY_ADOPTED",
+              "CONNECTOR_DEVICE_KEY_REQUESTED",
+              "CONNECTOR_DEVICE_KEY_REQUEST_REJECTED",
               "CONNECTOR_DEVICE_KEY_REVOKED",
               "CONTACT_CREATED",
               "CONTACT_DELETED",
@@ -37550,6 +37560,9 @@
               "null"
             ]
           },
+          "hasSettingsPin": {
+            "type": "boolean"
+          },
           "id": {
             "type": "string"
           },
@@ -37725,6 +37738,26 @@
               "null"
             ]
           },
+          "registeredByUserId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "reportingAccountBoundAt": {
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "reportingAccountStatus": {
+            "enum": [
+              "bound",
+              "unbound"
+            ],
+            "type": "string"
+          },
           "runtimeVersion": {
             "type": [
               "string",
@@ -37787,6 +37820,7 @@
           "deviceLocale",
           "deviceName",
           "freeStorageMb",
+          "hasSettingsPin",
           "id",
           "installationId",
           "isCharging",
@@ -37817,6 +37851,9 @@
           "organizationId",
           "osVersion",
           "platform",
+          "registeredByUserId",
+          "reportingAccountBoundAt",
+          "reportingAccountStatus",
           "runtimeVersion",
           "screenAsleep",
           "screenshotAt",
@@ -65834,6 +65871,71 @@
           }
         }
       },
+      "CONFLICT_eab825": {
+        "description": "Possible causes:\n- ConnectorDeviceKey with fingerprint \"{fingerprint}\" already exists\n- ConnectorDeviceKeyRequest {id} is in invalid state: expected PENDING, got {status}\n- ConnectorDeviceKeyRequest {id} is in invalid state: expected PENDING, got DECIDED",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ConflictError"
+            },
+            "examples": {
+              "conflict-1": {
+                "summary": "ConnectorDeviceKey with fingerprint \"{fingerprint}\" already exists",
+                "value": {
+                  "defined": true,
+                  "code": "CONFLICT",
+                  "status": 409,
+                  "message": "ConnectorDeviceKey with fingerprint \"{fingerprint}\" already exists",
+                  "data": {
+                    "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                    "spanId": "00f067aa0ba902b7"
+                  }
+                }
+              },
+              "conflict-2": {
+                "summary": "ConnectorDeviceKeyRequest {id} is in invalid state: expected PENDING, got {status}",
+                "value": {
+                  "defined": true,
+                  "code": "CONFLICT",
+                  "status": 409,
+                  "message": "ConnectorDeviceKeyRequest {id} is in invalid state: expected PENDING, got {status}",
+                  "data": {
+                    "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                    "spanId": "00f067aa0ba902b7"
+                  }
+                }
+              },
+              "conflict-3": {
+                "summary": "ConnectorDeviceKeyRequest {id} is in invalid state: expected PENDING, got DECIDED",
+                "value": {
+                  "defined": true,
+                  "code": "CONFLICT",
+                  "status": 409,
+                  "message": "ConnectorDeviceKeyRequest {id} is in invalid state: expected PENDING, got DECIDED",
+                  "data": {
+                    "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                    "spanId": "00f067aa0ba902b7"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "headers": {
+          "RateLimit-Limit": {
+            "$ref": "#/components/headers/RateLimitLimit"
+          },
+          "RateLimit-Remaining": {
+            "$ref": "#/components/headers/RateLimitRemaining"
+          },
+          "RateLimit-Reset": {
+            "$ref": "#/components/headers/RateLimitReset"
+          },
+          "RateLimit-Policy": {
+            "$ref": "#/components/headers/RateLimitPolicy"
+          }
+        }
+      },
       "FORBIDDEN": {
         "description": "403",
         "content": {
@@ -69568,6 +69670,45 @@
                     "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
                     "spanId": "00f067aa0ba902b7",
                     "domainCode": "WEBHOOK_NOT_FOUND"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "headers": {
+          "RateLimit-Limit": {
+            "$ref": "#/components/headers/RateLimitLimit"
+          },
+          "RateLimit-Remaining": {
+            "$ref": "#/components/headers/RateLimitRemaining"
+          },
+          "RateLimit-Reset": {
+            "$ref": "#/components/headers/RateLimitReset"
+          },
+          "RateLimit-Policy": {
+            "$ref": "#/components/headers/RateLimitPolicy"
+          }
+        }
+      },
+      "NOT_FOUND_5197f7": {
+        "description": "Possible causes:\n- ConnectorDeviceKeyRequest with ID \"{id}\" not found",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/TillorError"
+            },
+            "examples": {
+              "not_found-1": {
+                "summary": "ConnectorDeviceKeyRequest with ID \"{id}\" not found",
+                "value": {
+                  "defined": true,
+                  "code": "NOT_FOUND",
+                  "status": 404,
+                  "message": "ConnectorDeviceKeyRequest with ID \"{id}\" not found",
+                  "data": {
+                    "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                    "spanId": "00f067aa0ba902b7"
                   }
                 }
               }
@@ -83477,7 +83618,7 @@
         "allowEmptyValue": true,
         "allowReserved": true
       },
-      "QueryType_1c620b": {
+      "QueryType_559d78": {
         "name": "type",
         "in": "query",
         "schema": {
@@ -83748,6 +83889,8 @@
                     "API_KEY_DELETED",
                     "CONNECTOR_DEVICE_KEY_ADOPTED",
                     "CONNECTOR_DEVICE_KEY_REVOKED",
+                    "CONNECTOR_DEVICE_KEY_REQUESTED",
+                    "CONNECTOR_DEVICE_KEY_REQUEST_REJECTED",
                     "USER_SESSION_REVOKED",
                     "USER_IMPERSONATION_STARTED",
                     "USER_IMPERSONATION_ENDED",
@@ -84098,6 +84241,8 @@
                       "API_KEY_DELETED",
                       "CONNECTOR_DEVICE_KEY_ADOPTED",
                       "CONNECTOR_DEVICE_KEY_REVOKED",
+                      "CONNECTOR_DEVICE_KEY_REQUESTED",
+                      "CONNECTOR_DEVICE_KEY_REQUEST_REJECTED",
                       "USER_SESSION_REVOKED",
                       "USER_IMPERSONATION_STARTED",
                       "USER_IMPERSONATION_ENDED",
@@ -84454,6 +84599,8 @@
                       "API_KEY_DELETED",
                       "CONNECTOR_DEVICE_KEY_ADOPTED",
                       "CONNECTOR_DEVICE_KEY_REVOKED",
+                      "CONNECTOR_DEVICE_KEY_REQUESTED",
+                      "CONNECTOR_DEVICE_KEY_REQUEST_REJECTED",
                       "USER_SESSION_REVOKED",
                       "USER_IMPERSONATION_STARTED",
                       "USER_IMPERSONATION_ENDED",
@@ -84805,6 +84952,8 @@
                       "API_KEY_DELETED",
                       "CONNECTOR_DEVICE_KEY_ADOPTED",
                       "CONNECTOR_DEVICE_KEY_REVOKED",
+                      "CONNECTOR_DEVICE_KEY_REQUESTED",
+                      "CONNECTOR_DEVICE_KEY_REQUEST_REJECTED",
                       "USER_SESSION_REVOKED",
                       "USER_IMPERSONATION_STARTED",
                       "USER_IMPERSONATION_ENDED",
@@ -85517,7 +85666,9 @@
       "ApiKeyAuth": []
     },
     {
-      "OAuth2": []
+      "OAuth2": [
+        "tillor:api"
+      ]
     }
   ],
   "openapi": "3.1.1",
@@ -85998,7 +86149,7 @@
             "$ref": "#/components/responses/UNAUTHORIZED"
           },
           "403": {
-            "description": "Possible causes:\n- This API key is not allowed in this organization",
+            "description": "Possible causes:\n- This credential is not allowed in this organization",
             "content": {
               "application/json": {
                 "schema": {
@@ -86006,12 +86157,12 @@
                 },
                 "examples": {
                   "forbidden-1": {
-                    "summary": "This API key is not allowed in this organization",
+                    "summary": "This credential is not allowed in this organization",
                     "value": {
                       "defined": true,
                       "code": "FORBIDDEN",
                       "status": 403,
-                      "message": "This API key is not allowed in this organization",
+                      "message": "This credential is not allowed in this organization",
                       "data": {
                         "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
                         "spanId": "00f067aa0ba902b7"
@@ -86086,6 +86237,69 @@
               "application/json": {
                 "schema": {
                   "properties": {
+                    "credential": {
+                      "anyOf": [
+                        {
+                          "properties": {
+                            "method": {
+                              "const": "api-key",
+                              "type": "string"
+                            },
+                            "organizationIds": {
+                              "items": {
+                                "type": "string"
+                              },
+                              "type": [
+                                "array",
+                                "null"
+                              ]
+                            },
+                            "scopes": {
+                              "items": {
+                                "type": "string"
+                              },
+                              "type": [
+                                "array",
+                                "null"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "method",
+                            "organizationIds",
+                            "scopes"
+                          ],
+                          "type": "object"
+                        },
+                        {
+                          "properties": {
+                            "method": {
+                              "const": "bearer",
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "method"
+                          ],
+                          "type": "object"
+                        },
+                        {
+                          "properties": {
+                            "method": {
+                              "enum": [
+                                "cookie",
+                                "proxy"
+                              ],
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "method"
+                          ],
+                          "type": "object"
+                        }
+                      ]
+                    },
                     "session": {
                       "properties": {
                         "createdAt": {
@@ -86116,6 +86330,21 @@
                             "string",
                             "null"
                           ]
+                        },
+                        "oauthOrganizationIds": {
+                          "items": {
+                            "type": "string"
+                          },
+                          "type": [
+                            "array",
+                            "null"
+                          ]
+                        },
+                        "oauthScopes": {
+                          "items": {
+                            "type": "string"
+                          },
+                          "type": "array"
                         },
                         "token": {
                           "type": "string"
@@ -89405,7 +89634,7 @@
       "get": {
         "operationId": "modifiedOrganizationRouters.organization.listOrganizationMemberships",
         "summary": "List Organization Memberships",
-        "description": "Returns paginated organization memberships for the current organization. Supports filters, sorting, and optional includes (organization, user).",
+        "description": "Returns paginated organization memberships for the current organization. Supports filters, sorting, and optional includes. `user` gives the member's id, name and image, plus e-mail and phone for callers who may open the members settings (organization:memberships:write, organization:settings:read or :write, organization:integrations:read or :write). `organization` leaves out the VAT number, bank account and accountant addresses without organization:settings:read or :write.",
         "tags": [
           "organizations"
         ],
@@ -89609,9 +89838,6 @@
                                   "null"
                                 ]
                               },
-                              "autoAssignToOrganization": {
-                                "type": "boolean"
-                              },
                               "backgroundImage": {
                                 "type": [
                                   "string",
@@ -89633,10 +89859,6 @@
                               "country": {
                                 "type": "string"
                               },
-                              "createdAt": {
-                                "format": "date-time",
-                                "type": "string"
-                              },
                               "currency": {
                                 "type": "string"
                               },
@@ -89654,9 +89876,6 @@
                               },
                               "id": {
                                 "type": "string"
-                              },
-                              "isDemo": {
-                                "type": "boolean"
                               },
                               "legalForm": {
                                 "type": [
@@ -89697,16 +89916,6 @@
                                   "null"
                                 ]
                               },
-                              "tenantIds": {
-                                "items": {
-                                  "type": "string"
-                                },
-                                "type": "array"
-                              },
-                              "updatedAt": {
-                                "format": "date-time",
-                                "type": "string"
-                              },
                               "vatNumber": {
                                 "type": [
                                   "string",
@@ -89729,17 +89938,14 @@
                             "required": [
                               "accountantEmails",
                               "address",
-                              "autoAssignToOrganization",
                               "backgroundImage",
                               "bic",
                               "city",
                               "country",
-                              "createdAt",
                               "currency",
                               "email",
                               "iban",
                               "id",
-                              "isDemo",
                               "legalForm",
                               "legalName",
                               "locale",
@@ -89748,16 +89954,11 @@
                               "name",
                               "phone",
                               "supportEmail",
-                              "tenantIds",
-                              "updatedAt",
                               "vatNumber",
                               "website",
                               "zipCode"
                             ],
-                            "type": [
-                              "object",
-                              "null"
-                            ]
+                            "type": "object"
                           },
                           "organizationId": {
                             "type": "string"
@@ -89771,34 +89972,11 @@
                           "user": {
                             "description": "Only in the response when the request has `include=user`.",
                             "properties": {
-                              "banExpires": {
-                                "format": "date-time",
-                                "type": [
-                                  "string",
-                                  "null"
-                                ]
-                              },
-                              "banReason": {
-                                "type": [
-                                  "string",
-                                  "null"
-                                ]
-                              },
-                              "banned": {
-                                "type": [
-                                  "boolean",
-                                  "null"
-                                ]
-                              },
-                              "createdAt": {
-                                "format": "date-time",
-                                "type": "string"
-                              },
                               "email": {
-                                "type": "string"
-                              },
-                              "emailVerified": {
-                                "type": "boolean"
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
                               },
                               "id": {
                                 "type": "string"
@@ -89809,52 +89987,24 @@
                                   "null"
                                 ]
                               },
-                              "locale": {
-                                "type": "string"
-                              },
                               "name": {
                                 "type": "string"
                               },
-                              "notificationSettings": {},
                               "phone": {
                                 "type": [
                                   "string",
                                   "null"
                                 ]
-                              },
-                              "role": {
-                                "type": [
-                                  "string",
-                                  "null"
-                                ]
-                              },
-                              "settings": {},
-                              "updatedAt": {
-                                "format": "date-time",
-                                "type": "string"
                               }
                             },
                             "required": [
-                              "banExpires",
-                              "banReason",
-                              "banned",
-                              "createdAt",
                               "email",
-                              "emailVerified",
                               "id",
                               "image",
-                              "locale",
                               "name",
-                              "notificationSettings",
-                              "phone",
-                              "role",
-                              "settings",
-                              "updatedAt"
+                              "phone"
                             ],
-                            "type": [
-                              "object",
-                              "null"
-                            ]
+                            "type": "object"
                           },
                           "userId": {
                             "type": "string"
@@ -89947,7 +90097,7 @@
       "get": {
         "operationId": "modifiedOrganizationRouters.organization.getOrganizationUsers",
         "summary": "List Organization Users",
-        "description": "Returns a list of users in the current organization.",
+        "description": "Returns the users of the current organization. `email` is null unless the caller may open the members settings (organization:memberships:write, organization:settings:read or :write, organization:integrations:read or :write); `phone` is also given with calls:write.",
         "tags": [
           "organizations"
         ],
@@ -114760,7 +114910,43 @@
             "$ref": "#/components/responses/UNAUTHORIZED"
           },
           "403": {
-            "$ref": "#/components/responses/FORBIDDEN"
+            "description": "Possible causes:\n- You cannot change your own permissions through a group",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TillorError"
+                },
+                "examples": {
+                  "forbidden-1": {
+                    "summary": "You cannot change your own permissions through a group",
+                    "value": {
+                      "defined": true,
+                      "code": "FORBIDDEN",
+                      "status": 403,
+                      "message": "You cannot change your own permissions through a group",
+                      "data": {
+                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                        "spanId": "00f067aa0ba902b7"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "headers": {
+              "RateLimit-Limit": {
+                "$ref": "#/components/headers/RateLimitLimit"
+              },
+              "RateLimit-Remaining": {
+                "$ref": "#/components/headers/RateLimitRemaining"
+              },
+              "RateLimit-Reset": {
+                "$ref": "#/components/headers/RateLimitReset"
+              },
+              "RateLimit-Policy": {
+                "$ref": "#/components/headers/RateLimitPolicy"
+              }
+            }
           },
           "404": {
             "$ref": "#/components/responses/NOT_FOUND_a47767"
@@ -137903,7 +138089,7 @@
       "get": {
         "operationId": "modifiedOrganizationRouters.nativeDevice.listNativeDevices",
         "summary": "List tablets and kiosks",
-        "description": "Tablets and kiosks running the Tillor app for this organization, with their last heartbeat and pushed settings.",
+        "description": "Tablets and kiosks with their last heartbeat and pushed settings. Returns hasSettingsPin. Reading config.settingsPin requires native-devices:write.",
         "tags": [
           "native-devices"
         ],
@@ -137979,6 +138165,9 @@
                           "number",
                           "null"
                         ]
+                      },
+                      "hasSettingsPin": {
+                        "type": "boolean"
                       },
                       "id": {
                         "type": "string"
@@ -138158,6 +138347,26 @@
                           "null"
                         ]
                       },
+                      "registeredByUserId": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "reportingAccountBoundAt": {
+                        "format": "date-time",
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "reportingAccountStatus": {
+                        "enum": [
+                          "bound",
+                          "unbound"
+                        ],
+                        "type": "string"
+                      },
                       "runtimeVersion": {
                         "type": [
                           "string",
@@ -138220,6 +138429,7 @@
                       "deviceLocale",
                       "deviceName",
                       "freeStorageMb",
+                      "hasSettingsPin",
                       "id",
                       "installationId",
                       "isCharging",
@@ -138251,6 +138461,9 @@
                       "organizationId",
                       "osVersion",
                       "platform",
+                      "registeredByUserId",
+                      "reportingAccountBoundAt",
+                      "reportingAccountStatus",
                       "runtimeVersion",
                       "screenAsleep",
                       "screenshotAt",
@@ -138336,7 +138549,7 @@
       "get": {
         "operationId": "modifiedOrganizationRouters.nativeDevice.getNativeDeviceById",
         "summary": "Get a tablet, kiosk or phone",
-        "description": "One device with its last heartbeat and pushed settings.",
+        "description": "One device with its last heartbeat and pushed settings. Returns hasSettingsPin. Reading config.settingsPin requires native-devices:write.",
         "tags": [
           "native-devices"
         ],
@@ -138419,6 +138632,9 @@
                         "number",
                         "null"
                       ]
+                    },
+                    "hasSettingsPin": {
+                      "type": "boolean"
                     },
                     "id": {
                       "type": "string"
@@ -138623,6 +138839,26 @@
                         "null"
                       ]
                     },
+                    "registeredByUserId": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "reportingAccountBoundAt": {
+                      "format": "date-time",
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "reportingAccountStatus": {
+                      "enum": [
+                        "bound",
+                        "unbound"
+                      ],
+                      "type": "string"
+                    },
                     "runtimeVersion": {
                       "type": [
                         "string",
@@ -138703,6 +138939,7 @@
                     "deviceLocale",
                     "deviceName",
                     "freeStorageMb",
+                    "hasSettingsPin",
                     "id",
                     "installationId",
                     "isCharging",
@@ -138735,6 +138972,9 @@
                     "organizationId",
                     "osVersion",
                     "platform",
+                    "registeredByUserId",
+                    "reportingAccountBoundAt",
+                    "reportingAccountStatus",
                     "runtimeVersion",
                     "screenAsleep",
                     "screenshotAt",
@@ -141008,7 +141248,43 @@
             "$ref": "#/components/responses/NOT_FOUND_3284b9"
           },
           "409": {
-            "$ref": "#/components/responses/CONFLICT"
+            "description": "Possible causes:\n- A device's settings changed. Reload and try again.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConflictError"
+                },
+                "examples": {
+                  "conflict-1": {
+                    "summary": "A device's settings changed. Reload and try again.",
+                    "value": {
+                      "defined": true,
+                      "code": "CONFLICT",
+                      "status": 409,
+                      "message": "A device's settings changed. Reload and try again.",
+                      "data": {
+                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                        "spanId": "00f067aa0ba902b7"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "headers": {
+              "RateLimit-Limit": {
+                "$ref": "#/components/headers/RateLimitLimit"
+              },
+              "RateLimit-Remaining": {
+                "$ref": "#/components/headers/RateLimitRemaining"
+              },
+              "RateLimit-Reset": {
+                "$ref": "#/components/headers/RateLimitReset"
+              },
+              "RateLimit-Policy": {
+                "$ref": "#/components/headers/RateLimitPolicy"
+              }
+            }
           },
           "410": {
             "$ref": "#/components/responses/GONE"
@@ -166104,7 +166380,7 @@
       "post": {
         "operationId": "modifiedOrganizationRouters.invoice.updateInvoiceMandate",
         "summary": "Update Invoice Mandate",
-        "description": "Couples a customer mandate to the invoice, or clears it. Credit notes cannot use mandates. On booked invoices this creates a pending mandate payment immediately and sends it to the bank two days later.",
+        "description": "Couples a customer mandate to the invoice, or clears it. Credit notes cannot use mandates. On booked invoices this creates a pending mandate payment immediately and sends it to the bank two days later, so coupling a mandate to a booked invoice with an outstanding amount also requires payments:charge. Coupling on a draft and clearing need only invoices:write.",
         "tags": [
           "invoices"
         ],
@@ -232246,7 +232522,21 @@
                           "null"
                         ]
                       },
+                      "deviceId": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
                       "lastProofAt": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "format": "date-time",
+                        "x-native-type": "date"
+                      },
+                      "lastHeartbeatAt": {
                         "type": [
                           "string",
                           "null"
@@ -232275,7 +232565,9 @@
                       "publicKey",
                       "userId",
                       "adoptedById",
+                      "deviceId",
                       "lastProofAt",
+                      "lastHeartbeatAt",
                       "revokedAt",
                       "createdAt"
                     ]
@@ -232422,7 +232714,21 @@
                         "null"
                       ]
                     },
+                    "deviceId": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
                     "lastProofAt": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "format": "date-time",
+                      "x-native-type": "date"
+                    },
+                    "lastHeartbeatAt": {
                       "type": [
                         "string",
                         "null"
@@ -232451,7 +232757,9 @@
                     "publicKey",
                     "userId",
                     "adoptedById",
+                    "deviceId",
                     "lastProofAt",
+                    "lastHeartbeatAt",
                     "revokedAt",
                     "createdAt"
                   ]
@@ -232539,7 +232847,574 @@
             "$ref": "#/components/responses/NOT_FOUND"
           },
           "409": {
-            "description": "Possible causes:\n- ConnectorDeviceKey with fingerprint \"{fingerprint}\" already exists",
+            "$ref": "#/components/responses/CONFLICT_eab825"
+          },
+          "410": {
+            "$ref": "#/components/responses/GONE"
+          },
+          "416": {
+            "$ref": "#/components/responses/RANGE_NOT_SATISFIABLE"
+          },
+          "422": {
+            "$ref": "#/components/responses/UNPROCESSABLE_CONTENT"
+          },
+          "429": {
+            "$ref": "#/components/responses/TOO_MANY_REQUESTS"
+          },
+          "500": {
+            "$ref": "#/components/responses/INTERNAL_SERVER_ERROR"
+          },
+          "503": {
+            "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
+          }
+        },
+        "x-tillor-sdk": {
+          "resource": "connectorDeviceKeys",
+          "method": "create"
+        },
+        "x-tillor-access": {
+          "access": "member",
+          "permissions": [
+            "organization:memberships:write"
+          ]
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/PathOrganizationId"
+          }
+        ]
+      }
+    },
+    "/orgs/{organizationId}/connector-device-keys/overview": {
+      "get": {
+        "operationId": "modifiedOrganizationRouters.connectorDeviceKey.getConnectorDeviceKeyOverview",
+        "summary": "Connector keys and connection requests",
+        "description": "Open connection requests and every connector key of this organization, with its connection (`CONNECTED` within three minutes of its last heartbeat, `OFFLINE`, `NEVER`; null once revoked). Requires organization:memberships:write.",
+        "tags": [
+          "connector"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "checkedAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "x-native-type": "date"
+                    },
+                    "staleAfterMs": {
+                      "type": "integer"
+                    },
+                    "requests": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "fingerprint": {
+                            "type": "string"
+                          },
+                          "deviceId": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "deviceName": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "status": {
+                            "enum": [
+                              "PENDING",
+                              "APPROVED",
+                              "REJECTED"
+                            ],
+                            "type": "string"
+                          },
+                          "lastSeenAt": {
+                            "type": "string",
+                            "format": "date-time",
+                            "x-native-type": "date"
+                          },
+                          "createdAt": {
+                            "type": "string",
+                            "format": "date-time",
+                            "x-native-type": "date"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "fingerprint",
+                          "deviceId",
+                          "deviceName",
+                          "status",
+                          "lastSeenAt",
+                          "createdAt"
+                        ]
+                      }
+                    },
+                    "deviceKeys": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "fingerprint": {
+                            "type": "string"
+                          },
+                          "deviceId": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "userId": {
+                            "type": "string"
+                          },
+                          "adoptedByName": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "lastHeartbeatAt": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "format": "date-time",
+                            "x-native-type": "date"
+                          },
+                          "revokedAt": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "format": "date-time",
+                            "x-native-type": "date"
+                          },
+                          "createdAt": {
+                            "type": "string",
+                            "format": "date-time",
+                            "x-native-type": "date"
+                          },
+                          "connection": {
+                            "enum": [
+                              "CONNECTED",
+                              "OFFLINE",
+                              "NEVER",
+                              null
+                            ],
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "name",
+                          "fingerprint",
+                          "deviceId",
+                          "userId",
+                          "adoptedByName",
+                          "lastHeartbeatAt",
+                          "revokedAt",
+                          "createdAt",
+                          "connection"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "checkedAt",
+                    "staleAfterMs",
+                    "requests",
+                    "deviceKeys"
+                  ]
+                }
+              }
+            },
+            "headers": {
+              "RateLimit-Limit": {
+                "$ref": "#/components/headers/RateLimitLimit"
+              },
+              "RateLimit-Remaining": {
+                "$ref": "#/components/headers/RateLimitRemaining"
+              },
+              "RateLimit-Reset": {
+                "$ref": "#/components/headers/RateLimitReset"
+              },
+              "RateLimit-Policy": {
+                "$ref": "#/components/headers/RateLimitPolicy"
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BAD_REQUEST"
+          },
+          "401": {
+            "$ref": "#/components/responses/UNAUTHORIZED"
+          },
+          "403": {
+            "$ref": "#/components/responses/FORBIDDEN"
+          },
+          "404": {
+            "$ref": "#/components/responses/NOT_FOUND"
+          },
+          "409": {
+            "$ref": "#/components/responses/CONFLICT"
+          },
+          "410": {
+            "$ref": "#/components/responses/GONE"
+          },
+          "416": {
+            "$ref": "#/components/responses/RANGE_NOT_SATISFIABLE"
+          },
+          "422": {
+            "$ref": "#/components/responses/UNPROCESSABLE_CONTENT"
+          },
+          "429": {
+            "$ref": "#/components/responses/TOO_MANY_REQUESTS"
+          },
+          "500": {
+            "$ref": "#/components/responses/INTERNAL_SERVER_ERROR"
+          },
+          "503": {
+            "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
+          }
+        },
+        "x-tillor-access": {
+          "access": "member",
+          "permissions": [
+            "organization:memberships:write"
+          ]
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/PathOrganizationId"
+          }
+        ],
+        "x-tillor-sdk": {
+          "resource": "connectorDeviceKeys",
+          "method": "getOverview"
+        }
+      }
+    },
+    "/orgs/{organizationId}/connector-device-key-requests/{id}/approve": {
+      "post": {
+        "operationId": "modifiedOrganizationRouters.connectorDeviceKey.approveConnectorDeviceKeyRequest",
+        "summary": "Approve a connector connection request",
+        "description": "Adopts the key of a pending connection request; `fingerprint` must be the request's. The connector gets a session at its next exchange, with a proof signed after the approval. 409 when the request was decided already or the key was adopted meanwhile, 404 for a request of another organization. Requires organization:memberships:write.",
+        "tags": [
+          "connector"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/PathOrganizationId"
+          },
+          {
+            "$ref": "#/components/parameters/PathId"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "fingerprint": {
+                    "type": "string",
+                    "minLength": 64,
+                    "maxLength": 64
+                  }
+                },
+                "required": [
+                  "fingerprint"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "fingerprint": {
+                      "type": "string"
+                    },
+                    "publicKey": {
+                      "type": "string"
+                    },
+                    "userId": {
+                      "type": "string"
+                    },
+                    "adoptedById": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "deviceId": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "lastProofAt": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "format": "date-time",
+                      "x-native-type": "date"
+                    },
+                    "lastHeartbeatAt": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "format": "date-time",
+                      "x-native-type": "date"
+                    },
+                    "revokedAt": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "format": "date-time",
+                      "x-native-type": "date"
+                    },
+                    "createdAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "x-native-type": "date"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name",
+                    "fingerprint",
+                    "publicKey",
+                    "userId",
+                    "adoptedById",
+                    "deviceId",
+                    "lastProofAt",
+                    "lastHeartbeatAt",
+                    "revokedAt",
+                    "createdAt"
+                  ]
+                }
+              }
+            },
+            "headers": {
+              "RateLimit-Limit": {
+                "$ref": "#/components/headers/RateLimitLimit"
+              },
+              "RateLimit-Remaining": {
+                "$ref": "#/components/headers/RateLimitRemaining"
+              },
+              "RateLimit-Reset": {
+                "$ref": "#/components/headers/RateLimitReset"
+              },
+              "RateLimit-Policy": {
+                "$ref": "#/components/headers/RateLimitPolicy"
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BAD_REQUEST"
+          },
+          "401": {
+            "$ref": "#/components/responses/UNAUTHORIZED"
+          },
+          "403": {
+            "$ref": "#/components/responses/FORBIDDEN"
+          },
+          "404": {
+            "$ref": "#/components/responses/NOT_FOUND_5197f7"
+          },
+          "409": {
+            "$ref": "#/components/responses/CONFLICT_eab825"
+          },
+          "410": {
+            "$ref": "#/components/responses/GONE"
+          },
+          "416": {
+            "$ref": "#/components/responses/RANGE_NOT_SATISFIABLE"
+          },
+          "422": {
+            "$ref": "#/components/responses/UNPROCESSABLE_CONTENT"
+          },
+          "429": {
+            "$ref": "#/components/responses/TOO_MANY_REQUESTS"
+          },
+          "500": {
+            "$ref": "#/components/responses/INTERNAL_SERVER_ERROR"
+          },
+          "503": {
+            "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
+          }
+        },
+        "x-tillor-access": {
+          "access": "member",
+          "permissions": [
+            "organization:memberships:write"
+          ]
+        },
+        "x-tillor-sdk": {
+          "resource": "connectorDeviceKeyRequests",
+          "method": "approve"
+        }
+      }
+    },
+    "/orgs/{organizationId}/connector-device-key-requests/{id}/reject": {
+      "post": {
+        "operationId": "modifiedOrganizationRouters.connectorDeviceKey.rejectConnectorDeviceKeyRequest",
+        "summary": "Reject a connector connection request",
+        "description": "Rejects a pending connection request; `fingerprint` must be the request's. The key gets no session and its request does not come back; the device needs a new key. 409 when the request was decided already. Requires organization:memberships:write.",
+        "tags": [
+          "connector"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/PathOrganizationId"
+          },
+          {
+            "$ref": "#/components/parameters/PathId"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "fingerprint": {
+                    "type": "string",
+                    "minLength": 64,
+                    "maxLength": 64
+                  }
+                },
+                "required": [
+                  "fingerprint"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "fingerprint": {
+                      "type": "string"
+                    },
+                    "deviceId": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "deviceName": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "status": {
+                      "enum": [
+                        "PENDING",
+                        "APPROVED",
+                        "REJECTED"
+                      ],
+                      "type": "string"
+                    },
+                    "lastSeenAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "x-native-type": "date"
+                    },
+                    "createdAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "x-native-type": "date"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "fingerprint",
+                    "deviceId",
+                    "deviceName",
+                    "status",
+                    "lastSeenAt",
+                    "createdAt"
+                  ]
+                }
+              }
+            },
+            "headers": {
+              "RateLimit-Limit": {
+                "$ref": "#/components/headers/RateLimitLimit"
+              },
+              "RateLimit-Remaining": {
+                "$ref": "#/components/headers/RateLimitRemaining"
+              },
+              "RateLimit-Reset": {
+                "$ref": "#/components/headers/RateLimitReset"
+              },
+              "RateLimit-Policy": {
+                "$ref": "#/components/headers/RateLimitPolicy"
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BAD_REQUEST"
+          },
+          "401": {
+            "$ref": "#/components/responses/UNAUTHORIZED"
+          },
+          "403": {
+            "$ref": "#/components/responses/FORBIDDEN"
+          },
+          "404": {
+            "$ref": "#/components/responses/NOT_FOUND_5197f7"
+          },
+          "409": {
+            "description": "Possible causes:\n- ConnectorDeviceKeyRequest {id} is in invalid state: expected PENDING, got {status}",
             "content": {
               "application/json": {
                 "schema": {
@@ -232547,12 +233422,12 @@
                 },
                 "examples": {
                   "conflict-1": {
-                    "summary": "ConnectorDeviceKey with fingerprint \"{fingerprint}\" already exists",
+                    "summary": "ConnectorDeviceKeyRequest {id} is in invalid state: expected PENDING, got {status}",
                     "value": {
                       "defined": true,
                       "code": "CONFLICT",
                       "status": 409,
-                      "message": "ConnectorDeviceKey with fingerprint \"{fingerprint}\" already exists",
+                      "message": "ConnectorDeviceKeyRequest {id} is in invalid state: expected PENDING, got {status}",
                       "data": {
                         "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
                         "spanId": "00f067aa0ba902b7"
@@ -232596,21 +233471,16 @@
             "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
           }
         },
-        "x-tillor-sdk": {
-          "resource": "connectorDeviceKeys",
-          "method": "create"
-        },
         "x-tillor-access": {
           "access": "member",
           "permissions": [
             "organization:memberships:write"
           ]
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/PathOrganizationId"
-          }
-        ]
+        "x-tillor-sdk": {
+          "resource": "connectorDeviceKeyRequests",
+          "method": "reject"
+        }
       }
     },
     "/orgs/{organizationId}/connector-device-keys/{id}/revoke": {
@@ -232658,7 +233528,21 @@
                         "null"
                       ]
                     },
+                    "deviceId": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
                     "lastProofAt": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "format": "date-time",
+                      "x-native-type": "date"
+                    },
+                    "lastHeartbeatAt": {
                       "type": [
                         "string",
                         "null"
@@ -232687,7 +233571,9 @@
                     "publicKey",
                     "userId",
                     "adoptedById",
+                    "deviceId",
                     "lastProofAt",
+                    "lastHeartbeatAt",
                     "revokedAt",
                     "createdAt"
                   ]
@@ -247876,7 +248762,7 @@
             "$ref": "#/components/parameters/QueryOriginId"
           },
           {
-            "$ref": "#/components/parameters/QueryType_1c620b"
+            "$ref": "#/components/parameters/QueryType_559d78"
           },
           {
             "$ref": "#/components/parameters/QueryActorKind"
@@ -249031,7 +249917,7 @@
             "$ref": "#/components/parameters/QueryOriginId"
           },
           {
-            "$ref": "#/components/parameters/QueryType_1c620b"
+            "$ref": "#/components/parameters/QueryType_559d78"
           },
           {
             "$ref": "#/components/parameters/QueryActorKind"

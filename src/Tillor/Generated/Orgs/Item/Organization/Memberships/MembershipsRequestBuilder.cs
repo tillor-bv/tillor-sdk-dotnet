@@ -47,7 +47,7 @@ namespace Tillor.Generated.Orgs.Item.Organization.Memberships
         {
         }
         /// <summary>
-        /// Returns paginated organization memberships for the current organization. Supports filters, sorting, and optional includes (organization, user).
+        /// Returns paginated organization memberships for the current organization. Supports filters, sorting, and optional includes. `user` gives the member&apos;s id, name and image, plus e-mail and phone for callers who may open the members settings (organization:memberships:write, organization:settings:read or :write, organization:integrations:read or :write). `organization` leaves out the VAT number, bank account and accountant addresses without organization:settings:read or :write.
         /// </summary>
         /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Organization.Memberships.MembershipsGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -90,7 +90,7 @@ namespace Tillor.Generated.Orgs.Item.Organization.Memberships
             return await RequestAdapter.SendAsync<global::Tillor.Generated.Orgs.Item.Organization.Memberships.MembershipsGetResponse>(requestInfo, global::Tillor.Generated.Orgs.Item.Organization.Memberships.MembershipsGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns paginated organization memberships for the current organization. Supports filters, sorting, and optional includes (organization, user).
+        /// Returns paginated organization memberships for the current organization. Supports filters, sorting, and optional includes. `user` gives the member&apos;s id, name and image, plus e-mail and phone for callers who may open the members settings (organization:memberships:write, organization:settings:read or :write, organization:integrations:read or :write). `organization` leaves out the VAT number, bank account and accountant addresses without organization:settings:read or :write.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -118,7 +118,7 @@ namespace Tillor.Generated.Orgs.Item.Organization.Memberships
             return new global::Tillor.Generated.Orgs.Item.Organization.Memberships.MembershipsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Returns paginated organization memberships for the current organization. Supports filters, sorting, and optional includes (organization, user).
+        /// Returns paginated organization memberships for the current organization. Supports filters, sorting, and optional includes. `user` gives the member&apos;s id, name and image, plus e-mail and phone for callers who may open the members settings (organization:memberships:write, organization:settings:read or :write, organization:integrations:read or :write). `organization` leaves out the VAT number, bank account and accountant addresses without organization:settings:read or :write.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class MembershipsRequestBuilderGetQueryParameters 

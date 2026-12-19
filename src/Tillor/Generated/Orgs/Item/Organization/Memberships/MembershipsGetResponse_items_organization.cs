@@ -31,8 +31,6 @@ namespace Tillor.Generated.Orgs.Item.Organization.Memberships
 #else
         public string Address { get; set; }
 #endif
-        /// <summary>The autoAssignToOrganization property</summary>
-        public bool? AutoAssignToOrganization { get; set; }
         /// <summary>The backgroundImage property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -65,8 +63,6 @@ namespace Tillor.Generated.Orgs.Item.Organization.Memberships
 #else
         public string Country { get; set; }
 #endif
-        /// <summary>The createdAt property</summary>
-        public DateTimeOffset? CreatedAt { get; set; }
         /// <summary>The currency property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -99,8 +95,6 @@ namespace Tillor.Generated.Orgs.Item.Organization.Memberships
 #else
         public string Id { get; set; }
 #endif
-        /// <summary>The isDemo property</summary>
-        public bool? IsDemo { get; set; }
         /// <summary>The legalForm property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -159,16 +153,6 @@ namespace Tillor.Generated.Orgs.Item.Organization.Memberships
 #else
         public string SupportEmail { get; set; }
 #endif
-        /// <summary>The tenantIds property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public List<string>? TenantIds { get; set; }
-#nullable restore
-#else
-        public List<string> TenantIds { get; set; }
-#endif
-        /// <summary>The updatedAt property</summary>
-        public DateTimeOffset? UpdatedAt { get; set; }
         /// <summary>The vatNumber property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -220,17 +204,14 @@ namespace Tillor.Generated.Orgs.Item.Organization.Memberships
             {
                 { "accountantEmails", n => { AccountantEmails = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "address", n => { Address = n.GetStringValue(); } },
-                { "autoAssignToOrganization", n => { AutoAssignToOrganization = n.GetBoolValue(); } },
                 { "backgroundImage", n => { BackgroundImage = n.GetStringValue(); } },
                 { "bic", n => { Bic = n.GetStringValue(); } },
                 { "city", n => { City = n.GetStringValue(); } },
                 { "country", n => { Country = n.GetStringValue(); } },
-                { "createdAt", n => { CreatedAt = n.GetDateTimeOffsetValue(); } },
                 { "currency", n => { Currency = n.GetStringValue(); } },
                 { "email", n => { Email = n.GetStringValue(); } },
                 { "iban", n => { Iban = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
-                { "isDemo", n => { IsDemo = n.GetBoolValue(); } },
                 { "legalForm", n => { LegalForm = n.GetStringValue(); } },
                 { "legalName", n => { LegalName = n.GetStringValue(); } },
                 { "locale", n => { Locale = n.GetStringValue(); } },
@@ -239,8 +220,6 @@ namespace Tillor.Generated.Orgs.Item.Organization.Memberships
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "phone", n => { Phone = n.GetStringValue(); } },
                 { "supportEmail", n => { SupportEmail = n.GetStringValue(); } },
-                { "tenantIds", n => { TenantIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
-                { "updatedAt", n => { UpdatedAt = n.GetDateTimeOffsetValue(); } },
                 { "vatNumber", n => { VatNumber = n.GetStringValue(); } },
                 { "website", n => { Website = n.GetStringValue(); } },
                 { "zipCode", n => { ZipCode = n.GetStringValue(); } },
@@ -255,17 +234,14 @@ namespace Tillor.Generated.Orgs.Item.Organization.Memberships
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfPrimitiveValues<string>("accountantEmails", AccountantEmails);
             writer.WriteStringValue("address", Address);
-            writer.WriteBoolValue("autoAssignToOrganization", AutoAssignToOrganization);
             writer.WriteStringValue("backgroundImage", BackgroundImage);
             writer.WriteStringValue("bic", Bic);
             writer.WriteStringValue("city", City);
             writer.WriteStringValue("country", Country);
-            writer.WriteDateTimeOffsetValue("createdAt", CreatedAt);
             writer.WriteStringValue("currency", Currency);
             writer.WriteStringValue("email", Email);
             writer.WriteStringValue("iban", Iban);
             writer.WriteStringValue("id", Id);
-            writer.WriteBoolValue("isDemo", IsDemo);
             writer.WriteStringValue("legalForm", LegalForm);
             writer.WriteStringValue("legalName", LegalName);
             writer.WriteStringValue("locale", Locale);
@@ -274,8 +250,6 @@ namespace Tillor.Generated.Orgs.Item.Organization.Memberships
             writer.WriteStringValue("name", Name);
             writer.WriteStringValue("phone", Phone);
             writer.WriteStringValue("supportEmail", SupportEmail);
-            writer.WriteCollectionOfPrimitiveValues<string>("tenantIds", TenantIds);
-            writer.WriteDateTimeOffsetValue("updatedAt", UpdatedAt);
             writer.WriteStringValue("vatNumber", VatNumber);
             writer.WriteStringValue("website", Website);
             writer.WriteStringValue("zipCode", ZipCode);
