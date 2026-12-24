@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.12.1 (2026-12-24)
+
+- Sync with API spec 71e461433303 (info.version 1.0.0).
+
 ## 0.12.0 (2026-12-19)
 
 - Sync with API spec bf5f7d6020e4 (info.version 1.0.0).

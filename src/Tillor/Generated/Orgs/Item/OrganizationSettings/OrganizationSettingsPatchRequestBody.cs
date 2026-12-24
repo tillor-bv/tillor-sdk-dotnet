@@ -112,6 +112,8 @@ namespace Tillor.Generated.Orgs.Item.OrganizationSettings
 #else
         public global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody_openingHoursSchedule OpeningHoursSchedule { get; set; }
 #endif
+        /// <summary>The pausePrintQueueDuringSchoolHolidays property</summary>
+        public bool? PausePrintQueueDuringSchoolHolidays { get; set; }
         /// <summary>The pdfPrintingEnabled property</summary>
         public bool? PdfPrintingEnabled { get; set; }
         /// <summary>The posTopUpMaxAmount property</summary>
@@ -237,6 +239,7 @@ namespace Tillor.Generated.Orgs.Item.OrganizationSettings
                 { "nfcTopUpProductId", n => { NfcTopUpProductId = n.GetStringValue(); } },
                 { "occupationRentPeriods", n => { OccupationRentPeriods = n.GetCollectionOfObjectValues<global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody_occupationRentPeriods>(global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody_occupationRentPeriods.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "openingHoursSchedule", n => { OpeningHoursSchedule = n.GetObjectValue<global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody_openingHoursSchedule>(global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody_openingHoursSchedule.CreateFromDiscriminatorValue); } },
+                { "pausePrintQueueDuringSchoolHolidays", n => { PausePrintQueueDuringSchoolHolidays = n.GetBoolValue(); } },
                 { "pdfPrintingEnabled", n => { PdfPrintingEnabled = n.GetBoolValue(); } },
                 { "posTopUpMaxAmount", n => { PosTopUpMaxAmount = n.GetIntValue(); } },
                 { "primaryColor", n => { PrimaryColor = n.GetStringValue(); } },
@@ -284,6 +287,7 @@ namespace Tillor.Generated.Orgs.Item.OrganizationSettings
             writer.WriteStringValue("nfcTopUpProductId", NfcTopUpProductId);
             writer.WriteCollectionOfObjectValues<global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody_occupationRentPeriods>("occupationRentPeriods", OccupationRentPeriods);
             writer.WriteObjectValue<global::Tillor.Generated.Orgs.Item.OrganizationSettings.OrganizationSettingsPatchRequestBody_openingHoursSchedule>("openingHoursSchedule", OpeningHoursSchedule);
+            writer.WriteBoolValue("pausePrintQueueDuringSchoolHolidays", PausePrintQueueDuringSchoolHolidays);
             writer.WriteBoolValue("pdfPrintingEnabled", PdfPrintingEnabled);
             writer.WriteIntValue("posTopUpMaxAmount", PosTopUpMaxAmount);
             writer.WriteStringValue("primaryColor", PrimaryColor);

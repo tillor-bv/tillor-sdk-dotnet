@@ -16,6 +16,8 @@ namespace Tillor.Generated.Orgs.Item.PrintQueue.Pause
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>The pausedUntil property</summary>
         public DateTimeOffset? PausedUntil { get; set; }
+        /// <summary>The schoolHolidayPause property</summary>
+        public bool? SchoolHolidayPause { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Tillor.Generated.Orgs.Item.PrintQueue.Pause.PausePostResponse"/> and sets the default values.
         /// </summary>
@@ -42,6 +44,7 @@ namespace Tillor.Generated.Orgs.Item.PrintQueue.Pause
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "pausedUntil", n => { PausedUntil = n.GetDateTimeOffsetValue(); } },
+                { "schoolHolidayPause", n => { SchoolHolidayPause = n.GetBoolValue(); } },
             };
         }
         /// <summary>
@@ -52,6 +55,7 @@ namespace Tillor.Generated.Orgs.Item.PrintQueue.Pause
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteDateTimeOffsetValue("pausedUntil", PausedUntil);
+            writer.WriteBoolValue("schoolHolidayPause", SchoolHolidayPause);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

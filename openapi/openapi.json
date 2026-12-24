@@ -18943,6 +18943,9 @@
           "openingHoursSchedule": {
             "$ref": "#/components/schemas/DeleteWalletPassBackgroundOpeningHoursSchedule"
           },
+          "pausePrintQueueDuringSchoolHolidays": {
+            "type": "boolean"
+          },
           "pdfPrintingEnabled": {
             "type": "boolean"
           },
@@ -19051,6 +19054,7 @@
           "nfcTopUpProductId",
           "occupationRentPeriods",
           "openingHoursSchedule",
+          "pausePrintQueueDuringSchoolHolidays",
           "pdfPrintingEnabled",
           "posTopUpMaxAmount",
           "primaryColor",
@@ -265498,10 +265502,14 @@
                       ],
                       "format": "date-time",
                       "x-native-type": "date"
+                    },
+                    "schoolHolidayPause": {
+                      "type": "boolean"
                     }
                   },
                   "required": [
-                    "pausedUntil"
+                    "pausedUntil",
+                    "schoolHolidayPause"
                   ]
                 }
               }
@@ -265522,7 +265530,7 @@
             }
           },
           "400": {
-            "$ref": "#/components/responses/BAD_REQUEST"
+            "$ref": "#/components/responses/BAD_REQUEST_89350a"
           },
           "401": {
             "$ref": "#/components/responses/UNAUTHORIZED"
@@ -265625,10 +265633,14 @@
                       ],
                       "format": "date-time",
                       "x-native-type": "date"
+                    },
+                    "schoolHolidayPause": {
+                      "type": "boolean"
                     }
                   },
                   "required": [
-                    "pausedUntil"
+                    "pausedUntil",
+                    "schoolHolidayPause"
                   ]
                 }
               }
@@ -265649,7 +265661,74 @@
             }
           },
           "400": {
-            "$ref": "#/components/responses/BAD_REQUEST_9c5094"
+            "description": "Possible causes:\n- Organization country is not configured\n- `NFC_TOP_UP_PRODUCT_INVALID_ERROR`: Product {productId} has no NFC top-up action\n- `TERRAIN_TARIFF_FORMULA_INVALID_ERROR`: Terrain tariff formula invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TillorError"
+                },
+                "examples": {
+                  "bad_request-1": {
+                    "summary": "Organization country is not configured",
+                    "value": {
+                      "defined": true,
+                      "code": "BAD_REQUEST",
+                      "status": 400,
+                      "message": "Organization country is not configured",
+                      "data": {
+                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                        "spanId": "00f067aa0ba902b7",
+                        "issues": "Organization country is not configured"
+                      }
+                    }
+                  },
+                  "NFC_TOP_UP_PRODUCT_INVALID_ERROR": {
+                    "summary": "Product {productId} has no NFC top-up action",
+                    "value": {
+                      "defined": true,
+                      "code": "BAD_REQUEST",
+                      "status": 400,
+                      "message": "Product {productId} has no NFC top-up action",
+                      "data": {
+                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                        "spanId": "00f067aa0ba902b7",
+                        "issues": "Product {productId} has no NFC top-up action",
+                        "domainCode": "NFC_TOP_UP_PRODUCT_INVALID_ERROR"
+                      }
+                    }
+                  },
+                  "TERRAIN_TARIFF_FORMULA_INVALID_ERROR": {
+                    "summary": "Terrain tariff formula invalid",
+                    "value": {
+                      "defined": true,
+                      "code": "BAD_REQUEST",
+                      "status": 400,
+                      "message": "Terrain tariff formula invalid",
+                      "data": {
+                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                        "spanId": "00f067aa0ba902b7",
+                        "issues": "Terrain tariff formula invalid",
+                        "domainCode": "TERRAIN_TARIFF_FORMULA_INVALID_ERROR"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "headers": {
+              "RateLimit-Limit": {
+                "$ref": "#/components/headers/RateLimitLimit"
+              },
+              "RateLimit-Remaining": {
+                "$ref": "#/components/headers/RateLimitRemaining"
+              },
+              "RateLimit-Reset": {
+                "$ref": "#/components/headers/RateLimitReset"
+              },
+              "RateLimit-Policy": {
+                "$ref": "#/components/headers/RateLimitPolicy"
+              }
+            }
           },
           "401": {
             "$ref": "#/components/responses/UNAUTHORIZED"
@@ -266097,7 +266176,7 @@
             }
           },
           "400": {
-            "$ref": "#/components/responses/BAD_REQUEST"
+            "$ref": "#/components/responses/BAD_REQUEST_89350a"
           },
           "401": {
             "$ref": "#/components/responses/UNAUTHORIZED"
@@ -266701,6 +266780,9 @@
                     ],
                     "format": "date-time",
                     "x-native-type": "date"
+                  },
+                  "pausePrintQueueDuringSchoolHolidays": {
+                    "type": "boolean"
                   },
                   "defaultCountry": {
                     "type": "string",
