@@ -138,8 +138,8 @@ namespace Tillor.Generated.Models
 #else
         public global::Tillor.Generated.Models.DeleteWalletPassBackgroundOpeningHoursSchedule OpeningHoursSchedule { get; set; }
 #endif
-        /// <summary>The pausePrintQueueDuringSchoolHolidays property</summary>
-        public bool? PausePrintQueueDuringSchoolHolidays { get; set; }
+        /// <summary>The pausePrintQueueDuringClosures property</summary>
+        public bool? PausePrintQueueDuringClosures { get; set; }
         /// <summary>The pdfPrintingEnabled property</summary>
         public bool? PdfPrintingEnabled { get; set; }
         /// <summary>The posTopUpMaxAmount property</summary>
@@ -289,7 +289,7 @@ namespace Tillor.Generated.Models
                 { "nfcTopUpProductId", n => { NfcTopUpProductId = n.GetStringValue(); } },
                 { "occupationRentPeriods", n => { OccupationRentPeriods = n.GetCollectionOfObjectValues<global::Tillor.Generated.Models.DeleteWalletPassBackground_occupationRentPeriods>(global::Tillor.Generated.Models.DeleteWalletPassBackground_occupationRentPeriods.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "openingHoursSchedule", n => { OpeningHoursSchedule = n.GetObjectValue<global::Tillor.Generated.Models.DeleteWalletPassBackgroundOpeningHoursSchedule>(global::Tillor.Generated.Models.DeleteWalletPassBackgroundOpeningHoursSchedule.CreateFromDiscriminatorValue); } },
-                { "pausePrintQueueDuringSchoolHolidays", n => { PausePrintQueueDuringSchoolHolidays = n.GetBoolValue(); } },
+                { "pausePrintQueueDuringClosures", n => { PausePrintQueueDuringClosures = n.GetBoolValue(); } },
                 { "pdfPrintingEnabled", n => { PdfPrintingEnabled = n.GetBoolValue(); } },
                 { "posTopUpMaxAmount", n => { PosTopUpMaxAmount = n.GetDoubleValue(); } },
                 { "primaryColor", n => { PrimaryColor = n.GetStringValue(); } },
@@ -344,7 +344,7 @@ namespace Tillor.Generated.Models
             writer.WriteStringValue("nfcTopUpProductId", NfcTopUpProductId);
             writer.WriteCollectionOfObjectValues<global::Tillor.Generated.Models.DeleteWalletPassBackground_occupationRentPeriods>("occupationRentPeriods", OccupationRentPeriods);
             writer.WriteObjectValue<global::Tillor.Generated.Models.DeleteWalletPassBackgroundOpeningHoursSchedule>("openingHoursSchedule", OpeningHoursSchedule);
-            writer.WriteBoolValue("pausePrintQueueDuringSchoolHolidays", PausePrintQueueDuringSchoolHolidays);
+            writer.WriteBoolValue("pausePrintQueueDuringClosures", PausePrintQueueDuringClosures);
             writer.WriteBoolValue("pdfPrintingEnabled", PdfPrintingEnabled);
             writer.WriteDoubleValue("posTopUpMaxAmount", PosTopUpMaxAmount);
             writer.WriteStringValue("primaryColor", PrimaryColor);

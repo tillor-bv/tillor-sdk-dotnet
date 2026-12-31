@@ -14,10 +14,10 @@ namespace Tillor.Generated.Orgs.Item.PrintQueue.Pause
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>The closurePause property</summary>
+        public bool? ClosurePause { get; set; }
         /// <summary>The pausedUntil property</summary>
         public DateTimeOffset? PausedUntil { get; set; }
-        /// <summary>The schoolHolidayPause property</summary>
-        public bool? SchoolHolidayPause { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Tillor.Generated.Orgs.Item.PrintQueue.Pause.PausePostResponse"/> and sets the default values.
         /// </summary>
@@ -43,8 +43,8 @@ namespace Tillor.Generated.Orgs.Item.PrintQueue.Pause
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "closurePause", n => { ClosurePause = n.GetBoolValue(); } },
                 { "pausedUntil", n => { PausedUntil = n.GetDateTimeOffsetValue(); } },
-                { "schoolHolidayPause", n => { SchoolHolidayPause = n.GetBoolValue(); } },
             };
         }
         /// <summary>
@@ -54,8 +54,8 @@ namespace Tillor.Generated.Orgs.Item.PrintQueue.Pause
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteBoolValue("closurePause", ClosurePause);
             writer.WriteDateTimeOffsetValue("pausedUntil", PausedUntil);
-            writer.WriteBoolValue("schoolHolidayPause", SchoolHolidayPause);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

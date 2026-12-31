@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.13.0 (2026-12-31)
+
+- Sync with API spec 75c452937be3 (info.version 1.0.0).
+- Breaking: 7 change(s) found by oasdiff and in the SDK names, e.g. GET /orgs/{organizationId}/organization-settings: removed the required property `pausePrintQueueDuringSchoolHolidays` from the response with the `200` status.
+
 ## 0.12.1 (2026-12-24)
 
 - Sync with API spec 71e461433303 (info.version 1.0.0).
