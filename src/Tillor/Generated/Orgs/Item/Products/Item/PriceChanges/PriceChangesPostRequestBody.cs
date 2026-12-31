@@ -19,6 +19,8 @@ namespace Tillor.Generated.Orgs.Item.Products.Item.PriceChanges
         public double? AmountPerUnit { get; set; }
         /// <summary>The effectiveFrom property</summary>
         public Date? EffectiveFrom { get; set; }
+        /// <summary>The splitConsumption property</summary>
+        public bool? SplitConsumption { get; set; }
         /// <summary>The taxPercentage property</summary>
         public double? TaxPercentage { get; set; }
         /// <summary>The taxRegime property</summary>
@@ -29,6 +31,7 @@ namespace Tillor.Generated.Orgs.Item.Products.Item.PriceChanges
         public PriceChangesPostRequestBody()
         {
             AdditionalData = new Dictionary<string, object>();
+            SplitConsumption = false;
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
@@ -50,6 +53,7 @@ namespace Tillor.Generated.Orgs.Item.Products.Item.PriceChanges
             {
                 { "amountPerUnit", n => { AmountPerUnit = n.GetDoubleValue(); } },
                 { "effectiveFrom", n => { EffectiveFrom = n.GetDateValue(); } },
+                { "splitConsumption", n => { SplitConsumption = n.GetBoolValue(); } },
                 { "taxPercentage", n => { TaxPercentage = n.GetDoubleValue(); } },
                 { "taxRegime", n => { TaxRegime = n.GetEnumValue<global::Tillor.Generated.Orgs.Item.Products.Item.PriceChanges.PriceChangesPostRequestBody_taxRegime>(); } },
             };
@@ -63,6 +67,7 @@ namespace Tillor.Generated.Orgs.Item.Products.Item.PriceChanges
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteDoubleValue("amountPerUnit", AmountPerUnit);
             writer.WriteDateValue("effectiveFrom", EffectiveFrom);
+            writer.WriteBoolValue("splitConsumption", SplitConsumption);
             writer.WriteDoubleValue("taxPercentage", TaxPercentage);
             writer.WriteEnumValue<global::Tillor.Generated.Orgs.Item.Products.Item.PriceChanges.PriceChangesPostRequestBody_taxRegime>("taxRegime", TaxRegime);
             writer.WriteAdditionalData(AdditionalData);

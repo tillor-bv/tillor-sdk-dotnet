@@ -38,6 +38,14 @@ namespace Tillor.Generated.Models
         public double? FromValue { get; set; }
         /// <summary>The outstandingAmount property</summary>
         public double? OutstandingAmount { get; set; }
+        /// <summary>The priceSegments property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Tillor.Generated.Models.ConsumptionPriceSegment>? PriceSegments { get; set; }
+#nullable restore
+#else
+        public List<global::Tillor.Generated.Models.ConsumptionPriceSegment> PriceSegments { get; set; }
+#endif
         /// <summary>The startReadingId property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -81,6 +89,7 @@ namespace Tillor.Generated.Models
                 { "fromDate", n => { FromDate = n.GetDateTimeOffsetValue(); } },
                 { "fromValue", n => { FromValue = n.GetDoubleValue(); } },
                 { "outstandingAmount", n => { OutstandingAmount = n.GetDoubleValue(); } },
+                { "priceSegments", n => { PriceSegments = n.GetCollectionOfObjectValues<global::Tillor.Generated.Models.ConsumptionPriceSegment>(global::Tillor.Generated.Models.ConsumptionPriceSegment.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "startReadingId", n => { StartReadingId = n.GetStringValue(); } },
                 { "toDate", n => { ToDate = n.GetDateTimeOffsetValue(); } },
                 { "toValue", n => { ToValue = n.GetDoubleValue(); } },
@@ -99,6 +108,7 @@ namespace Tillor.Generated.Models
             writer.WriteDateTimeOffsetValue("fromDate", FromDate);
             writer.WriteDoubleValue("fromValue", FromValue);
             writer.WriteDoubleValue("outstandingAmount", OutstandingAmount);
+            writer.WriteCollectionOfObjectValues<global::Tillor.Generated.Models.ConsumptionPriceSegment>("priceSegments", PriceSegments);
             writer.WriteStringValue("startReadingId", StartReadingId);
             writer.WriteDateTimeOffsetValue("toDate", ToDate);
             writer.WriteDoubleValue("toValue", ToValue);

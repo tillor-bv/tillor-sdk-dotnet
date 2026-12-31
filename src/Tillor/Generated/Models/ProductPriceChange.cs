@@ -30,6 +30,12 @@ namespace Tillor.Generated.Models
 #else
         public string Id { get; set; }
 #endif
+        /// <summary>The previousAmountPerUnit property</summary>
+        public double? PreviousAmountPerUnit { get; set; }
+        /// <summary>The previousTaxPercentage property</summary>
+        public double? PreviousTaxPercentage { get; set; }
+        /// <summary>The previousTaxRegime property</summary>
+        public global::Tillor.Generated.Models.ProductPriceChange_previousTaxRegime? PreviousTaxRegime { get; set; }
         /// <summary>The productId property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -38,6 +44,8 @@ namespace Tillor.Generated.Models
 #else
         public string ProductId { get; set; }
 #endif
+        /// <summary>The splitConsumption property</summary>
+        public bool? SplitConsumption { get; set; }
         /// <summary>The taxPercentage property</summary>
         public double? TaxPercentage { get; set; }
         /// <summary>The taxRegime property</summary>
@@ -74,7 +82,11 @@ namespace Tillor.Generated.Models
                 { "createdAt", n => { CreatedAt = n.GetDateTimeOffsetValue(); } },
                 { "effectiveFrom", n => { EffectiveFrom = n.GetDateTimeOffsetValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
+                { "previousAmountPerUnit", n => { PreviousAmountPerUnit = n.GetDoubleValue(); } },
+                { "previousTaxPercentage", n => { PreviousTaxPercentage = n.GetDoubleValue(); } },
+                { "previousTaxRegime", n => { PreviousTaxRegime = n.GetEnumValue<global::Tillor.Generated.Models.ProductPriceChange_previousTaxRegime>(); } },
                 { "productId", n => { ProductId = n.GetStringValue(); } },
+                { "splitConsumption", n => { SplitConsumption = n.GetBoolValue(); } },
                 { "taxPercentage", n => { TaxPercentage = n.GetDoubleValue(); } },
                 { "taxRegime", n => { TaxRegime = n.GetEnumValue<global::Tillor.Generated.Models.ProductPriceChange_taxRegime>(); } },
                 { "updatedAt", n => { UpdatedAt = n.GetDateTimeOffsetValue(); } },
@@ -92,7 +104,11 @@ namespace Tillor.Generated.Models
             writer.WriteDateTimeOffsetValue("createdAt", CreatedAt);
             writer.WriteDateTimeOffsetValue("effectiveFrom", EffectiveFrom);
             writer.WriteStringValue("id", Id);
+            writer.WriteDoubleValue("previousAmountPerUnit", PreviousAmountPerUnit);
+            writer.WriteDoubleValue("previousTaxPercentage", PreviousTaxPercentage);
+            writer.WriteEnumValue<global::Tillor.Generated.Models.ProductPriceChange_previousTaxRegime>("previousTaxRegime", PreviousTaxRegime);
             writer.WriteStringValue("productId", ProductId);
+            writer.WriteBoolValue("splitConsumption", SplitConsumption);
             writer.WriteDoubleValue("taxPercentage", TaxPercentage);
             writer.WriteEnumValue<global::Tillor.Generated.Models.ProductPriceChange_taxRegime>("taxRegime", TaxRegime);
             writer.WriteDateTimeOffsetValue("updatedAt", UpdatedAt);

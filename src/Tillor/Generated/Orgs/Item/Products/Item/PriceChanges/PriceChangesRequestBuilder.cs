@@ -91,7 +91,7 @@ namespace Tillor.Generated.Orgs.Item.Products.Item.PriceChanges
             return collectionResult?.AsList();
         }
         /// <summary>
-        /// Queues a new price (including VAT) and optionally a new VAT rate for a product, starting on `effectiveFrom` (yyyy-MM-dd, organization time zone, today or later). Replaces a pending change on the same date; a change for today is applied immediately.
+        /// Queues a new price (including VAT) and optionally a new VAT rate for a product, starting on `effectiveFrom` (yyyy-MM-dd, organization time zone, today or later). Replaces a pending change on the same date; a change for today is applied immediately. With `splitConsumption`, meter consumption from before the date is billed at the previous price.
         /// </summary>
         /// <returns>A <see cref="global::Tillor.Generated.Models.ProductPriceChange"/></returns>
         /// <param name="body">The request body</param>
@@ -155,7 +155,7 @@ namespace Tillor.Generated.Orgs.Item.Products.Item.PriceChanges
             return requestInfo;
         }
         /// <summary>
-        /// Queues a new price (including VAT) and optionally a new VAT rate for a product, starting on `effectiveFrom` (yyyy-MM-dd, organization time zone, today or later). Replaces a pending change on the same date; a change for today is applied immediately.
+        /// Queues a new price (including VAT) and optionally a new VAT rate for a product, starting on `effectiveFrom` (yyyy-MM-dd, organization time zone, today or later). Replaces a pending change on the same date; a change for today is applied immediately. With `splitConsumption`, meter consumption from before the date is billed at the previous price.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

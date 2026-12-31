@@ -10357,6 +10357,62 @@
         ],
         "type": "object"
       },
+      "ConsumptionPriceSegment": {
+        "properties": {
+          "amountPerUnit": {
+            "type": "number"
+          },
+          "consumption": {
+            "type": "number"
+          },
+          "fromDate": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "fromEstimated": {
+            "type": "boolean"
+          },
+          "fromValue": {
+            "type": "number"
+          },
+          "taxPercentage": {
+            "type": "number"
+          },
+          "taxRegime": {
+            "enum": [
+              "CO_CONTRACTOR",
+              "EU_REVERSE_CHARGE",
+              "EXEMPT",
+              "EXPORT",
+              "INTRA_COMMUNITY_SUPPLY",
+              "STANDARD"
+            ],
+            "type": "string"
+          },
+          "toDate": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "toEstimated": {
+            "type": "boolean"
+          },
+          "toValue": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "amountPerUnit",
+          "consumption",
+          "fromDate",
+          "fromEstimated",
+          "fromValue",
+          "taxPercentage",
+          "toDate",
+          "toEstimated",
+          "toValue"
+        ],
+        "type": "object"
+      },
       "Contact": {
         "properties": {
           "address": {
@@ -42849,6 +42905,12 @@
           "outstandingAmount": {
             "type": "number"
           },
+          "priceSegments": {
+            "items": {
+              "$ref": "#/components/schemas/ConsumptionPriceSegment"
+            },
+            "type": "array"
+          },
           "startReadingId": {
             "type": "string"
           },
@@ -42867,6 +42929,7 @@
           "fromDate",
           "fromValue",
           "outstandingAmount",
+          "priceSegments",
           "startReadingId",
           "toDate",
           "toValue"
@@ -48217,8 +48280,38 @@
           "id": {
             "type": "string"
           },
+          "previousAmountPerUnit": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "previousTaxPercentage": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "previousTaxRegime": {
+            "enum": [
+              "CO_CONTRACTOR",
+              "EU_REVERSE_CHARGE",
+              "EXEMPT",
+              "EXPORT",
+              "INTRA_COMMUNITY_SUPPLY",
+              "STANDARD",
+              null
+            ],
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "productId": {
             "type": "string"
+          },
+          "splitConsumption": {
+            "type": "boolean"
           },
           "taxPercentage": {
             "type": [
@@ -48252,7 +48345,11 @@
           "createdAt",
           "effectiveFrom",
           "id",
+          "previousAmountPerUnit",
+          "previousTaxPercentage",
+          "previousTaxRegime",
           "productId",
+          "splitConsumption",
           "taxPercentage",
           "taxRegime",
           "updatedAt"
@@ -68935,6 +69032,46 @@
                     "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
                     "spanId": "00f067aa0ba902b7",
                     "domainCode": "PRODUCT_NOT_FOUND"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "headers": {
+          "RateLimit-Limit": {
+            "$ref": "#/components/headers/RateLimitLimit"
+          },
+          "RateLimit-Remaining": {
+            "$ref": "#/components/headers/RateLimitRemaining"
+          },
+          "RateLimit-Reset": {
+            "$ref": "#/components/headers/RateLimitReset"
+          },
+          "RateLimit-Policy": {
+            "$ref": "#/components/headers/RateLimitPolicy"
+          }
+        }
+      },
+      "NOT_FOUND_432dd0": {
+        "description": "Possible causes:\n- `PRODUCT_PRICE_CHANGE_NOT_FOUND`: ProductPriceChange with ID \"{id}\" not found",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/TillorError"
+            },
+            "examples": {
+              "PRODUCT_PRICE_CHANGE_NOT_FOUND": {
+                "summary": "ProductPriceChange with ID \"{id}\" not found",
+                "value": {
+                  "defined": true,
+                  "code": "NOT_FOUND",
+                  "status": 404,
+                  "message": "ProductPriceChange with ID \"{id}\" not found",
+                  "data": {
+                    "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                    "spanId": "00f067aa0ba902b7",
+                    "domainCode": "PRODUCT_PRICE_CHANGE_NOT_FOUND"
                   }
                 }
               }
@@ -196276,7 +196413,7 @@
       "post": {
         "operationId": "modifiedOrganizationRouters.product.createProductPriceChange",
         "summary": "Queue Product Price Change",
-        "description": "Queues a new price (including VAT) and optionally a new VAT rate for a product, starting on `effectiveFrom` (yyyy-MM-dd, organization time zone, today or later). Replaces a pending change on the same date; a change for today is applied immediately.",
+        "description": "Queues a new price (including VAT) and optionally a new VAT rate for a product, starting on `effectiveFrom` (yyyy-MM-dd, organization time zone, today or later). Replaces a pending change on the same date; a change for today is applied immediately. With `splitConsumption`, meter consumption from before the date is billed at the previous price.",
         "tags": [
           "products"
         ],
@@ -196326,6 +196463,10 @@
                       "string",
                       "null"
                     ]
+                  },
+                  "splitConsumption": {
+                    "type": "boolean",
+                    "default": false
                   }
                 },
                 "required": [
@@ -196722,6 +196863,149 @@
       }
     },
     "/orgs/{organizationId}/products/{productId}/price-changes/{id}": {
+      "patch": {
+        "operationId": "modifiedOrganizationRouters.product.updateProductPriceChange",
+        "summary": "Update Product Price Change",
+        "description": "Sets whether meter consumption that is not invoiced yet is split on the date of this price change: `splitConsumption` bills what was used before it at the previous price. Works for pending and applied changes; existing invoices do not change.",
+        "tags": [
+          "products"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/PathOrganizationId"
+          },
+          {
+            "$ref": "#/components/parameters/PathProductId"
+          },
+          {
+            "$ref": "#/components/parameters/PathId_a39b88"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "splitConsumption": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "splitConsumption"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProductPriceChange"
+                }
+              }
+            },
+            "headers": {
+              "RateLimit-Limit": {
+                "$ref": "#/components/headers/RateLimitLimit"
+              },
+              "RateLimit-Remaining": {
+                "$ref": "#/components/headers/RateLimitRemaining"
+              },
+              "RateLimit-Reset": {
+                "$ref": "#/components/headers/RateLimitReset"
+              },
+              "RateLimit-Policy": {
+                "$ref": "#/components/headers/RateLimitPolicy"
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BAD_REQUEST"
+          },
+          "401": {
+            "$ref": "#/components/responses/UNAUTHORIZED"
+          },
+          "403": {
+            "$ref": "#/components/responses/FORBIDDEN"
+          },
+          "404": {
+            "$ref": "#/components/responses/NOT_FOUND_432dd0"
+          },
+          "409": {
+            "description": "Possible causes:\n- `PRODUCT_PRICE_CHANGE_PREVIOUS_PRICE_UNKNOWN`: The price before price change {id} is unknown",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConflictError"
+                },
+                "examples": {
+                  "PRODUCT_PRICE_CHANGE_PREVIOUS_PRICE_UNKNOWN": {
+                    "summary": "The price before price change {id} is unknown",
+                    "value": {
+                      "defined": true,
+                      "code": "CONFLICT",
+                      "status": 409,
+                      "message": "The price before price change {id} is unknown",
+                      "data": {
+                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                        "spanId": "00f067aa0ba902b7",
+                        "domainCode": "PRODUCT_PRICE_CHANGE_PREVIOUS_PRICE_UNKNOWN"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "headers": {
+              "RateLimit-Limit": {
+                "$ref": "#/components/headers/RateLimitLimit"
+              },
+              "RateLimit-Remaining": {
+                "$ref": "#/components/headers/RateLimitRemaining"
+              },
+              "RateLimit-Reset": {
+                "$ref": "#/components/headers/RateLimitReset"
+              },
+              "RateLimit-Policy": {
+                "$ref": "#/components/headers/RateLimitPolicy"
+              }
+            }
+          },
+          "410": {
+            "$ref": "#/components/responses/GONE"
+          },
+          "416": {
+            "$ref": "#/components/responses/RANGE_NOT_SATISFIABLE"
+          },
+          "422": {
+            "$ref": "#/components/responses/UNPROCESSABLE_CONTENT"
+          },
+          "429": {
+            "$ref": "#/components/responses/TOO_MANY_REQUESTS"
+          },
+          "500": {
+            "$ref": "#/components/responses/INTERNAL_SERVER_ERROR"
+          },
+          "503": {
+            "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
+          }
+        },
+        "x-tillor-access": {
+          "access": "member",
+          "permissions": [
+            "products:update"
+          ]
+        },
+        "x-tillor-sdk": {
+          "resource": "productPriceChanges",
+          "method": "update"
+        }
+      },
       "delete": {
         "operationId": "modifiedOrganizationRouters.product.deleteProductPriceChange",
         "summary": "Delete Product Price Change",
@@ -196826,44 +197110,7 @@
             }
           },
           "404": {
-            "description": "Possible causes:\n- `PRODUCT_PRICE_CHANGE_NOT_FOUND`: ProductPriceChange with ID \"{id}\" not found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/TillorError"
-                },
-                "examples": {
-                  "PRODUCT_PRICE_CHANGE_NOT_FOUND": {
-                    "summary": "ProductPriceChange with ID \"{id}\" not found",
-                    "value": {
-                      "defined": true,
-                      "code": "NOT_FOUND",
-                      "status": 404,
-                      "message": "ProductPriceChange with ID \"{id}\" not found",
-                      "data": {
-                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
-                        "spanId": "00f067aa0ba902b7",
-                        "domainCode": "PRODUCT_PRICE_CHANGE_NOT_FOUND"
-                      }
-                    }
-                  }
-                }
-              }
-            },
-            "headers": {
-              "RateLimit-Limit": {
-                "$ref": "#/components/headers/RateLimitLimit"
-              },
-              "RateLimit-Remaining": {
-                "$ref": "#/components/headers/RateLimitRemaining"
-              },
-              "RateLimit-Reset": {
-                "$ref": "#/components/headers/RateLimitReset"
-              },
-              "RateLimit-Policy": {
-                "$ref": "#/components/headers/RateLimitPolicy"
-              }
-            }
+            "$ref": "#/components/responses/NOT_FOUND_432dd0"
           },
           "409": {
             "description": "Possible causes:\n- `PRODUCT_PRICE_CHANGE_ALREADY_APPLIED`: Price change {id} has already been applied",

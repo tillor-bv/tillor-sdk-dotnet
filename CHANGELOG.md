@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.13.1 (2026-12-31)
+
+- Sync with API spec 6e1fab08cd27 (info.version 1.0.0).
+- Added: PATCH /orgs/{organizationId}/products/{productId}/price-changes/{id}.
+
 ## 0.13.0 (2026-12-31)
 
 - Sync with API spec 75c452937be3 (info.version 1.0.0).
