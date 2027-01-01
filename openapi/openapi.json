@@ -68061,6 +68061,60 @@
           }
         }
       },
+      "NOT_FOUND_f9f53e": {
+        "description": "Possible causes:\n- `INVOICE_NOT_FOUND`: Invoice with ID \"{id}\" not found\n- `INVOICE_NOT_FOUND`: Invoice with ID \"{invoiceId}\" not found",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/TillorError"
+            },
+            "examples": {
+              "INVOICE_NOT_FOUND": {
+                "summary": "Invoice with ID \"{id}\" not found",
+                "value": {
+                  "defined": true,
+                  "code": "NOT_FOUND",
+                  "status": 404,
+                  "message": "Invoice with ID \"{id}\" not found",
+                  "data": {
+                    "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                    "spanId": "00f067aa0ba902b7",
+                    "domainCode": "INVOICE_NOT_FOUND"
+                  }
+                }
+              },
+              "INVOICE_NOT_FOUND-2": {
+                "summary": "Invoice with ID \"{invoiceId}\" not found",
+                "value": {
+                  "defined": true,
+                  "code": "NOT_FOUND",
+                  "status": 404,
+                  "message": "Invoice with ID \"{invoiceId}\" not found",
+                  "data": {
+                    "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                    "spanId": "00f067aa0ba902b7",
+                    "domainCode": "INVOICE_NOT_FOUND"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "headers": {
+          "RateLimit-Limit": {
+            "$ref": "#/components/headers/RateLimitLimit"
+          },
+          "RateLimit-Remaining": {
+            "$ref": "#/components/headers/RateLimitRemaining"
+          },
+          "RateLimit-Reset": {
+            "$ref": "#/components/headers/RateLimitReset"
+          },
+          "RateLimit-Policy": {
+            "$ref": "#/components/headers/RateLimitPolicy"
+          }
+        }
+      },
       "NOT_FOUND_2aee7d": {
         "description": "Possible causes:\n- `INVOICE_NOT_FOUND`: Invoice with ID \"{invoiceId}\" not found",
         "content": {
@@ -165600,7 +165654,7 @@
             "$ref": "#/components/responses/FORBIDDEN"
           },
           "404": {
-            "$ref": "#/components/responses/NOT_FOUND"
+            "$ref": "#/components/responses/NOT_FOUND_2aee7d"
           },
           "409": {
             "description": "Possible causes:\n- `INVALID_INVOICE_STATE`: Cannot delete invoice {id}: expected state DELETABLE, but found {status}",
@@ -165857,44 +165911,7 @@
             "$ref": "#/components/responses/FORBIDDEN"
           },
           "404": {
-            "description": "Possible causes:\n- `INVOICE_NOT_FOUND`: Invoice with ID \"{id}\" not found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/TillorError"
-                },
-                "examples": {
-                  "INVOICE_NOT_FOUND": {
-                    "summary": "Invoice with ID \"{id}\" not found",
-                    "value": {
-                      "defined": true,
-                      "code": "NOT_FOUND",
-                      "status": 404,
-                      "message": "Invoice with ID \"{id}\" not found",
-                      "data": {
-                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
-                        "spanId": "00f067aa0ba902b7",
-                        "domainCode": "INVOICE_NOT_FOUND"
-                      }
-                    }
-                  }
-                }
-              }
-            },
-            "headers": {
-              "RateLimit-Limit": {
-                "$ref": "#/components/headers/RateLimitLimit"
-              },
-              "RateLimit-Remaining": {
-                "$ref": "#/components/headers/RateLimitRemaining"
-              },
-              "RateLimit-Reset": {
-                "$ref": "#/components/headers/RateLimitReset"
-              },
-              "RateLimit-Policy": {
-                "$ref": "#/components/headers/RateLimitPolicy"
-              }
-            }
+            "$ref": "#/components/responses/NOT_FOUND_f9f53e"
           },
           "409": {
             "$ref": "#/components/responses/CONFLICT_4f987b"
@@ -169774,58 +169791,7 @@
             "$ref": "#/components/responses/FORBIDDEN"
           },
           "404": {
-            "description": "Possible causes:\n- `INVOICE_NOT_FOUND`: Invoice with ID \"{id}\" not found\n- `INVOICE_NOT_FOUND`: Invoice with ID \"{invoiceId}\" not found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/TillorError"
-                },
-                "examples": {
-                  "INVOICE_NOT_FOUND": {
-                    "summary": "Invoice with ID \"{id}\" not found",
-                    "value": {
-                      "defined": true,
-                      "code": "NOT_FOUND",
-                      "status": 404,
-                      "message": "Invoice with ID \"{id}\" not found",
-                      "data": {
-                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
-                        "spanId": "00f067aa0ba902b7",
-                        "domainCode": "INVOICE_NOT_FOUND"
-                      }
-                    }
-                  },
-                  "INVOICE_NOT_FOUND-2": {
-                    "summary": "Invoice with ID \"{invoiceId}\" not found",
-                    "value": {
-                      "defined": true,
-                      "code": "NOT_FOUND",
-                      "status": 404,
-                      "message": "Invoice with ID \"{invoiceId}\" not found",
-                      "data": {
-                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
-                        "spanId": "00f067aa0ba902b7",
-                        "domainCode": "INVOICE_NOT_FOUND"
-                      }
-                    }
-                  }
-                }
-              }
-            },
-            "headers": {
-              "RateLimit-Limit": {
-                "$ref": "#/components/headers/RateLimitLimit"
-              },
-              "RateLimit-Remaining": {
-                "$ref": "#/components/headers/RateLimitRemaining"
-              },
-              "RateLimit-Reset": {
-                "$ref": "#/components/headers/RateLimitReset"
-              },
-              "RateLimit-Policy": {
-                "$ref": "#/components/headers/RateLimitPolicy"
-              }
-            }
+            "$ref": "#/components/responses/NOT_FOUND_f9f53e"
           },
           "409": {
             "description": "Possible causes:\n- `INVALID_INVOICE_STATE`: Cannot replace invoice {id}: expected state MUTABLE, but found {status}\n- `INVALID_INVOICE_STATE`: Cannot restore version invoice {invoiceId}: expected state BOOKED or DRAFT, but found {status}\n- `INVALID_INVOICE_STATE`: Cannot restore version invoice {invoiceId}: expected state restorable revert-to-draft event, but found {…}\n- `INVALID_INVOICE_STATE`: Cannot restore version invoice {invoiceId}: expected state version snapshot present on event, but found no snapshot captured\n- `INVALID_INVOICE_STATE`: Cannot revert to draft invoice {id}: expected state BOOKED, but found {status}\n- `INVALID_INVOICE_STATE`: Cannot revert to draft invoice {id}: expected state invoice younger than 1 week, but found invoice is {daysSinceInvoice} days old\n- `INVALID_INVOICE_STATE`: Cannot revert to draft invoice {id}: expected state no notifications sent, but found notifications exist\n- `INVALID_INVOICE_STATE`: Cannot revert to draft invoice {id}: expected state not sent over Peppol, but found invoice sent over Peppol\n- `INVALID_INVOICE_STATE`: Cannot revert to draft invoice {id}: expected state revertable state, but found current state\n- `INVOICE_LEDGER_BALANCE_EXCEEDED`: This would take the customer's balance on ledger {…} below zero.",
@@ -213311,7 +213277,7 @@
             "$ref": "#/components/responses/FORBIDDEN"
           },
           "404": {
-            "description": "Possible causes:\n- `INVOICE_NOT_FOUND`: Invoice with ID \"{id}\" not found\n- `MANDATE_NOT_FOUND`: Mandate with ID \"{mandateId}\" not found\n- `RESERVATION_GROUP_NOT_FOUND`: ReservationGroup with ID \"{reservationGroupId}\" not found\n- `RESERVATION_NOT_FOUND`: Reservation with ID \"{reservationId}\" not found",
+            "description": "Possible causes:\n- `INVOICE_NOT_FOUND`: Invoice with ID \"{id}\" not found\n- `INVOICE_NOT_FOUND`: Invoice with ID \"{invoiceId}\" not found\n- `MANDATE_NOT_FOUND`: Mandate with ID \"{mandateId}\" not found\n- `RESERVATION_GROUP_NOT_FOUND`: ReservationGroup with ID \"{reservationGroupId}\" not found\n- `RESERVATION_NOT_FOUND`: Reservation with ID \"{reservationId}\" not found",
             "content": {
               "application/json": {
                 "schema": {
@@ -213325,6 +213291,20 @@
                       "code": "NOT_FOUND",
                       "status": 404,
                       "message": "Invoice with ID \"{id}\" not found",
+                      "data": {
+                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                        "spanId": "00f067aa0ba902b7",
+                        "domainCode": "INVOICE_NOT_FOUND"
+                      }
+                    }
+                  },
+                  "INVOICE_NOT_FOUND-2": {
+                    "summary": "Invoice with ID \"{invoiceId}\" not found",
+                    "value": {
+                      "defined": true,
+                      "code": "NOT_FOUND",
+                      "status": 404,
+                      "message": "Invoice with ID \"{invoiceId}\" not found",
                       "data": {
                         "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
                         "spanId": "00f067aa0ba902b7",
@@ -213797,7 +213777,7 @@
             "$ref": "#/components/responses/FORBIDDEN"
           },
           "404": {
-            "description": "Possible causes:\n- `INVOICE_NOT_FOUND`: Invoice with ID \"{id}\" not found\n- `MANDATE_NOT_FOUND`: Mandate with ID \"{mandateId}\" not found\n- `RESERVATION_NOT_FOUND`: Reservation with ID \"{reservationId}\" not found",
+            "description": "Possible causes:\n- `INVOICE_NOT_FOUND`: Invoice with ID \"{id}\" not found\n- `INVOICE_NOT_FOUND`: Invoice with ID \"{invoiceId}\" not found\n- `MANDATE_NOT_FOUND`: Mandate with ID \"{mandateId}\" not found\n- `RESERVATION_NOT_FOUND`: Reservation with ID \"{reservationId}\" not found",
             "content": {
               "application/json": {
                 "schema": {
@@ -213811,6 +213791,20 @@
                       "code": "NOT_FOUND",
                       "status": 404,
                       "message": "Invoice with ID \"{id}\" not found",
+                      "data": {
+                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                        "spanId": "00f067aa0ba902b7",
+                        "domainCode": "INVOICE_NOT_FOUND"
+                      }
+                    }
+                  },
+                  "INVOICE_NOT_FOUND-2": {
+                    "summary": "Invoice with ID \"{invoiceId}\" not found",
+                    "value": {
+                      "defined": true,
+                      "code": "NOT_FOUND",
+                      "status": 404,
+                      "message": "Invoice with ID \"{invoiceId}\" not found",
                       "data": {
                         "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
                         "spanId": "00f067aa0ba902b7",
@@ -214320,7 +214314,58 @@
             "$ref": "#/components/responses/FORBIDDEN"
           },
           "404": {
-            "$ref": "#/components/responses/NOT_FOUND_0811ca"
+            "description": "Possible causes:\n- `INVOICE_NOT_FOUND`: Invoice with ID \"{invoiceId}\" not found\n- `RESERVATION_NOT_FOUND`: Reservation with ID \"{reservationId}\" not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TillorError"
+                },
+                "examples": {
+                  "INVOICE_NOT_FOUND": {
+                    "summary": "Invoice with ID \"{invoiceId}\" not found",
+                    "value": {
+                      "defined": true,
+                      "code": "NOT_FOUND",
+                      "status": 404,
+                      "message": "Invoice with ID \"{invoiceId}\" not found",
+                      "data": {
+                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                        "spanId": "00f067aa0ba902b7",
+                        "domainCode": "INVOICE_NOT_FOUND"
+                      }
+                    }
+                  },
+                  "RESERVATION_NOT_FOUND": {
+                    "summary": "Reservation with ID \"{reservationId}\" not found",
+                    "value": {
+                      "defined": true,
+                      "code": "NOT_FOUND",
+                      "status": 404,
+                      "message": "Reservation with ID \"{reservationId}\" not found",
+                      "data": {
+                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                        "spanId": "00f067aa0ba902b7",
+                        "domainCode": "RESERVATION_NOT_FOUND"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "headers": {
+              "RateLimit-Limit": {
+                "$ref": "#/components/headers/RateLimitLimit"
+              },
+              "RateLimit-Remaining": {
+                "$ref": "#/components/headers/RateLimitRemaining"
+              },
+              "RateLimit-Reset": {
+                "$ref": "#/components/headers/RateLimitReset"
+              },
+              "RateLimit-Policy": {
+                "$ref": "#/components/headers/RateLimitPolicy"
+              }
+            }
           },
           "409": {
             "description": "Possible causes:\n- `BOOKING_RESERVATION_STATE`: Cannot decline reservation {reservationId} while it is {status}\n- `INVALID_INVOICE_STATE`: Cannot delete invoice {id}: expected state DELETABLE, but found {status}",
