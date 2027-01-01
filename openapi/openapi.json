@@ -63299,8 +63299,8 @@
           }
         }
       },
-      "BAD_REQUEST_7ce589": {
-        "description": "Possible causes:\n- `INTEGRATION_DEFINITION`: Failed to validate settings for {name}\n- `INTEGRATION_DEFINITION`: Invalid settings for {name}: {message}",
+      "BAD_REQUEST_8c0041": {
+        "description": "Possible causes:\n- `INTEGRATION_DEFINITION`: Failed to validate settings for {name}\n- `INTEGRATION_DEFINITION`: Invalid settings for {name}: {message}\n- `META_INBOX_ROUTING_ID_CLAIMED`: This {…} is already connected to another organization in Tillor. Disconnect it there first.",
         "content": {
           "application/json": {
             "schema": {
@@ -63334,6 +63334,21 @@
                     "spanId": "00f067aa0ba902b7",
                     "issues": "Invalid settings for {name}: {message}",
                     "domainCode": "INTEGRATION_DEFINITION"
+                  }
+                }
+              },
+              "META_INBOX_ROUTING_ID_CLAIMED": {
+                "summary": "This {…} is already connected to another organization in Tillor. Disconnect it there first.",
+                "value": {
+                  "defined": true,
+                  "code": "BAD_REQUEST",
+                  "status": 400,
+                  "message": "This {…} is already connected to another organization in Tillor. Disconnect it there first.",
+                  "data": {
+                    "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                    "spanId": "00f067aa0ba902b7",
+                    "issues": "This {…} is already connected to another organization in Tillor. Disconnect it there first.",
+                    "domainCode": "META_INBOX_ROUTING_ID_CLAIMED"
                   }
                 }
               }
@@ -147253,7 +147268,7 @@
             }
           },
           "400": {
-            "$ref": "#/components/responses/BAD_REQUEST_7ce589"
+            "$ref": "#/components/responses/BAD_REQUEST_8c0041"
           },
           "401": {
             "$ref": "#/components/responses/UNAUTHORIZED"
@@ -147367,7 +147382,7 @@
             }
           },
           "400": {
-            "description": "Possible causes:\n- Cannot mark an archived thread as unread\n- One or more inbox tags were not found\n- `INTEGRATION_DEFINITION`: Failed to validate settings for {name}\n- `INTEGRATION_DEFINITION`: Invalid settings for {name}: {message}",
+            "description": "Possible causes:\n- Cannot mark an archived thread as unread\n- One or more inbox tags were not found\n- `INTEGRATION_DEFINITION`: Failed to validate settings for {name}\n- `INTEGRATION_DEFINITION`: Invalid settings for {name}: {message}\n- `META_INBOX_ROUTING_ID_CLAIMED`: This {…} is already connected to another organization in Tillor. Disconnect it there first.",
             "content": {
               "application/json": {
                 "schema": {
@@ -147429,6 +147444,21 @@
                         "spanId": "00f067aa0ba902b7",
                         "issues": "Invalid settings for {name}: {message}",
                         "domainCode": "INTEGRATION_DEFINITION"
+                      }
+                    }
+                  },
+                  "META_INBOX_ROUTING_ID_CLAIMED": {
+                    "summary": "This {…} is already connected to another organization in Tillor. Disconnect it there first.",
+                    "value": {
+                      "defined": true,
+                      "code": "BAD_REQUEST",
+                      "status": 400,
+                      "message": "This {…} is already connected to another organization in Tillor. Disconnect it there first.",
+                      "data": {
+                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                        "spanId": "00f067aa0ba902b7",
+                        "issues": "This {…} is already connected to another organization in Tillor. Disconnect it there first.",
+                        "domainCode": "META_INBOX_ROUTING_ID_CLAIMED"
                       }
                     }
                   }
@@ -148929,7 +148959,7 @@
             }
           },
           "400": {
-            "description": "Possible causes:\n- Attachments cannot be sent with WhatsApp templates\n- Attachments require a sending user\n- Cannot send messages to an archived thread\n- Message body cannot be empty\n- Message body or attachments are required\n- Reply target message was not found\n- This channel does not support attachments\n- `INTEGRATION_DEFINITION`: Failed to validate settings for {name}\n- `INTEGRATION_DEFINITION`: Invalid settings for {name}: {message}\n- `INTEGRATION_INSTALLATION`: Integration definition not found for type: {integrationType}",
+            "description": "Possible causes:\n- Attachments cannot be sent with WhatsApp templates\n- Attachments require a sending user\n- Cannot send messages to an archived thread\n- Message body cannot be empty\n- Message body or attachments are required\n- Reply target message was not found\n- This channel does not support attachments\n- `INTEGRATION_DEFINITION`: Failed to validate settings for {name}\n- `INTEGRATION_DEFINITION`: Invalid settings for {name}: {message}\n- `INTEGRATION_INSTALLATION`: Integration definition not found for type: {integrationType}\n- `META_INBOX_ROUTING_ID_CLAIMED`: This {…} is already connected to another organization in Tillor. Disconnect it there first.",
             "content": {
               "application/json": {
                 "schema": {
@@ -149076,6 +149106,21 @@
                         "spanId": "00f067aa0ba902b7",
                         "issues": "Integration definition not found for type: {integrationType}",
                         "domainCode": "INTEGRATION_INSTALLATION"
+                      }
+                    }
+                  },
+                  "META_INBOX_ROUTING_ID_CLAIMED": {
+                    "summary": "This {…} is already connected to another organization in Tillor. Disconnect it there first.",
+                    "value": {
+                      "defined": true,
+                      "code": "BAD_REQUEST",
+                      "status": 400,
+                      "message": "This {…} is already connected to another organization in Tillor. Disconnect it there first.",
+                      "data": {
+                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                        "spanId": "00f067aa0ba902b7",
+                        "issues": "This {…} is already connected to another organization in Tillor. Disconnect it there first.",
+                        "domainCode": "META_INBOX_ROUTING_ID_CLAIMED"
                       }
                     }
                   }
@@ -149668,7 +149713,7 @@
             }
           },
           "400": {
-            "$ref": "#/components/responses/BAD_REQUEST_7ce589"
+            "$ref": "#/components/responses/BAD_REQUEST_8c0041"
           },
           "401": {
             "$ref": "#/components/responses/UNAUTHORIZED"
@@ -149843,7 +149888,7 @@
             }
           },
           "400": {
-            "$ref": "#/components/responses/BAD_REQUEST_7ce589"
+            "$ref": "#/components/responses/BAD_REQUEST_8c0041"
           },
           "401": {
             "$ref": "#/components/responses/UNAUTHORIZED"
@@ -149930,7 +149975,7 @@
             }
           },
           "400": {
-            "$ref": "#/components/responses/BAD_REQUEST_7ce589"
+            "$ref": "#/components/responses/BAD_REQUEST_8c0041"
           },
           "401": {
             "$ref": "#/components/responses/UNAUTHORIZED"
@@ -151060,7 +151105,7 @@
             }
           },
           "400": {
-            "$ref": "#/components/responses/BAD_REQUEST_7ce589"
+            "$ref": "#/components/responses/BAD_REQUEST_8c0041"
           },
           "401": {
             "$ref": "#/components/responses/UNAUTHORIZED"
@@ -151147,7 +151192,7 @@
             }
           },
           "400": {
-            "$ref": "#/components/responses/BAD_REQUEST_7ce589"
+            "$ref": "#/components/responses/BAD_REQUEST_8c0041"
           },
           "401": {
             "$ref": "#/components/responses/UNAUTHORIZED"
@@ -151234,7 +151279,7 @@
             }
           },
           "400": {
-            "description": "Possible causes:\n- Message cannot be removed because it has no channel message id\n- Message is already removed\n- Only outbound messages can be removed\n- This inbox channel does not support removing messages\n- This inbox channel does not support removing messages remotely\n- `INTEGRATION_DEFINITION`: Failed to validate settings for {name}\n- `INTEGRATION_DEFINITION`: Invalid settings for {name}: {message}",
+            "description": "Possible causes:\n- Message cannot be removed because it has no channel message id\n- Message is already removed\n- Only outbound messages can be removed\n- This inbox channel does not support removing messages\n- This inbox channel does not support removing messages remotely\n- `INTEGRATION_DEFINITION`: Failed to validate settings for {name}\n- `INTEGRATION_DEFINITION`: Invalid settings for {name}: {message}\n- `META_INBOX_ROUTING_ID_CLAIMED`: This {…} is already connected to another organization in Tillor. Disconnect it there first.",
             "content": {
               "application/json": {
                 "schema": {
@@ -151338,6 +151383,21 @@
                         "spanId": "00f067aa0ba902b7",
                         "issues": "Invalid settings for {name}: {message}",
                         "domainCode": "INTEGRATION_DEFINITION"
+                      }
+                    }
+                  },
+                  "META_INBOX_ROUTING_ID_CLAIMED": {
+                    "summary": "This {…} is already connected to another organization in Tillor. Disconnect it there first.",
+                    "value": {
+                      "defined": true,
+                      "code": "BAD_REQUEST",
+                      "status": 400,
+                      "message": "This {…} is already connected to another organization in Tillor. Disconnect it there first.",
+                      "data": {
+                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                        "spanId": "00f067aa0ba902b7",
+                        "issues": "This {…} is already connected to another organization in Tillor. Disconnect it there first.",
+                        "domainCode": "META_INBOX_ROUTING_ID_CLAIMED"
                       }
                     }
                   }
@@ -151569,7 +151629,7 @@
             }
           },
           "400": {
-            "description": "Possible causes:\n- Attachments cannot be edited on this channel\n- Cannot edit a removed message\n- Message body or attachments are required\n- Message cannot be edited because it has no channel message id\n- Only outbound messages can be edited\n- This channel does not support attachments\n- This inbox channel does not support editing messages\n- This inbox channel does not support editing messages remotely\n- `INTEGRATION_DEFINITION`: Failed to validate settings for {name}\n- `INTEGRATION_DEFINITION`: Invalid settings for {name}: {message}",
+            "description": "Possible causes:\n- Attachments cannot be edited on this channel\n- Cannot edit a removed message\n- Message body or attachments are required\n- Message cannot be edited because it has no channel message id\n- Only outbound messages can be edited\n- This channel does not support attachments\n- This inbox channel does not support editing messages\n- This inbox channel does not support editing messages remotely\n- `INTEGRATION_DEFINITION`: Failed to validate settings for {name}\n- `INTEGRATION_DEFINITION`: Invalid settings for {name}: {message}\n- `META_INBOX_ROUTING_ID_CLAIMED`: This {…} is already connected to another organization in Tillor. Disconnect it there first.",
             "content": {
               "application/json": {
                 "schema": {
@@ -151715,6 +151775,21 @@
                         "spanId": "00f067aa0ba902b7",
                         "issues": "Invalid settings for {name}: {message}",
                         "domainCode": "INTEGRATION_DEFINITION"
+                      }
+                    }
+                  },
+                  "META_INBOX_ROUTING_ID_CLAIMED": {
+                    "summary": "This {…} is already connected to another organization in Tillor. Disconnect it there first.",
+                    "value": {
+                      "defined": true,
+                      "code": "BAD_REQUEST",
+                      "status": 400,
+                      "message": "This {…} is already connected to another organization in Tillor. Disconnect it there first.",
+                      "data": {
+                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                        "spanId": "00f067aa0ba902b7",
+                        "issues": "This {…} is already connected to another organization in Tillor. Disconnect it there first.",
+                        "domainCode": "META_INBOX_ROUTING_ID_CLAIMED"
                       }
                     }
                   }
@@ -212082,7 +212157,7 @@
             }
           },
           "400": {
-            "description": "Possible causes:\n- `BOOKING_PROMO_CODE_REJECTED`: Promo code {code} does not apply: {…}\n- `BOOKING_PROMO_CODE_REJECTED`: Promo code {code} does not apply: {code}\n- `BOOKING_PROMO_CODE_REJECTED`: Promo code {code} does not apply: NO_PRICE\n- `INTEGRATION_INSTALLATION`: Integration definition not found for type: {integrationType}",
+            "description": "Possible causes:\n- `BOOKING_PROMO_CODE_REJECTED`: Promo code {code} does not apply: {…}\n- `BOOKING_PROMO_CODE_REJECTED`: Promo code {code} does not apply: {code}\n- `BOOKING_PROMO_CODE_REJECTED`: Promo code {code} does not apply: {rejected}\n- `BOOKING_PROMO_CODE_REJECTED`: Promo code {code} does not apply: NO_PRICE\n- `INTEGRATION_INSTALLATION`: Integration definition not found for type: {integrationType}",
             "content": {
               "application/json": {
                 "schema": {
@@ -212120,6 +212195,21 @@
                     }
                   },
                   "BOOKING_PROMO_CODE_REJECTED-3": {
+                    "summary": "Promo code {code} does not apply: {rejected}",
+                    "value": {
+                      "defined": true,
+                      "code": "BAD_REQUEST",
+                      "status": 400,
+                      "message": "Promo code {code} does not apply: {rejected}",
+                      "data": {
+                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                        "spanId": "00f067aa0ba902b7",
+                        "issues": "Promo code {code} does not apply: {rejected}",
+                        "domainCode": "BOOKING_PROMO_CODE_REJECTED"
+                      }
+                    }
+                  },
+                  "BOOKING_PROMO_CODE_REJECTED-4": {
                     "summary": "Promo code {code} does not apply: NO_PRICE",
                     "value": {
                       "defined": true,

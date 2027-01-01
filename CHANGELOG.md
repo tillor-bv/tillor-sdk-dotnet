@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.13.4 (2027-01-01)
+
+- Sync with API spec c6098fd8c417 (info.version 1.0.0).
+
 ## 0.13.3 (2027-01-01)
 
 - Sync with API spec 89b99436a484 (info.version 1.0.0).
