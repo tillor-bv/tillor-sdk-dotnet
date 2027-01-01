@@ -232616,7 +232616,7 @@
       "post": {
         "operationId": "modifiedOrganizationRouters.mqtt.createStaticCredentials",
         "summary": "Create MQTT Static Credentials",
-        "description": "Creates static (long-lived) MQTT credentials. Password is returned once and cannot be retrieved later. topicPrefix must stay inside the organization namespace; omitted means the integration prefix.",
+        "description": "Creates static (long-lived) MQTT credentials. Password is returned once and cannot be retrieved later. topicPrefix must stay below the organization namespace and outside its controllers/ topics; omitted means the integration prefix.",
         "tags": [
           "mqtt"
         ],
@@ -232698,7 +232698,7 @@
             }
           },
           "400": {
-            "description": "Possible causes:\n- Credential name must start with {namePrefix}\n- Topic prefix must start with {base}",
+            "description": "Possible causes:\n- Credential name must start with {namePrefix}\n- Topic prefix must be below {…} and outside {…}",
             "content": {
               "application/json": {
                 "schema": {
@@ -232720,16 +232720,16 @@
                     }
                   },
                   "bad_request-2": {
-                    "summary": "Topic prefix must start with {base}",
+                    "summary": "Topic prefix must be below {…} and outside {…}",
                     "value": {
                       "defined": true,
                       "code": "BAD_REQUEST",
                       "status": 400,
-                      "message": "Topic prefix must start with {base}",
+                      "message": "Topic prefix must be below {…} and outside {…}",
                       "data": {
                         "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
                         "spanId": "00f067aa0ba902b7",
-                        "issues": "Topic prefix must start with {base}"
+                        "issues": "Topic prefix must be below {…} and outside {…}"
                       }
                     }
                   }

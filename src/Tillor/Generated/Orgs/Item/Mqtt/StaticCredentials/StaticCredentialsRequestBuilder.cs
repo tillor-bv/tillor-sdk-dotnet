@@ -91,7 +91,7 @@ namespace Tillor.Generated.Orgs.Item.Mqtt.StaticCredentials
             return collectionResult?.AsList();
         }
         /// <summary>
-        /// Creates static (long-lived) MQTT credentials. Password is returned once and cannot be retrieved later. topicPrefix must stay inside the organization namespace; omitted means the integration prefix.
+        /// Creates static (long-lived) MQTT credentials. Password is returned once and cannot be retrieved later. topicPrefix must stay below the organization namespace and outside its controllers/ topics; omitted means the integration prefix.
         /// </summary>
         /// <returns>A <see cref="global::Tillor.Generated.Orgs.Item.Mqtt.StaticCredentials.StaticCredentialsPostResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -155,7 +155,7 @@ namespace Tillor.Generated.Orgs.Item.Mqtt.StaticCredentials
             return requestInfo;
         }
         /// <summary>
-        /// Creates static (long-lived) MQTT credentials. Password is returned once and cannot be retrieved later. topicPrefix must stay inside the organization namespace; omitted means the integration prefix.
+        /// Creates static (long-lived) MQTT credentials. Password is returned once and cannot be retrieved later. topicPrefix must stay below the organization namespace and outside its controllers/ topics; omitted means the integration prefix.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

@@ -6344,7 +6344,7 @@ public sealed partial class MqttStaticCredentialsResource
     /// <summary>
     /// Create MQTT Static Credentials
     ///
-    /// Creates static (long-lived) MQTT credentials. Password is returned once and cannot be retrieved later. topicPrefix must stay inside the organization namespace; omitted means the integration prefix.
+    /// Creates static (long-lived) MQTT credentials. Password is returned once and cannot be retrieved later. topicPrefix must stay below the organization namespace and outside its controllers/ topics; omitted means the integration prefix.
     /// </summary>
     public async Task<global::Tillor.Generated.Orgs.Item.Mqtt.StaticCredentials.StaticCredentialsPostResponse> CreateAsync(global::Tillor.Generated.Orgs.Item.Mqtt.StaticCredentials.StaticCredentialsPostRequestBody body, RequestOptions? request = null, CancellationToken cancellationToken = default)
         => (await _ctx.SendAsync(Ops.O492, Array.Empty<string>(), (a, p) => new global::Tillor.Generated.Orgs.Item.Mqtt.StaticCredentials.StaticCredentialsRequestBuilder(p, a), (b, c, ct) => b.PostAsync(body, c, ct), (Microsoft.Kiota.Abstractions.DefaultQueryParameters?)null, null, request, cancellationToken).ConfigureAwait(false))!;
